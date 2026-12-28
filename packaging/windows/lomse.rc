@@ -1,4 +1,8 @@
+#ifdef LOM_XP
+1 24 "lomse-xp.manifest"
+#else
 1 24 "lomse.manifest"
+#endif
 
 #include "../../platform/include/lom_version.h"
 

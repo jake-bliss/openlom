@@ -42,7 +42,7 @@ def main(tc, sdl, exe):
             imports[dll] = []
         elif s.startswith('Symbol: ') and dll:
             imports[dll].append(s[8:].split(' (')[0])
-    foreign = [d for d in imports if not SYSTEM.match(d)]
+    foreign = [d for d in imports if not SYSTEM.match(d) and not (os.environ.get('LOM_XP') and d.lower() == 'msvcrt.dll')]
     if foreign:
         sys.exit('check_imports: unexpected DLLs: %s' % ', '.join(foreign))
     risky = with_long([os.path.join(tc, 'x86_64-w64-mingw32', 'include'), os.path.join(sdl, 'include', 'SDL3')])

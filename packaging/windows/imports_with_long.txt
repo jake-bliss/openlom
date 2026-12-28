@@ -5,3 +5,9 @@ api-ms-win-crt-math-l1-1-0.dll lrintf
 api-ms-win-crt-stdio-l1-1-0.dll fseek
 api-ms-win-crt-stdio-l1-1-0.dll ftell
 sdl3.dll SDL_strtoul
+msvcrt.dll _XcptFilter
+msvcrt.dll atol
+msvcrt.dll fseek
+msvcrt.dll ftell
+msvcrt.dll strtol
+msvcrt.dll strtoul

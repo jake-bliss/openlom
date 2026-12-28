@@ -332,6 +332,41 @@ static bool identity(const char *path, BY_HANDLE_FILE_INFORMATION *info)
     return ok;
 }
 
+#ifdef LOM_XP
+static DWORD final_path(const char *path, HANDLE h, wchar_t *out, DWORD n)
+{
+    wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", path, SDL_strlen(path) + 1);
+    DWORD got = w ? GetFullPathNameW(w, n, out, NULL) : 0;
+    SDL_free(w);
+    if (!got || got >= n) return 0;
+    bool unc = out[0] == L'\\' && out[1] == L'\\', prefixed = unc && out[2] == L'?';
+    DWORD from = prefixed ? 7 : 3;
+    if (unc && !prefixed)
+        for (int parts = 0, i = 2; i < (int)got && parts < 2; i++)
+            if (out[i] == L'\\' && ++parts == 2) from = i + 1;
+    for (DWORD i = from; i <= got; i++) {
+        wchar_t c = out[i];
+        if (c && c != L'\\') continue;
+        out[i] = 0;
+        DWORD a = GetFileAttributesW(out);
+        out[i] = c;
+        if (a == INVALID_FILE_ATTRIBUTES || (a & FILE_ATTRIBUTE_REPARSE_POINT)) return 0;
+    }
+    DWORD full = GetLongPathNameW(out, out, n);
+    if (!full || full + 8 >= n) return 0;
+    if (prefixed) return full;
+    DWORD skip = unc ? 2 : 0, add = unc ? 8 : 4;
+    SDL_memmove(out + add, out + skip, (full - skip + 1) * sizeof *out);
+    SDL_memcpy(out, unc ? L"\\\\?\\UNC\\" : L"\\\\?\\", add * sizeof *out);
+    return full - skip + add;
+}
+#else
+static DWORD final_path(const char *path, HANDLE h, wchar_t *out, DWORD n)
+{
+    return GetFinalPathNameByHandleW(h, out, n, FILE_NAME_NORMALIZED);
+}
+#endif
+
 static bool real_path(const char *path, char *out, size_t n, bool *missing)
 {
     wchar_t wide[PATH_MAX_LOM];
@@ -343,7 +378,7 @@ static bool real_path(const char *path, char *out, size_t n, bool *missing)
         SDL_free(w);
         return false;
     }
-    DWORD got = GetFinalPathNameByHandleW(h, wide, PATH_MAX_LOM, FILE_NAME_NORMALIZED);
+    DWORD got = final_path(path, h, wide, PATH_MAX_LOM);
     CloseHandle(h);
     if (!got || got >= PATH_MAX_LOM) return false;
     char *u = SDL_iconv_string("UTF-8", "UTF-16LE", (const char *)wide, (got + 1) * sizeof *wide);

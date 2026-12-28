@@ -23,3 +23,21 @@ On a Linux host set `LOM_LLVM_MINGW` to the matching Linux release of llvm-mingw
 ## Limits
 
 Windows 10 or later, 64-bit. A crash writes a log to `%LOCALAPPDATA%\lomse\lomse.log`.
+
+## Windows XP x64 package
+
+    LOM_LLVM_MINGW=<the UCRT toolchain above> sh packaging/windows/build-xp64.sh [work-folder]
+
+A second package, `<work-folder>/package/lom-windows-xp64.zip`, for Windows XP Professional x64 (NT 5.2, SP2). The normal package is not changed by it. The script downloads the msvcrt.dll release of the same llvm-mingw (`llvm-mingw-20261215-msvcrt-ubuntu-22.04-x86_64.tar.xz`, sha256 `3977993456c53a4347f444c103d84db2dc05a83e358c3a30816601ed1ad6a9a7`, same licences as the UCRT one), puts its libraries into a copy of the toolchain, and replaces the Vista lock calls of libc++ with stand-ins from `win_posix.c`.
+
+`check_xp64.py` stops the build if `lomse.exe` or `SDL3.dll` imports anything that is not in `xp64_imports.txt`. That list was reviewed against:
+
+- KERNEL32: Geoff Chappell's export table with the versions of each function, <https://www.geoffchappell.com/studies/windows/win32/kernel32/api/index.htm>
+- the other system DLLs: the `.spec` files of ReactOS (commit 45216eb1b3a76ba0e5633803da55d81b969827cb), taking entries that apply to version 0x502 on x86-64. This is a secondary source, not a list taken from Microsoft's DLLs.
+
+It has not been run on a real XP x64 computer. Known limits there:
+
+- Get mods needs `curl.exe`, which XP does not have. It says so; Add mod works with a downloaded file.
+- XP ignores the UTF-8 setting of the manifest, so folder or user names with letters outside plain English may fail.
+- A game folder or saves folder reached through a junction or link is refused.
+- A crash writes its log to `%APPDATA%\lomse\lomse.log`.

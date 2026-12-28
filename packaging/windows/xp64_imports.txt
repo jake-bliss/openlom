@@ -1,0 +1,496 @@
+advapi32.dll RegCloseKey reactos advapi32.spec
+advapi32.dll RegEnumKeyExW reactos advapi32.spec
+advapi32.dll RegGetValueW reactos advapi32.spec
+advapi32.dll RegOpenKeyExW reactos advapi32.spec
+advapi32.dll RegQueryValueExW reactos advapi32.spec
+gdi32.dll BitBlt reactos gdi32.spec
+gdi32.dll ChoosePixelFormat reactos gdi32.spec
+gdi32.dll CombineRgn reactos gdi32.spec
+gdi32.dll CreateBitmap reactos gdi32.spec
+gdi32.dll CreateCompatibleBitmap reactos gdi32.spec
+gdi32.dll CreateCompatibleDC reactos gdi32.spec
+gdi32.dll CreateDCW reactos gdi32.spec
+gdi32.dll CreateDIBSection reactos gdi32.spec
+gdi32.dll CreateFontIndirectW reactos gdi32.spec
+gdi32.dll CreateRectRgn reactos gdi32.spec
+gdi32.dll CreateSolidBrush reactos gdi32.spec
+gdi32.dll DeleteDC reactos gdi32.spec
+gdi32.dll DeleteObject reactos gdi32.spec
+gdi32.dll DescribePixelFormat reactos gdi32.spec
+gdi32.dll GetDIBits reactos gdi32.spec
+gdi32.dll GetDeviceCaps reactos gdi32.spec
+gdi32.dll GetICMProfileW reactos gdi32.spec
+gdi32.dll GetPixelFormat reactos gdi32.spec
+gdi32.dll GetTextExtentPoint32A reactos gdi32.spec
+gdi32.dll GetTextMetricsW reactos gdi32.spec
+gdi32.dll SelectObject reactos gdi32.spec
+gdi32.dll SetPixel reactos gdi32.spec
+gdi32.dll SetPixelFormat reactos gdi32.spec
+gdi32.dll SwapBuffers reactos gdi32.spec
+imm32.dll ImmAssociateContext reactos imm32.spec
+imm32.dll ImmGetCandidateListW reactos imm32.spec
+imm32.dll ImmGetCompositionFontW reactos imm32.spec
+imm32.dll ImmGetCompositionStringW reactos imm32.spec
+imm32.dll ImmGetContext reactos imm32.spec
+imm32.dll ImmGetIMEFileNameA reactos imm32.spec
+imm32.dll ImmNotifyIME reactos imm32.spec
+imm32.dll ImmReleaseContext reactos imm32.spec
+imm32.dll ImmSetCandidateWindow reactos imm32.spec
+imm32.dll ImmSetCompositionStringW reactos imm32.spec
+imm32.dll ImmSetCompositionWindow reactos imm32.spec
+kernel32.dll AddVectoredExceptionHandler chappell 5.1 and higher
+kernel32.dll AttachConsole chappell 5.1 and higher
+kernel32.dll CancelIo chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll CloseHandle chappell 3.51 and higher
+kernel32.dll CompareStringA chappell 3.51 and higher
+kernel32.dll CopyFileExW chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll CreateDirectoryW chappell 3.51 and higher
+kernel32.dll CreateEventA chappell 3.51 and higher
+kernel32.dll CreateEventW chappell 3.51 and higher
+kernel32.dll CreateFileA chappell 3.51 and higher
+kernel32.dll CreateFileW chappell 3.51 and higher
+kernel32.dll CreateMutexA chappell 3.51 and higher
+kernel32.dll CreatePipe chappell 3.51 and higher
+kernel32.dll CreateProcessW chappell 3.51 and higher
+kernel32.dll CreateSemaphoreA chappell 3.51 and higher
+kernel32.dll CreateSemaphoreW chappell 3.51 and higher
+kernel32.dll CreateThread chappell 3.51 and higher
+kernel32.dll DeleteCriticalSection chappell 3.51 and higher
+kernel32.dll DeleteFileW chappell 3.51 and higher
+kernel32.dll DeviceIoControl chappell 3.51 and higher
+kernel32.dll DuplicateHandle chappell 3.51 and higher
+kernel32.dll EnterCriticalSection chappell 3.51 and higher
+kernel32.dll EnumResourceNamesW chappell 3.51 and higher
+kernel32.dll ExitProcess chappell 3.51 and higher
+kernel32.dll FileTimeToSystemTime chappell 3.51 and higher
+kernel32.dll FindClose chappell 3.51 and higher
+kernel32.dll FindFirstFileExW chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll FindNextFileW chappell 3.51 and higher
+kernel32.dll FlsAlloc chappell 5.2 and higher
+kernel32.dll FlsGetValue chappell 5.2 and higher
+kernel32.dll FlsSetValue chappell 5.2 and higher
+kernel32.dll FlushFileBuffers chappell 3.51 and higher
+kernel32.dll FormatMessageA chappell 3.51 and higher
+kernel32.dll FormatMessageW chappell 3.51 and higher
+kernel32.dll FreeEnvironmentStringsW chappell 3.51 and higher
+kernel32.dll FreeLibrary chappell 3.51 and higher
+kernel32.dll GenerateConsoleCtrlEvent chappell 3.51 and higher
+kernel32.dll GetCommandLineW chappell 3.51 and higher
+kernel32.dll GetConsoleMode chappell 3.51 and higher
+kernel32.dll GetCurrentDirectoryW chappell 3.51 and higher
+kernel32.dll GetCurrentProcess chappell 3.51 and higher
+kernel32.dll GetCurrentProcessId chappell 3.51 and higher
+kernel32.dll GetCurrentThread chappell 3.51 and higher
+kernel32.dll GetCurrentThreadId chappell 3.51 and higher
+kernel32.dll GetDiskFreeSpaceExW chappell 4.0 from Windows 95 OSR2, and higher
+kernel32.dll GetEnvironmentStringsW chappell 3.51 and higher
+kernel32.dll GetEnvironmentVariableA chappell 3.51 and higher
+kernel32.dll GetEnvironmentVariableW chappell 3.51 and higher
+kernel32.dll GetExitCodeProcess chappell 3.51 and higher
+kernel32.dll GetFileAttributesExW chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll GetFileAttributesW chappell 3.51 and higher
+kernel32.dll GetFileInformationByHandle chappell 3.51 and higher
+kernel32.dll GetFileSizeEx chappell 5.0 and higher
+kernel32.dll GetFileTime chappell 3.51 and higher
+kernel32.dll GetFileType chappell 3.51 and higher
+kernel32.dll GetFullPathNameW chappell 3.51 and higher
+kernel32.dll GetHandleInformation chappell 3.51 and higher
+kernel32.dll GetLastError chappell 3.51 and higher
+kernel32.dll GetLocaleInfoA chappell 3.51 and higher
+kernel32.dll GetLocaleInfoW chappell 3.51 and higher
+kernel32.dll GetLogicalDrives chappell 3.51 and higher
+kernel32.dll GetLongPathNameW chappell 4.10 and higher
+kernel32.dll GetModuleFileNameW chappell 3.51 and higher
+kernel32.dll GetModuleHandleExW chappell 5.1 and higher
+kernel32.dll GetModuleHandleW chappell 3.51 and higher
+kernel32.dll GetOverlappedResult chappell 3.51 and higher
+kernel32.dll GetProcAddress chappell 3.51 and higher
+kernel32.dll GetProcessAffinityMask chappell 3.51 and higher
+kernel32.dll GetProcessHeap chappell 3.51 and higher
+kernel32.dll GetProcessTimes chappell 3.51 and higher
+kernel32.dll GetStdHandle chappell 3.51 and higher
+kernel32.dll GetSystemDirectoryA chappell 3.51 and higher
+kernel32.dll GetSystemInfo chappell 3.51 and higher
+kernel32.dll GetSystemPowerStatus chappell 3.51 and higher
+kernel32.dll GetSystemTimeAdjustment chappell 3.51 and higher
+kernel32.dll GetSystemTimeAsFileTime chappell 3.51 and higher
+kernel32.dll GetTempPathA chappell 3.51 and higher
+kernel32.dll GetThreadContext chappell 3.51 and higher
+kernel32.dll GetThreadId chappell 5.2 and higher
+kernel32.dll GetThreadPriority chappell 3.51 and higher
+kernel32.dll GetThreadTimes chappell 3.51 and higher
+kernel32.dll GetTickCount chappell 3.51 and higher
+kernel32.dll GlobalAlloc chappell 3.51 and higher
+kernel32.dll GlobalFree chappell 3.51 and higher
+kernel32.dll GlobalLock chappell 3.51 and higher
+kernel32.dll GlobalMemoryStatusEx chappell 5.0 and higher
+kernel32.dll GlobalSize chappell 3.51 and higher
+kernel32.dll GlobalUnlock chappell 3.51 and higher
+kernel32.dll HeapAlloc chappell 3.51 and higher
+kernel32.dll HeapFree chappell 3.51 and higher
+kernel32.dll InitializeCriticalSection chappell 3.51 and higher
+kernel32.dll InitializeCriticalSectionAndSpinCount chappell 4.0 from Windows NT 4.0 SP3, and higher
+kernel32.dll IsDBCSLeadByteEx chappell 3.51 and higher
+kernel32.dll IsWow64Process chappell 5.1 and higher
+kernel32.dll LeaveCriticalSection chappell 3.51 and higher
+kernel32.dll LoadLibraryA chappell 3.51 and higher
+kernel32.dll LoadLibraryExW chappell 3.51 and higher
+kernel32.dll LoadLibraryW chappell 3.51 and higher
+kernel32.dll LocalFree chappell 3.51 and higher
+kernel32.dll MoveFileExW chappell 3.51 and higher
+kernel32.dll MulDiv chappell 3.51 and higher
+kernel32.dll MultiByteToWideChar chappell 3.51 and higher
+kernel32.dll OpenProcess chappell 3.51 and higher
+kernel32.dll OutputDebugStringW chappell 3.51 and higher
+kernel32.dll QueryPerformanceCounter chappell 3.51 and higher
+kernel32.dll QueryPerformanceFrequency chappell 3.51 and higher
+kernel32.dll RaiseException chappell 3.51 and higher
+kernel32.dll ReadFile chappell 3.51 and higher
+kernel32.dll ReleaseMutex chappell 3.51 and higher
+kernel32.dll ReleaseSemaphore chappell 3.51 and higher
+kernel32.dll RemoveDirectoryW chappell 3.51 and higher
+kernel32.dll RemoveVectoredExceptionHandler chappell 5.1 and higher
+kernel32.dll ResetEvent chappell 3.51 and higher
+kernel32.dll ResumeThread chappell 3.51 and higher
+kernel32.dll RtlCaptureContext chappell 5.1 and higher
+kernel32.dll RtlCaptureStackBackTrace chappell 5.1 and higher
+kernel32.dll RtlLookupFunctionEntry chappell 5.2 from Windows Server 2003 SP1, and higher (x64 only)
+kernel32.dll RtlRestoreContext chappell 5.2 from Windows Server 2003 SP1, and higher (x64 only)
+kernel32.dll RtlUnwindEx chappell 5.2 from Windows Server 2003 SP1, and higher (x64 only)
+kernel32.dll RtlVirtualUnwind chappell 5.2 from Windows Server 2003 SP1, and higher (x64 only)
+kernel32.dll SetCurrentDirectoryW chappell 3.51 and higher
+kernel32.dll SetEndOfFile chappell 3.51 and higher
+kernel32.dll SetEnvironmentVariableA chappell 3.51 and higher
+kernel32.dll SetErrorMode chappell 3.51 and higher
+kernel32.dll SetEvent chappell 3.51 and higher
+kernel32.dll SetFilePointer chappell 3.51 and higher
+kernel32.dll SetFilePointerEx chappell 5.0 and higher
+kernel32.dll SetHandleInformation chappell 3.51 and higher
+kernel32.dll SetLastError chappell 3.51 and higher
+kernel32.dll SetNamedPipeHandleState chappell 3.51 and higher
+kernel32.dll SetProcessAffinityMask chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll SetSystemTime chappell 3.51 and higher
+kernel32.dll SetThreadAffinityMask chappell 3.51 and higher
+kernel32.dll SetThreadContext chappell 3.51 and higher
+kernel32.dll SetThreadExecutionState chappell 4.10 and higher
+kernel32.dll SetThreadPriority chappell 3.51 and higher
+kernel32.dll SetThreadStackGuarantee chappell 5.2 from Windows Server 2003 SP1, and higher
+kernel32.dll SetUnhandledExceptionFilter chappell 3.51 and higher
+kernel32.dll Sleep chappell 3.51 and higher
+kernel32.dll SuspendThread chappell 3.51 and higher
+kernel32.dll SwitchToThread chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll SystemTimeToFileTime chappell 3.51 and higher
+kernel32.dll SystemTimeToTzSpecificLocalTime chappell 3.51 and higher
+kernel32.dll TerminateProcess chappell 3.51 and higher
+kernel32.dll TlsAlloc chappell 3.51 and higher
+kernel32.dll TlsFree chappell 3.51 and higher
+kernel32.dll TlsGetValue chappell 3.51 and higher
+kernel32.dll TlsSetValue chappell 3.51 and higher
+kernel32.dll TryEnterCriticalSection chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll VerSetConditionMask chappell 5.0 and higher
+kernel32.dll VerifyVersionInfoW chappell 4.0 from Windows NT 4.0 SP4, and higher (NT only)
+kernel32.dll VirtualProtect chappell 3.51 and higher
+kernel32.dll VirtualQuery chappell 3.51 and higher
+kernel32.dll WaitForMultipleObjects chappell 3.51 and higher
+kernel32.dll WaitForSingleObject chappell 3.51 and higher
+kernel32.dll WaitForSingleObjectEx chappell 3.51 and higher
+kernel32.dll WideCharToMultiByte chappell 3.51 and higher
+kernel32.dll WriteConsoleW chappell 3.51 and higher
+kernel32.dll WriteFile chappell 3.51 and higher
+msvcrt.dll _XcptFilter reactos msvcrt.spec
+msvcrt.dll ___lc_codepage_func reactos msvcrt.spec
+msvcrt.dll ___mb_cur_max_func reactos msvcrt.spec
+msvcrt.dll __getmainargs reactos msvcrt.spec
+msvcrt.dll __initenv reactos msvcrt.spec
+msvcrt.dll __iob_func reactos msvcrt.spec
+msvcrt.dll __set_app_type reactos msvcrt.spec
+msvcrt.dll __setusermatherr reactos msvcrt.spec
+msvcrt.dll _aligned_free reactos msvcrt.spec
+msvcrt.dll _aligned_malloc reactos msvcrt.spec
+msvcrt.dll _amsg_exit reactos msvcrt.spec
+msvcrt.dll _assert reactos msvcrt.spec
+msvcrt.dll _beginthreadex reactos msvcrt.spec
+msvcrt.dll _chdir reactos msvcrt.spec
+msvcrt.dll _close reactos msvcrt.spec
+msvcrt.dll _commode reactos msvcrt.spec
+msvcrt.dll _endthreadex reactos msvcrt.spec
+msvcrt.dll _errno reactos msvcrt.spec
+msvcrt.dll _exit reactos msvcrt.spec
+msvcrt.dll _fdopen reactos msvcrt.spec
+msvcrt.dll _fileno reactos msvcrt.spec
+msvcrt.dll _fmode reactos msvcrt.spec
+msvcrt.dll _fpreset reactos msvcrt.spec
+msvcrt.dll _fstat64 reactos msvcrt.spec
+msvcrt.dll _get_osfhandle reactos msvcrt.spec
+msvcrt.dll _getcwd reactos msvcrt.spec
+msvcrt.dll _i64toa reactos msvcrt.spec
+msvcrt.dll _initterm reactos msvcrt.spec
+msvcrt.dll _itoa reactos msvcrt.spec
+msvcrt.dll _lock reactos msvcrt.spec
+msvcrt.dll _ltoa reactos msvcrt.spec
+msvcrt.dll _open reactos msvcrt.spec
+msvcrt.dll _putenv reactos msvcrt.spec
+msvcrt.dll _setjmp reactos msvcrt.spec
+msvcrt.dll _strdup reactos msvcrt.spec
+msvcrt.dll _stricmp reactos msvcrt.spec
+msvcrt.dll _strrev reactos msvcrt.spec
+msvcrt.dll _strtoi64 reactos msvcrt.spec
+msvcrt.dll _strtoui64 reactos msvcrt.spec
+msvcrt.dll _time64 reactos msvcrt.spec
+msvcrt.dll _ui64toa reactos msvcrt.spec
+msvcrt.dll _ultoa reactos msvcrt.spec
+msvcrt.dll _unlock reactos msvcrt.spec
+msvcrt.dll _vscprintf reactos msvcrt.spec
+msvcrt.dll _vsnprintf reactos msvcrt.spec
+msvcrt.dll _wfreopen reactos msvcrt.spec
+msvcrt.dll _write reactos msvcrt.spec
+msvcrt.dll abort reactos msvcrt.spec
+msvcrt.dll acos reactos msvcrt.spec
+msvcrt.dll asin reactos msvcrt.spec
+msvcrt.dll atan reactos msvcrt.spec
+msvcrt.dll atexit reactos msvcrt.spec
+msvcrt.dll atof reactos msvcrt.spec
+msvcrt.dll atoi reactos msvcrt.spec
+msvcrt.dll atol reactos msvcrt.spec
+msvcrt.dll calloc reactos msvcrt.spec
+msvcrt.dll exit reactos msvcrt.spec
+msvcrt.dll fclose reactos msvcrt.spec
+msvcrt.dll feof reactos msvcrt.spec
+msvcrt.dll ferror reactos msvcrt.spec
+msvcrt.dll fflush reactos msvcrt.spec
+msvcrt.dll fgetc reactos msvcrt.spec
+msvcrt.dll fgets reactos msvcrt.spec
+msvcrt.dll fopen reactos msvcrt.spec
+msvcrt.dll fprintf reactos msvcrt.spec
+msvcrt.dll fputc reactos msvcrt.spec
+msvcrt.dll fputs reactos msvcrt.spec
+msvcrt.dll fread reactos msvcrt.spec
+msvcrt.dll free reactos msvcrt.spec
+msvcrt.dll fseek reactos msvcrt.spec
+msvcrt.dll ftell reactos msvcrt.spec
+msvcrt.dll fwrite reactos msvcrt.spec
+msvcrt.dll getc reactos msvcrt.spec
+msvcrt.dll getenv reactos msvcrt.spec
+msvcrt.dll isalnum reactos msvcrt.spec
+msvcrt.dll isdigit reactos msvcrt.spec
+msvcrt.dll ispunct reactos msvcrt.spec
+msvcrt.dll isspace reactos msvcrt.spec
+msvcrt.dll isxdigit reactos msvcrt.spec
+msvcrt.dll localeconv reactos msvcrt.spec
+msvcrt.dll log10 reactos msvcrt.spec
+msvcrt.dll longjmp reactos msvcrt.spec
+msvcrt.dll malloc reactos msvcrt.spec
+msvcrt.dll memchr reactos msvcrt.spec
+msvcrt.dll memcmp reactos msvcrt.spec
+msvcrt.dll memcpy reactos msvcrt.spec
+msvcrt.dll memmove reactos msvcrt.spec
+msvcrt.dll memset reactos msvcrt.spec
+msvcrt.dll perror reactos msvcrt.spec
+msvcrt.dll qsort reactos msvcrt.spec
+msvcrt.dll realloc reactos msvcrt.spec
+msvcrt.dll remove reactos msvcrt.spec
+msvcrt.dll setvbuf reactos msvcrt.spec
+msvcrt.dll signal reactos msvcrt.spec
+msvcrt.dll sscanf reactos msvcrt.spec
+msvcrt.dll strcat reactos msvcrt.spec
+msvcrt.dll strchr reactos msvcrt.spec
+msvcrt.dll strcmp reactos msvcrt.spec
+msvcrt.dll strcpy reactos msvcrt.spec
+msvcrt.dll strcspn reactos msvcrt.spec
+msvcrt.dll strerror reactos msvcrt.spec
+msvcrt.dll strlen reactos msvcrt.spec
+msvcrt.dll strncmp reactos msvcrt.spec
+msvcrt.dll strncpy reactos msvcrt.spec
+msvcrt.dll strpbrk reactos msvcrt.spec
+msvcrt.dll strrchr reactos msvcrt.spec
+msvcrt.dll strspn reactos msvcrt.spec
+msvcrt.dll strstr reactos msvcrt.spec
+msvcrt.dll strtol reactos msvcrt.spec
+msvcrt.dll strtoul reactos msvcrt.spec
+msvcrt.dll tan reactos msvcrt.spec
+msvcrt.dll tmpnam reactos msvcrt.spec
+msvcrt.dll tolower reactos msvcrt.spec
+msvcrt.dll toupper reactos msvcrt.spec
+msvcrt.dll ungetc reactos msvcrt.spec
+msvcrt.dll vfprintf reactos msvcrt.spec
+msvcrt.dll wcscat reactos msvcrt.spec
+msvcrt.dll wcscmp reactos msvcrt.spec
+msvcrt.dll wcslen reactos msvcrt.spec
+msvcrt.dll wcsncmp reactos msvcrt.spec
+msvcrt.dll wcsstr reactos msvcrt.spec
+msvcrt.dll wcstol reactos msvcrt.spec
+ole32.dll CLSIDFromString reactos ole32.spec
+ole32.dll CoCreateInstance reactos ole32.spec
+ole32.dll CoInitializeEx reactos ole32.spec
+ole32.dll CoTaskMemFree reactos ole32.spec
+ole32.dll CoUninitialize reactos ole32.spec
+ole32.dll OleInitialize reactos ole32.spec
+ole32.dll OleUninitialize reactos ole32.spec
+ole32.dll PropVariantClear reactos ole32.spec
+ole32.dll RegisterDragDrop reactos ole32.spec
+ole32.dll ReleaseStgMedium reactos ole32.spec
+ole32.dll RevokeDragDrop reactos ole32.spec
+oleaut32.dll SysFreeString reactos oleaut32.spec
+setupapi.dll CM_Get_Device_IDA reactos setupapi.spec
+setupapi.dll CM_Get_Parent reactos setupapi.spec
+setupapi.dll CM_Locate_DevNodeA reactos setupapi.spec
+setupapi.dll SetupDiDestroyDeviceInfoList reactos setupapi.spec
+setupapi.dll SetupDiEnumDeviceInfo reactos setupapi.spec
+setupapi.dll SetupDiGetClassDevsA reactos setupapi.spec
+setupapi.dll SetupDiGetDeviceInstanceIdA reactos setupapi.spec
+setupapi.dll SetupDiGetDeviceRegistryPropertyW reactos setupapi.spec
+shell32.dll CommandLineToArgvW reactos shell32.spec
+shell32.dll DragAcceptFiles reactos shell32.spec
+shell32.dll DragFinish reactos shell32.spec
+shell32.dll DragQueryFileW reactos shell32.spec
+shell32.dll SHBrowseForFolderW reactos shell32.spec
+shell32.dll SHGetFolderPathW reactos shell32.spec
+shell32.dll SHGetPathFromIDListW reactos shell32.spec
+shell32.dll ShellExecuteW reactos shell32.spec
+shell32.dll Shell_NotifyIconW reactos shell32.spec
+user32.dll AdjustWindowRectEx reactos user32.spec
+user32.dll AttachThreadInput reactos user32.spec
+user32.dll BeginPaint reactos user32.spec
+user32.dll CallNextHookEx reactos user32.spec
+user32.dll CallWindowProcW reactos user32.spec
+user32.dll ChangeDisplaySettingsExW reactos user32.spec
+user32.dll CheckMenuItem reactos user32.spec
+user32.dll ClientToScreen reactos user32.spec
+user32.dll ClipCursor reactos user32.spec
+user32.dll CloseClipboard reactos user32.spec
+user32.dll CreateIconFromResource reactos user32.spec
+user32.dll CreateIconFromResourceEx reactos user32.spec
+user32.dll CreateIconIndirect reactos user32.spec
+user32.dll CreatePopupMenu reactos user32.spec
+user32.dll CreateWindowExA reactos user32.spec
+user32.dll CreateWindowExW reactos user32.spec
+user32.dll DefWindowProcW reactos user32.spec
+user32.dll DeleteMenu reactos user32.spec
+user32.dll DestroyCursor reactos user32.spec
+user32.dll DestroyIcon reactos user32.spec
+user32.dll DestroyMenu reactos user32.spec
+user32.dll DestroyWindow reactos user32.spec
+user32.dll DialogBoxIndirectParamW reactos user32.spec
+user32.dll DispatchMessageW reactos user32.spec
+user32.dll DrawTextW reactos user32.spec
+user32.dll EmptyClipboard reactos user32.spec
+user32.dll EnableMenuItem reactos user32.spec
+user32.dll EnableWindow reactos user32.spec
+user32.dll EndDialog reactos user32.spec
+user32.dll EndPaint reactos user32.spec
+user32.dll EnumClipboardFormats reactos user32.spec
+user32.dll EnumDisplayDevicesW reactos user32.spec
+user32.dll EnumDisplayMonitors reactos user32.spec
+user32.dll EnumDisplaySettingsW reactos user32.spec
+user32.dll EnumWindows reactos user32.spec
+user32.dll FillRect reactos user32.spec
+user32.dll FlashWindowEx reactos user32.spec
+user32.dll GetAsyncKeyState reactos user32.spec
+user32.dll GetClassInfoExW reactos user32.spec
+user32.dll GetClientRect reactos user32.spec
+user32.dll GetClipCursor reactos user32.spec
+user32.dll GetClipboardData reactos user32.spec
+user32.dll GetClipboardFormatNameA reactos user32.spec
+user32.dll GetClipboardSequenceNumber reactos user32.spec
+user32.dll GetCursorPos reactos user32.spec
+user32.dll GetDC reactos user32.spec
+user32.dll GetDesktopWindow reactos user32.spec
+user32.dll GetDlgItem reactos user32.spec
+user32.dll GetDoubleClickTime reactos user32.spec
+user32.dll GetFocus reactos user32.spec
+user32.dll GetForegroundWindow reactos user32.spec
+user32.dll GetKeyState reactos user32.spec
+user32.dll GetKeyboardLayout reactos user32.spec
+user32.dll GetKeyboardState reactos user32.spec
+user32.dll GetMenu reactos user32.spec
+user32.dll GetMenuItemInfoW reactos user32.spec
+user32.dll GetMessageA reactos user32.spec
+user32.dll GetMessageExtraInfo reactos user32.spec
+user32.dll GetMessagePos reactos user32.spec
+user32.dll GetMessageTime reactos user32.spec
+user32.dll GetMessageW reactos user32.spec
+user32.dll GetMonitorInfoW reactos user32.spec
+user32.dll GetPropW reactos user32.spec
+user32.dll GetQueueStatus reactos user32.spec
+user32.dll GetRawInputBuffer reactos user32.spec
+user32.dll GetRawInputData reactos user32.spec
+user32.dll GetRawInputDeviceInfoA reactos user32.spec
+user32.dll GetRawInputDeviceList reactos user32.spec
+user32.dll GetSystemMetrics reactos user32.spec
+user32.dll GetUpdateRect reactos user32.spec
+user32.dll GetWindowLongPtrW reactos user32.spec
+user32.dll GetWindowLongW reactos user32.spec
+user32.dll GetWindowPlacement reactos user32.spec
+user32.dll GetWindowRect reactos user32.spec
+user32.dll GetWindowTextLengthW reactos user32.spec
+user32.dll GetWindowTextW reactos user32.spec
+user32.dll GetWindowThreadProcessId reactos user32.spec
+user32.dll InsertMenuW reactos user32.spec
+user32.dll IntersectRect reactos user32.spec
+user32.dll IsClipboardFormatAvailable reactos user32.spec
+user32.dll IsIconic reactos user32.spec
+user32.dll IsWindow reactos user32.spec
+user32.dll IsZoomed reactos user32.spec
+user32.dll KillTimer reactos user32.spec
+user32.dll LoadCursorW reactos user32.spec
+user32.dll LoadIconW reactos user32.spec
+user32.dll MapVirtualKeyW reactos user32.spec
+user32.dll MessageBoxA reactos user32.spec
+user32.dll MonitorFromPoint reactos user32.spec
+user32.dll MonitorFromWindow reactos user32.spec
+user32.dll MsgWaitForMultipleObjects reactos user32.spec
+user32.dll OpenClipboard reactos user32.spec
+user32.dll PeekMessageW reactos user32.spec
+user32.dll PostMessageA reactos user32.spec
+user32.dll PostMessageW reactos user32.spec
+user32.dll PostThreadMessageW reactos user32.spec
+user32.dll PtInRect reactos user32.spec
+user32.dll RegisterClassExA reactos user32.spec
+user32.dll RegisterClassExW reactos user32.spec
+user32.dll RegisterClassW reactos user32.spec
+user32.dll RegisterClipboardFormatW reactos user32.spec
+user32.dll RegisterDeviceNotificationW reactos user32.spec
+user32.dll RegisterRawInputDevices reactos user32.spec
+user32.dll RegisterWindowMessageA reactos user32.spec
+user32.dll RegisterWindowMessageW reactos user32.spec
+user32.dll ReleaseCapture reactos user32.spec
+user32.dll ReleaseDC reactos user32.spec
+user32.dll RemovePropW reactos user32.spec
+user32.dll ScreenToClient reactos user32.spec
+user32.dll SendMessageW reactos user32.spec
+user32.dll SetActiveWindow reactos user32.spec
+user32.dll SetCapture reactos user32.spec
+user32.dll SetClipboardData reactos user32.spec
+user32.dll SetCursor reactos user32.spec
+user32.dll SetCursorPos reactos user32.spec
+user32.dll SetFocus reactos user32.spec
+user32.dll SetForegroundWindow reactos user32.spec
+user32.dll SetLayeredWindowAttributes reactos user32.spec
+user32.dll SetMenuItemInfoW reactos user32.spec
+user32.dll SetParent reactos user32.spec
+user32.dll SetPropW reactos user32.spec
+user32.dll SetRectEmpty reactos user32.spec
+user32.dll SetTimer reactos user32.spec
+user32.dll SetWindowLongPtrW reactos user32.spec
+user32.dll SetWindowLongW reactos user32.spec
+user32.dll SetWindowPos reactos user32.spec
+user32.dll SetWindowRgn reactos user32.spec
+user32.dll SetWindowTextW reactos user32.spec
+user32.dll SetWindowsHookExW reactos user32.spec
+user32.dll ShowWindow reactos user32.spec
+user32.dll SystemParametersInfoA reactos user32.spec
+user32.dll SystemParametersInfoW reactos user32.spec
+user32.dll ToUnicode reactos user32.spec
+user32.dll TrackMouseEvent reactos user32.spec
+user32.dll TrackPopupMenu reactos user32.spec
+user32.dll TranslateMessage reactos user32.spec
+user32.dll UnhookWindowsHookEx reactos user32.spec
+user32.dll UnregisterClassA reactos user32.spec
+user32.dll UnregisterClassW reactos user32.spec
+user32.dll UnregisterDeviceNotification reactos user32.spec
+user32.dll ValidateRect reactos user32.spec
+version.dll GetFileVersionInfoA reactos version.spec
+version.dll GetFileVersionInfoSizeA reactos version.spec
+version.dll VerQueryValueA reactos version.spec
+winmm.dll timeBeginPeriod reactos winmm.spec
+winmm.dll timeEndPeriod reactos winmm.spec

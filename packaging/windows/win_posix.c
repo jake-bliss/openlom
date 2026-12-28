@@ -77,14 +77,29 @@ void backtrace_symbols_fd(void *const *frames, int n, int fd)
     }
 }
 
+static int put_env(const char *name, const char *value)
+{
+#ifdef LOM_XP
+    size_t n = SDL_strlen(name) + SDL_strlen(value) + 2;
+    char *line = SDL_malloc(n);
+    if (!line) return -1;
+    SDL_snprintf(line, n, "%s=%s", name, value);
+    int failed = _putenv(line);
+    SDL_free(line);
+    return failed ? -1 : 0;
+#else
+    return _putenv_s(name, value) ? -1 : 0;
+#endif
+}
+
 int setenv(const char *name, const char *value, int overwrite)
 {
     if (!overwrite && getenv(name))
         return 0;
-    return _putenv_s(name, value) ? -1 : 0;
+    return put_env(name, value);
 }
 
-int unsetenv(const char *name) { return _putenv_s(name, "") ? -1 : 0; }
+int unsetenv(const char *name) { return put_env(name, ""); }
 
 void *_Znwm(size_t n)
 {
@@ -99,6 +114,61 @@ void _ZdlPv(void *p) { free(p); }
 void _ZdaPv(void *p) { free(p); }
 void _ZdlPvm(void *p, size_t n) { free(p); }
 void _ZdaPvm(void *p, size_t n) { free(p); }
+
+#ifdef LOM_XP
+void WINAPI lom_xp_AcquireSRWLockExclusive(void **l)
+{
+    for (unsigned i = 0; InterlockedCompareExchangePointer(l, (void *)1, 0); i++)
+        Sleep(i < 64 ? 0 : 1);
+}
+
+BOOLEAN WINAPI lom_xp_TryAcquireSRWLockExclusive(void **l) { return !InterlockedCompareExchangePointer(l, (void *)1, 0); }
+
+void WINAPI lom_xp_ReleaseSRWLockExclusive(void **l) { InterlockedExchangePointer(l, 0); }
+
+void WINAPI lom_xp_WakeConditionVariable(volatile LONG *cv) { InterlockedIncrement(cv); }
+
+void WINAPI lom_xp_WakeAllConditionVariable(volatile LONG *cv) { InterlockedIncrement(cv); }
+
+BOOL WINAPI lom_xp_SleepConditionVariableSRW(volatile LONG *cv, void **l, DWORD ms, ULONG flags)
+{
+    LONG seen = *cv;
+    DWORD from = GetTickCount();
+    BOOL woken = TRUE;
+    lom_xp_ReleaseSRWLockExclusive(l);
+    while (*cv == seen && woken) {
+        Sleep(1);
+        woken = ms == INFINITE || GetTickCount() - from < ms;
+    }
+    lom_xp_AcquireSRWLockExclusive(l);
+    if (!woken)
+        SetLastError(ERROR_TIMEOUT);
+    return woken;
+}
+
+BOOL WINAPI lom_xp_InitOnceExecuteOnce(void **once, BOOL(CALLBACK *fn)(void **, void *, void **), void *arg, void **context)
+{
+    for (;;) {
+        void *was = InterlockedCompareExchangePointer(once, (void *)1, 0);
+        if (was == (void *)2)
+            return TRUE;
+        if (!was)
+            break;
+        Sleep(1);
+    }
+    BOOL ok = fn(once, arg, context);
+    InterlockedExchangePointer(once, ok ? (void *)2 : 0);
+    return ok;
+}
+
+void *__imp_lom_xp_AcquireSRWLockExclusive = (void *)lom_xp_AcquireSRWLockExclusive;
+void *__imp_lom_xp_TryAcquireSRWLockExclusive = (void *)lom_xp_TryAcquireSRWLockExclusive;
+void *__imp_lom_xp_ReleaseSRWLockExclusive = (void *)lom_xp_ReleaseSRWLockExclusive;
+void *__imp_lom_xp_WakeConditionVariable = (void *)lom_xp_WakeConditionVariable;
+void *__imp_lom_xp_WakeAllConditionVariable = (void *)lom_xp_WakeAllConditionVariable;
+void *__imp_lom_xp_SleepConditionVariableSRW = (void *)lom_xp_SleepConditionVariableSRW;
+void *__imp_lom_xp_InitOnceExecuteOnce = (void *)lom_xp_InitOnceExecuteOnce;
+#endif
 
 __attribute__((weak)) void lom_dump_frames_crash(void);
 
@@ -139,6 +209,10 @@ static void open_log(void)
         return;
     wchar_t dir[32768];
     DWORD n = GetEnvironmentVariableW(L"LOCALAPPDATA", dir, 32000);
+#ifdef LOM_XP
+    if (!n)
+        n = GetEnvironmentVariableW(L"APPDATA", dir, 32000);
+#endif
     if (!n || n >= 32000)
         return;
     wcscat(dir, L"\\lomse");

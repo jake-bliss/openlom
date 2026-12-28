@@ -13,7 +13,7 @@ include_directories(${LOM_WIN_DIR}/compat)
 add_compile_options("SHELL:-include ${LOM_WIN_DIR}/compat/lom_win.h")
 set(CMAKE_C_LINKER_LAUNCHER ${Python3_EXECUTABLE} -B -I ${LOM_WIN_DIR}/link.py ${LOM_LLVM_MINGW} win_posix.c)
 add_link_options(-static -Wl,--export-all-symbols -Wl,--allow-multiple-definition)
-execute_process(COMMAND ${LOM_LLVM_MINGW}/bin/x86_64-w64-mingw32-windres -I ${LOM_WIN_DIR} ${LOM_WIN_DIR}/lomse.rc -O coff
+execute_process(COMMAND ${LOM_LLVM_MINGW}/bin/x86_64-w64-mingw32-windres ${lom_rc_flags} -I ${LOM_WIN_DIR} ${LOM_WIN_DIR}/lomse.rc -O coff
   -o ${CMAKE_BINARY_DIR}/lomse_res.obj COMMAND_ERROR_IS_FATAL ANY)
 link_libraries($<TARGET_OBJECTS:lomwin> ${CMAKE_BINARY_DIR}/lomse_res.obj pthread winmm SDL3::SDL3)
 file(COPY ${LOM_SDL3}/bin/SDL3.dll DESTINATION ${CMAKE_BINARY_DIR})
