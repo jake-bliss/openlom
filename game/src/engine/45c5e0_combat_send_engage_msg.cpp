@@ -53,6 +53,7 @@
 #include "../../include/lom/game/script/ops_d.h"
 #include "../../include/lom/types/c_g5pktd.h"
 #include "../../include/lom/direct.h"
+extern "C" void lom_trail(const char *);
 extern int g_573428;
 extern int g_5d2ca4;
 #pragma pack(push, 1)
@@ -141,5 +142,6 @@ int G3MState5e0::combat_send_engage_msg(int a, int b, int c)
     m.flags = 0;
     if (((G3MSub3b24 *)((char *)this + (24328)))->f42f4d0(g_vm_5a7b78, a, b))
         m.flags |= 1;
+    lom_trail("battle: attack chosen (engage sent)");
     return ((G3MRes31 &)g_584ae8).f489b70(&m);
 }

@@ -98,6 +98,9 @@ lom_smk *lom_smk_open(const char *path, int *status)
     uint8_t *buf = lom_file_map_copy(f, &n);
     lom_file_close(f);
     if (!buf) {
+#ifdef _WIN32
+        lom_log(LOM_LOG_WARN, "movie could not be read: %s (%zu bytes)", path, n);
+#endif
         open_status(status, LOM_E_IO);
         return NULL;
     }

@@ -1,7 +1,17 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/map/terrain.h"
+#ifdef _WIN32
+extern "C" void *lom_op_fn;
+extern "C" int lom_err_code;
+extern "C" const char *lom_sx_op_name(void *, void *);
+extern "C" void lom_trail_error(int, const char *, const char *);
+#endif
 void G9Sx::f4d41c0(char *msg)
 {
+#ifdef _WIN32
+    lom_trail_error(lom_err_code, lom_op_fn ? lom_sx_op_name(this, lom_op_fn) : 0, msg);
+    lom_err_code = 0;
+#endif
     struct Fr { int line; int  col; G9V2 v; } f;
     char *b = (char *)this;
     b[(3120)] = 0;

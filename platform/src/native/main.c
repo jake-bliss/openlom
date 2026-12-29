@@ -9,6 +9,9 @@
 #include "lom_storm.h"
 #include "lom_version.h"
 #include "../lom_install.h"
+#ifdef _WIN32
+void lom_log_system(const char *version);
+#endif
 
 extern int lom_winmain(void *hinst, void *hprev, char *cmd, int show) __asm__("__Z14winmain_4ff8b0PvS_Pci");
 
@@ -56,7 +59,11 @@ int main(int argc, char **argv)
 {
     lom_mods_boot_args(&argc, argv);
     lom_config cfg;
+#ifdef _WIN32
+    lom_log_system(LOM_VERSION_STRING);
+#else
     fprintf(stderr, "openlom %s\n", LOM_VERSION_STRING);
+#endif
     memset(&cfg, 0, sizeof cfg);
     cfg.ticks_origin = (uint32_t)(clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000000u);
     const char *slash = argc > 0 && argv[0] ? strrchr(argv[0], '/') : NULL;

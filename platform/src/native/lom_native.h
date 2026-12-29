@@ -76,6 +76,7 @@ extern const unsigned lom_native_xcu_count;
 void lom_native_run_xcu(void);
 void lom_boot_mark(const char *name);
 void lom_boot_frame(void);
+void lom_trail_presented(void);
 void lom_boot_keys(void);
 
 int lom_native_SNet102(void);

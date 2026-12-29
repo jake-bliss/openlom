@@ -4,6 +4,7 @@
 #include <strings.h>
 #include <unistd.h>
 #include <stdint.h>
+#include "lom_enhanced.h"
 #include "lom_platform.h"
 #include "lom_native.h"
 #include "../mods/mods_key.h"
@@ -308,6 +309,9 @@ void *CreateWindowExA(unsigned ex, const char *cn, const char *title, unsigned s
     }
     if (id == LOM_WINDOW_MAIN) {
         lom_window_desc d = {x, y, w, h, env_mode(), env_headless() != 0, title};
+#ifdef _WIN32
+        lom_log(LOM_LOG_INFO, "game mode %s", lom_mode_get() == LOM_MODE_ENHANCED ? "Enhanced" : "Classic");
+#endif
         if (lom_window_open(&d) != LOM_OK) {
             g_win[id].dying = 0;
             set_err(ERR_INVALID_WINDOW_HANDLE);

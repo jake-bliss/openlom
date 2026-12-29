@@ -213,6 +213,7 @@ msvcrt.dll _beginthreadex reactos msvcrt.spec
 msvcrt.dll _chdir reactos msvcrt.spec
 msvcrt.dll _close reactos msvcrt.spec
 msvcrt.dll _commode reactos msvcrt.spec
+msvcrt.dll _dup2 reactos msvcrt.spec
 msvcrt.dll _endthreadex reactos msvcrt.spec
 msvcrt.dll _errno reactos msvcrt.spec
 msvcrt.dll _exit reactos msvcrt.spec
@@ -242,6 +243,7 @@ msvcrt.dll _ultoa reactos msvcrt.spec
 msvcrt.dll _unlock reactos msvcrt.spec
 msvcrt.dll _vscprintf reactos msvcrt.spec
 msvcrt.dll _vsnprintf reactos msvcrt.spec
+msvcrt.dll _wfopen reactos msvcrt.spec
 msvcrt.dll _wfreopen reactos msvcrt.spec
 msvcrt.dll _write reactos msvcrt.spec
 msvcrt.dll abort reactos msvcrt.spec

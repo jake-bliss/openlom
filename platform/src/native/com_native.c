@@ -219,6 +219,7 @@ static void show_frame(const void *from)
         g_nowin = 1;
         unsup("present-no-window", 0);
     }
+    lom_trail_presented();
 }
 
 void lom_native_dd_tick(void)

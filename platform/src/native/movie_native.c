@@ -167,6 +167,9 @@ void *lom_movie_open(const char *name, unsigned flags, int extra)
     movie_sync(m);
     sound_init(m, flags);
     lom_smk_clock_start(s, lom_ticks_site(LOM_TICK_SMK_START));
+#ifdef _WIN32
+    lom_log(LOM_LOG_INFO, "movie opened: %s", name);
+#endif
     return m;
 }
 

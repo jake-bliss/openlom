@@ -213,6 +213,9 @@ int lom_window_open(const lom_window_desc *d)
     W.mode = d->mode;
     W.headless = d->headless;
     W.open = true;
+#ifdef SDL_PLATFORM_WINDOWS
+    lom_log(LOM_LOG_INFO, "video driver %s%s", SDL_GetCurrentVideoDriver(), d->headless ? " (headless)" : "");
+#endif
     W.visible = false;
     W.iconic = false;
     W.active = false;
@@ -890,6 +893,13 @@ void lom_pump(void)
         case SDL_EVENT_MOUSE_BUTTON_UP:
             lom_window_map_mouse(e.button.x, e.button.y, ww, wh, &x, &y);
             drv_rec("%s %d %d %c", e.type == SDL_EVENT_MOUSE_BUTTON_DOWN ? "down" : "up", x, y, e.button.button == SDL_BUTTON_RIGHT ? 'r' : 'l');
+#ifdef _WIN32
+            if (e.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+                static int ups;
+                if (ups < 5000 && ++ups)
+                    lom_log(LOM_LOG_INFO, "trail: mouse up %d %d %s", x, y, e.button.button == SDL_BUTTON_RIGHT ? "right" : "left");
+            }
+#endif
             pump_emit((lom_tape_input_ev){LOM_EV_BUTTON, e.button.button == SDL_BUTTON_LEFT ? 0 : e.button.button == SDL_BUTTON_RIGHT ? 1 : 2,
                                           e.type == SDL_EVENT_MOUSE_BUTTON_DOWN, e.button.clicks, x, y});
             break;

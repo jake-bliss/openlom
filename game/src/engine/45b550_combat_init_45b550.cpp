@@ -4,6 +4,7 @@ extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/gsoff.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/types/sound_manager.h"
+extern "C" void lom_trail(const char *);
 extern char g_584ae8[], g_584ca8[], g_5876d0[], g_5aa1c4[], g_5aa1c8[], g_5aa78c[], g_5aad68[], g_5ae958[], g_5ae9c4[];
 extern SoundManager g_585408;
 extern int g_573428, g_587874, g_587878, g_5878f4, g_5878f8, g_583580, g_583584, g_5830ec, g_5830e8;
@@ -103,7 +104,8 @@ static int *plr(E1Ga *g, int i)
 #define p(o) ((int *)((char *)this + (o)))
 #endif
 int E1Ga::combat_init(int *a)
-{LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:u3:22470@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~48:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN5D5Sel17sel_assign_5305b0Ei:e:52407@src/eng/5305b0_sel_assign_5305b0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:u2:22407@src/eng/45b550_combat_init_45b550.cpp + 0x0 as A:__ZN4Self14bldg_tu_43be20Ev:t");
+{
+    lom_trail("battle load start");LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:u3:22470@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~48:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN5D5Sel17sel_assign_5305b0Ei:e:52407@src/eng/5305b0_sel_assign_5305b0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:u2:22407@src/eng/45b550_combat_init_45b550.cpp + 0x0 as A:__ZN4Self14bldg_tu_43be20Ev:t");
     if (a[0] == (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:103: []: object of unknown layout"), a[2]) || (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:103: []: object of unknown layout"), a[1]) == (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:103: []: object of unknown layout"), a[3])) return 0;
     *p(168932) = 0;
     *p(32116) = 0;
@@ -431,6 +433,7 @@ int E1Ga::combat_init(int *a)
         *p(167720) = 0;
         f45d2e0(t0[(20)], t1[(20)], 1, 0, 0, 0, 0, 0, 0);
     }
+    lom_trail("battle map ready");
     return 1;
 }
 #ifdef __LP64__

@@ -2,6 +2,7 @@
 #include "../../include/lom/game/battle/combat_script.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/c_g2bnet.h"
+extern "C" void lom_trail(const char *);
 extern unsigned g_5a7d1c;
 extern int g_5a7d20;
 extern unsigned g_5aa1c4;
@@ -35,6 +36,7 @@ struct __attribute__((aligned(8))) G3DBeg {
 };
 int G3DBeg::combat_begin_45c830(lom_iptr)
 {
+    lom_trail("battle: begin");
     if ((char)g_5a7d1c != 0) {
         g3d_push1(g_5a7b78, 0);
         g_5a7b78->f4d09a0(g_5a7d1c, LOM_GPAY(g_5a7d20), -1);

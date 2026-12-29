@@ -26,6 +26,20 @@ extern "C" char *lom_sx_find_label(void *sx, int c, lom_iptr v)
     }
     return 0;
 }
+#ifdef _WIN32
+extern "C" const char *lom_sx_op_name(void *sx, void *fn)
+{
+    G9Sx *s = (G9Sx *)sx;
+    for (int d = s->depth - 1; d >= 0; d--) {
+        LomLblDict *lv = (LomLblDict *)s->stk[d];
+        LomLblEnt *p = lv->items;
+        for (int i = 0; i < lv->n; i++, p++)
+            if ((char)p->key.tag == 5 && (char)p->val.tag == 9 && p->val.u.p == (lom_iptr)fn)
+                return ((char **)s->tbl[p->key.u.i])[1];
+    }
+    return 0;
+}
+#endif
 #endif
 int G9Sx::f4d4310(int c, int v)
 {

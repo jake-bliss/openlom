@@ -979,6 +979,9 @@ int lom_install_boot(int *argc, char **argv)
         plan = g_mods(have ? mods : NULL);
         if (g_known && have) plan = g_known(dir, mods, plan);
     }
+#ifdef SDL_PLATFORM_WINDOWS
+    SDL_Log("mods on: %s", plan && plan->on ? plan->names : "none");
+#endif
     if (!lom_install_enter(dir, plan)) return 0;
     SDL_strlcpy(g_game, dir, sizeof g_game);
     return 1;

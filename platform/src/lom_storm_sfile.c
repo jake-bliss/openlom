@@ -1,3 +1,4 @@
+#include <errno.h>
 #include "lom_storm.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -303,12 +304,19 @@ static void archive_free(archive *a)
     free(a);
 }
 
+#ifdef _WIN32
+void lom_log_open_failed(const char *what, const char *path, const char *resolved, int status);
+#endif
+
 static archive *archive_open(const char *path)
 {
     uint8_t h[32];
     archive *a = calloc(1, sizeof *a);
     if (!a) return 0;
     a->fp = fopen(path, "rb");
+#ifdef _WIN32
+    if (!a->fp) lom_log_open_failed("archive", path, NULL, errno);
+#endif
     if (!a->fp || fseek(a->fp, 0, SEEK_END) || (long)(a->fsize = (unsigned long)ftell(a->fp)) < 0 ||
         fseek(a->fp, 0, SEEK_SET) || a->fsize < 32 || fread(h, 1, 32, a->fp) != 32 ||
         memcmp(h, "MPQ\x1a", 4) != 0 || rd16(h + 12) != 0 || rd16(h + 14) > 15) {

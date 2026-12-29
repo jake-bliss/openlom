@@ -42,6 +42,8 @@ struct E2Win : G5Win {
     ((G5Reg *)&g_res)->f500650(*rr); \
     ((G5Reg *)&g_res)->f476c20(); }
 #define E2CLR() { *(int *)&g_5d20a0 = 0; g_583618 = 0; g_58360c = g_55c330; g_55c33c = -1; }
+extern "C" void lom_trail(const char *);
+#define E2RUN(what, t, p) { lom_trail(what " proc start"); g5_unit->f4d09a0(t, p, 0); lom_trail(what " proc end"); }
 int E2Win::win_event(int a, unsigned b, int c)
 {
     G5Rect l20, l10;
@@ -78,7 +80,7 @@ int E2Win::win_event(int a, unsigned b, int c)
                 *(int *)&g_5d20a0 = 1;
                 ((E2WnO *)&g_5d20a0)->f4983a0(E2OWN(), WID0I, E2T1(), E2V1());
                 if (g5_unit != 0)
-                    g5_unit->f4d09a0(E2T1(), E2P1(), 0);
+                    E2RUN("button held", E2T1(), E2P1())
                 g_583618 = 0;
                 g_58360c = g_55c330;
                 g_55c33c = WID0I;
@@ -100,10 +102,14 @@ int E2Win::win_event(int a, unsigned b, int c)
             g_583618 = 0;
             g_58360c = g_55c330;
             g_55c33c = -1;
+            lom_trail("held button released");
             return 1;
         }
         if (g5_unit != 0) {
-            g5_unit->f4d09a0(E2T1(), E2P1(), 0);
+            if (o != 0)
+                E2RUN("button click", E2T1(), E2P1())
+            else
+                E2RUN("window click", E2T1(), E2P1())
             return 1;
         }
         break;
@@ -116,7 +122,7 @@ int E2Win::win_event(int a, unsigned b, int c)
         if (g_55c33c != -1)
             E2CLR()
         if (g5_unit != 0) {
-            g5_unit->f4d09a0(E2T2(), E2P2(), 0);
+            E2RUN("right click", E2T2(), E2P2())
             return 1;
         }
     case 0x200:

@@ -404,6 +404,10 @@ static int resolve(const char *path, char *out, size_t n)
     return path && lom_path_resolve(path, out, n) == LOM_OK;
 }
 
+#ifdef _WIN32
+void lom_log_open_failed(const char *what, const char *path, const char *resolved, int status);
+#endif
+
 FILE *lom_crt_fopen(const char *path, const char *mode)
 {
     char rp[1024], m[16];
@@ -428,10 +432,21 @@ FILE *lom_crt_fopen(const char *path, const char *mode)
         return NULL;
     }
     if (lom_files_layered() ? !path || lom_path_resolve_mode(path, m, rp, sizeof rp) != LOM_OK : !resolve(path, rp, sizeof rp)) {
+#ifdef _WIN32
+        lom_log_open_failed("game, path refused", path, NULL, 0);
+#endif
         errno = ENOENT;
         return NULL;
     }
-    return fopen(rp, m);
+    FILE *f = fopen(rp, m);
+#ifdef _WIN32
+    if (!f) {
+        int e = errno;
+        lom_log_open_failed("game", rp, NULL, e);
+        errno = e;
+    }
+#endif
+    return f;
 }
 
 void (*lom_fread_seen)(FILE *f);

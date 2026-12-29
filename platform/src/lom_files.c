@@ -849,13 +849,41 @@ int lom_file_order(const char *a, const char *b, int *order)
     return LOM_OK;
 }
 
+#ifdef SDL_PLATFORM_WINDOWS
+/* Each failing path is logged once, with what Windows itself answers when asked to read it. */
+void lom_log_open_failed(const char *what, const char *path, const char *resolved, int status)
+{
+    static uint32_t seen[512];
+    static int n;
+    static SDL_SpinLock lock;
+    DWORD then = GetLastError();
+    uint32_t h = 2166136261u;
+    for (const char *p = path ? path : ""; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
+    for (const char *p = what; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
+    SDL_LockSpinlock(&lock);
+    bool fresh = n < (int)SDL_arraysize(seen);
+    for (int i = 0; i < n && fresh; i++) fresh = seen[i] != h;
+    if (fresh) seen[n++] = h;
+    SDL_UnlockSpinlock(&lock);
+    if (!fresh) return;
+    wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", resolved ? resolved : path ? path : "", SDL_strlen(resolved ? resolved : path ? path : "") + 1);
+    HANDLE f = w ? CreateFileW(w, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL)
+                 : INVALID_HANDLE_VALUE;
+    DWORD now = f == INVALID_HANDLE_VALUE ? GetLastError() : 0;
+    if (f != INVALID_HANDLE_VALUE) CloseHandle(f);
+    SDL_free(w);
+    SDL_Log("open failed (%s): %s, Windows error %lu at the time, %lu on retry, status %d", what, path ? path : "(null)",
+            (unsigned long)then, (unsigned long)now, status);
+}
+#endif
+
 struct lom_file {
     SDL_IOStream *io;
     char path[PATH_MAX_LOM];
     unsigned access;
 };
 
-lom_file *lom_file_open_ex(const char *path, unsigned access, unsigned disposition, int *status)
+static lom_file *open_ex(const char *path, unsigned access, unsigned disposition, int *status)
 {
     int dummy;
     if (!status) status = &dummy;
@@ -908,6 +936,23 @@ lom_file *lom_file_open_ex(const char *path, unsigned access, unsigned dispositi
     f->access = access;
     SDL_strlcpy(f->path, rp, sizeof f->path);
     *status = (exists && (disposition == LOM_CREATE_ALWAYS || disposition == LOM_OPEN_ALWAYS)) ? LOM_S_EXISTED : LOM_OK;
+    return f;
+}
+
+lom_file *lom_file_open_ex(const char *path, unsigned access, unsigned disposition, int *status)
+{
+    int dummy;
+    if (!status) status = &dummy;
+    lom_file *f = open_ex(path, access, disposition, status);
+#ifdef SDL_PLATFORM_WINDOWS
+    if (!f) {
+        DWORD then = GetLastError();
+        char rp[PATH_MAX_LOM];
+        bool found = path && prepare(path, rp, sizeof rp) == LOM_OK;
+        SetLastError(then);
+        lom_log_open_failed("file", path, found ? rp : NULL, *status);
+    }
+#endif
     return f;
 }
 

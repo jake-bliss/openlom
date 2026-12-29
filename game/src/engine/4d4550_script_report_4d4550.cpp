@@ -8,6 +8,9 @@ extern "C" int __cdecl f53a090(char *, const char *, ...);
 extern char g_5d5800[];
 #ifdef __LP64__
 extern "C" void lom_boot_mark(const char *);
+#ifdef _WIN32
+extern "C" int lom_err_code;
+#endif
 extern "C" void lom_script_trace(int);
 extern "C" void lom_vmt_err(int, const char *);
 extern "C" char *lom_sx_find_label(void *sx, int c, long v);
@@ -86,6 +89,9 @@ void GameScript::script_report_4d4550()
         strcat(buf, g_5d5800);
     }
     lom_boot_mark(buf);
+#ifdef _WIN32
+    lom_err_code = error_code;
+#endif
     f4d41c0(buf);
 }
 #else

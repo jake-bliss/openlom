@@ -1,8 +1,10 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w4b2.h"
 #include "../../include/lom/uslot.h"
+extern "C" void lom_trail(const char *);
 void __cdecl op_startcombat(GameScript *vm)
 {
+    lom_trail("battle: attack chosen (script)");
     ScriptValue v = vm->pop_inline();
     int id;
     if (!vmc_dec_int_v(v, &id)) {
