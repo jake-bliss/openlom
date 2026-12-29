@@ -1,6 +1,6 @@
 import glob, os, re, subprocess, sys
 
-SYSTEM = re.compile(r'^(kernel32|user32|gdi32|winmm|advapi32|shell32|ole32|ws2_32|dbghelp|shlwapi|ntdll)\.dll$|^api-ms-win-crt-[a-z0-9-]+\.dll$|^sdl3\.dll$', re.I)
+SYSTEM = re.compile(r'^(kernel32|user32|gdi32|winmm|advapi32|shell32|ole32|ws2_32|dbghelp|shlwapi|ntdll|bcrypt|crypt32|iphlpapi)\.dll$|^api-ms-win-crt-[a-z0-9-]+\.dll$|^sdl3\.dll$', re.I)
 PLAIN_LONG = re.compile(r'(?<![A-Za-z0-9_])long(?![A-Za-z0-9_])(?!\s+(?:long|double)\b)')
 HERE = os.path.dirname(os.path.abspath(__file__))
 

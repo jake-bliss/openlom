@@ -24,8 +24,10 @@ No arm64 download or build steps are offered yet.
 You need a purchased copy of Lords of Magic Special Edition. It is sold on Steam and on GOG. There are no game files
 here: no art, sound, scripts, maps or original programs. Do not ask for game files and do not post them.
 
-The program reads the game's files, including some tables inside your `lomse.exe`, from your copy. Only one version of
-`lomse.exe` works; the program tells you if yours is a different one.
+The program reads the game's files, including some tables inside your `lomse.exe`, from your copy. It is tested with the
+1998 Special Edition `lomse.exe` of the Steam release and of the CD version with the official 3.01 patch. The GOG release
+should work, but it is untested.
+The program tells you if yours is a different one.
 
 The Steam and GOG installers are made for Windows. On a Mac or Linux, install the game with something that can run them,
 such as Steam's compatibility tool, CrossOver or Wine, or copy an installed game folder from a Windows PC. The folder
@@ -46,7 +48,7 @@ you still need your own copy of the game.
 ### Windows (x64, Windows 10 or later, early test build)
 
 1. Download the file ending in `windows-x64.zip`, right-click it and choose Extract All.
-2. Open the folder and start `lomse.exe`. Keep the files in that folder together.
+2. Open the folder and start `openlom.exe`. Keep the files in that folder together.
 3. Windows SmartScreen will warn you, because the program is not signed. Choose More info, then Run anyway.
 
 ### Linux (x86-64, early test build)
@@ -60,12 +62,33 @@ is complete.
 
 ## Run and choose your game folder
 
-Start the program; on a Mac, open the app. It looks for your game in the usual Steam, GOG and Wine places. If it does
-not find it, it asks you to choose the folder that holds `lomse.exe`. It remembers your choice.
+Start the program; on a Mac, open the app. It takes the first of these that holds a whole game (`lomse.exe`, `gs.mpq`,
+`imp.mpq`, `pic.mpq`, `sndfx.mpq` and the `map` folder):
+
+1. The folder the program is in, or the folder above that one. On a Mac, the folder the app is in, or the folder above
+   it.
+2. The folder you chose before, or that it found before.
+3. The usual Steam, GOG and Wine places.
+
+If there is none, it asks you to choose a folder, and remembers your choice.
+
+To be asked for a folder, start the program with `--choose`. Cancel keeps the folder you had and closes the program.
+The ways to type it:
+
+- Linux: `./lomse --choose`
+
+- Windows: make a shortcut to `openlom.exe`, open the shortcut's Properties, and type ` --choose` at the end of Target.
+- macOS: in Terminal, `open "/path/to/Lords of Magic.app" --args --choose`.
+
+On a Mac the program does not look for a game by itself in Downloads, Documents or Desktop. If you want it to use the
+folder it sits in, move the app and the game somewhere else first, with Finder. A folder you choose yourself may be
+anywhere.
 
 On any system you can name the folder yourself, with `--game "/path/to/your/game"` or by setting `LOM_GAME_DIR`.
 
-To choose again, delete `install.txt` from the folder listed under Saved games.
+To keep a second copy of the game for experiments, copy the whole game folder, then put the program's folder inside the
+copy, or choose the copy with `--choose`.
+A program that sits in or just under a game folder uses that folder on every start, whatever you chose before.
 
 It opens as a borderless full screen window. Set `LOM_WINDOW_MODE=windowed` or `LOM_WINDOW_MODE=fullscreen` to change
 that.
@@ -91,6 +114,14 @@ GS5R3, the large mod by Mantera, is offered through Get mods, from
 [Mantera's site](http://mantera.xorgate.com/website.html). It is not part of this repository or its downloads.
 
 How mods work, how saved games are kept apart, and how to make one are in [docs/mods.md](docs/mods.md).
+
+## Playing with a friend (early test)
+
+Choose Multiplay on the main menu. One of you hosts and gets a code; the other joins with it. You take turns, one at a
+time. You both need the same version of openlom, the same game files, mode, mods and settings for the fixes that change
+play; the mode and the fixes are locked during a match. Trading between two
+people is not available yet. Play only with friends you trust: your game loads what theirs sends and cannot check all of
+it. The release notes say how to send a log when something goes wrong.
 
 ## Saved games
 
@@ -154,10 +185,11 @@ the PC and keep the files together.
 
 ## Differences from the original
 
-- Multiplayer is turned off.
+- Multiplayer is an early test.
 - It is a 64-bit program that uses SDL 3 for the window, input and sound.
 - Videos are played by libsmacker, so they may look or sound slightly different.
-- Settings the original kept in the Windows registry are kept in a file called `lom_registry.ini`.
+- The program does not use the Windows registry. Your game options and saved games are kept in your own folder, not
+  beside the program, so they stay when you update.
 - It is not finished. Expect bugs and crashes, and save often.
 
 Several Enhanced fixes follow ideas from the 3.02 Unofficial Patch by Ascension64. The Enhanced fixes repeat a few

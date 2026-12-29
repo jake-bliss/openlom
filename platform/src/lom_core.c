@@ -1,6 +1,9 @@
 #include "lom_platform.h"
 #include "lom_internal.h"
 #include <SDL3/SDL.h>
+#ifdef __APPLE__
+#include <malloc/malloc.h>
+#endif
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -811,6 +814,7 @@ void lom_timer_stop(lom_timer *t)
 #ifdef __APPLE__
 void *lom_alloc(size_t bytes, bool zero) { (void)zero; return SDL_calloc(1, bytes ? bytes : 1); }
 void lom_free(void *p) { SDL_free(p); }
+size_t lom_block_size(const void *p) { return malloc_size(p); }
 #else
 typedef struct lom_block { struct lom_block *next; const void *p; size_t bytes; } lom_block;
 static lom_block *g_blocks[1 << 16];
@@ -855,6 +859,12 @@ static bool block_bytes(const void *p, size_t *bytes)
     if (b) *bytes = b->bytes;
     SDL_UnlockSpinlock(&g_blocks_lock);
     return b != NULL;
+}
+
+size_t lom_block_size(const void *p)
+{
+    size_t bytes;
+    return block_bytes(p, &bytes) ? bytes : 0;
 }
 
 static size_t vec_cookie_bytes(const void *a, size_t *bytes)

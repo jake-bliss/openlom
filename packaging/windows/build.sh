@@ -27,17 +27,26 @@ fi
 export LOM_LLVM_MINGW
 export LOM_SDL3="$work/deps/SDL3-3.4.22/x86_64-w64-mingw32"
 export LOM_ZLIB="$work/deps/zlib-1.3.1"
+# The connection library needs Windows Vista or later, so the XP package is built without online play.
+if [ -n "${LOM_XP:-}" ]; then
+  LOM_RTC=
+elif [ -z "${LOM_RTC:-}" ]; then
+  LOM_JOBS=$jobs LOM_MAP="-ffile-prefix-map=$LOM_LLVM_MINGW=llvm-mingw" \
+    LOM_CMAKE_ARGS="-DCMAKE_TOOLCHAIN_FILE=$here/rtc-toolchain.cmake" sh "$repo/packaging/build-rtc.sh" "$work/deps"
+  LOM_RTC=$work/deps/rtc
+fi
+export LOM_RTC
 
-cmake -S "$repo/game" -B "$work/cmake" -DCMAKE_TOOLCHAIN_FILE="$here/toolchain.cmake" -DLOM_FIND_INSTALL=ON
+cmake -S "$repo/game" -B "$work/cmake" -DCMAKE_TOOLCHAIN_FILE="$here/toolchain.cmake" -DLOM_FIND_INSTALL=ON -DLOM_RTC="$LOM_RTC"
 cmake --build "$work/cmake" --target lomse -j "$jobs"
 python3 -B -I "$here/check_paths.py" "$work/cmake"
 
 pkg=$work/package/lom-windows-x64
 rm -rf "$work/package"
 mkdir -p "$pkg/licences"
-"$LOM_LLVM_MINGW/bin/llvm-strip" --strip-debug -o "$pkg/lomse.exe" "$work/cmake/lomse.exe"
+"$LOM_LLVM_MINGW/bin/llvm-strip" --strip-debug -o "$pkg/openlom.exe" "$work/cmake/lomse.exe"
 cp "$LOM_SDL3/bin/SDL3.dll" "$pkg/"
-python3 -B -I "$here/pe_checksum.py" "$pkg/lomse.exe" "$pkg/SDL3.dll"
+python3 -B -I "$here/pe_checksum.py" "$pkg/openlom.exe" "$pkg/SDL3.dll"
 cp "$work/deps/SDL3-3.4.22/LICENSE.txt" "$pkg/licences/SDL3.txt"
 cp "$LOM_ZLIB/LICENSE" "$pkg/licences/zlib.txt"
 cp "$LOM_LLVM_MINGW/LICENSE.TXT" "$pkg/licences/llvm-mingw.txt"
@@ -46,6 +55,9 @@ cp "$repo/third_party/libsmacker-76094fb/COPYING" "$pkg/licences/libsmacker.txt"
 cp "$repo/third_party/zstd-1.5.7/LICENSE" "$pkg/licences/zstd.txt"
 cp "$repo/third_party/monocypher-4.0.2/LICENCE.md" "$pkg/licences/monocypher.txt"
 cp "$repo/third_party/miniz-3.1.2/LICENSE" "$pkg/licences/miniz.txt"
-python3 -B -I "$here/check_imports.py" "$LOM_LLVM_MINGW" "$LOM_SDL3" "$pkg/lomse.exe"
+if [ -n "$LOM_RTC" ]; then
+  for f in libdatachannel libjuice usrsctp plog mbedtls; do cp "$LOM_RTC/LICENSE-$f.txt" "$pkg/licences/$f.txt"; done
+fi
+python3 -B -I "$here/check_imports.py" "$LOM_LLVM_MINGW" "$LOM_SDL3" "$pkg/openlom.exe"
 (cd "$work/package" && zip -qr lom-windows-x64.zip lom-windows-x64)
 echo "$work/package/lom-windows-x64.zip"

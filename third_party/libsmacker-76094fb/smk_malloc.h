@@ -1,3 +1,4 @@
+/* Changed for lom on 2026-12-28: bad input is refused or skipped instead of overrunning, asserting or exiting. */
 /**
 	libsmacker - A C library for decoding .smk Smacker Video files
 	Copyright (C) 2012-2017 Greg Kennedy
@@ -29,17 +30,14 @@
 */
 #define smk_free(p) \
 { \
-	assert (p); \
 	free(p); \
 	p = NULL; \
 }
 
 /**
-	Safe malloc: exits if calloc() returns NULL.
+	Safe malloc: jumps to the caller's "error" label if calloc() returns NULL.
 		Also initializes blocks to 0.
 	Optionally warns on attempts to malloc over an existing pointer.
-	Ideally, one should not exit() in a library. However, if you cannot
-		calloc(), you probably have bigger problems.
 */
 #define smk_malloc(p, x) \
 { \
@@ -49,7 +47,7 @@
 	{ \
 		fprintf(stderr, "libsmacker::smk_malloc(" #p ", %lu) - ERROR: calloc() returned NULL (file: %s, line: %lu)\n\tReason: [%d] %s\n", \
 			(unsigned long) (x), __FILE__, (unsigned long)__LINE__, errno, strerror(errno)); \
-		exit(EXIT_FAILURE); \
+		goto error; \
 	} \
 }
 

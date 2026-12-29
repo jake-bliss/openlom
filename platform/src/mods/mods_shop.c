@@ -1,4 +1,5 @@
 #include "mods_shop.h"
+#include "mods_known.h"
 #include "lom_version.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
@@ -69,6 +70,11 @@ static void look(void)
         const lom_list_entry *e = &g_shop.list.mods[i];
         char have[32];
         lom_list_installed(g_mods, e->id, have, sizeof have);
+        const char *one, *two;
+        if (lom_known_blocks(e->id, &one, &two)) {
+            g_shop.state[i] = LOM_SHOP_IN_FILES;
+            continue;
+        }
         g_shop.state[i] = !have[0] ? LOM_SHOP_INSTALL : lom_list_newer(e->version, have) ? LOM_SHOP_UPDATE : LOM_SHOP_HAVE;
     }
 }
@@ -120,6 +126,11 @@ void lom_shop_install(int i)
     const lom_list_entry *e = &g_shop.list.mods[i];
     char mine[64], why[96];
     SDL_PathInfo info;
+    const char *one, *two;
+    if (lom_known_blocks(e->id, &one, &two)) {
+        stop(one, two);
+        return;
+    }
     if (g_shop.state[i] == LOM_SHOP_HAVE) return;
     snprintf(mine, sizeof mine, "%d.%d.%d.%d", LOM_VERSION_MAJOR, LOM_VERSION_MINOR, LOM_VERSION_PATCH, LOM_VERSION_TEST);
     if (e->min_openlom[0] && lom_list_newer(e->min_openlom, mine)) {

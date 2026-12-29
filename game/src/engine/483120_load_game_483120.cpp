@@ -92,10 +92,17 @@ struct __attribute__((aligned(8))) J1Ld483120 {
 #define GSUB(a) ((J1Sub483120 *)(a))
 #ifdef __LP64__
 extern "C" void lom_autosave_fresh(void);
+extern "C" int lom_state_gate(void *file, char *why, int why_size);
+extern "C" void lom_state_gate_done(int loaded);
 #endif
 int J1Ld483120::load_game_483120(J1FPN fp)
 {
     int ok = 1;
+#ifdef __LP64__
+    int stepBefore = SV(int, 29408);
+    __typeof__(f8c) sideBefore = f8c;
+    __typeof__(f0) versionBefore = f0;
+#endif
     SV(int, 29408) = 0;
     if (*(int *)((char *)&g_5a8078 + (g_5a7d8c << 10)) == 3)
         f8c = 2;
@@ -108,6 +115,16 @@ int J1Ld483120::load_game_483120(J1FPN fp)
         LDLOG(-1, 0, 0);
         return 0;
     }
+#ifdef __LP64__
+    char why[200];
+    if (!lom_state_gate((void *)f, why, sizeof why)) {
+        f5394d0((void *)f);
+        SV(int, 29408) = stepBefore;
+        f8c = sideBefore;
+        f0 = versionBefore;
+        return 0;
+    }
+#endif
     int h = f548e10(f548ec0((void *)f));
     fa4 = h;
     J1Pr483120 pr;
@@ -137,6 +154,7 @@ int J1Ld483120::load_game_483120(J1FPN fp)
             lom_cst(8, &((*(int *)((char *)this + (166408)))),  (lom_game_ticks(1)));
 #ifdef __LP64__
             lom_autosave_fresh();
+            lom_state_gate_done(1);
 #endif
             return 1;
         }
@@ -354,5 +372,8 @@ int J1Ld483120::load_game_483120(J1FPN fp)
         break;
     }
     f5394d0((void *)f);
+#ifdef __LP64__
+    lom_state_gate_done(0);
+#endif
     return 0;
 }

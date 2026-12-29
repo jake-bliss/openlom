@@ -306,6 +306,8 @@ static bool under_dir(const char *rel)
     return false;
 }
 
+static bool g_match;
+
 /* Once a root is added, only paths that really lie under a root are served: links are followed first. */
 static struct {
     char *root[UNDER_MAX + 8];
@@ -494,6 +496,24 @@ int lom_files_confine_add(const char *root, int writable)
     if (!C.root[C.n]) return LOM_E_FAIL;
     C.write[C.n++] = writable != 0;
     return LOM_OK;
+}
+
+int lom_files_confine_match(const char *match_dir, int online)
+{
+    static bool added;
+    g_match = online != 0;
+    if (!L.on) return online ? LOM_E_FAIL : LOM_OK;
+    bool ok = true;
+    if (online && !C.n) {
+        char registry[PATH_MAX_LOM];
+        const char *app = SDL_GetBasePath();
+        SDL_snprintf(registry, sizeof registry, "%slom_registry.ini", app ? app : "");
+        ok = lom_files_confine_add(L.user, 1) == LOM_OK && lom_files_confine_add(L.base, 0) == LOM_OK &&
+             lom_files_confine_add(registry, 0) == LOM_OK;
+        for (int i = 0; i < L.mods && ok; i++) ok = lom_files_confine_add(L.mod[i], 0) == LOM_OK;
+    }
+    if (ok && C.n && !added) added = lom_files_confine_add(match_dir, 1) == LOM_OK;
+    return ok && (added || !C.n) ? LOM_OK : LOM_E_FAIL;
 }
 
 int lom_files_add_layer(const char *dir)
@@ -713,6 +733,8 @@ static const char *tell_openlom(const char *path)
     const char *name = NULL;
     for (const char *p = SDL_strstr(path, "openlom"); p; p = SDL_strstr(p + 1, "openlom"))
         if (p[7] == '/' || p[7] == '\\') name = p + 8;
+    /* The other player's game state can carry script, so the Mods actions are dead while it is loaded. */
+    if (name && g_match && !SDL_strncmp(name, "do-", 3)) return NULL;
     return name ? g_on_openlom(name) : NULL;
 }
 

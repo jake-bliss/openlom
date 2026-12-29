@@ -1,4 +1,5 @@
 #include "mods.h"
+#include "mods_known.h"
 #include "mods_pack.h"
 #include "lom_mods.h"
 #include "mods_zip.h"
@@ -359,7 +360,9 @@ static int build_packs(const char *mod_dir, lom_zip *z, const char *skip, char *
         snprintf(name, sizeof name, "%srecipe/%s.rcp", skip, archives[a]);
         if (find_entry(z, name) < 0) continue;
         game_file g = {archives[a], ""};
-        if (!g_game[0] || !SDL_EnumerateDirectory(g_game, match, &g) || !g.path[0])
+        const char *copy = lom_known_copy(archives[a]);
+        if (copy) snprintf(g.path, sizeof g.path, "%s", copy);
+        else if (!g_game[0] || !SDL_EnumerateDirectory(g_game, match, &g) || !g.path[0])
             return refuse(why, n, "Cannot find your game's file", archives[a]);
         blob recipe = {0}, changes = {0};
         int ok = take_entry(z, name, RECIPE_MAX, &recipe);
@@ -371,6 +374,9 @@ static int build_packs(const char *mod_dir, lom_zip *z, const char *skip, char *
              lom_mods_pack_archive(g.path, recipe.data, recipe.len, changes.data, changes.len, out, why, n);
         free(recipe.data);
         free(changes.data);
+        const lom_files_state *files = lom_known_state();
+        if (!ok && !copy && files->game.kind == LOM_FILES_MOD && !strncmp(why, "Your game files", 15))
+            snprintf(why, n, "Your game files already hold %s. See Originals.", files->game.name);
         if (!ok) return why[0] ? 0 : refuse(why, n, "It could not be built", archives[a]);
     }
     return 1;
@@ -409,6 +415,11 @@ static int put_in_place(const char *mods, const char *built, const char *id, int
     if (exists(next) || !SDL_RenamePath(built, next)) return 0;
     if (wait) return 1;
     if (finish_update(mods, id)) return 1;
+    char dir[PATH_N];
+    if (mod_path(dir, mods, "", id) && !exists(dir)) {
+        g_added = LOM_ADD_WAITS;
+        return 1;
+    }
     discard(next, 0);
     return 0;
 }
@@ -455,6 +466,7 @@ static int bring_in(const char *mods, tree *t, const char *root, lom_zip *z, con
     snprintf(to, sizeof to, "%s/%s", staging, mod->id);
     ok = ok && (!skip || build_packs(to, z, skip, why, n));
     ok = ok && (replace ? put_in_place(mods, to, mod->id, g_in_use) : SDL_RenamePath(to, dest));
+    if (ok && !replace && mod_path(from, mods, ".update-", mod->id)) discard(from, 0);
     clear_staging(staging);
     if (!ok && clash) refuse(why, n, "Two of its names are one file on this computer", NULL);
     else if (!ok && !why[0]) refuse(why, n, z ? "It could not be unpacked. The zip may be damaged" : "It could not be copied", NULL);

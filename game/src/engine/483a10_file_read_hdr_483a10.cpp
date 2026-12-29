@@ -10,6 +10,10 @@ int G5GsH::file_read_hdr_483a10(void *fp, char *a, char *b)
     memset(dst, 0, 0xa4);
     if (eng_fread(&a, 4, 1, fp) != 1)
         return 0;
+#ifdef __LP64__
+    if ((unsigned)(unsigned long)a > 0xa4)
+        return 0;
+#endif
     if (eng_fread(dst, (unsigned)a, 1, fp) != 1)
         return 0;
     if (*(int *)this < 99) {

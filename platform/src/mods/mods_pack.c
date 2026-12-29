@@ -123,8 +123,7 @@ static int gather(job *j, reader *r, char *why, size_t n)
         filled += size;
     }
     if (differ) {
-        snprintf(why, n, "It needs the files of Lords of Magic Special Edition. %u files of yours are different",
-                 (unsigned)differ);
+        snprintf(why, n, "Your game files are changed. This needs the original ones.");
         return 0;
     }
     return filled == j->base_size || refuse(why, n, "Its recipe is damaged");

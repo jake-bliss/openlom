@@ -1,0 +1,46 @@
+diff --git a/src/impl/tlstransport.cpp b/src/impl/tlstransport.cpp
+index c1eba76..010215e 100644
+--- a/src/impl/tlstransport.cpp
++++ b/src/impl/tlstransport.cpp
+@@ -17,6 +17,7 @@
+ #include <chrono>
+ #include <cstring>
+ #include <exception>
++#include <thread>
+ 
+ using namespace std::chrono;
+ 
+@@ -389,15 +390,24 @@ bool TlsTransport::send(message_ptr message) {
+ 
+ 	PLOG_VERBOSE << "Send size=" << message->size();
+ 
+-	int ret;
+-	do {
+-		std::lock_guard lock(mSslMutex);
+-		ret = mbedtls_ssl_write(&mSsl, reinterpret_cast<const unsigned char *>(message->data()),
+-		                        int(message->size()));
+-	} while (ret == MBEDTLS_ERR_SSL_WANT_WRITE);
+-
+-	if (!mbedtls::check(ret))
+-		throw std::runtime_error("TLS send failed");
++	// mbedtls_ssl_write takes at most one record (16 KB) a call and returns how much it took.
++	auto *data = reinterpret_cast<const unsigned char *>(message->data());
++	size_t sent = 0;
++	std::unique_lock lock(mSslMutex);
++	while (sent < message->size()) {
++		int ret = mbedtls_ssl_write(&mSsl, data + sent, message->size() - sent);
++		if (ret > 0) {
++			sent += size_t(ret);
++		} else if (ret == MBEDTLS_ERR_SSL_WANT_READ || ret == MBEDTLS_ERR_SSL_WANT_WRITE) {
++			lock.unlock();
++			std::this_thread::yield();
++			lock.lock();
++		} else {
++			lock.unlock();
++			mbedtls::check(ret, "openlom full TLS write failed");
++			throw std::runtime_error("openlom full TLS write made no progress");
++		}
++	}
+ 
+ 	return mOutgoingResult;
+ }

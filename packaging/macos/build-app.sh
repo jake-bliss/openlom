@@ -16,8 +16,14 @@ if [ -z "$sdl" ]; then
   LOM_JOBS=$jobs sh "$here/build-sdl.sh" "$out"
 fi
 
+if [ -z "${LOM_RTC:-}" ]; then
+  MACOSX_DEPLOYMENT_TARGET=$target LOM_JOBS=$jobs LOM_CMAKE_ARGS="-DCMAKE_OSX_DEPLOYMENT_TARGET=$target" \
+    sh "$root/packaging/build-rtc.sh" "$out/deps"
+  LOM_RTC=$out/deps/rtc
+fi
+
 cmake -S "$root/game" -B "$out/game" -DLOM_FIND_INSTALL=ON -DCMAKE_OSX_DEPLOYMENT_TARGET=$target \
-  -DSDL3="$sdl/lib/libSDL3.dylib" -DSDL3_INCLUDE="$sdl/include"
+  -DSDL3="$sdl/lib/libSDL3.dylib" -DSDL3_INCLUDE="$sdl/include" -DLOM_RTC="$LOM_RTC"
 cmake --build "$out/game" -j "$jobs"
 
 app="$out/Lords of Magic.app"
@@ -33,6 +39,9 @@ mkdir "$app/Contents/Resources/licences"
 cp "$root/third_party/miniz-3.1.2/LICENSE" "$app/Contents/Resources/licences/miniz.txt"
 cp "$root/third_party/zstd-1.5.7/LICENSE" "$app/Contents/Resources/licences/zstd.txt"
 cp "$root/third_party/monocypher-4.0.2/LICENCE.md" "$app/Contents/Resources/licences/monocypher.txt"
+for f in libdatachannel libjuice usrsctp plog mbedtls; do
+  cp "$LOM_RTC/LICENSE-$f.txt" "$app/Contents/Resources/licences/$f.txt"
+done
 cp -L "$sdl/lib/libSDL3.0.dylib" "$app/Contents/Frameworks/libSDL3.0.dylib"
 
 python3 -B "$here/icon.py" "$out/lom.png"

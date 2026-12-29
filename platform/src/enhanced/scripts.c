@@ -63,6 +63,23 @@ static const char SAVE_CONFIRM[] =
     "end}\r\n"
     "{/fileselector knownanywhere?{\"openlom:said:changed:save\"fileexists pop}if}ifelse\r\n";
 
+static const char BATTLE_SAVE[] =
+    "\r\n"
+    "true[/fileselector /incombat /fileexists /strcmp /storydict]{knownanywhere? and}forall\r\n"
+    "{userdict /fileselector known}{false}ifelse\r\n"
+    "{userdict begin\r\n"
+    "/openlom_battle 8 dict def\r\n"
+    "userdict /openlom_battle_selector userdict /fileselector get put\r\n"
+    "/fileselector{\"openlom:fix:new_keys\"fileexists incombat and\r\n"
+    "{openlom_battle /p 3 -1 roll put openlom_battle /t 3 -1 roll put\r\n"
+    "openlom_battle /q 3 -1 roll put openlom_battle /d 3 -1 roll put\r\n"
+    "openlom_battle /t get type\"\"type eq{openlom_battle /t get\"Save Game\"strcmp 0 eq}{false}ifelse\r\n"
+    "{/null openlom_battle /p get exec\r\n"
+    "\"You can't save during a battle\"storydict begin open_messagebox_dialog end}\r\n"
+    "{openlom_battle /d get openlom_battle /q get openlom_battle /t get openlom_battle /p get openlom_battle_selector}ifelse}\r\n"
+    "{openlom_battle_selector}ifelse}def\r\n"
+    "end}if\r\n";
+
 static const char ALLY_WARN[] =
     "\r\n"
     "true[/do_combat /do_autocalc /meetdict /anythinglocation /anythingowner /getplayeraistatus\r\n"
@@ -148,7 +165,7 @@ static const char NEW_KEYS[] =
     "ASCII_VAL 27{\"openlom:fix:new_keys\"fileexists incombat and getmultiplayerflag not and\r\n"
     "{/spelsel_dict knownanywhere?{spelsel_dict begin spelsel_dialog dialogisopen? end}{false}ifelse\r\n"
     "{spelsel_dict begin spelsel_dialog closedialog end}\r\n"
-    "{\"openlom:armed\"fileexists{cancelordermode}{sysdlg opendialog modalloop}ifelse}ifelse}\r\n"
+    "{\"openlom:armed\"fileexists{cancelordermode}if}ifelse}\r\n"
     "{openlom_keys /esc get exec}ifelse}addhotkey}\r\n"
     "{\"openlom:said:kept:Esc\"fileexists pop}ifelse\r\n"
     "openlom_keys /help VK_VAL 112 openlom_bound put\r\n"
@@ -192,7 +209,7 @@ static const char DONE[] =
     "\r\n"
     "/fileexists knownanywhere?{\"openlom:said:done\"fileexists pop}if\r\n";
 
-static char at_end[sizeof SAVE_CONFIRM + sizeof KEYS_HEAD + sizeof KEY_GUARD + sizeof NEW_KEYS + sizeof KEYS_TAIL +
+static char at_end[sizeof SAVE_CONFIRM + sizeof BATTLE_SAVE + sizeof KEYS_HEAD + sizeof KEY_GUARD + sizeof NEW_KEYS + sizeof KEYS_TAIL +
                    sizeof CHANGED_GUARD + sizeof CHANGED_KEYS + sizeof KEYS_END + sizeof PEGASUS + sizeof DONE];
 static char at_unit[sizeof UNIT_HEAD + sizeof CLEAR_HEALTH + sizeof CLEAR_PORTRAIT + sizeof CLEAR_END + sizeof FILL_HEALTH +
                     sizeof UNIT_TAIL];
@@ -218,6 +235,7 @@ static const char *boot_end(void)
     int save = hook(FIX_SAVE_CONFIRM), guard = hook(FIX_KEY_GUARD), keys = hook(FIX_NEW_KEYS), pegasus = hook(FIX_PEGASUS);
     at_end[0] = 0;
     add(at_end, sizeof at_end, SAVE_CONFIRM, save);
+    add(at_end, sizeof at_end, BATTLE_SAVE, keys);
     add(at_end, sizeof at_end, KEYS_HEAD, guard || keys);
     add(at_end, sizeof at_end, KEY_GUARD, guard);
     add(at_end, sizeof at_end, NEW_KEYS, keys);

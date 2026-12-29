@@ -728,7 +728,7 @@ uint8_t *lom_storm_pack_stored(const lom_storm_pack *pack, uint32_t name1, uint3
                                uint32_t *size, uint32_t *flags)
 {
     const archive *a = pack ? pack->a : 0;
-    if (!a || a->sector_size != 512u << shift) return 0;
+    if (!a || (shift != LOM_STORM_ANY_SHIFT && a->sector_size != 512u << shift)) return 0;
     for (uint32_t i = 0; i < a->hash_count; i++) {
         const hash_ent *e = &a->hashes[i];
         if (e->block >= a->block_count || e->name1 != name1 || e->name2 != name2) continue;

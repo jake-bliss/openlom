@@ -3,7 +3,7 @@
 
 #include "mods_list.h"
 
-enum { LOM_SHOP_INSTALL, LOM_SHOP_UPDATE, LOM_SHOP_HAVE };
+enum { LOM_SHOP_INSTALL, LOM_SHOP_UPDATE, LOM_SHOP_HAVE, LOM_SHOP_IN_FILES };
 
 typedef struct {
     lom_list list;

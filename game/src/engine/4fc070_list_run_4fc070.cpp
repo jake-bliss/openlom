@@ -24,7 +24,6 @@ struct D4En {
     virtual int v15();
     int f4;
     char lom_gap_0[4]; char p8[0x48 - 8];
-    char lom_gap_1[48]; int f48;
     int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
 };
 struct D4Pl {
@@ -56,7 +55,7 @@ int D4Ls::list_run_4fc070(D4Pl *pl, lom_iptr arg)
                 if (pl->f52dda0(e) == 0)
                     return 0;
                 int own = g_5a7d90[g_5a7d8c].f0;
-                if (e->f48 == own) {
+                if (((Entity *)(void *)e)->owner == own) {
                     Entity *u = pl->f52be20();
                     if (u != 0 && u->army_flag_bit11_407d80() == 0 && u->f4c1cf0_2() == 0)
                         u->army_tu_41ed80(0x17);
@@ -74,7 +73,7 @@ int D4Ls::list_run_4fc070(D4Pl *pl, lom_iptr arg)
                 *o++ = i;
                 n++;
                 int own = g_5a7d90[g_5a7d8c].f0;
-                if (e->f48 == own) {
+                if (((Entity *)(void *)e)->owner == own) {
                     Entity *u = pl->f52be20();
                     if (u != 0 && u->army_flag_bit11_407d80() == 0 && u->f4c1cf0_2() == 0)
                         u->army_tu_41ed80(0x17);

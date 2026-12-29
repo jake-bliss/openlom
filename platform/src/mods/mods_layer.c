@@ -3,6 +3,7 @@
 #include "lom_platform.h"
 #include "lom_storm.h"
 #include "mods.h"
+#include "mods_known.h"
 #include "mods_sha256.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
@@ -478,6 +479,11 @@ static void load_folder(const char *folder)
     for (int i = 0; i < count; i++) {
         load_mod(root, ids[i], i, &mods[i]);
         snprintf(g_ids[i], sizeof g_ids[i], "%s", mods[i].id);
+        const char *why = mods[i].problem[0] ? NULL : lom_known_refuses(mods[i].id, mods[i].kind == LOM_MOD_TOTAL);
+        if (why) {
+            snprintf(mods[i].problem, sizeof mods[i].problem, "%s", why);
+            lom_known_skipped(mods[i].name);
+        }
     }
     int on = lom_mods_resolve(mods, count, apply);
     for (int i = 0; i < on; i++) rank[apply[i]] = i + 1;
@@ -630,6 +636,16 @@ uint8_t *lom_mods_menu_file(const char *root, const char *id, size_t *len)
 }
 
 /* Some mods keep their main menu in a numbered copy of the script, such as newdlg5.gs. */
+#ifdef LOM_XP
+static const char NO_NET[] =
+    "\r\ntrue[/newdlg /getdialogdict]{knownanywhere? and}forall{newdlg type /integertype eq{\r\n"
+    "newdlg getdialogdict type /dicttype eq{newdlg getdialogdict /newgame_additems known{\r\n"
+    "userdict /openlom_nonet 4 dict put openlom_nonet /items newdlg getdialogdict /newgame_additems get put\r\n"
+    "newdlg getdialogdict /newgame_additems{openlom_nonet /items get exec userdict /selectserviceprovider{startmenudialog\r\n"
+    "\"Online play is not available in the Windows XP version\"storydict begin open_messagebox_dialog end}put}put\r\n"
+    "}if}if}if}if\r\n";
+#endif
+
 static int is_menu_script(const char *key)
 {
     static const char stem[] = "gs.mpq/gs\\dlg\\newdlg";
@@ -689,6 +705,13 @@ static void layer(const char *archive, const char *member, lom_storm_layer *out)
         size_t len = 0;
         const char *script = lom_mods_menu_script(&len);
         grow(out, script, len);
+        if (lom_mods_net_script) {
+            script = lom_mods_net_script(&len);
+            grow(out, script, len);
+        }
+#ifdef LOM_XP
+        else grow(out, NO_NET, sizeof NO_NET - 1);
+#endif
     }
     if (g_probe_len && !getenv("LOM_MODS_PROBE_AT") && grow(out, "\r\n", 2)) grow(out, g_probe, g_probe_len);
 }
@@ -702,7 +725,7 @@ const lom_mod_plan *lom_mods_init(const char *player_mods)
         g_files[i] = 0;
     }
     g_setup[0] = g_root[0] = g_names[0] = g_hex[0] = 0;
-    g_plan = (lom_mod_plan){0, 0, g_setup, g_root, g_layers, g_names};
+    g_plan = (lom_mod_plan){0, 0, g_setup, g_root, g_layers, g_names, NULL};
     SDL_free(g_probe);
     g_probe = 0;
     g_probe_len = 0;

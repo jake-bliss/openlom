@@ -252,6 +252,7 @@ msvcrt.dll atexit reactos msvcrt.spec
 msvcrt.dll atof reactos msvcrt.spec
 msvcrt.dll atoi reactos msvcrt.spec
 msvcrt.dll atol reactos msvcrt.spec
+msvcrt.dll bsearch reactos msvcrt.spec
 msvcrt.dll calloc reactos msvcrt.spec
 msvcrt.dll exit reactos msvcrt.spec
 msvcrt.dll fclose reactos msvcrt.spec

@@ -51,6 +51,11 @@ int D3Gs481290::time_next_live_player_481290()
     lom_dbg_tn("Znext", cur - 1 - n + n, n, cur, 0);
     lom_vmt_player(n);
 #endif
+#ifdef __LP64__
+    /* A Restart that loads no save leaves no table of things on the map, and the turn loops below read it unchecked. */
+    if (((EntityTable *)((char *)this + (29656)))->slots == 0)
+        return 0;
+#endif
     if (*(int *)((char *)this + (166400)) != n) {
         EntityTable *t = (EntityTable *)((char *)this + (29656));
         t->lst_each_4f7930();

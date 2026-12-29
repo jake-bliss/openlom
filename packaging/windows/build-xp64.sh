@@ -33,6 +33,6 @@ rm -rf "$pkg" "$pkg.zip"
 mv "$work/package/lom-windows-x64" "$pkg"
 sed 's/$/\r/' "$here/README-XP64.txt" > "$pkg/README-XP64.txt"
 rm "$work/package/lom-windows-x64.zip"
-python3 -B -I "$here/check_xp64.py" "$tc" "$pkg/lomse.exe" "$pkg/SDL3.dll"
+python3 -B -I "$here/check_xp64.py" "$tc" "$pkg/openlom.exe" "$pkg/SDL3.dll"
 (cd "$work/package" && zip -qr lom-windows-xp64.zip lom-windows-xp64)
 echo "$work/package/lom-windows-xp64.zip"

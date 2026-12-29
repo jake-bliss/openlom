@@ -1,3 +1,4 @@
+/* Changed for lom on 2026-12-28: bad input is refused or skipped instead of overrunning, asserting or exiting. */
 /**
 	libsmacker - A C library for decoding .smk Smacker Video files
 	Copyright (C) 2012-2021 Greg Kennedy
@@ -247,6 +248,8 @@ static int smk_huff8_lookup(const struct smk_huff8_t * const t, struct smk_bit_t
 #define SMK_HUFF16_BRANCH    0x80000000
 #define SMK_HUFF16_CACHE     0x40000000
 #define SMK_HUFF16_LEAF_MASK 0x3FFFFFFF
+/* The tree is built by recursion, so its depth is bounded by the stack and not only by the file. */
+#define SMK_HUFF16_MAX_DEPTH 2048
 
 struct smk_huff16_t {
 	unsigned int * tree;
@@ -260,7 +263,7 @@ struct smk_huff16_t {
 /* HUFF16 Functions */
 /* ************************************************************************* */
 /* Recursive sub-func for building a tree into an array. */
-static int _smk_huff16_build_rec(struct smk_huff16_t * const t, struct smk_bit_t * const bs, const struct smk_huff8_t * const low8, const struct smk_huff8_t * const hi8, const size_t limit)
+static int _smk_huff16_build_rec(struct smk_huff16_t * const t, struct smk_bit_t * const bs, const struct smk_huff8_t * const low8, const struct smk_huff8_t * const hi8, const size_t limit, const unsigned int depth)
 {
 	int bit, value;
 	assert(t);
@@ -269,7 +272,7 @@ static int _smk_huff16_build_rec(struct smk_huff16_t * const t, struct smk_bit_t
 	assert(hi8);
 
 	/* Make sure we aren't running out of bounds */
-	if (t->size >= limit) {
+	if (t->size >= limit || depth >= SMK_HUFF16_MAX_DEPTH) {
 		fputs("libsmacker::_smk_huff16_build_rec() - ERROR: size exceeded\n", stderr);
 		return 0;
 	}
@@ -286,7 +289,7 @@ static int _smk_huff16_build_rec(struct smk_huff16_t * const t, struct smk_bit_t
 		value = t->size ++;
 
 		/* go build the left branch */
-		if (! _smk_huff16_build_rec(t, bs, low8, hi8, limit)) {
+		if (! _smk_huff16_build_rec(t, bs, low8, hi8, limit, depth + 1)) {
 			fputs("libsmacker::_smk_huff16_build_rec() - ERROR: failed to build left sub-tree\n", stderr);
 			return 0;
 		}
@@ -296,7 +299,7 @@ static int _smk_huff16_build_rec(struct smk_huff16_t * const t, struct smk_bit_t
 		t->tree[value] = SMK_HUFF16_BRANCH | t->size;
 
 		/* continue building the right side */
-		if (! _smk_huff16_build_rec(t, bs, low8, hi8, limit)) {
+		if (! _smk_huff16_build_rec(t, bs, low8, hi8, limit, depth + 1)) {
 			fputs("libsmacker::_smk_huff16_build_rec() - ERROR: failed to build right sub-tree\n", stderr);
 			return 0;
 		}
@@ -399,7 +402,7 @@ static int smk_huff16_build(struct smk_huff16_t * const t, struct smk_bit_t * co
 		}
 
 		/* Finally, call recursive function to retrieve the Bigtree. */
-		if (! _smk_huff16_build_rec(t, bs, &low8, &hi8, limit)) {
+		if (! _smk_huff16_build_rec(t, bs, &low8, &hi8, limit, 0)) {
 			fputs("libsmacker::smk_huff16_build() - ERROR: failed to build huff16 tree\n", stderr);
 			free(t->tree);
 			t->tree = NULL;
@@ -659,6 +662,8 @@ static char smk_read_memory(void * buf, const unsigned long size, unsigned char 
 		((unsigned long) buf[0]); \
 }
 
+#define SMK_MAX_SIDE 8192
+
 /* PUBLIC FUNCTIONS */
 /* open an smk (from a generic Source) */
 static smk smk_open_generic(const unsigned char m, union smk_read_t fp, unsigned long size, const unsigned char process_mode)
@@ -825,7 +830,13 @@ static smk smk_open_generic(const unsigned char m, union smk_read_t fp, unsigned
 	/* clean up */
 	smk_free(hufftree_chunk);
 	/* Go ahead and malloc storage for the video frame */
-	smk_malloc(s->video.frame, s->video.w * s->video.h);
+	if (s->video.w == 0 || s->video.h == 0 || s->video.w > SMK_MAX_SIDE || s->video.h > SMK_MAX_SIDE) {
+		fprintf(stderr, "libsmacker::smk_open_generic - ERROR: bad frame size %lux%lu\n", s->video.w, s->video.h);
+		goto error;
+	}
+
+	/* Decoding works in 4x4 blocks, which can pass the last row and column of an odd-sized frame. */
+	smk_malloc(s->video.frame, s->video.w * ((s->video.h + 3) & ~3UL) + 3);
 	/* final processing: depending on ProcessMode, handle what to do with rest of file data */
 	s->mode = process_mode;
 
@@ -1481,6 +1492,11 @@ static char smk_render_audio(struct smk_audio_t * s, unsigned char * p, unsigned
 
 	if (!s->compress) {
 		/* Raw PCM data, update buffer size and perform copy */
+		if (size > (unsigned long)s->max_buffer) {
+			fputs("libsmacker::smk_render_audio() - ERROR: chunk larger than the track buffer.\n", stderr);
+			goto error;
+		}
+
 		s->buffer_size = size;
 		memcpy(t, p, size);
 	} else if (s->compress == 1) {
@@ -1498,6 +1514,15 @@ static char smk_render_audio(struct smk_audio_t * s, unsigned char * p, unsigned
 			((unsigned int) p[0]);
 		p += 4;
 		size -= 4;
+		/* whole sample frames are written, and at least the first one */
+		k = s->channels * (s->bitdepth / 8);
+
+		if (s->buffer_size > (unsigned long)s->max_buffer || k > (unsigned long)s->max_buffer
+				|| (s->buffer_size + k - 1) / k * k > (unsigned long)s->max_buffer) {
+			fputs("libsmacker::smk_render_audio() - ERROR: unpacked size larger than the track buffer.\n", stderr);
+			goto error;
+		}
+
 		/* Compressed audio: must unpack here */
 		/*  Set up a bitstream */
 		smk_bs_init(&bs, p, size);
@@ -1519,22 +1544,30 @@ static char smk_render_audio(struct smk_audio_t * s, unsigned char * p, unsigned
 			fputs("libsmacker::smk_render - ERROR: 8-/16-bit mismatch\n", stderr);
 
 		/* build the trees */
-		smk_huff8_build(&aud_tree[0], &bs);
+		if (! smk_huff8_build(&aud_tree[0], &bs))
+			goto error;
+
 		j = 1;
 		k = 1;
 
 		if (s->bitdepth == 16) {
-			smk_huff8_build(&aud_tree[1], &bs);
+			if (! smk_huff8_build(&aud_tree[1], &bs))
+				goto error;
+
 			k = 2;
 		}
 
 		if (s->channels == 2) {
-			smk_huff8_build(&aud_tree[2], &bs);
+			if (! smk_huff8_build(&aud_tree[2], &bs))
+				goto error;
+
 			j = 2;
 			k = 2;
 
 			if (s->bitdepth == 16) {
-				smk_huff8_build(&aud_tree[3], &bs);
+				if (! smk_huff8_build(&aud_tree[3], &bs))
+					goto error;
+
 				k = 4;
 			}
 		}
@@ -1592,6 +1625,7 @@ static char smk_render_audio(struct smk_audio_t * s, unsigned char * p, unsigned
 
 	return 0;
 error:
+	s->buffer_size = 0;
 	return -1;
 }
 
@@ -1653,6 +1687,11 @@ static char smk_render(smk s)
 			subsequent bytes are present */
 		size = 4 * (*p);
 
+		if (size < 1 || size > i) {
+			fprintf(stderr, "libsmacker::smk_render(s) - ERROR: frame %lu: bad palette rec size.\n", s->cur_frame);
+			goto error;
+		}
+
 		/* If video rendering enabled, kick this off for decode. */
 		if (s->video.enable)
 			smk_render_palette(&(s->video), p + 1, size - 1);
@@ -1676,6 +1715,11 @@ static char smk_render(smk s)
 					((unsigned int) p[2] << 16) |
 					((unsigned int) p[1] << 8) |
 					((unsigned int) p[0]));
+
+			if (size < 4 || size > i) {
+				fprintf(stderr, "libsmacker::smk_render(s) - ERROR: frame %lu: bad audio[%u] rec size.\n", s->cur_frame, track);
+				goto error;
+			}
 
 			/* If audio rendering enabled, kick this off for decode. */
 			if (s->audio[track].enable)

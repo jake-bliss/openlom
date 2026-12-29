@@ -48,6 +48,7 @@ add_executable(lomse
   link/abithunks.s
   link/thisret.s
   link/vtables.s
+  ../platform/src/state/lom_state_names.cpp
   src/engine/401000_game_free_obj_401000.cpp
   src/engine/401020_army_helper_401020.cpp
   src/engine/4010d0_army_init_4010d0.cpp
@@ -5544,8 +5545,11 @@ add_executable(lomse
   ../platform/src/native/data_native.c
   ../platform/src/enhanced/enhanced.c
   ../platform/src/enhanced/scripts.c
+  ../platform/src/state/lom_state_check.c
+  ../platform/src/state/lom_state_gate.c
   ../platform/src/enhanced/trade.c
   ../platform/src/mods/mods_add.c
+  ../platform/src/mods/mods_known.c
   ../platform/src/mods/mods_zip.c
   ../platform/src/mods/mods_pack.c
   ../third_party/zstd-1.5.7/common/entropy_common.c
@@ -5582,6 +5586,7 @@ add_executable(lomse
 set_source_files_properties(
   ${LOM_DATA_DIR}/gap_data0.cpp
   ${LOM_DATA_DIR}/gap_rdata0.cpp
+  ../platform/src/state/lom_state_names.cpp
   src/engine/401000_game_free_obj_401000.cpp
   src/engine/401020_army_helper_401020.cpp
   src/engine/4010d0_army_init_4010d0.cpp
@@ -11082,8 +11087,11 @@ set_source_files_properties(
   ../platform/src/native/data_native.c
   ../platform/src/enhanced/enhanced.c
   ../platform/src/enhanced/scripts.c
+  ../platform/src/state/lom_state_check.c
+  ../platform/src/state/lom_state_gate.c
   ../platform/src/enhanced/trade.c
   ../platform/src/mods/mods_add.c
+  ../platform/src/mods/mods_known.c
   ../platform/src/mods/mods_zip.c
   ../platform/src/mods/mods_pack.c
   ../platform/src/mods/mods_inflate.c
@@ -11135,8 +11143,11 @@ set_property(SOURCE
   ../platform/src/native/data_native.c
   ../platform/src/enhanced/enhanced.c
   ../platform/src/enhanced/scripts.c
+  ../platform/src/state/lom_state_check.c
+  ../platform/src/state/lom_state_gate.c
   ../platform/src/enhanced/trade.c
   ../platform/src/mods/mods_add.c
+  ../platform/src/mods/mods_known.c
   ../platform/src/mods/mods_zip.c
   ../platform/src/mods/mods_pack.c
   ../platform/src/mods/mods_inflate.c
@@ -11165,4 +11176,30 @@ else()
   target_link_options(lomse PRIVATE "-Wl,-rpath,\$ORIGIN/lib" -static-libstdc++ -static-libgcc)
   target_link_libraries(lomse PRIVATE z ${SDL3} m ${CMAKE_DL_LIBS})
   target_link_options(lomse PRIVATE -g -Wl,-Map,lomse.map -Wl,--allow-multiple-definition)
+endif()
+set(LOM_RTC "$ENV{LOM_RTC}" CACHE PATH "direct connections for online play: the rtc folder packaging/build-rtc.sh filled")
+if(WIN32 AND LOM_RTC)
+  include(${LOM_WIN_DIR}/net.cmake)
+else()
+if(APPLE OR LOM_RTC)
+  target_sources(lomse PRIVATE ${LOM_ROOT}/platform/src/net/lom_netplay.cpp ${LOM_ROOT}/platform/src/net/lom_netmenu.cpp)
+endif()
+if(APPLE)
+  target_sources(lomse PRIVATE ${LOM_ROOT}/platform/src/net/lom_net_ws.cpp)
+endif()
+if(LOM_RTC)
+  target_sources(lomse PRIVATE ${LOM_ROOT}/platform/src/net/lom_net_rtc.cpp)
+  set_property(SOURCE ${LOM_ROOT}/platform/src/net/lom_netplay.cpp ${LOM_ROOT}/platform/src/net/lom_net_rtc.cpp
+    APPEND PROPERTY COMPILE_DEFINITIONS LOM_RTC=1 RTC_STATIC)
+  set_property(SOURCE ${LOM_ROOT}/platform/src/net/lom_net_rtc.cpp APPEND PROPERTY INCLUDE_DIRECTORIES ${LOM_RTC}/include)
+  set_property(SOURCE ${LOM_ROOT}/platform/src/net/lom_net_rtc.cpp APPEND PROPERTY COMPILE_OPTIONS -std=gnu++17)
+  foreach(lib datachannel-static juice-static usrsctp mbedtls mbedx509 mbedcrypto everest p256m)
+    if(EXISTS ${LOM_RTC}/lib/lib${lib}.a)
+      target_link_libraries(lomse PRIVATE ${LOM_RTC}/lib/lib${lib}.a)
+    endif()
+  endforeach()
+  if(NOT APPLE)
+    target_link_libraries(lomse PRIVATE pthread)
+  endif()
+endif()
 endif()

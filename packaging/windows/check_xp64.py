@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail if a binary of the XP x64 package imports anything not reviewed against NT 5.2, or asks for a newer Windows.
 
-check_xp64.py TOOLCHAIN lomse.exe SDL3.dll
+check_xp64.py TOOLCHAIN openlom.exe SDL3.dll
 """
 import os
 import re

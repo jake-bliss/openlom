@@ -1,6 +1,6 @@
-# libsmacker 1.2.0 (README), upstream commit 76094fb9c8e98bd5fac982c504e8d9aeff3ece01 of https://github.com/greg-kennedy/libsmacker (2026-02-22), LGPL-2.1-or-later (COPYING). Files unmodified.
+# libsmacker 1.2.0 (README), upstream commit 76094fb9c8e98bd5fac982c504e8d9aeff3ece01 of https://github.com/greg-kennedy/libsmacker (2026-02-22), LGPL-2.1-or-later (COPYING). Changed for lom on 2026-12-28 (smacker.c, smk_malloc.h): frame, audio, palette and tree sizes are bounded, and bad input or a failed allocation refuses the movie or skips the chunk instead of overrunning, asserting or exiting.
 dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551  libsmacker-76094fb/COPYING
 57669b49ffba7ccd20af27812033ca3d398738dc110a52d9d3feed6b180929a8  libsmacker-76094fb/README
-bcfc02e9f3b53685a9ca46f46399ecf8af1e73f88831f6cf788ecbda320b9e91  libsmacker-76094fb/smacker.c
+a6e32d92b71ee496ba72f9418663d147ca69c953bfc6e6ab9715c8752aca29db  libsmacker-76094fb/smacker.c
 4bcf855b32bc6a69ca2d6df65bcbf628d939ad89866313553eb5f2de598e29c8  libsmacker-76094fb/smacker.h
-ccb52a95f587a9b7968433280c198ddadc726288d454102729d638f9d5d82353  libsmacker-76094fb/smk_malloc.h
+1ad0bd4e08958e8cca3084044b305cf3a10de6fed68fd4445e9e8ce0c004ef8d  libsmacker-76094fb/smk_malloc.h

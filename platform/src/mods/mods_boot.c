@@ -138,6 +138,8 @@ static void *symbol(const char *library, const char *name)
 
 static int shift_held(void)
 {
+    const char *given = getenv("LOM_MODS_SHIFT");
+    if (given && given[0]) return !strcmp(given, "1");
 #if defined(_WIN32)
     short (__stdcall *state)(int) = (short(__stdcall *)(int))symbol("user32.dll", "GetAsyncKeyState");
     return state && (state(0x10) & 0x8000);
@@ -310,6 +312,12 @@ const lom_mod_plan *lom_mods_boot(const char *player_mods)
     lom_files_on_openlom(lom_mods_asked);
     if (lom_mods_menu_wanted()) lom_mods_screen_folder(B.folder);
     return plan;
+}
+
+/* The list again, once the game folder has been looked at. */
+void lom_mods_boot_looked(void)
+{
+    if (lom_mods_menu_wanted()) lom_mods_screen_folder(B.folder);
 }
 
 void lom_mods_restart(void) { B.restart = 1; }

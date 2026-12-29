@@ -89,7 +89,7 @@ void D3Pl481020::time_place_unit_481020(D3Ent481020 *e)
                         return;
                     }
                 } else {
-                    if (t->f48 == e->f48 && e->f415610(t) && e->f538 < 0 && t->f538 < 0) {
+                    if (((Entity *)(void *)t)->owner == ((Entity *)(void *)e)->owner && e->f415610(t) && e->f538 < 0 && t->f538 < 0) {
                         if (n->kind == 0) {
                             t->f415fd0(e);
                             return;

@@ -449,6 +449,8 @@ int lom_path_inside(const char *path, const char *root);
 int lom_path_is_link(const char *path);
 void lom_files_confine_reset(void);
 int lom_files_confine_add(const char *root, int writable);
+/* Lets a confined game write match_dir; once online is set the game stays confined until exit. */
+int lom_files_confine_match(const char *match_dir, int online);
 int lom_path_chdir(const char *path);
 int lom_path_getcwd(char *out, size_t n);
 int lom_path_resolve_mode(const char *path, const char *mode, char *out, size_t out_size);

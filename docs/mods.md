@@ -22,13 +22,13 @@ A build that offers **Get mods** can also download and install a mod for you. An
 | Button | What it does |
 | --- | --- |
 | On/Off | Turns the chosen mod on or off |
-| Up, Down | Moves it in the list; mods higher in the list win |
+| Up, Down | Moves it in the list; mods higher in the list win, but a mod's `after` and `requires` come before list order |
 | Add mod | Adds a mod from your computer |
 | Folder | Opens the folder your mods are kept in |
 | Remove | Deletes the chosen mod; its saved games are kept |
 | Apply | Saves your choice and starts the game again |
 | Switch | Changes between Classic and Enhanced mode |
-| Fixes | Turns single Enhanced fixes on or off |
+| Fixes | Turns single Enhanced fixes on or off. Those that change how the game plays are listed apart and start off; **Defaults** puts every fix back |
 | Help | Opens this page on the web |
 
 A mod that is on for the current game cannot be taken away while the game runs. It is marked, and goes the next time you

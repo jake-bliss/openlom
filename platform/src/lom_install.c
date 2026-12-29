@@ -559,6 +559,32 @@ static int take(void *ud, const char *dir)
     return 1;
 }
 
+static void cut_last(char *path)
+{
+    size_t l = SDL_strlen(path);
+    while (l && path[l - 1] != '/' && path[l - 1] != '\\') l--;
+    while (l > 1 && (path[l - 1] == '/' || path[l - 1] == '\\')) l--;
+    path[l] = 0;
+}
+
+static int own_folder(const lom_install_env *env, pickup *k)
+{
+    walk w = {.os = env->os, .automatic = 1, .env = env};
+    char at[PATH_N];
+    if (!env->program || !*env->program) return 0;
+    SDL_strlcpy(at, env->program, sizeof at);
+    size_t l = SDL_strlen(at);
+    while (l > 1 && (at[l - 1] == '/' || at[l - 1] == '\\')) at[--l] = 0;
+    char *bundle = env->os == LOM_OS_MAC ? SDL_strcasestr(at, ".app/Contents") : NULL;
+    if (bundle) {
+        bundle[4] = 0;
+        cut_last(at);
+    }
+    for (int i = 0; i < 2 && *at; i++, cut_last(at))
+        if (!guarded(&w, at) && lom_install_check(at, NULL, 0) && take(k, at)) return 1;
+    return 0;
+}
+
 static void explain(pickup *k, const char *picked)
 {
     char missing[256];
@@ -577,6 +603,9 @@ static void absolute(const char *in, char *out, size_t n)
     SDL_snprintf(out, n, "%s%s", cwd ? cwd : "", in);
     SDL_free(cwd);
     size_t l = SDL_strlen(out);
+#ifdef SDL_PLATFORM_WINDOWS
+    while (l > 1 && out[l - 1] == '"') out[--l] = 0;
+#endif
     while (l > 1 && (out[l - 1] == '/' || out[l - 1] == '\\')) out[--l] = 0;
 }
 
@@ -597,7 +626,8 @@ int lom_install_choose(const lom_install_ops *ops, const lom_install_env *env, c
         ops->tell(ops->ud, k.why);
         return 0;
     }
-    if (remember_file) {
+    if (!env->ask && own_folder(env, &k)) return 1;
+    if (!env->ask && remember_file) {
         size_t sz = 0;
         char *old = SDL_LoadFile(remember_file, &sz);
         if (old) {
@@ -608,19 +638,21 @@ int lom_install_choose(const lom_install_ops *ops, const lom_install_env *env, c
         }
     }
     k.why[0] = 0;
-    if (lom_install_search(env, take, &k)) {
+    if (!env->ask && lom_install_search(env, take, &k)) {
         remember(remember_file, dir);
         return 1;
     }
     for (;;) {
         char message[PATH_N * 3], picked[PATH_N];
-        SDL_snprintf(message, sizeof message, "%s%s%s", k.why[0] ? k.why : "Lords of Magic Special Edition was not found.", "\n\n",
+        const char *first = k.why[0] ? k.why : env->ask ? "" : "Lords of Magic Special Edition was not found.";
+        SDL_snprintf(message, sizeof message, "%s%s%s", first, *first ? "\n\n" : "",
                      "Choose the folder your copy of the game is installed in.");
         if (!ops->pick(ops->ud, message, picked, sizeof picked)) return 0;
         k.why[0] = 0;
         absolute(picked, at, sizeof at);
         if (lom_install_locate(env->os, at, take, &k)) {
             remember(remember_file, dir);
+            if (ops->note) ops->note(ops->ud, dir);
             return 1;
         }
         explain(&k, at);
@@ -655,6 +687,27 @@ static void ui_tell(void *ud, const char *message)
     (void)ud;
     SDL_Log("%s", message);
     if (!headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Lords of Magic", message, NULL);
+}
+
+static void (*g_describe)(const char *game, char *out, size_t n);
+
+void lom_install_describe(void (*line)(const char *, char *, size_t)) { g_describe = line; }
+
+void lom_install_warn(const char *text)
+{
+    SDL_Log("mods: %s", text);
+    if (!headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Lords of Magic", text, NULL);
+}
+
+/* Information only: the folder is used whatever it says. */
+static void ui_note(void *ud, const char *dir)
+{
+    char line[256] = "";
+    (void)ud;
+    if (g_describe) g_describe(dir, line, sizeof line);
+    if (!line[0]) return;
+    SDL_Log("%s", line);
+    if (!headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Lords of Magic", line, NULL);
 }
 
 static int ui_pick(void *ud, const char *message, char *out, size_t n)
@@ -696,6 +749,7 @@ static int ui_pick(void *ud, const char *message, char *out, size_t n)
 }
 
 static const char *g_explicit;
+static int g_ask;
 static char g_game[PATH_N];
 
 const char *lom_install_game(void) { return g_game; }
@@ -714,10 +768,28 @@ static int user_dir(char *out, size_t n)
     return 1;
 }
 
+static lom_install_env host_env(void);
+
 int lom_install_find(char *dir, size_t n)
 {
     char user[PATH_N], keep[PATH_N];
-    const lom_install_ops ops = {lom_data_load, ui_pick, ui_tell, NULL};
+    const lom_install_ops ops = {lom_data_load, ui_pick, ui_tell, NULL, ui_note};
+    lom_install_env env = host_env();
+    env.ask = g_ask;
+    const char *given = g_explicit ? g_explicit : SDL_getenv("LOM_GAME_DIR");
+    int have_user = user_dir(user, sizeof user);
+    if (have_user) SDL_snprintf(keep, sizeof keep, "%s/install.txt", user);
+    return lom_install_choose(&ops, &env, given, have_user ? keep : NULL, dir, n);
+}
+
+void lom_install_others(lom_install_visit visit, void *ud)
+{
+    lom_install_env env = host_env();
+    lom_install_search(&env, visit, ud);
+}
+
+static lom_install_env host_env(void)
+{
     lom_install_env env = {.os = HOST_OS};
     env.root = SDL_getenv("LOM_SEARCH_ROOT");
     if (!env.root) env.root = "";
@@ -729,17 +801,18 @@ int lom_install_find(char *dir, size_t n)
     if (!env.home) env.home = "";
     env.program_files = SDL_getenv("ProgramFiles");
     env.program_files_x86 = SDL_getenv("ProgramFiles(x86)");
-    const char *given = g_explicit ? g_explicit : SDL_getenv("LOM_GAME_DIR");
-    int have_user = user_dir(user, sizeof user);
-    if (have_user) SDL_snprintf(keep, sizeof keep, "%s/install.txt", user);
-    return lom_install_choose(&ops, &env, given, have_user ? keep : NULL, dir, n);
+    env.program = SDL_GetBasePath();
+    return env;
 }
 
 static int take_args(int *argc, char **argv)
 {
     int k = 1;
+    g_explicit = NULL;
+    g_ask = 0;
     for (int i = 1; i < *argc; i++) {
-        if (!SDL_strcmp(argv[i], "--game")) {
+        if (!SDL_strcmp(argv[i], "--choose")) g_ask = 1;
+        else if (!SDL_strcmp(argv[i], "--game")) {
             if (i + 1 >= *argc) return 0;
             g_explicit = argv[++i];
         } else if (!SDL_strncmp(argv[i], "--game=", 7)) g_explicit = argv[i] + 7;
@@ -768,6 +841,12 @@ static int flag(const char *name)
 }
 
 static const lom_mod_plan *(*g_mods)(const char *player_mods);
+static void (*g_look)(const char *game, const char *player_mods);
+static const lom_mod_plan *(*g_known)(const char *game, const char *player_mods, const lom_mod_plan *plan);
+
+void lom_install_known(const lom_mod_plan *(*apply)(const char *, const char *, const lom_mod_plan *)) { g_known = apply; }
+
+void lom_install_looks(void (*look)(const char *, const char *)) { g_look = look; }
 
 void lom_install_mods(const lom_mod_plan *(*load)(const char *player_mods)) { g_mods = load; }
 
@@ -851,9 +930,11 @@ int lom_install_enter(const char *game, const lom_mod_plan *plan)
         const char *app = SDL_GetBasePath();
         SDL_snprintf(registry, sizeof registry, "%slom_registry.ini", app ? app : "");
         for (int i = 0; i < plan->layers && ok; i++) ok = lom_files_add_layer(plan->layer[i]) == LOM_OK;
+        if (plan->base) ok = ok && lom_files_add_layer(plan->base) == LOM_OK && lom_files_confine_add(plan->base, 0) == LOM_OK;
         ok = ok && lom_files_confine_add(layer, 1) == LOM_OK && lom_files_confine_add(game, 0) == LOM_OK &&
              lom_files_confine_add(plan->root, 0) == LOM_OK && lom_files_confine_add(registry, 0) == LOM_OK;
     }
+    if (ok && plan && !plan->on && plan->base) ok = lom_files_add_layer(plan->base) == LOM_OK;
     if (!ok || !change_dir(layer)) {
         SDL_snprintf(why, sizeof why, "Cannot write saves and settings to %s.", layer);
         ui_tell(NULL, why);
@@ -870,7 +951,7 @@ int lom_install_boot(int *argc, char **argv)
         return 0;
     }
     const char *named = g_explicit ? g_explicit : SDL_getenv("LOM_GAME_DIR");
-    int find = (named && *named) || (!flag("LOM_RUN_HERE") && (LOM_FIND_INSTALL || flag("LOM_FIND_INSTALL")));
+    int find = (named && *named) || g_ask || (!flag("LOM_RUN_HERE") && (LOM_FIND_INSTALL || flag("LOM_FIND_INSTALL")));
     char err[512], dir[PATH_N], user[PATH_N];
     if (!find) {
         char found[PATH_N];
@@ -894,7 +975,9 @@ int lom_install_boot(int *argc, char **argv)
         char mods[PATH_N];
         int have = user_dir(user, sizeof user);
         if (have) SDL_snprintf(mods, sizeof mods, "%s/mods", user);
+        if (g_look && have) g_look(dir, mods);
         plan = g_mods(have ? mods : NULL);
+        if (g_known && have) plan = g_known(dir, mods, plan);
     }
     if (!lom_install_enter(dir, plan)) return 0;
     SDL_strlcpy(g_game, dir, sizeof g_game);

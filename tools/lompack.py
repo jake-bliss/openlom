@@ -2,7 +2,8 @@
 """Pack a mod's whole game archives as changes against the player's own, so the game itself is never handed out.
 
     python3 tools/lompack.py make --original DIR [--original DIR ...] --mod DIR --id ID --name NAME
-        --author WHO --version N [--site URL] [--files DIR] [--doc FILE ...] --out FILE.lompack
+        --author WHO --version N [--site URL] [--files DIR] [--doc FILE ...] [--conflicts ID ...]
+        --out FILE.lompack
     python3 tools/lompack.py check FILE.lompack --original DIR --mod DIR
 
 Each --original is an unmodded game folder; only members that are the same in all of them are used as the base, so
@@ -181,6 +182,8 @@ def add(package, name, data):
 def mod_ini(args):
     fields = [("format", "1"), ("id", args.id), ("name", args.name), ("version", args.version),
               ("author", args.author), ("kind", "total")]
+    if args.conflicts:
+        fields.append(("conflicts", ", ".join(args.conflicts)))
     if args.site:
         fields.append(("description", "Made by %s. %s" % (args.author, args.site)))
     for key, value in fields:
@@ -337,6 +340,7 @@ def main(argv=None):
         maker.add_argument(flag, required=True)
     maker.add_argument("--site")
     maker.add_argument("--files")
+    maker.add_argument("--conflicts", action="append")
     maker.add_argument("--doc", action="append")
     checker = commands.add_parser("check")
     checker.add_argument("package")

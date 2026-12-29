@@ -8,11 +8,13 @@ You need your own copy of Lords of Magic Special Edition.
    Use only plain English letters in the folder names.
 3. Open a Command Prompt, go to that folder and type:
 
-       lomse.exe --game "D:\path\to\your\game"
+       openlom.exe --game "D:\path\to\your\game"
 
    Put the folder where your game is between the quotes.
 4. To add a mod, download its file yourself and use Add mod on the Mods screen.
    Get mods does not work on XP, because it needs a program called curl.
+   This XP build has no online play, so the multiplayer in the other test4
+   builds is not in it.
 5. If something goes wrong, send this file:
 
        %APPDATA%\lomse\lomse.log

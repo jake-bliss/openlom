@@ -7,6 +7,8 @@ typedef struct lom_mod_plan {
     const char *setup, *root;
     const char *const *layer;
     const char *names;
+    /* A folder read over the game folder and under every mod, or NULL. */
+    const char *base;
 } lom_mod_plan;
 
 typedef struct lom_mod_label {
@@ -25,6 +27,12 @@ typedef struct lom_mods_print {
 
 const lom_mods_print *lom_mods_fingerprint(void);
 
+#include <stddef.h>
+
+/* Set by online play when it is built in: its screens' script, added after the Mods menu's, and their actions. */
+extern const char *(*lom_mods_net_script)(size_t *len);
+extern const char *(*lom_mods_net_asked)(const char *name);
+
 int lom_mods_menu_wanted(void);
 const lom_mod_plan *lom_mods_init(const char *player_mods);
 
@@ -39,6 +47,7 @@ void lom_mods_hooked(void);
 void lom_mods_screen_folder(const char *folder);
 const char *lom_mods_asked(const char *name);
 void lom_mods_restart(void);
+void lom_mods_boot_looked(void);
 int lom_mods_key_dialog(int top);
 void lom_mods_boot_exit(int code);
 

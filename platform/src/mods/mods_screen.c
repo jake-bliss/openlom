@@ -2,6 +2,7 @@
 #include "lom_mods.h"
 #include "lom_storm.h"
 #include "mods.h"
+#include "mods_known.h"
 #include "mods_shop.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
@@ -13,6 +14,8 @@ enum { PATH_N = 1024, SHOWN = 34, SHORT = 24, FIX_SHOWN = 40, LINE = 40 };
 typedef struct {
     lom_mod info;
     int on, broken, total, own;
+    /* A mod that is part of the game files: shown on, and not switchable. */
+    int fixed;
     uint64_t needs, after, clash, same;
     char problem[2 * LINE + 8];
 } row;
@@ -131,6 +134,7 @@ static void note_key(void *user, const char *key)
 
 static void add_row(const char *id, int on)
 {
+    if (g_count && g_rows[0].fixed && !strcmp(g_rows[0].info.id, id)) g_rows[0].on |= on;
     if (g_count == LOM_MOD_LIMIT || find(id) >= 0) return;
     int i = g_count++;
     row *r = &g_rows[i];
@@ -140,6 +144,29 @@ static void add_row(const char *id, int on)
 }
 
 static int by_name(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
+
+/* What the game folder already holds gets a row of its own. `on` stays what the player's list says of that mod. */
+static void add_files_row(void)
+{
+    const lom_files_state *files = lom_known_state();
+    if (files->using_copy || files->game.kind == LOM_FILES_ORIGINAL) return;
+    row *r = &g_rows[g_count++];
+    memset(r, 0, sizeof *r);
+    r->fixed = 1;
+    lom_mod *m = &r->info;
+    /* GS5R3 binds the keys itself, so both key parts are left out on it. */
+    snprintf(m->description, sizeof m->description, "%s",
+             !strcmp(files->game.id, "gs5r3") ? "It has its own keys, so the Enhanced key fixes do nothing with it."
+                                              : "Some Enhanced fixes may not apply to these files.");
+    if (files->game.kind == LOM_FILES_CHANGED) {
+        snprintf(m->name, sizeof m->name, "Changed game files");
+        return;
+    }
+    snprintf(m->id, sizeof m->id, "%s", files->game.id);
+    snprintf(m->author, sizeof m->author, "Mantera");
+    if (files->game.exact) snprintf(m->name, sizeof m->name, "%s: already in your game files", files->game.name);
+    else snprintf(m->name, sizeof m->name, "%s (or another version of it)", files->game.name);
+}
 
 /* With `keep`, the mods already shown stay at their numbers, so choices not yet applied still fit them. */
 static void scan(int keep)
@@ -152,6 +179,7 @@ static void scan(int keep)
         was[i] = g_rows[i].on;
     }
     g_count = 0;
+    add_files_row();
     for (int i = 0; i < listed; i++) add_row(ids[i], keep ? was[i] : 1);
     int n = 0;
     char **found = SDL_GlobDirectory(g_folder, "*", 0, &n);
@@ -194,6 +222,13 @@ static void relate(void)
 {
     for (int i = 0; i < g_count; i++) {
         row *r = &g_rows[i];
+        if (r->fixed) continue;
+        const char *why = lom_known_refuses(r->info.id, r->info.kind == LOM_MOD_TOTAL);
+        if (why) {
+            r->broken = 1;
+            snprintf(r->problem, sizeof r->problem, "%s", why);
+            continue;
+        }
         if (r->info.problem[0]) {
             r->broken = 1;
             snprintf(r->problem, sizeof r->problem, "Cannot load: %.90s", r->info.problem);
@@ -247,24 +282,57 @@ static const lom_fix_info *fix_info(int id) { return g_fake_fixes ? &g_fake_fixe
 
 static int unavailable(int i) { return !g_fake_fixes && lom_fix_unavailable((lom_fix_id)i) != NULL; }
 
-static void describe_unavailable(int balance)
+/* FIX_ROWS is the om_frows of the menu script. */
+enum { FIX_ROWS = 10, ROW_HEADING = -1, ROW_BLANK = -2 };
+
+static int default_on(int id) { return fix_info(id)->tag == LOM_FIX_CONVENIENCE; }
+
+/* The fixes that change how the game plays come last, under a heading that is repeated on each of their pages. */
+static int fix_rows(int *rows)
 {
-    say("/om_fno[");
-    for (int tag = LOM_FIX_CONVENIENCE; tag <= LOM_FIX_BALANCE; tag++) {
-        if (tag == LOM_FIX_BALANCE && balance) say_number(0);
-        for (int i = 0; i < fix_count(); i++)
-            if ((int)fix_info(i)->tag == tag) say_number(unavailable(i));
+    int n = 0, under_heading = 0;
+    for (int tag = LOM_FIX_CONVENIENCE; tag <= LOM_FIX_BALANCE; tag++)
+        for (int i = 0; i < fix_count(); i++) {
+            if ((int)fix_info(i)->tag != tag) continue;
+            if (tag == LOM_FIX_BALANCE && (!under_heading || n % FIX_ROWS == 0)) {
+                if (n % FIX_ROWS == FIX_ROWS - 1) rows[n++] = ROW_BLANK;
+                if (n % FIX_ROWS != 0) rows[n++] = ROW_BLANK;
+                if (n % FIX_ROWS == FIX_ROWS - 1) rows[n++] = ROW_BLANK;
+                rows[n++] = ROW_HEADING;
+                under_heading = 1;
+            }
+            rows[n++] = i;
+        }
+    return n;
+}
+
+static int *new_fix_rows(int *count)
+{
+    int *rows = SDL_malloc(((size_t)fix_count() * 2 + FIX_ROWS) * sizeof *rows);
+    *count = rows ? fix_rows(rows) : 0;
+    return rows;
+}
+
+static void describe_choices(const int *rows, int n)
+{
+    say("/om_fix[");
+    for (int r = 0; r < n; r++) {
+        int i = rows[r];
+        say_number(i < 0 ? 0 : i < LOM_FIX_COUNT ? lom_fix_choice((lom_fix_id)i) : default_on(i));
     }
+    say("]def\r\n/om_fno[");
+    for (int r = 0; r < n; r++) say_number(rows[r] >= 0 && unavailable(rows[r]));
     say("]def\r\n");
 }
 
 /* The game's scripts have not run when the menu's data is written, so the Fixes screen asks again. */
 static void write_fixes(const char *path)
 {
-    int balance = 0;
-    for (int i = 0; i < fix_count(); i++) balance += fix_info(i)->tag == LOM_FIX_BALANCE;
+    int n;
+    int *rows = new_fix_rows(&n);
     g_len = 0;
-    describe_unavailable(balance);
+    describe_choices(rows, n);
+    SDL_free(rows);
     SDL_CreateDirectory(g_folder);
     if (!SDL_SaveFile(path, g_data, g_len)) SDL_Log("mods: cannot write %s", path);
 }
@@ -272,36 +340,26 @@ static void write_fixes(const char *path)
 /* The mode and the fixes are read each time, because the screen changes them without a restart. */
 static void describe_fixes(void)
 {
-    int n = fix_count(), balance = 0;
-    for (int i = 0; i < n; i++) balance += fix_info(i)->tag == LOM_FIX_BALANCE;
+    int n;
+    int *rows = new_fix_rows(&n);
     say("/om_mode ");
     say_number(lom_mode_get() == LOM_MODE_ENHANCED);
     say("def\r\n/om_fixes ");
-    say_number(n + (balance != 0));
+    say_number(n);
+    say("def\r\n/om_fpages ");
+    say_number((n + FIX_ROWS - 1) / FIX_ROWS);
     say("def\r\n/om_fixid[");
-    for (int tag = LOM_FIX_CONVENIENCE; tag <= LOM_FIX_BALANCE; tag++) {
-        if (tag == LOM_FIX_BALANCE && balance) say_number(-1);
-        for (int i = 0; i < n; i++)
-            if ((int)fix_info(i)->tag == tag) say_number(i);
-    }
-    say("]def\r\n/om_fix[");
-    for (int tag = LOM_FIX_CONVENIENCE; tag <= LOM_FIX_BALANCE; tag++) {
-        if (tag == LOM_FIX_BALANCE && balance) say_number(0);
-        for (int i = 0; i < n; i++)
-            if ((int)fix_info(i)->tag == tag) say_number(i < LOM_FIX_COUNT ? lom_fix_choice((lom_fix_id)i) : 0);
-    }
+    for (int r = 0; r < n; r++) say_number(rows[r] < 0 ? -1 : rows[r]);
     say("]def\r\n");
-    describe_unavailable(balance);
+    describe_choices(rows, n);
     say("/om_fixname[");
-    for (int tag = LOM_FIX_CONVENIENCE; tag <= LOM_FIX_BALANCE; tag++) {
-        if (tag == LOM_FIX_BALANCE && balance) say("\"Balance changes\"\r\n");
-        for (int i = 0; i < n; i++) {
-            if ((int)fix_info(i)->tag != tag) continue;
-            say_cut(fix_info(i)->title, FIX_SHOWN, 0);
-            say("\r\n");
-        }
+    for (int r = 0; r < n; r++) {
+        if (rows[r] >= 0) say_cut(fix_info(rows[r])->title, FIX_SHOWN, 0);
+        else say(rows[r] == ROW_HEADING ? "\"Changes how the game plays - off by default\"" : "\"\"");
+        say("\r\n");
     }
     say("]def\r\n");
+    SDL_free(rows);
 }
 
 void lom_mods_screen_fake_fixes(const lom_fix_info *fixes, int count)
@@ -320,7 +378,7 @@ static void describe_menus(void)
     say("/om_ownmenu[");
     for (int i = 0; i < g_count; i++) {
         size_t len = 0;
-        uint8_t *menu = g_rows[i].broken ? 0 : lom_mods_menu_file(g_folder, g_rows[i].info.id, &len);
+        uint8_t *menu = g_rows[i].broken || g_rows[i].fixed ? 0 : lom_mods_menu_file(g_folder, g_rows[i].info.id, &len);
         say_number(menu && (!game || len != game_len || memcmp(menu, game, len)));
         free(menu);
     }
@@ -353,6 +411,7 @@ static void describe(void)
     EACH("om_problem1", say_line(r->problem, 0));
     EACH("om_problem2", say_line(r->problem, 1));
     EACH("om_broken", say_number(r->broken));
+    EACH("om_fixed", say_number(r->fixed));
     EACH("om_going", say_number(g_folder[0] && lom_mods_marked(g_folder, r->info.id)));
     EACH("om_total", say_number(r->total));
     EACH("om_own", say_number(r->own));
@@ -362,11 +421,13 @@ static void describe(void)
     EACH("om_done", say_number(0));
     EACH("om_clash", say_mask(r->clash));
     EACH("om_same", say_mask(r->same));
-    EACH("om_on0", say_number(r->on));
-    EACH("om_on", say_number(r->on));
+    EACH("om_on0", say_number(r->on || r->fixed));
+    EACH("om_on", say_number(r->on || r->fixed));
     EACH("om_order", say_number(i));
     say("/om_hasget ");
     say_number(g_folder[0] && lom_shop_offered());
+    say("def\r\n/om_files ");
+    say_number(lom_known_state()->using_copy ? 2 : lom_known_state()->game.kind != LOM_FILES_ORIGINAL);
     say("def\r\n");
     describe_menus();
     describe_fixes();
@@ -417,6 +478,7 @@ static int write_list(const int *order, int count)
     }
     SDL_free(old);
     for (int i = 0; i < count; i++) {
+        if (g_rows[order[i]].fixed && !(g_rows[order[i]].on && g_rows[order[i]].info.id[0])) continue;
         say(g_rows[order[i]].info.id);
         say("\n");
     }
@@ -491,6 +553,18 @@ static const char *set_mode(const char *p)
     if (!ok) SDL_Log("mods: cannot save the mode");
     g_waits = 0;
     for (int i = 0; ok && i < LOM_FIX_COUNT; i++) g_waits |= lom_fix_waits((lom_fix_id)i);
+    return saved(ok);
+}
+
+static const char *set_defaults(void)
+{
+    int ok = 1;
+    g_waits = 0;
+    for (int i = 0; ok && i < LOM_FIX_COUNT; i++) {
+        ok = lom_fix_set((lom_fix_id)i, lom_fix_describe((lom_fix_id)i)->tag == LOM_FIX_CONVENIENCE);
+        g_waits |= ok && lom_fix_waits((lom_fix_id)i);
+    }
+    if (!ok) SDL_Log("mods: cannot save the fixes");
     return saved(ok);
 }
 
@@ -581,7 +655,7 @@ static void remove_mod(const char *p)
 {
     char *end, told[256] = "", warn[64] = "", why[160];
     long i = strtol(p, &end, 10);
-    if (end == p || i < 0 || i >= g_count || strcmp(end, ".gs") || !g_folder[0]) return;
+    if (end == p || i < 0 || i >= g_count || strcmp(end, ".gs") || !g_folder[0] || g_rows[i].fixed) return;
     row gone = g_rows[i];
     const char *name = gone.info.name[0] ? gone.info.name : gone.info.id;
     int did = lom_mods_remove(g_folder, gone.info.id, lom_mods_in_use(gone.info.id), why, sizeof why);
@@ -622,12 +696,26 @@ static void write_shop(const char *path)
     say("def\r\n/om_gbusy ");
     say_number(s->busy);
     say("def\r\n/om_gtold1 ");
-    say_cut(s->told1, LINE, 0);
+    say_line(s->told1, 0);
     say("def\r\n/om_gtold2 ");
-    say_cut(s->told2, LINE, 0);
+    if (s->told2[0]) say_cut(s->told2, LINE, 0);
+    else say_line(s->told1, 1);
     say("def\r\n");
+    EACH_GET("om_gwhy1", {
+        const char *one = "", *two = "";
+        lom_known_blocks(e->id, &one, &two);
+        say_cut(one, LINE, 0);
+    });
+    EACH_GET("om_gwhy2", {
+        const char *one = "", *two = "";
+        lom_known_blocks(e->id, &one, &two);
+        say_cut(two, LINE, 0);
+    });
     EACH_GET("om_gname", say_cut(e->name, SHOWN, 0));
-    EACH_GET("om_gtag", say(s->state[i] == LOM_SHOP_HAVE ? "\"Have\"" : s->state[i] == LOM_SHOP_UPDATE ? "\"New\"" : "\"\""));
+    EACH_GET("om_gtag", {
+        int have = s->state[i] == LOM_SHOP_HAVE || (s->state[i] == LOM_SHOP_IN_FILES && !strcmp(e->id, lom_known_state()->game.id));
+        say(have ? "\"Have\"" : s->state[i] == LOM_SHOP_UPDATE ? "\"New\"" : "\"\"");
+    });
     EACH_GET("om_gby", {
         char t[320];
         snprintf(t, sizeof t, "%s%sversion %s", e->author, e->author[0] ? ", " : "", e->version);
@@ -642,6 +730,81 @@ static void write_shop(const char *path)
     EACH_GET("om_gcan", say_number(s->state[i]));
     EACH_GET("om_gsite", say_number(e->site[0] != 0));
     if (!SDL_SaveFile(path, g_data, g_len)) SDL_Log("mods: cannot write %s", path);
+}
+
+/* The Original files screen: up to eight lines, and the label of its one button or an empty string. */
+static void write_originals(const char *path, const char *told)
+{
+    const lom_files_state *files = lom_known_state();
+    char line[8][LINE + 1] = {{0}}, size[64];
+    const char *button = "";
+    int n = 0;
+    SDL_CreateDirectory(g_folder);
+#define LINE_OF(...) snprintf(line[n++], sizeof line[0], __VA_ARGS__)
+    if (told) {
+        LINE_OF("%s", told);
+        LINE_OF("Close the game and open it again,");
+        LINE_OF("or press Restart.");
+        button = "Restart";
+    } else if (files->using_copy) {
+        LINE_OF("openlom reads its own copies of the");
+        LINE_OF("original files, so mods can be switched");
+        LINE_OF("on and off. Your game folder is not");
+        LINE_OF("changed.");
+        button = "Stop";
+    } else {
+        lom_known_find();
+        if (files->found_gs[0]) {
+            snprintf(size, sizeof size, "The copies take %.0f MB.", (double)files->found_bytes / 1e6);
+            LINE_OF("The untouched originals were found.");
+            LINE_OF("openlom can copy them into its own");
+            LINE_OF("folder, so mods can be switched on and");
+            LINE_OF("off. Your game folder is not changed.");
+            LINE_OF("Games saved with this mod need it on.");
+            LINE_OF("Its maps stay listed without it.");
+            LINE_OF("%s", size);
+            button = "Use them";
+        } else {
+            LINE_OF("No untouched originals were found.");
+            LINE_OF("To get them back:");
+            LINE_OF("Steam: right-click the game, then");
+            LINE_OF("Properties, Installed Files, Verify.");
+            LINE_OF("GOG: repair or reinstall the game.");
+            LINE_OF("Then add the mod from Get mods.");
+        }
+    }
+#undef LINE_OF
+    g_len = 0;
+    for (int i = 0; i < 8; i++) {
+        say("/om_ol");
+        say_number(i);
+        say_cut(line[i], LINE, 0);
+        say("def\r\n");
+    }
+    say("/om_ob ");
+    say_cut(button, LINE, 0);
+    say("def\r\n");
+    if (!SDL_SaveFile(path, g_data, g_len)) SDL_Log("mods: cannot write %s", path);
+}
+
+/* What the last press did: a message to show, after which the button restarts the game. */
+static const char *g_changed;
+static char g_why[96];
+
+static void change_originals(void)
+{
+    if (g_changed) {
+        lom_mods_restart();
+        return;
+    }
+    if (lom_known_state()->using_copy) {
+        g_changed = lom_known_stop_using() ? "The copies are removed." : "The copies could not be removed.";
+    } else if (lom_known_use_found(g_why, sizeof g_why)) {
+        g_changed = "The files are copied.";
+    } else {
+        g_changed = "Not copied. Is the disk full?";
+    }
+    SDL_Log("mods: %s", g_changed);
 }
 
 /* Esc or closing the window stops a download. Esc is taken, so that it does not also close the screen. */
@@ -678,6 +841,7 @@ static void refresh(void)
 const char *lom_mods_asked(const char *name)
 {
     static char again[PATH_N + 16];
+    if (!strncmp(name, "net", 3)) return lom_mods_net_asked ? lom_mods_net_asked(name) : NULL;
     if (!strcmp(name, "screen.gs")) {
         snprintf(again, sizeof again, "%s/.screen.gs", g_folder);
         return g_folder[0] ? again : NULL;
@@ -687,6 +851,18 @@ const char *lom_mods_asked(const char *name)
         snprintf(again, sizeof again, "%s/.get.gs", g_folder);
         write_shop(again);
         return again;
+    }
+    if (!strcmp(name, "originals.gs")) {
+        if (!g_folder[0]) return NULL;
+        snprintf(again, sizeof again, "%s/.originals.gs", g_folder);
+        write_originals(again, g_changed);
+        return again;
+    }
+    /* Named only so the script knows the game is about to restart. */
+    if (!strcmp(name, "do-originals.gs")) {
+        int restart = g_changed != NULL;
+        change_originals();
+        return restart ? saved(1) : NULL;
     }
     if (!strcmp(name, "fixes.gs")) {
         if (!g_folder[0]) return NULL;
@@ -714,6 +890,7 @@ const char *lom_mods_asked(const char *name)
     else if (!strcmp(name, "do-help.gs")) open_help();
     else if (!strncmp(name, "do-mode-", 8)) return set_mode(name + 8);
     else if (!strncmp(name, "do-fix-", 7)) return set_fix(name + 7);
+    else if (!strcmp(name, "do-defaults.gs")) return set_defaults();
     else if (!strcmp(name, "waits.gs")) return saved(g_waits);
     return NULL;
 }

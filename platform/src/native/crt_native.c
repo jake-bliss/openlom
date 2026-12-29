@@ -14,6 +14,7 @@
 static _Thread_local uint32_t g_holdrand = 1;
 
 void srand(unsigned seed) { g_holdrand = seed; }
+unsigned *lom_holdrand_ptr(void) { return &g_holdrand; }
 
 int rand(void)
 {
@@ -433,10 +434,15 @@ FILE *lom_crt_fopen(const char *path, const char *mode)
     return fopen(rp, m);
 }
 
+void (*lom_fread_seen)(FILE *f);
+
 size_t lom_crt_fread(void *p, int size, int n, FILE *f)
 {
     lom_native_dd_flush(1);
-    return fread(p, (unsigned)size, (unsigned)n, f);
+    size_t got = fread(p, (unsigned)size, (unsigned)n, f);
+    if (lom_fread_seen && got && size)
+        lom_fread_seen(f);
+    return got;
 }
 
 size_t lom_crt_fwrite(const void *p, int size, int n, FILE *f) { return fwrite(p, (unsigned)size, (unsigned)n, f); }

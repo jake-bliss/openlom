@@ -4,6 +4,7 @@
 #include <time.h>
 #include "lom_platform.h"
 #include "lom_mods.h"
+#include "../mods/mods_known.h"
 #include "lom_native.h"
 #include "lom_storm.h"
 #include "lom_version.h"
@@ -40,6 +41,17 @@ static char *join_args(int argc, char **argv)
     return cmd;
 }
 
+static const lom_mod_plan *known_apply(const char *game, const char *player_mods, const lom_mod_plan *plan)
+{
+    plan = lom_known_apply(game, player_mods, plan);
+    lom_mods_boot_looked();
+    char warning[256];
+    if (lom_known_warning(warning, sizeof warning)) lom_install_warn(warning);
+    char notice[512];
+    if (lom_known_notice(notice, sizeof notice)) lom_install_warn(notice);
+    return plan;
+}
+
 int main(int argc, char **argv)
 {
     lom_mods_boot_args(&argc, argv);
@@ -68,6 +80,10 @@ int main(int argc, char **argv)
     lom_storm_set_path_resolver(lom_path_resolve);
     lom_storm_set_resolve_only(lom_files_layered);
     lom_install_mods(lom_mods_boot);
+    lom_install_looks(lom_known_settle);
+    lom_install_known(known_apply);
+    lom_install_describe(lom_known_line);
+    lom_known_others(lom_install_others);
     lom_crt_on_exit = lom_mods_boot_exit;
     if (!lom_install_boot(&argc, argv)) return DATA_FAILED;
     lom_mods_boot_game(lom_install_game());

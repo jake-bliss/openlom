@@ -39,6 +39,7 @@ void lom_storm_set_layer(lom_storm_layer_fn layer);
 void lom_storm_set_swap(const char *(*swap)(const char *name));
 
 /* An archive read by member name, apart from the ones the game has open. */
+#define LOM_STORM_ANY_SHIFT UINT32_MAX
 typedef struct lom_storm_pack lom_storm_pack;
 lom_storm_pack *lom_storm_pack_open(const char *path);
 int lom_storm_pack_has(const lom_storm_pack *pack, const char *member);

@@ -13,6 +13,10 @@ them.
 | blast, (c) 2003-2013 Mark Adler | the `explode` decoder in `platform/src/lom_storm_sfile.c` and `tools/mpq_read.py` | yes | zlib, `licenses/blast.txt` |
 | SDL 3, (c) Sam Lantinga | not in this repository; you install it or the build script downloads it | yes, loaded as a shared library | zlib, `licenses/SDL3.txt` |
 | zlib from your system | not in this repository | macOS and Linux: loaded as a shared library | zlib |
+| libdatachannel 0.25.0 and libjuice, (c) Paul-Louis Ageneau | downloaded by the macOS, Windows and Linux package builds | macOS, Windows and Linux: linked statically | MPL 2.0, copied into the download; source at https://github.com/paullouisageneau/libdatachannel, changed by packaging/patches/libdatachannel-mbedtls-full-write.patch (same licence) |
+| usrsctp, (c) Randall Stewart and Michael Tuexen | downloaded with libdatachannel | macOS, Windows and Linux: linked statically | BSD 3-clause, copied into the download |
+| plog, (c) Sergey Podobry | downloaded with libdatachannel | macOS, Windows and Linux: compiled in | MIT, copied into the download |
+| Mbed TLS 3.6.8, (c) The Mbed TLS Contributors | downloaded by the macOS, Windows and Linux package builds | macOS, Windows and Linux: linked statically | Apache 2.0 or GPL 2.0 or later, copied into the download |
 | zlib 1.3.1 | downloaded by the Windows build | Windows: compiled in | zlib, `licenses/zlib.txt` |
 | mingw-w64 runtime, winpthreads and LLVM runtime libraries | part of the downloaded llvm-mingw toolchain | Windows: linked statically | their own notices, copied into the Windows zip |
 
@@ -27,6 +31,9 @@ version is old and has published security flaws. Only open save games and game d
 libsmacker is under the GNU Lesser General Public License, version 2.1, and is linked into the program. Its complete
 source is in `third_party/libsmacker-76094fb`. You may change it and build the program again with your version by following
 the build steps in the README.
+
+It is not the upstream copy: `smacker.c` and `smk_malloc.h` were changed on 2026-12-28 so that a damaged or hostile movie
+is refused or skipped. Each changed file says so at its top.
 
 Anyone who passes on a built copy of the program must also pass on this notice and `licenses/LGPL-2.1.txt`, and offer
 the source that builds that exact copy. For the purpose of the LGPL, you may modify the program for your own use and

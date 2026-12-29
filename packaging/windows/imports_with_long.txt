@@ -11,3 +11,7 @@ msvcrt.dll fseek
 msvcrt.dll ftell
 msvcrt.dll strtol
 msvcrt.dll strtoul
+api-ms-win-crt-convert-l1-1-0.dll wcstol
+api-ms-win-crt-convert-l1-1-0.dll wcstoul
+msvcrt.dll wcstol
+msvcrt.dll wcstoul
