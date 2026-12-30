@@ -100,7 +100,7 @@ void __cdecl op_longmovemergeat(GameScript *vm)
     W4c6Boat *b = (W4c6Boat *)g_state.lookup_army(fr.x10, 0x2f);
     fr.p1 = b;
     if (a == 0 || b == 0) {
-        g->set_error_message(g_5577cc);
+        g->set_error_message(msg_army_not_found);
         return;
     }
     if (*(int *)((char *)a + (144)) != *(int *)((char *)b + (144))) {

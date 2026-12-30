@@ -13,7 +13,7 @@ extern const double g_54d410;
 extern const double g_54d418;
 extern const double g_54d420;
 extern int g_5af140;
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern Rec1k g_rec_5a7d90[];
 struct ImpBlk {
     int w[4];
@@ -22,16 +22,16 @@ struct ImpBlk {
 };
 struct __attribute__((aligned(8))) Sl413 {
     char b[0x4c];
-    void *f5291e0() __asm__("__ZN5G12Sl7f5291e0Ev");
-    void f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
-    int f521e30() __asm__("__ZN5G11Id10bit_521e30Ev");
+    void *unit_get_figure_group() __asm__("__ZN5G12Sl21unit_get_figure_groupEv");
+    void f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
+    int f521e30() __asm__("__ZN5G11Id16unit_type_is_airEv");
     int f521e50() __asm__("__ZN5G11Id10bit_521e50Ev");
 char lom_gap_0[44]; };
 struct Rc413 {
     char p00[0x2c];
     int a2c[1];
 };
-struct Dg413 { void f4c8bb0(int *, int *) __asm__("__ZN4Self18army_helper_4c8bb0EPiS0_"); };
+struct Dg413 { void f4c8bb0(int *, int *) __asm__("__ZN4Self29region_map_largest_area_sizesEPiS0_"); };
 struct Xf413 { void f51ab30(int, int, int, int) __asm__("__ZN7E4GBase3v10Eiiii"); };
 extern Xf413 g_5876d0;
 extern "C" int __cdecl f45a160(int, int, int, int *, int *) __asm__("__Z18army_helper_45a160iiiPiS_");
@@ -63,9 +63,9 @@ struct __attribute__((aligned(8))) A413 {
     char lom_gap_3[48]; int f44;
     char lom_gap_4[4]; int f48;
     char lom_gap_5[4]; int k4c;
-    Map *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Map *map_get() __asm__("__ZN4G9Ct7map_getEv");
     int f4141f0(int *, int *) __asm__("__ZN5ArmyD16army_dims_4141f0EPiS0_");
-    int f4154a0() __asm__("__ZN5ArmyH14army_tu_4154a0Ev");
+    int f4154a0() __asm__("__ZN5ArmyH16army_count_boatsEv");
     void army_tu_413550();
 };
 inline void cp413(ArmyCp *d, const ArmyCp *s)
@@ -128,20 +128,20 @@ void A413::army_tu_413550()
     int i, j, k;
     for (i = 0; i < k4c; i++) {
         int n = 1;
-        Rc413 *r = (Rc413 *)((Sl413 *)((char *)this + (384)) + i)->f5291e0();
+        Rc413 *r = (Rc413 *)((Sl413 *)((char *)this + (384)) + i)->unit_get_figure_group();
         if (r)
             n = PF(r, int, 136);
         tot += n;
     }
-    Map *pm = f4c6fc0();
+    Map *pm = map_get();
     int half = pm->lw >> 1;
-    f4c6fc0();
+    map_get();
     double rot = (double)((f44 + 2) & 7) * g_54d410;
     int hq = half - 1;
     volatile double d30 = (double)g_5af140;
     d30 = (double)hq;
     int w50, w4c;
-    ((Dg413 *)&g_5aef04)->f4c8bb0(&w4c, &w50);
+    ((Dg413 *)&region_map)->f4c8bb0(&w4c, &w50);
     int ax, bx;
     f4141f0(&ax, &bx);
     int mid = k4c / 2;
@@ -157,7 +157,7 @@ void A413::army_tu_413550()
         int *sl = e + 0x31;
 #endif
         ((Sl413 *)sl)->f521e00();
-        Rc413 *rec = (Rc413 *)((Sl413 *)sl)->f5291e0();
+        Rc413 *rec = (Rc413 *)((Sl413 *)sl)->unit_get_figure_group();
         int nc;
         if (rec)
             nc = PF(rec, int, 136);
@@ -220,16 +220,16 @@ void A413::army_tu_413550()
                 f45a160(j - mid, k, np[(34)], px, py);
                 int r;
                 if (((Sl413 *)(np + (96)))->f521e30()) {
-                    r = ((ArmyUnit *)np)->army_tu_413180(f4c6fc0()->loc_index(*px, *py));
+                    r = ((ArmyUnit *)np)->army_nearest_free_loc(map_get()->loc_index(*px, *py));
                 } else {
                     if (((Sl413 *)(np + (96)))->f521e50())
-                        r = ((ArmyUnit *)np)->army_tu_413500(f4c6fc0()->loc_index(*px, *py), 1, w4c - 2);
+                        r = ((ArmyUnit *)np)->army_tu_413500(map_get()->loc_index(*px, *py), 1, w4c - 2);
                     else
-                        r = ((ArmyUnit *)np)->army_tu_413500(f4c6fc0()->loc_index(*px, *py), 0, w50 - 2);
+                        r = ((ArmyUnit *)np)->army_tu_413500(map_get()->loc_index(*px, *py), 0, w50 - 2);
                 }
                 lom_cst(8, &(np[(14)]),  (r));
-                f4c6fc0()->insert_entity_2(n, r);
-                if (j == 0 && g_rec_5a7d90[g_5a7d8c].state == f48) {
+                map_get()->insert_entity_2(n, r);
+                if (j == 0 && g_rec_5a7d90[local_player_record_index].state == f48) {
                     int sy = (int)(sin(rot) * g_54d418);
                     int cy = (int)(cos(rot) * g_54d420);
                     g_5876d0.f51ab30(ax, bx, 0x140 - cy, 0xc0 - sy);

@@ -3,5 +3,5 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_enternetgameselscreen(GameScript *vm)
 {
-    g_584418 = 2;
+    net_current_screen = 2;
 }

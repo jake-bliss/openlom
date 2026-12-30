@@ -7,9 +7,9 @@ struct G9TmC : G9Tm {
 };
 G9TmC::G9TmC()
 {
-    dflt.f4c5200();
+    dflt.map_region_ctor();
     InitializeCriticalSection(cs);
-    f4c5aa0();
+    region_map_reset();
 }
 #else
 struct G9ObC {
@@ -23,11 +23,11 @@ struct G9TmC {
     char pad[0x1bc - 0x1ac];
     char cs[0x18];
     G9TmC();
-    void f4c5aa0();
+    void region_map_reset();
 };
 G9TmC::G9TmC()
 {
     InitializeCriticalSection(cs);
-    f4c5aa0();
+    region_map_reset();
 }
 #endif

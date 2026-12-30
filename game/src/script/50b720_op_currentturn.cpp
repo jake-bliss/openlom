@@ -3,7 +3,7 @@
 void __cdecl op_currentturn(GameScript *vm)
 {
     ScriptValue v;
-    v.i = g_5af130;
+    v.i = current_turn;
     v.tag = 1;
     vm_push_valarg(vm, v);
 }

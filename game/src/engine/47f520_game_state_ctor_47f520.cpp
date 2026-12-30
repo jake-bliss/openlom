@@ -4,23 +4,23 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 #include "../../include/lom/direct.h"
 #pragma intrinsic(strcpy)
 extern "C" char *strcpy(char *, const char *);
-extern int g_583648;
+extern int surface_memory_bytes;
 extern int g_5d3344;
-extern int g_5d3340;
+extern int next_object_uid;
 struct __attribute__((aligned(8))) E1M0 { char b[0x14]; E1M0() __asm__("__ZN8G2rSpTabC1Ev"); ~E1M0() __asm__("__lom_thisret___ZN5G7Fr87f4af520Ev"); };
 struct __attribute__((aligned(8))) E1M1 { char b[0x6c]; E1M1() __asm__("__ZN7G5Slot2C1Ev"); ~E1M1() __asm__("__lom_thisret___Z15ui_thunk_49a210Pv"); char lom_gap_0[92]; };
 struct __attribute__((aligned(8))) E1M2 { char b[0x4b8]; E1M2() __asm__("__ZN4G7ClC1Ev"); ~E1M2() __asm__("__ZN4G7ClD1Ev"); char lom_gap_0[616]; };
-struct __attribute__((aligned(8))) E1M3 { char b[0x20]; void finit() __asm__("__ZN4G6Pl7f494610Ev"); E1M3() { g_583648 = g_583648 + 0x20; finit(); } ~E1M3() __asm__("__lom_thisret___ZN12J1Surf4717a07f4717a0Ev");
+struct __attribute__((aligned(8))) E1M3 { char b[0x20]; void finit() __asm__("__ZN4G6Pl20surface_clear_fieldsEv"); E1M3() { surface_memory_bytes = surface_memory_bytes + 0x20; finit(); } ~E1M3() __asm__("__lom_thisret___ZN12J1Surf4717a07f4717a0Ev");
 #ifdef __LP64__
                     
 #endif
 char lom_gap_0[32]; };
-struct __attribute__((aligned(8))) E1M4 { char b[0x28]; void finit() __asm__("__ZN4G6Pl7f494610Ev"); E1M4() { g_583648 = g_583648 + 0x20; finit(); } ~E1M4() __asm__("__lom_thisret___ZN12J1Surf4717a07f4717a0Ev");
+struct __attribute__((aligned(8))) E1M4 { char b[0x28]; void finit() __asm__("__ZN4G6Pl20surface_clear_fieldsEv"); E1M4() { surface_memory_bytes = surface_memory_bytes + 0x20; finit(); } ~E1M4() __asm__("__lom_thisret___ZN12J1Surf4717a07f4717a0Ev");
 #ifdef __LP64__
                    
 #endif
 char lom_gap_0[32]; };
-struct __attribute__((aligned(8))) E1M5 { char b[0x30]; void finit() __asm__("__ZN4G6Pl7f494610Ev"); E1M5() { g_583648 = g_583648 + 0x20; finit(); } ~E1M5() __asm__("__lom_thisret___ZN12J1Surf4717a07f4717a0Ev"); char lom_gap_0[32]; };
+struct __attribute__((aligned(8))) E1M5 { char b[0x30]; void finit() __asm__("__ZN4G6Pl20surface_clear_fieldsEv"); E1M5() { surface_memory_bytes = surface_memory_bytes + 0x20; finit(); } ~E1M5() __asm__("__lom_thisret___ZN12J1Surf4717a07f4717a0Ev"); char lom_gap_0[32]; };
 struct __attribute__((aligned(8))) E1M6 { char b[0x5dc]; E1M6() __asm__("__ZN5ArmyCC1Ev"); ~E1M6() __asm__("__ZN5ArmyCD1Ev"); char lom_gap_0[916]; };
 struct __attribute__((aligned(8))) E1M7 { char b[0xc98]; E1M7() __asm__("__ZN11G1DArmyPairC1Ev"); ~E1M7() __asm__("__ZN11G1DArmyPairD1Ev"); char lom_gap_0[1864]; };
 struct __attribute__((aligned(8))) E1M8 { char b[0x70]; E1M8() __asm__("__ZN5G2rSlC1Ev"); ~E1M8() __asm__("__lom_thisret___Z7op_noopP10GameScript"); char lom_gap_0[88]; };
@@ -34,7 +34,7 @@ struct __attribute__((aligned(8))) E1M12b { char b[0x10]; E1M12b() __asm__("__lo
 struct __attribute__((aligned(8))) E1M12c { char b[0x10]; E1M12c() __asm__("__lom_thisret___ZN4G1BT21time_list_init_40c7a0Ev"); ~E1M12c() __asm__("__lom_thisret___ZN8G1CListB7f40e040Ev"); char lom_gap_0[8]; };
 struct __attribute__((aligned(8))) E1M13 { char b[0xc]; E1M13() __asm__("__lom_thisret___ZN4G8Pa7f4c3990Ev"); ~E1M13() __asm__("__lom_thisret___ZN8G1CListC7f40ef60Ev"); char lom_gap_0[12]; };
 struct __attribute__((aligned(8))) E1M14 { char b[0x20]; E1M14() __asm__("__ZN4G8AxC1Ev"); ~E1M14() __asm__("__lom_thisret___ZN4G8Ar7f4c3c80Ev"); char lom_gap_0[16]; };
-struct __attribute__((aligned(8))) E1M15 { char b[0x8]; E1M15() __asm__("__lom_thisret___ZN4G9Nl7f4ef2c0Ev"); ~E1M15() __asm__("__ZN7G1CRunsD1Ev"); void f427760(int a) __asm__("__ZN7G1CRuns7f427760Ei"); char lom_gap_0[8]; };
+struct __attribute__((aligned(8))) E1M15 { char b[0x8]; E1M15() __asm__("__lom_thisret___ZN4G9Nl7f4ef2c0Ev"); ~E1M15() __asm__("__ZN7G1CRunsD1Ev"); void path_pool_alloc(int a) __asm__("__ZN7G1CRuns15path_pool_allocEi"); char lom_gap_0[8]; };
 struct __attribute__((aligned(8))) E1M16 { char b[0x1dc]; E1M16() __asm__("__ZN5G9TmCC1Ev"); ~E1M16() __asm__("__ZN5G9TmCD1Ev"); char lom_gap_0[36]; };
 struct __attribute__((aligned(8))) E1M17 { char b[0x88]; E1M17() __asm__("__ZN5G4CLQC1Ev"); ~E1M17() __asm__("__ZN5G4CLQD1Ev"); char lom_gap_0[40]; };
 struct __attribute__((aligned(8))) E1M18 { char b[0x50]; E1M18() __asm__("__lom_thisret___ZN4G9Bx7f4ecc80Ev"); ~E1M18() __asm__("__lom_thisret___Z7op_noopP10GameScript"); char lom_gap_0[64]; };
@@ -98,13 +98,13 @@ struct __attribute__((aligned(8))) E1Gs {
     E1M21 m21;
     char tail[0x23198 - 0x23064];
     E1Gs();
-    void f4896c0() __asm__("__ZN6G5GsAP18clear_slots_4896c0Ev");
+    void f4896c0() __asm__("__ZN6G5GsAP19reserved_ints_clearEv");
 char lom_gap_4[12]; };
 
 
 E1Gs::E1Gs()
 {
-    m15.f427760(200000);
+    m15.path_pool_alloc(200000);
     *(int *)((char *)this + (166404)) = 100;
     lom_cst ( 8 , & ( *(int *)((char *)this + ( 166408) ) ) , ( GetTickCount()) ) ;
     lom_cst(8, &(*(int *)((char *)this + (29592))),  (0));
@@ -152,7 +152,7 @@ E1Gs::E1Gs()
     *(int *)((char *)this + (32224)) = 0;
     lom_cst(8, &(*(int *)((char *)this + (168832))),  (0));
     g_5d3344 = 0;
-    g_5d3340 = 0;
+    next_object_uid = 0;
     *(int *)((char *)this + (2344)) = 0;
     *(int *)((char *)this + (32232)) = 0;
     *(int *)((char *)this + (520)) = 0;

@@ -12,7 +12,7 @@ extern "C" int __cdecl inflateReset_536b00(J4ZStreamI *);
 
 extern "C" int __cdecl inflateInit2__536ba0(J4ZStreamI *z, int w, const char *version, int stream_size)
 {
-    if (version == 0 || version[0] != g_55d368[0] || stream_size != sizeof(J4ZStreamI)) {
+    if (version == 0 || version[0] != str_zlib_version[0] || stream_size != sizeof(J4ZStreamI)) {
         return -6;
     }
     if (z == 0) return -2;

@@ -6,7 +6,7 @@ int G2dRec::f44b660(void *fpa)
     void *fp = fpa;
     double d;
     f5397f0(&f8, 4, 1, fp);
-    if (g_55b1b0 < 0x47)
+    if (save_version < 0x47)
         f5397f0(&fpa, 4, 1, fp);
     f5397f0(&kind, 4, 1, fp);
     if (g_5aa12c < 0x65)
@@ -14,7 +14,7 @@ int G2dRec::f44b660(void *fpa)
     if (g_5aa12c < 0x3e)
         f5397f0(&d, 8, 1, fp);
     if (g_5aa12c >= 0x41) {
-        if (g_55b1b0 < 0x48)
+        if (save_version < 0x48)
             f5397f0(&fpa, 4, 1, fp);
         f5397f0(&f10, 4, 1, fp);
     }

@@ -26,7 +26,7 @@ void __cdecl op_setregionname(GameScript *vm)
         }
     }
     if (s != 0) {
-        W4b3Region *r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->f4c5ec0(id);
-        r->f4c5230(s);
+        W4b3Region *r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->region_map_get_region(id);
+        r->map_region_set_name(s);
     }
 }

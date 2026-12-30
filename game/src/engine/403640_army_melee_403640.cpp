@@ -4,13 +4,13 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *)
 #include "../../include/lom/direct.h"
 #include "../../include/lom/types/army_order.h"
 struct Q {
-    int friendly(int) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
+    int friendly(int) __asm__("__ZN5G11Ia25army_is_visible_to_playerEi");
     int dead() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
-    void turn(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
-    void state(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
-    int move(Entity *, Entity *, int, int, int, int) __asm__("__ZN6ArmyAi16army_step_407fd0EP4Ent7P6Entityijii");
+    void turn(int) __asm__("__ZN5ArmyH16army_turn_towardEi");
+    void state(int) __asm__("__ZN5Ent4114army_set_stateEi");
+    int move(Entity *, Entity *, int, int, int, int) __asm__("__ZN6ArmyAi16army_step_towardEP4Ent7P6Entityijii");
     void idle(Entity *) __asm__("__ZN5ArmyH18army_helper_401730EP6Entity");
-    void init(Entity *) __asm__("__ZN9Obj4010d016army_init_4010d0EP6Entity");
+    void init(Entity *) __asm__("__ZN9Obj4010d024army_reset_order_to_idleEP6Entity");
     int p403390(Entity *, Entity *) __asm__("__lom_abi_acf184a63b");
 };
 struct Qs {

@@ -2,8 +2,8 @@
 #include "../../include/lom/game/map/terrain.h"
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"
-void __stdcall f4c5200();
-void __stdcall f4c5210() __asm__("__ZN4G9Ob7f4c5210Ev");
+void __stdcall map_region_ctor();
+void __stdcall map_region_dtor_thunk() __asm__("__ZN4G9Ob21map_region_dtor_thunkEv");
 void __stdcall f539eb0(void *, int, int, void (__stdcall *)());
 void __stdcall f539ff0(void *, int, int, void (__stdcall *)());
 struct E2ObN {
@@ -22,7 +22,7 @@ void E2Tm::tm_regions()
     int i = 0;
     int n = 0;
     int nreg = 0;
-    if (f4c6230()) {
+    if (region_map_alloc_work_queue()) {
         int j = 0;
         f1b8 = 0;
         if (0 < ac) {
@@ -40,7 +40,7 @@ void E2Tm::tm_regions()
         if (0 < ac) {
             do {
                 if (a0[i] == (char)0xff && (a0[i + 1] & 1) == 0) {
-                    f4c62a0((int *)k, (char)n);
+                    region_map_flood_region_id((int *)k, (char)n);
                     n++;
                 }
                 k++;
@@ -59,7 +59,7 @@ void E2Tm::tm_regions()
                     if (a0[off] == (char)0xff) {
                         n = 0;
                         do {
-                            int cell = f4c61c0(i, n);
+                            int cell = region_map_wrapped_neighbor(i, n);
                             char c = a0[cell * 6];
                             if (c != (char)0xff) {
                                 a0[off] = c;
@@ -80,7 +80,7 @@ void E2Tm::tm_regions()
         G9Sc *old = arr;
         if (old != 0 && cnt != n) {
             if (old != 0) {
-                f539eb0(old, LOM_SZ(0x19c, 424), lom_vec_count(old), f4c5210);
+                f539eb0(old, LOM_SZ(0x19c, 424), lom_vec_count(old), map_region_dtor_thunk);
                 if ((int *)lom_vec_base(old) != 0)
                     eng_dbg_free((int *)lom_vec_base(old), eng_dbg_file, 0x3f6, 0);
             }
@@ -120,10 +120,10 @@ void E2Tm::tm_regions()
                             sy += cx / a4;
                             int d = 0;
                             do {
-                                int cell = f4c61c0(cx, d);
+                                int cell = region_map_wrapped_neighbor(cx, d);
                                 unsigned v = (unsigned char)a0[cell * 6];
                                 if (v != t)
-                                    ((G9Ob *)((char *)arr + base))->f4c72e0(cx, v);
+                                    ((G9Ob *)((char *)arr + base))->map_region_add_adjacency(cx, v);
                                 d++;
                             } while (d < 8);
                         }

@@ -24,7 +24,7 @@ void __cdecl op_getxywhdata(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    int *p = ((B492910_d2 *)g_5a7b50)->f492910(a);
+    int *p = ((B492910_d2 *)imp_table)->graphic_get_xywh(a);
     if (!p) {
         vm->set_error_message(g_57289c);
         PUSHR(vm, 1, 0);

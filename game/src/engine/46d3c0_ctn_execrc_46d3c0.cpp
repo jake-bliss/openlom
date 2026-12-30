@@ -7,7 +7,7 @@
         ScriptValue _v; \
         _v.tag = (T); \
         _v.i = (P); \
-        GameScript *_vm = g_5a7b78; \
+        GameScript *_vm = game_script_vm; \
         int _n = _vm->sp; \
         if (_n != 0) { \
             _n--; \
@@ -25,5 +25,5 @@ void G4dsCtn::execrc(int *r, int val, int sel)
     RC_PUSH(1, val);
     RC_PUSH(1, r[1]);
     RC_PUSH(1, sel);
-    g_5a7b78->exec_value(f18, LOM_GPAY(f1c));
+    game_script_vm->exec_value(f18, LOM_GPAY(f1c));
 }

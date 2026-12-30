@@ -1,7 +1,7 @@
 #pragma once
 struct __attribute__((aligned(8))) G8Pl {
     char p[0x1d84];
-    void f42d750(int a, int b, int c) __asm__("__ZN6G1DImp7f42d750Eiii");
-    void f42d620(int a) __asm__("__ZN6G1DImp7f42d620Ej");
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    void fx_set_init(int a, int b, int c) __asm__("__ZN6G1DImp11fx_set_initEiii");
+    void fx_set_set_action(int a) __asm__("__ZN6G1DImp17fx_set_set_actionEj");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
 char lom_gap_0[828]; };

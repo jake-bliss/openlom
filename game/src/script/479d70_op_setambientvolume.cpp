@@ -15,7 +15,7 @@ void __cdecl op_setambientvolume(GameScript *vm)
     int a = (100 - vol) * 25;
     if (a > 0)
         a = -a;
-    ((W4a2B479a00 *)&g_585408)->f479d10(a);
+    ((W4a2B479a00 *)&g_585408)->sound_set_ambient_volume(a);
     g_5863b4 = -1;
     if (vol > 0)
         ((W4a2B47af50 *)g_5ae958)->f47af50();

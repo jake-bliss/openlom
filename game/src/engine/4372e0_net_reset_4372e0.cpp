@@ -6,7 +6,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 #include "../../include/lom/direct.h"
 void G2BNet::f4372e0()
 {
-    f4c5170();
+    net_byte_queue_reset();
     EnterCriticalSection(cs);
     f40 = 0;
     LeaveCriticalSection(cs);

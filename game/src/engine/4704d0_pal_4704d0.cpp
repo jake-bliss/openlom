@@ -3,7 +3,7 @@
 #include "j1.h"
 int __stdcall f4704d0(int a1, int a2, int a3, int a4, unsigned a5, int a6, int a7, int a8)
 {
-    J1P4704d0 *p = g_5d1e84 ? ((J1Vt24 *)g_5d1e84)->s24(&a1, a2) : 0;
+    J1P4704d0 *p = network_session ? ((J1Vt24 *)network_session)->s24(&a1, a2) : 0;
     if (!p)
         return 0;
     J1Sf20 sf;
@@ -24,7 +24,7 @@ int __stdcall f4704d0(int a1, int a2, int a3, int a4, unsigned a5, int a6, int a
             int i = 0;
             unsigned char *o = (unsigned char *)a3 + 2;
             do {
-                ((J1Rm474e70 *)&g_584ae8)->f474e70((int *)&a8, &a2, &a4, *(unsigned short *)((char *)lom_cld(8, &(p->s->field010)) + i));
+                ((J1Rm474e70 *)&g_584ae8)->pixel16_to_rgb((int *)&a8, &a2, &a4, *(unsigned short *)((char *)lom_cld(8, &(p->s->field010)) + i));
                 i += 2;
                 o += 4;
                 o[-6] = (unsigned char)a8;

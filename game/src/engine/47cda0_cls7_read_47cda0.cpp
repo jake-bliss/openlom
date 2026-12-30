@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T47e99016cls7_dtor_47e990Ej")
+#define LOM_BIND_0 __asm__("__ZN7T47e99020follower_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4Cls76vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN4Cls76vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4Cls76vslot3EPi")
@@ -19,7 +19,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/units/unit_classes.h"
 struct T47cda0 : Entity {
-    int rd(void *fp) __asm__("__ZN7T47cdd014cls7_tu_47cdd0EPv");
+    int rd(void *fp) __asm__("__ZN7T47cdd020follower_load_fieldsEPv");
 };
 struct Cls7 : T47cda0 {
     virtual int vslot9(void *fp);

@@ -6,10 +6,10 @@ extern int g_578980[];
 extern int g_579090[];
 extern int g_579120[];
 extern int g_579300[];
-extern int g_5837b8[];
-extern int g_583a08[];
+extern int lightning_field_defs[];
+extern int missile_data_field_table[];
 extern int g_5848c8[];
-extern int g_584940[];
+extern int spell_def_field_entries[];
 extern int g_584a38[];
 extern int g_5d2d68[];
 extern int g_5d3350[];
@@ -63,10 +63,10 @@ static const Tab tabs[] = {{g_578158, 5, a_g_578158, w_g_578158, h_g_578158},
 {g_579090, 16, a_g_579090, w_g_579090, h_g_579090},
 {g_579120, 6, a_g_579120, w_g_579120, h_g_579120},
 {g_579300, 9, a_g_579300, w_g_579300, h_g_579300},
-{g_5837b8, 27, a_g_5837b8, w_g_5837b8, h_g_5837b8},
-{g_583a08, 22, a_g_583a08, w_g_583a08, h_g_583a08},
+{lightning_field_defs, 27, a_g_5837b8, w_g_5837b8, h_g_5837b8},
+{missile_data_field_table, 22, a_g_583a08, w_g_583a08, h_g_583a08},
 {g_5848c8, 13, a_g_5848c8, w_g_5848c8, h_g_5848c8},
-{g_584940, 30, a_g_584940, w_g_584940, h_g_584940},
+{spell_def_field_entries, 30, a_g_584940, w_g_584940, h_g_584940},
 {g_584a38, 10, a_g_584a38, w_g_584a38, h_g_584a38},
 {g_5d2d68, 9, a_g_5d2d68, w_g_5d2d68, h_g_5d2d68},
 {g_5d3350, 150, a_g_5d3350, w_g_5d3350, h_g_5d3350}};

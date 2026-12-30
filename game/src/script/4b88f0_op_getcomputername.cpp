@@ -12,7 +12,7 @@ void __cdecl op_getcomputername(GameScript *vm)
     char *net = *(char **)(g_5cd358 + (19248));
     char *name;
     if (net != 0)
-        name = ((B4b8060 *)net)->f4b8060(id);
+        name = ((B4b8060 *)net)->net_computer_name_at(id);
     else
         name = 0;
     if (name == 0) {

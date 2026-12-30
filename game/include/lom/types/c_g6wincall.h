@@ -1,6 +1,6 @@
 #pragma once
 
 struct G6WinCall {
-    int f48fc00(unsigned) __asm__("__ZN5G6Win7f48fc00Ej");
-    void f490370(int) __asm__("__ZN5G6Win7f490370Ei");
+    int dialog_contains_child(unsigned) __asm__("__ZN5G6Win21dialog_contains_childEj");
+    void dialog_set_focus_item(int) __asm__("__ZN5G6Win21dialog_set_focus_itemEi");
 };

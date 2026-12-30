@@ -404,6 +404,10 @@ static int resolve(const char *path, char *out, size_t n)
     return path && lom_path_resolve(path, out, n) == LOM_OK;
 }
 
+#ifdef _WIN32
+void lom_log_open_failed(const char *what, const char *path, const char *resolved, int status);
+#endif
+
 FILE *lom_crt_fopen(const char *path, const char *mode)
 {
     char rp[1024], m[16];
@@ -428,10 +432,51 @@ FILE *lom_crt_fopen(const char *path, const char *mode)
         return NULL;
     }
     if (lom_files_layered() ? !path || lom_path_resolve_mode(path, m, rp, sizeof rp) != LOM_OK : !resolve(path, rp, sizeof rp)) {
+#ifdef _WIN32
+        lom_log_open_failed("game, path refused", path, NULL, 0);
+#endif
         errno = ENOENT;
         return NULL;
     }
+#ifdef _WIN32
+    FILE *f = fopen(rp, m);
+    if (!f) {
+        int e = errno;
+        lom_log_open_failed("game", rp, NULL, e);
+        errno = e;
+    }
+    return f;
+#else
     return fopen(rp, m);
+#endif
+}
+
+static char save_path[1024], save_part[1028];
+
+FILE *lom_save_open(const char *path, const char *mode)
+{
+    if (!path || strlen(path) >= sizeof save_path) {
+        errno = ENAMETOOLONG;
+        return NULL;
+    }
+    strcpy(save_path, path);
+    strcat(strcpy(save_part, path), ".new");
+    return lom_crt_fopen(save_part, mode);
+}
+
+void lom_save_drop(FILE *f)
+{
+    fclose(f);
+    lom_path_remove(save_part);
+}
+
+int lom_save_close(FILE *f)
+{
+    int bad = fflush(f) | ferror(f);
+    bad |= fclose(f);
+    if (!bad && lom_path_rename(save_part, save_path) == LOM_OK) return 1;
+    lom_path_remove(save_part);
+    return 0;
 }
 
 void (*lom_fread_seen)(FILE *f);

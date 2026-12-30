@@ -1,17 +1,17 @@
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 static const int lom_cn0[] = {0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,136,144,152,160,168,176,200,208,216,224,232,240,248,256,264,272,280,288,296,304,312,320,328,336,344,352,360,368,384,416,424,432,440,448,456,464,504,536,544,552,560,568,576,584,624,656,664,672,680,688,696,704,744,776,784,792,800,808,816,824,864,896,904,912,920,928,936,944,984,1016,1024,1032,1040,1048,1056,1064,1104,1136,1144,1152,1160,1168,1176,1184,1224,1256,1264,1272,1280,1288,1296,1304,1344,1376,1384,1392,1400,1408,1416,1424,1464,1496,1504,1512,1520,1528,1536,1544,1584,1616,1624,1632,1640,1648,1656,1664,1704,1736,1744,1752,1760,1768,1776,1784,1824,1856,1864,1872,1880,1888,1896,1904,1944,1976,1984,1992,2000,2008,2016,2024,2064,2096,2104,2112,2120,2128,2136,2144,2184,2224,2232,2240,2248,2256,2264,2272,2280,2288,2296,2304,2312,2320,2336,2368};
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,216,220,224,228,232,236,240,244,272,276,280,292,296,300,304,308,312,316,320,348,352,356,368,372,376,380,384,388,392,396,424,428,432,444,448,452,456,460,464,468,472,500,504,508,520,524,528,532,536,540,544,548,576,580,584,596,600,604,608,612,616,620,624,652,656,660,672,676,680,684,688,692,696,700,728,732,736,748,752,756,760,764,768,772,776,804,808,812,824,828,832,836,840,844,848,852,880,884,888,900,904,908,912,916,920,924,928,956,960,964,976,980,984,988,992,996,1000,1004,1032,1036,1040,1052,1056,1060,1064,1068,1072,1076,1080,1108,1112,1116,1128,1132,1136,1140,1144,1148,1152,1156,1184,1188,1192,1204,1208,1212,1216,1220,1224,1228,1232,1260,1264,1268,1280,1284,1288,1292,1296,1300,1304,1308,1336,1340,1376,1380,1384,1388,1392,1396,1400,1404,1408,1412,1416,1420,1424,1436,1456,1460};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,260,264,268,272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,332,336,340,344,348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,420,424,428,432,436,440,444,448,452,456,460,464,468,472,476,480,484,488,492,496,500,504,508,512,516,520,524,528,532,536,540,544,548,552,556,560,564,568,572,576,580,584,588,592,596,600,604,608,612,616,620,624,628,632,636,640,644,648,652,656,660,664,668,672,676,680,684,688,692,696,700,704,708,712,716,720,724,728,732,736,740,744,748,752,756,760,764,768,772,776,780,784,788,792,796,800,804,808,812,816,820,824,828,832,836,840,844,848,852,856,860,864,868,872,876,880,884,888,892,896,900,904,908,912,916};
+#include "../../include/lom/maps/offmap230.h"
+
  
 #include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/uslot.h"
-extern char g_5aa78c[];
-extern char g_5aad68[];
+extern char combat_attacker_army[];
+extern char combat_defender_army[];
 struct G7pQ {
     int f525fc0() __asm__("__ZN5G12Sl7f525fc0Ev");
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
-    int f415470() __asm__("__ZN5ArmyH14army_tu_415470Ev");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
+    int f415470() __asm__("__ZN5ArmyH17unit_slot_is_boatEv");
 };
 struct G7pX {
     void f455820(int) __asm__("__ZN7G3AArmy15army_set_targetEi");
@@ -33,10 +33,10 @@ static void g7_asg(void *d, const void *s)
     const int *S = (const int *)s;
     int i;
     for (i = 0; i < 0x5ac / 4; i++)
-        lom_cst(lom_cnw(lom_cn0, 181, (char *)&(D[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(D) + 0), &(D[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]),  (lom_cld(lom_cnw(lom_cn0, 181, (char *)&(S[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(S) + 0), &(S[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]))));
+        lom_cst(lom_cnw(lom_cn0, 181, (char *)&(D[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(D) + 0), &(D[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]),  (lom_cld(lom_cnw(lom_cn0, 181, (char *)&(S[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(S) + 0), &(S[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]))));
     PF(d, char, 2360) = PF(s, char, 2360);
     for (i = 0x5b0 / 4; i < 0x5c8 / 4; i++)
-        lom_cst(lom_cnw(lom_cn0, 181, (char *)&(D[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(D) + 0), &(D[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]),  (lom_cld(lom_cnw(lom_cn0, 181, (char *)&(S[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(S) + 0), &(S[((lom_cm(lom_cv0, lom_cs0, 230, 0 + lom_ix(i) * 4) - 0) / 4)]))));
+        lom_cst(lom_cnw(lom_cn0, 181, (char *)&(D[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(D) + 0), &(D[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]),  (lom_cld(lom_cnw(lom_cn0, 181, (char *)&(S[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(S) + 0), &(S[((lom_cm(lom_offmap230_v, lom_offmap230_s, 230, 0 + lom_ix(i) * 4) - 0) / 4)]))));
     PF(d, char, 2396) = PF(s, char, 2396);
     D[(600)] = S[(600)];
     PF(d, char, 2404) = PF(s, char, 2404);
@@ -64,9 +64,9 @@ void G7Sub::f4f9c00(void *fp)
     for (i = 0; i < 120; i++)
         sl[i] = -1;
     ((EntityTable *)this)->team_flags_4f7960_of();
-    g7_asg(&A0, g_5aa78c);
+    g7_asg(&A0, combat_attacker_army);
     PF(&A0, int, 88) = 0;
-    g7_asg(&B0, g_5aad68);
+    g7_asg(&B0, combat_defender_army);
     PF(&B0, int, 88) = 0;
     ((ArmyC *)&A0)->army_tu_4117f0(0);
     ((ArmyC *)&B0)->army_tu_4117f0(0);
@@ -79,12 +79,12 @@ void G7Sub::f4f9c00(void *fp)
     g7_var(&G, &A0, 0x800);
     g7_var(&H, &B0, 0x800);
     for (i = 0; i < 15; i++) {
-        PF(g_5ccd70, int, i * 12) = -1;
-        PF(g_5ccd70, int, i * 12 + 4) = -1;
-        PF(g_5ccd70, int, i * 12 + 8) = -1;
-        PF(g_5cce24, int, i * 12) = -1;
-        PF(g_5cce24, int, i * 12 + 4) = -1;
-        PF(g_5cce24, int, i * 12 + 8) = -1;
+        PF(combat_attacker_unit_outcomes, int, i * 12) = -1;
+        PF(combat_attacker_unit_outcomes, int, i * 12 + 4) = -1;
+        PF(combat_attacker_unit_outcomes, int, i * 12 + 8) = -1;
+        PF(combat_defender_unit_outcomes, int, i * 12) = -1;
+        PF(combat_defender_unit_outcomes, int, i * 12 + 4) = -1;
+        PF(combat_defender_unit_outcomes, int, i * 12 + 8) = -1;
     }
     cA = 0;
     cB = 0;
@@ -111,9 +111,9 @@ void G7Sub::f4f9c00(void *fp)
 #else
                     int o = PF(e, int, 0x48);
 #endif
-                    if (o == g_5aa7d4)
+                    if (o == combat_attacker_player)
                         cA++;
-                    if (o == g_5aadb0)
+                    if (o == combat_defender_player)
                         cB++;
                 }
             }
@@ -133,7 +133,7 @@ void G7Sub::f4f9c00(void *fp)
             if (PF(e, int, 8) != 0)
                 continue;
             if (((ArmyC *)e)->army_slot0_420620() != 0) {
-                g_5ae8e8.f455820(((ArmyC *)e)->army_tu_4219a0());
+                g_5ae8e8.f455820(((ArmyC *)e)->army_average_health_percent());
                 continue;
             }
             if (PF(e, unsigned, 448) & 0x100) {
@@ -144,39 +144,39 @@ void G7Sub::f4f9c00(void *fp)
             if (fl & 0x100)
                 goto bca;
             if (fl & 0x400) {
-                if (cB <= 0 && cA > 0 && PF(e, int, 144) == g_5aa7d4)
+                if (cB <= 0 && cA > 0 && PF(e, int, 144) == combat_attacker_player)
                     goto normal;
-                if (cB > 0 && cA <= 0 && PF(e, int, 144) == g_5aadb0) {
+                if (cB > 0 && cA <= 0 && PF(e, int, 144) == combat_defender_player) {
                     lom_cst(8, &(PF(e, unsigned, 96)),  (fl & ~0x400u));
                     goto normal;
                 }
-                if (g_5aa7d4 == PF(e, int, 144)) {
+                if (combat_attacker_player == PF(e, int, 144)) {
                     k = 4;
                     h = (char *)&E;
-                    tbl = (int *)g_5ccd70;
+                    tbl = (int *)combat_attacker_unit_outcomes;
                 } else {
                     k = 5;
                     h = (char *)&F;
-                    tbl = (int *)g_5cce24;
+                    tbl = (int *)combat_defender_unit_outcomes;
                 }
                 goto disp;
             }
             if (fl & 0x800) {
-                if ((cA <= 0 && PF(e, int, 144) == g_5aadb0) ||
-                    (cA > 0 && cB <= 0 && PF(e, int, 144) == g_5aa7d4)) {
+                if ((cA <= 0 && PF(e, int, 144) == combat_defender_player) ||
+                    (cA > 0 && cB <= 0 && PF(e, int, 144) == combat_attacker_player)) {
                     lom_cst(8, &(PF(e, unsigned, 96)),  (fl & ~0x800u));
                     goto normal;
                 }
                 if (((G7pQ *)(e + ( 384 )))->f525fc0() != -1 && PF(e, int, 144) != 0xf &&
-                    ((G7pQ *)(e + (384)))->f525f10() == 0) {
-                    if (g_5aa7d4 == PF(e, int, 144)) {
+                    ((G7pQ *)(e + (384)))->unit_is_leader() == 0) {
+                    if (combat_attacker_player == PF(e, int, 144)) {
                         k = 6;
                         h = (char *)&G;
-                        tbl = (int *)g_5ccd70;
+                        tbl = (int *)combat_attacker_unit_outcomes;
                     } else {
                         k = 7;
                         h = (char *)&H;
-                        tbl = (int *)g_5cce24;
+                        tbl = (int *)combat_defender_unit_outcomes;
                     }
                     goto disp;
                 }
@@ -184,25 +184,25 @@ void G7Sub::f4f9c00(void *fp)
                 goto bca;
             }
         normal:
-            if (g_5aa7d4 == PF(e, int, 144)) {
+            if (combat_attacker_player == PF(e, int, 144)) {
                 k = 0;
                 h = (char *)&A0;
-                tbl = (int *)g_5ccd70;
+                tbl = (int *)combat_attacker_unit_outcomes;
             } else {
                 k = 1;
                 h = (char *)&B0;
-                tbl = (int *)g_5cce24;
+                tbl = (int *)combat_defender_unit_outcomes;
             }
             goto disp;
         bca:
-            if (g_5aa7d4 == PF(e, int, 144)) {
+            if (combat_attacker_player == PF(e, int, 144)) {
                 k = 2;
                 h = (char *)&C;
-                tbl = (int *)g_5ccd70;
+                tbl = (int *)combat_attacker_unit_outcomes;
             } else {
                 k = 3;
                 h = (char *)&D;
-                tbl = (int *)g_5cce24;
+                tbl = (int *)combat_defender_unit_outcomes;
             }
         disp:
             id = (signed char)PF(e, char, 2360);
@@ -236,8 +236,8 @@ void G7Sub::f4f9c00(void *fp)
                 continue;
             }
             {
-                int r1 = ((ArmyC *)h)->army_tu_4154a0();
-                int r2 = ((ArmyC *)h)->army_tu_415430();
+                int r1 = ((ArmyC *)h)->army_count_boats();
+                int r2 = ((ArmyC *)h)->army_count_champions();
                 int s = PF(h, int, 152) - r1 - r2;
                 int t;
                 G7pQ *q = (G7pQ *)(e + (384));
@@ -319,11 +319,11 @@ void G7Sub::f4f9c00(void *fp)
     eng_fwrite(&cnt, 4, 1, fp);
     zero = 0;
     if ((&A0)->unit_count != 0) {
-        ((ArmyC *)&A0)->army_tu_415c20_2(g_5ccd70, 0);
+        ((ArmyC *)&A0)->army_tu_415c20_2(combat_attacker_unit_outcomes, 0);
         ((ArmyC *)&A0)->army_pick_leader_slot();
     }
     if ((&B0)->unit_count != 0) {
-        ((ArmyC *)&B0)->army_tu_415c20_2(g_5cce24, 1);
+        ((ArmyC *)&B0)->army_tu_415c20_2(combat_defender_unit_outcomes, 1);
         ((ArmyC *)&B0)->army_pick_leader_slot();
         eng_fwrite(&zero, 4, 1, fp);
         ((ArmyC *)&B0)->vslot8_call(fp);

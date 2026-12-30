@@ -9,6 +9,6 @@ long lom_583708;
 #endif
 void tu_49dde0()
 {
-    g_583648 += 0x20;
-    g_5836f8.f494610();
+    surface_memory_bytes += 0x20;
+    g_5836f8.surface_clear_fields();
 }

@@ -21,7 +21,7 @@ void Holder6::vslot17(Dc *dc)
 {
     Rect4 tmp;
     if (f2c != 0 && ((f34 & 2) || f14 != f0c || f18 != f10))
-        dc->f476010(*f2c->sw_rect(&tmp, f0c, f10));
+        dc->dirty_region_add_rect(*f2c->sw_rect(&tmp, f0c, f10));
 }
 
 __asm__(".weak_definition __ZTV7Holder6");

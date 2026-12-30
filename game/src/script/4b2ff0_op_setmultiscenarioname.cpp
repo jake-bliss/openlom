@@ -14,5 +14,5 @@ void __cdecl op_setmultiscenarioname(GameScript *vm)
         s = 0;
     }
     if (s)
-        ((B4b30e0 *)g_5aa64c)->f4b30e0(s);
+        ((B4b30e0 *)net_multiplayer_options)->net_set_scenario_name(s);
 }

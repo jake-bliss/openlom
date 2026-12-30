@@ -1,15 +1,17 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w4b2.h"
 #include "../../include/lom/uslot.h"
+extern "C" void lom_trail(const char *);
 void __cdecl op_startcombat(GameScript *vm)
 {
+    lom_trail("battle: attack chosen (script)");
     ScriptValue v = vm->pop_inline();
     int id;
     if (!vmc_dec_int_v(v, &id)) {
         vm->throw_error(0xe);
         return;
     }
-    char *d = ((W4b2_4f6000 *)g_5ae974)->f4f6000(id);
+    char *d = ((W4b2_4f6000 *)map_entity_table)->f4f6000(id);
     EngUnit *u;
     if (!fetch_unit(vm, &u))
         return;

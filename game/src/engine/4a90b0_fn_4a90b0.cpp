@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/c_t4fbff0.h"
 struct O4a90b0 {
-    void f519b30(int a) __asm__("__ZN4E4Lt17light_rows_519b30Ei");
+    void f519b30(int a) __asm__("__ZN4E4Lt35map_view_project_and_light_verticesEi");
 };
 extern O4a90b0 g_5876d0;
 struct MapX4a90b0 : Map {
@@ -41,6 +41,6 @@ void MapX4a90b0::fn_4a90b0(int a)
             row += cw;
         }
     }
-    ((T4fbff0 *)&table)->core_helper_4fbff0(-1);
+    ((T4fbff0 *)&table)->entity_table_reveal_sight(-1);
     g_5876d0.f519b30(1);
 }

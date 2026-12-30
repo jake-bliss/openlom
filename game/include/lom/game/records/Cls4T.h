@@ -22,7 +22,7 @@ struct Cls4T {
     void f43c2e0();
     void f524230();
     void f4af530();
-    void f4b0f10();
+    void mount_types_release_imps();
     void f42e1b0();
     void f4f1890();
     void f50d110();
@@ -30,10 +30,10 @@ struct Cls4T {
     void f51a8c0(int a, int b);
     int f524340(int a, int b);
     int alloc(int n);  
-    int f5241e0(void *src);
+    int unit_type_table_add(void *src);
     int f524300(int a, int b);
-    int f42e160(Def *);
-    int f42e080(int);
+    int aura_type_table_add(Def *);
+    int aura_type_table_alloc(int);
     int get(int, int, int, int);
     char *find(int);
     void clear();

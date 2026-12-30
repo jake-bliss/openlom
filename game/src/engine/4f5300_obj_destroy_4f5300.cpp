@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-extern char g_573258[];
+extern char str_storm_h_path_newerstorm[];
 struct G10Vo {
     virtual void *v0(int f);
 };
@@ -22,7 +22,7 @@ void G10Ds::obj_destroy_4f5300()
     G10Bx *x = b;
     if (x != 0) {
         if (x->p8 != 0)
-            eng_dbg_free(x->p8, g_573258, 0x3f6, 0);
-        eng_dbg_free(x, g_573258, 0x3eb, 0);
+            eng_dbg_free(x->p8, str_storm_h_path_newerstorm, 0x3f6, 0);
+        eng_dbg_free(x, str_storm_h_path_newerstorm, 0x3eb, 0);
     }
 }

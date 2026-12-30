@@ -36,7 +36,7 @@ struct BldgUnit;
 
 #include "../../types/player.h"
 
-#define LOM_GSTATE_483BE0_SYM __asm__("__ZN5G5GsG24map_remove_entity_483be0EP4G5VE")
+#define LOM_GSTATE_483BE0_SYM __asm__("__ZN5G5GsG17map_delete_entityEP4G5VE")
 #include "../../types/game_state.h"
 
 extern GameState g_state;                        
@@ -60,9 +60,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -160,12 +160,12 @@ struct Cls50 : Holder6 {
     char p5c[4];
     Cls50(int a) __asm__("__ZN5G11EvC1Ei");
     ~Cls50(); virtual void scalar_dtor_slot(unsigned);
-    void m50d770() __asm__("__ZN7T50d77014tsprite_50d770Ev");
+    void m50d770() __asm__("__ZN7T50d77028tsprite_apply_movement_flagsEv");
 };
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #define LOM_GS_THROW_VIEW LOM_VIEW_battle_army_orders_script_622
 #define LOM_GS_POP_VIEW LOM_VIEW_battle_army_orders_script_630
 #include "../../types/script.h"
@@ -447,7 +447,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -473,11 +473,11 @@ struct LoB {
     int n;
     char lom_gap_0[4]; char p10[0x1b8 - 0x10];
     char lom_gap_1[24]; int ready;
-    void f4c6660();
+    void region_map_label_connectivity();
     int eqb(int x, int y) {  LOM_VIEW_battle_army_orders_script_1417 short v = arr[x].b; return v == arr[y].b; }
     int eqc(int x, int y) {  LOM_VIEW_battle_army_orders_script_1418 short v = arr[x].c; return v == arr[y].c; }
 };
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 { LOM_VIEW_battle_army_orders_script_1423
@@ -487,17 +487,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -505,8 +505,8 @@ inline int same_region(unsigned f, int la, int le)
 
 struct Sp60 : Holder6 {
     char p30[0x60 - 0x30];
-    Sp60() __asm__("__ZN7C50c0b0C1Ev");
-    int f50da70(void *fp);
+    Sp60() __asm__("__ZN12tsprite_ctorC1Ev");
+    int tsprite_load(void *fp);
     void f4f6b00(void *fp);
     int f50f290(int *out);
     int f4fd4b0(int *out);
@@ -522,29 +522,29 @@ extern ResMgrB9 g_584ae8;
 #include "../../types/player43c.h"
 #include "../records/GameStateB9.h"
 
-Entity *__cdecl f47cbd0() __asm__("__Z14cls7_tu_47cbd0v");
+Entity *__cdecl f47cbd0() __asm__("__Z19follower_pool_allocv");
 
 struct TableB9 : EntityTable {
-    void f4f5d20() __asm__("__ZN7T4f5d209fn_4f5d20Ev");
+    void f4f5d20() __asm__("__ZN7T4f5d2018entity_table_resetEv");
     void f4f76b0() __asm__("__ZN6Pool7614pool_tu_4f76b0Ev");
     int load_a(void *fp, int append, int tail);
     Entity *load_b(void *fp);
     int load_c(void *fp, int append);
     int load_d(void *fp, unsigned a, lom_svpay b);
 };
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -570,9 +570,9 @@ struct Elem10 {
 };
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -590,7 +590,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -609,5 +609,5 @@ struct SpEl {
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;

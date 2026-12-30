@@ -9,8 +9,8 @@ void G8Tn::f4bc910()
 #endif
     int n = 16;
     do {
-        p->f42d750(*(int *)((char *)p + (16)), *(int *)p, -1);
-        p->f42d620(3);
+        p->fx_set_init(*(int *)((char *)p + (16)), *(int *)p, -1);
+        p->fx_set_set_action(3);
 #ifdef __LP64__
         p = (G8Pl *)((char *)p + sizeof(Player));
 #else

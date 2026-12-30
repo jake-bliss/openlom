@@ -8,6 +8,6 @@ void __cdecl op_hasspecialeffect(GameScript *vm)
         VM_PUSH_LOCALVAL(vm, 1, 0);
         return;
     }
-    int r = ((W2U *)u)->f427130(idx) ? -1 : 0;
+    int r = ((W2U *)u)->army_unit_has_special_effect(idx) ? -1 : 0;
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

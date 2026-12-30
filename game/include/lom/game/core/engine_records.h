@@ -92,7 +92,7 @@ struct S12Script : GameScript {
 struct S12Core {
     char p[0x700];
     int go(S12Src *src);
-    void f474e70(int *r, int *g, int *b, unsigned short v);
+    void pixel16_to_rgb(int *r, int *g, int *b, unsigned short v);
 };
 #include "../../types/vec8.h"
 struct S12Tab {
@@ -108,9 +108,9 @@ struct S12Tab {
 struct __attribute__((aligned(8))) S12Sub2 {
     char p[0xc];
     char lom_gap_0[12]; int f0c;
-    int f49d8f0();
-    void f49da80(int);
-    void f49d9a0();
+    int imp_player_frame_count();
+    void imp_player_set_sequence(int);
+    void imp_player_step_frame();
     void f49cd80(int, int, int, int, int);
 };
 struct S12Pl {
@@ -122,7 +122,7 @@ struct S12Pl {
 };
 struct S12Tsp : Entity {
     int f50c1c0(int a, int b, int c);
-    S12Sub *f4c6fc0();
+    S12Sub *map_get();
     void f4166d0(int, int);
     void f4f6890(int, int, int);
     int f50c7f0();
@@ -131,7 +131,7 @@ struct S12Tsp : Entity {
 };
 struct S12City : Entity {
     int f451370(int a, int b, int c);
-    S12Sub *f4c6fc0();
+    S12Sub *map_get();
     void f4166d0(int, int);
 };
 #include "../../types/rgb6.h"
@@ -146,17 +146,17 @@ struct TableB9 : EntityTable {
 };
 struct SlotQ {
     int f521fc0();
-    int f52b0e0(int);
-    void f52b090(int, int);
+    int unit_get_special_effect(int);
+    void unit_set_special_effect(int, int);
     void f522000(int *, int *);
     void f527d00(int, lom_iptr);
-    void f527e90(lom_iptr, int *);
+    void unit_get_attr_total(lom_iptr, int *);
     int f528320(int);
     void * f529180();
 };
 struct BldB9 : Entity { void f4485c0(); void f4473e0(); void f4476c0(); };
-struct OwnQ { int f4c1c50(); };
-struct EntR : Entity { int f522870(); void f4c2450(); void f41e170(int); };
+struct OwnQ { int army_has_prisoners(); };
+struct EntR : Entity { int f522870(); void army_restore_from_prisoner(); void f41e170(int); };
 struct TdB9 {
     int loaded;
     char p04[0x10];
@@ -195,7 +195,7 @@ struct TdAlloc {
     Elem10 *f154;
     void free_all();
     void f5095a0();
-    int f508c70(int ntiles, int nslots, int nrecs);
+    int tileset_alloc(int ntiles, int nslots, int nrecs);
 };
 #include "../../types/building_out.h"
 #include "../../types/bldg_req.h"
@@ -210,20 +210,20 @@ struct ArmyQ {
     void f411760();
 };
 struct SlotR {
-    void f529200(int a, int b);
+    void unit_slot_init(int a, int b);
 };
 struct __attribute__((aligned(8))) S7Obj {
     int f0; char lom_gap_0[4]; int  f4;
-    void f49d9a0();
+    void imp_player_step_frame();
 };
 struct H7Obj {
     void f49d880();
-    void f49dcc0(int);
+    void imp_player_set_heading(int);
 };
 struct P7Obj {
     void f4b0960(int);
-    void f4b02c0(int);
-    void f4b0310(int);
+    void mount_sprites_set_action(int);
+    void mount_sprites_set_facing(int);
 };
 struct Q7Obj {
     void f42dbb0(int);

@@ -3,24 +3,20 @@
 #include <string.h>
 #include <time.h>
 #include "lom_platform.h"
+#include "lom_headless.h"
 #include "lom_mods.h"
 #include "../mods/mods_known.h"
 #include "lom_native.h"
 #include "lom_storm.h"
 #include "lom_version.h"
 #include "../lom_install.h"
+#ifdef _WIN32
+void lom_log_system(const char *version);
+#endif
 
-extern int lom_winmain(void *hinst, void *hprev, char *cmd, int show) __asm__("__Z14winmain_4ff8b0PvS_Pci");
+extern int lom_winmain(void *hinst, void *hprev, char *cmd, int show) __asm__("__Z7winmainPvS_Pci");
 
 enum { SW_SHOWDEFAULT = 10, TAPE_FAILED = 97, DATA_FAILED = 96 };
-
-static int env_headless(void)
-{
-    const char *v = getenv("LOM_T3_HEADLESS");
-    if (v && v[0] && v[0] != '0') return 1;
-    v = getenv("SDL_VIDEODRIVER");
-    return v && !strcasecmp(v, "dummy");
-}
 
 static const char *first_env(const char *a, const char *b)
 {
@@ -56,7 +52,11 @@ int main(int argc, char **argv)
 {
     lom_mods_boot_args(&argc, argv);
     lom_config cfg;
+#ifdef _WIN32
+    lom_log_system(LOM_VERSION_STRING);
+#else
     fprintf(stderr, "openlom %s\n", LOM_VERSION_STRING);
+#endif
     memset(&cfg, 0, sizeof cfg);
     cfg.ticks_origin = (uint32_t)(clock_gettime_nsec_np(CLOCK_UPTIME_RAW) / 1000000u);
     const char *slash = argc > 0 && argv[0] ? strrchr(argv[0], '/') : NULL;
@@ -76,7 +76,7 @@ int main(int argc, char **argv)
     }
     const char *lvl = getenv("LOM_T1_LOG_LEVEL");
     if (lvl) lom_set_log_level(atoi(lvl));
-    lom_window_prefer_headless(env_headless() != 0);
+    lom_window_prefer_headless(lom_headless() != 0);
     lom_storm_set_path_resolver(lom_path_resolve);
     lom_storm_set_resolve_only(lom_files_layered);
     lom_install_mods(lom_mods_boot);

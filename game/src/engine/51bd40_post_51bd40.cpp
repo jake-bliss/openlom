@@ -13,7 +13,7 @@ struct __attribute__((aligned(8))) D2PP {
     char lom_gap_0[12]; D2PO o;
 };
 struct D2Ps {
-    D2PP *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    D2PP *map_get() __asm__("__ZN4G9Ct7map_getEv");
 #ifdef __LP64__
     void *post_cmd_51bd40(int x, lom_iptr y);
 #else
@@ -23,11 +23,11 @@ struct D2Ps {
 #ifdef __LP64__
 void *D2Ps::post_cmd_51bd40(int x, lom_iptr y)
 {
-    return f4c6fc0()->o.f4fbf20(x, y);
+    return map_get()->o.f4fbf20(x, y);
 }
 #else
 void D2Ps::post_cmd_51bd40(int x, int y)
 {
-    f4c6fc0()->o.f4fbf20(x, y);
+    map_get()->o.f4fbf20(x, y);
 }
 #endif

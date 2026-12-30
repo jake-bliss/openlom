@@ -11,7 +11,7 @@ void __cdecl op_setheirasleader(GameScript *vm)
             vm->set_error_message(g_55d918);
             return;
         }
-        if (!((W2PR *)p)->f4c08c0(u, idx))
+        if (!((W2PR *)p)->player_set_heir_as_leader(u, idx))
             vm->set_error_message(g_55d8f0);
     }
 }

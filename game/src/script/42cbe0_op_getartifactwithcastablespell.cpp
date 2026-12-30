@@ -18,7 +18,7 @@ void __cdecl op_getartifactwithcastablespell(GameScript *vm)
             return;
         for (char *p = *(char **)((char *)u + ((lom_ix(idx * 0x4c) - 0) / 76 * 120 + 0) + (432)); p != 0; p = *(char **)(p + (24))) {
             if (f427b80(*(int *)p)[(4)] == x
-                && ((W4b1_42c500 *)p)->f42c500(LOM_UREALID(u), idx, 1)) {
+                && ((W4b1_42c500 *)p)->art_unit_can_use_spell(LOM_UREALID(u), idx, 1)) {
                 W4B1_PUSH_RET(vm, *(int *)(p + 0xc), full);
             }
         }

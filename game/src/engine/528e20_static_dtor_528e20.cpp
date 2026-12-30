@@ -9,7 +9,7 @@ void __cdecl g12_528e20()
             G12Nd *nx = p->next;
             g_5d2f50.head = nx;
             if (p != 0) {
-                ((G12Ob *)p)->f526c10();
+                ((G12Ob *)p)->unit_effect_dtor();
                 eng_dbg_free(p, eng_dbg_file, 0x3eb, 0);
             }
         }

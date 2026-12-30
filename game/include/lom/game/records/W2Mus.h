@@ -1,4 +1,4 @@
 #pragma once
 struct W2Mus {
-    void f4b32c0() __asm__("__ZN4G7Sb7f4b32c0Ev");
+    void snd_stream_close() __asm__("__ZN4G7Sb16snd_stream_closeEv");
 };

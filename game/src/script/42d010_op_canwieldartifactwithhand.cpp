@@ -32,7 +32,7 @@ void __cdecl op_canwieldartifactwithhand(GameScript *vm)
         return;
     }
     if (fetch_unit2(g, &u, &idx)) {
-        int *a = ((W4c1C429560 *)u)->f429560(LOM_SLOT(vm), &x);
+        int *a = ((W4c1C429560 *)u)->army_find_artifact_in_units(LOM_SLOT(vm), &x);
         if (a == 0) {
             a = ((W4c1C4298a0 *)g_5aa12c)->f4298a0(LOM_SLOT(vm), &y, &x);
             if (a == 0) {
@@ -48,7 +48,7 @@ void __cdecl op_canwieldartifactwithhand(GameScript *vm)
         } else if ((mask & t[(8)]) == 0) {
             do { if ((g)->sp != 0) { int _n = (g)->sp - 1; (g)->sp = _n; ScriptValue *_s = (g)->stack; lom_cst(8, &(_s[_n].tag),  (1)); lom_cst(8, &(_s[_n].i),  ((0))); return; } } while (0);
         } else {
-            int r = ((W4c1C42c460 *)a)->f42c460(LOM_UREALID(u), idx);
+            int r = ((W4c1C42c460 *)a)->art_unit_can_wield(LOM_UREALID(u), idx);
             do { if ((g)->sp != 0) { int _n = (g)->sp - 1; (g)->sp = _n; ScriptValue *_s = (g)->stack; lom_cst(8, &(_s[_n].tag),  (1)); lom_cst(8, &(_s[_n].i),  ((-(int)(r != 0)))); return; } } while (0);
         }
         g->throw_error(3);

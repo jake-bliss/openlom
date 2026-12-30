@@ -3,7 +3,7 @@
 void __cdecl op_setsortdirtyrects(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    if (!vmc_dec_int(&v, &g_5d20b8)) {
+    if (!vmc_dec_int(&v, &ui_sort_dirty_rects)) {
         vm->throw_error(0xe);
         return;
     }

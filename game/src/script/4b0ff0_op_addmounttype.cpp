@@ -3,7 +3,7 @@
 void __cdecl op_addmounttype(GameScript *vm)
 {
     W4b2Mount m;
-    m.f4b0a10();
+    m.mount_type_ctor();
     m.c = vm->pop_inline();
     m.b = vm->pop_inline();
     m.a = vm->pop_inline();

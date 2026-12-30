@@ -8,6 +8,6 @@ void __cdecl op_cancelmovealarm(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B40d660 *)g_5aeeb0)->f40d660(id))
+    if (!((B40d660 *)g_5aeeb0)->move_alarm_list_cancel(id))
         vm->set_error_message(g_555754);
 }

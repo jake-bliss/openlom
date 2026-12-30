@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 struct L52e220Cb {
-    static void f404f90(void *a, void *b) __asm__("__Z22army_cmd_attack_404f90P6EntityS0_");
+    static void f404f90(void *a, void *b) __asm__("__Z19army_command_attackP6EntityS0_");
 };
 #endif
 struct __attribute__((aligned(8))) D2U6 : G12Un48 {
@@ -23,7 +23,7 @@ void D2Z6::sq_recruit(G12Un48 *u)
     if (u->f48 == f00) {
         if ((~u->f30 & 0x100) != 0)
             ((G12Bt *)this)->f52b6f0(u->f28, 0x100);
-    } else if (f52e1e0() > 0) {
+    } else if (sel_count_own_armies() > 0) {
         ok = 1;
         if (u->f420620() != 0 && ((D2U6 *)u)->f458170() != 0)
             ok = 0;

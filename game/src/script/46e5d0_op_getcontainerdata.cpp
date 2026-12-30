@@ -19,7 +19,7 @@ void __cdecl op_getcontainerdata(GameScript *vm)
     if (!script_value_decode(&v, &cid, (int *)&f10, &fc))
         goto bad;
     {
-        char *o = ((B4927f0 *)g_5a7b50)->f4927f0(cid);
+        char *o = ((B4927f0 *)imp_table)->graphic_get_container(cid);
         if (o != 0) {
             ((W4c3B46E080 *)o)->f46e080(id, sel, g);
             return;

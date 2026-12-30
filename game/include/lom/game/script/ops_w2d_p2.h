@@ -2,7 +2,7 @@
 #include "../records/B462e10.h"
 #include "../records/B4050e0_d2.h"
 #include "../records/B4bddd0_d2.h"
-extern char g_55d8b8[];
+extern char msg_invalid_parameters[];
 #include "../records/B407270_d2.h"
 #include "../records/B4348c0_d2.h"
 #include "../records/B493330_d2.h"
@@ -25,8 +25,8 @@ extern char g_57289c[];
 extern char g_573e68[];
 extern char g_573f6c[];
 #include "../records/B4bef40_d2.h"
-extern char g_55c908[];
-extern char g_55c8e0[];
+extern char msg_getplayerintelinfo_no_me[];
+extern char msg_no_you_player[];
 extern int g_587878;
 extern int g_587874;
 #include "../records/B51ab90_d2.h"
@@ -36,7 +36,7 @@ extern char g_572850[];
 extern char g_579274[];
 #include "../records/B49f300_d2.h"
 #include "../records/B4061f0_d2.h"
-extern int g_5a9dd0[];
+extern int highlight_colors[];
 extern char g_5743b8[];
 #include "../records/B507a90_d2.h"
 #include "../../types/s469ae0_d2.h"

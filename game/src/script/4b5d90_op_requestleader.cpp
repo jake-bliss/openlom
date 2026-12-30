@@ -6,6 +6,6 @@ void __cdecl op_requestleader(GameScript *vm)
     int id;
     if (!vmc_dec_int(&v, &id))
         vm->raise_error(0xe);
-    int r = ((B4b6af0 *)g_5cd358)->f4b6af0(id);
+    int r = ((B4b6af0 *)g_5cd358)->net_request_leader(id);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

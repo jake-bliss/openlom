@@ -18,7 +18,7 @@ int __stdcall unit_group_status3_4496d0(lom_iptr tot)
                 e = LOM_P2I(g_5cd2ec.d) + ( ( lom_ix ( id * 1000) - 0 ) / 1000 * 1104 + 0 ) ;
             if (e != 0 && *LOM_I2P(int *, e + ( 56 )) == 5) {
                 tot++;
-                if (m->f52b0e0(5) == 0)
+                if (m->unit_get_special_effect(5) == 0)
                     k++;
             }
             i++;

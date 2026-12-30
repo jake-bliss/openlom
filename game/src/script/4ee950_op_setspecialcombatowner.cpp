@@ -19,9 +19,9 @@ err:
         g->throw_error(0xe);
         return;
     }
-    char *rec = ((vm_slot) >= 0 && (vm_slot) < 16) ? g_5af194 + ((lom_ix((vm_slot) * 7556) - 0) / 7556 * 8384 + 0) : 0;
+    char *rec = ((vm_slot) >= 0 && (vm_slot) < 16) ? player_table + ((lom_ix((vm_slot) * 7556) - 0) / 7556 * 8384 + 0) : 0;
     if (rec == 0) {
-        g->set_error_message(g_55c710);
+        g->set_error_message(msg_no_player);
         return;
     }
     ((B4ee920 *)rec)->f4ee920(LOM_SLOT(vm), b, a);

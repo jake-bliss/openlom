@@ -20,7 +20,7 @@ void __cdecl op_setcontainerdata(GameScript *vm)
     if (!script_value_decode(&v, &cid, (int *)&f18, &f14))
         goto bad;
     {
-        char *o = ((B4927f0 *)g_5a7b50)->f4927f0(cid);
+        char *o = ((B4927f0 *)imp_table)->graphic_get_container(cid);
         if (o == 0) {
             g->set_error_message(g_5579b4);
             return;

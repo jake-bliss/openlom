@@ -8,7 +8,7 @@ void __cdecl op_setelevationbrush(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int *p = &g_5a7d90[g_5a7d8c].f8;
+    int *p = &g_5a7d90[local_player_record_index].f8;
     *p = 1;
-    g_5a7d90[g_5a7d8c].fc = f;
+    g_5a7d90[local_player_record_index].fc = f;
 }

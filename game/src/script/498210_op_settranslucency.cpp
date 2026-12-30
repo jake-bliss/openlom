@@ -8,7 +8,7 @@ void __cdecl op_settranslucency(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    unsigned *d = ((B491ec0 *)g_5a7b50)->f491ec0(id);
+    unsigned *d = ((B491ec0 *)imp_table)->graphic_get_page(id);
     if (d != 0)
         d[(10)] |= 0x10;
 }

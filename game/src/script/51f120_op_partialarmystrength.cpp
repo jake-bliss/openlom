@@ -20,7 +20,7 @@ void __cdecl op_partialarmystrength(GameScript *vm)
     }
     OhdArmy *army = (OhdArmy *)g_state.lookup_army(b, 0x2f);
     if (!army) {
-        vm->set_error_message(g_5577cc);
+        vm->set_error_message(msg_army_not_found);
         return;
     }
     int r = army->f421880(a);

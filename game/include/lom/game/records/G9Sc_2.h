@@ -6,9 +6,9 @@ struct __attribute__((aligned(8))) G9Sc {
     int v3[16];
     int v4[16];
     int w198;
-    void f4c5340();
-    void f4c5370(char *e);
+    void map_region_clear_strengths();
+    void map_region_add_army_strength(char *e);
     void f4c5490(int i);
-    static void __stdcall f4c57c0(unsigned tag, int *p3, GameScript *vm);
-    static void __stdcall f4c57e0(unsigned tag, int *p3, GameScript *vm);
+    static void __stdcall map_region_enum_armies(unsigned tag, int *p3, GameScript *vm);
+    static void __stdcall map_region_enum_cities(unsigned tag, int *p3, GameScript *vm);
 };

@@ -1,2 +1,2 @@
 #pragma once
-struct B4aba70 { int f4aba70(int a, int b, int c, int d) __asm__("__ZN4G7Sp17map_spiral_4aba70Eiijj"); };
+struct B4aba70 { int f4aba70(int a, int b, int c, int d) __asm__("__ZN4G7Sp34map_find_free_loc_spiral_in_regionEiijj"); };

@@ -12,7 +12,7 @@ void __cdecl op_getcropdata(GameScript *vm)
             return;
         }
     }
-    int *p = ((B4928b0 *)g_5a7b50)->f4928b0(id);
+    int *p = ((B4928b0 *)imp_table)->graphic_get_crop(id);
     if (p == 0) {
         vm->set_error_message(g_55c598);
         return;

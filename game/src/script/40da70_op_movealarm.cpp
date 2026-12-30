@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
+#include "../../include/lom/maps/offmap19.h"
+
 #include "../../include/lom/game/script/ops_w4c1.h"
 struct W4c1Mo : W4c1Mv {
     char lom_gap_0[4]; int z44;
@@ -47,7 +47,7 @@ void __cdecl op_movealarm(GameScript *vm)
                 g->set_error_message(g_555744);
                 return;
             }
-            int *p = &o.args[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(o.n) * 4) - 40) / 4)];
+            int *p = &o.args[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(o.n) * 4) - 40) / 4)];
             switch (tg) {
             case 1: *p = v.i; break;
             case 2: *p = v.i >> 8; break;
@@ -61,7 +61,7 @@ void __cdecl op_movealarm(GameScript *vm)
         done = (tg == 5 && !(v.tag & 0x100)) ? 1 : 0;
     } while (!done);
     o.b = v;
-    unsigned r = ((W4c1C40d5f0 *)g_5aeeb0)->f40d5f0(&o, -1);
+    unsigned r = ((W4c1C40d5f0 *)g_5aeeb0)->move_alarm_list_insert(&o, -1);
     if (g->sp != 0) {
         int n = g->sp - 1;
         g->sp = n;

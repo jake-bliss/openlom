@@ -1,8 +1,8 @@
 #pragma once
 struct W2Ln {
-    int f497e00() __asm__("__ZN4G6Tx7f497e00Ev");
-    int f497940() __asm__("__ZN4G6Tx7f497940Ev");
-    int f498110() __asm__("__ZN4G6Tx7f498110Ev");
-    int f497dd0() __asm__("__ZN4G6Tx7f497dd0Ev");
-    int f497dc0() __asm__("__ZN4G6Tx7f497dc0Ev");
+    int edit_box_scroll_up() __asm__("__ZN4G6Tx18edit_box_scroll_upEv");
+    int edit_box_line_count() __asm__("__ZN4G6Tx19edit_box_line_countEv");
+    int edit_box_visible_lines() __asm__("__ZN4G6Tx22edit_box_visible_linesEv");
+    int edit_box_scroll_down() __asm__("__ZN4G6Tx20edit_box_scroll_downEv");
+    int edit_box_start_line() __asm__("__ZN4G6Tx19edit_box_start_lineEv");
 };

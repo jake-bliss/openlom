@@ -19,8 +19,8 @@ struct D2Cn {
 };
 extern "C" __declspec(dllimport) int __stdcall h54d360(SmkArg h);
 extern "C" __declspec(dllimport) int __stdcall h54d358(SmkArg h);
-extern D2Cn *g_58516c;
-extern D2Cn *g_585170;
+extern D2Cn *win_primary_surface;
+extern D2Cn *win_back_surface;
 extern SurfArg g_585174;
 extern SurfArg g_58517c;
 struct D2Sh {
@@ -48,18 +48,18 @@ void D2Sh::smk_frame()
         f5319b0(1, f21c, f220);
     } else {
         f5319b0(4, f21c, f220);
-        g_585170->m7(0, 0, g_585174, r, 0);
+        win_back_surface->m7(0, 0, g_585174, r, 0);
     }
     h54d358(h);
     if (*(int *)((LOM_UNSHIFTED("src/eng/530f00_smk_frame_530f00.cpp:53: +: object of unknown layout"), h + 0x68)) != 0)
         f531930();
     if (f224 != 0) {
-        g_58516c->m7(f21c, f220, (SurfArg)g_585170, &f20c, 0);
+        win_primary_surface->m7(f21c, f220, (SurfArg)win_back_surface, &f20c, 0);
         return;
     }
     dw[0] = 100;
     dw[23] = 0;
     dw[24] = 0;
-    g_585170->m5(0, g_58517c, &f20c, 0x1010000, dw);
-    g_58516c->m7(0, 0, (SurfArg)g_585170, 0, 0);
+    win_back_surface->m5(0, g_58517c, &f20c, 0x1010000, dw);
+    win_primary_surface->m7(0, 0, (SurfArg)win_back_surface, 0, 0);
 }

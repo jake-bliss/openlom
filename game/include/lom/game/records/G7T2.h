@@ -1,5 +1,5 @@
 #pragma once
 struct G7T2 {
-    void f4b1bc0(int a) __asm__("__ZN5G7Lv27f4b1bc0Ei");
-    G7T2 *f4b1bb0();
+    void net_options_load_defaults(int a) __asm__("__ZN5G7Lv225net_options_load_defaultsEi");
+    G7T2 *net_options_ctor();
 };

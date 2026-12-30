@@ -23,5 +23,5 @@ void __cdecl op_addhotkey(GameScript *vm)
     }
     if (n == 0)
         F.k.v += 1000;
-    ((W4c3B49A340 *)g_584cc4)->f49a340(&F.k.v);
+    ((W4c3B49A340 *)hotkey_table)->hotkey_table_add(&F.k.v);
 }

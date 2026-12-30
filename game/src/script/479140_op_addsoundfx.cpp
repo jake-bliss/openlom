@@ -15,6 +15,6 @@ void __cdecl op_addsoundfx(GameScript *vm)
     } else {
         s = a.s;
     }
-    int r = ((B478070 *)g_5863bc)->f478070(s);
+    int r = ((B478070 *)g_5863bc)->sound_queue_add(s);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

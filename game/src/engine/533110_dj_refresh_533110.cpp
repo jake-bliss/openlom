@@ -19,7 +19,7 @@ struct D5Gd {
     int n;
     char lom_gap_0[4]; int pc;
     void f531b20(int) __asm__("__ZN4D2Z98z9_allocEi");
-    void f531c70(int) __asm__("__ZN4D5Dj15dijkstra_531c70Ei");
+    void f531c70(int) __asm__("__ZN4D5Dj26map_compute_distance_fieldEi");
     void dj_refresh_533110(D5Ar *a, D5Ar *b);
 };
 extern int g_5d3858;
@@ -52,7 +52,7 @@ void D5Gd::dj_refresh_533110(D5Ar *a, D5Ar *b)
         int *q = cost;
         do {
             int r = 1;
-            ((G12Sl *)tab)->f527e90(i + 0x6c, &r);
+            ((G12Sl *)tab)->unit_get_attr_total(i + 0x6c, &r);
             loc = bx;
             if (r < 0)
                 r = 0;
@@ -63,14 +63,14 @@ void D5Gd::dj_refresh_533110(D5Ar *a, D5Ar *b)
     }
     if (g_574404 != bx || g_5d3858 != a->f54 || g_57440c != *tab || g_574410 != by) {
         if (a->f54 == 0x40000) {
-            if (g_5aef04.ready == 0)
-                g_5aef04.f4c6660();
+            if (region_map.ready == 0)
+                region_map.region_map_label_connectivity();
             k = 0;
             if (0 < sz) {
                 int off = 0;
                 int base = loc * 6 + 2;
                 do {
-                    if (*(short *)((char *)g_5aef04.arr + base) == *(short *)((char *)g_5aef04.arr + 2 + off)) {
+                    if (*(short *)((char *)region_map.arr + base) == *(short *)((char *)region_map.arr + 2 + off)) {
                         int t = g_state.map.tile_flags(k);
                         w[k] = cost[t];
                     } else {
@@ -82,14 +82,14 @@ void D5Gd::dj_refresh_533110(D5Ar *a, D5Ar *b)
                 } while (k < sz);
             }
         } else if (a->f54 == 0x80000) {
-            if (g_5aef04.ready == 0)
-                g_5aef04.f4c6660();
+            if (region_map.ready == 0)
+                region_map.region_map_label_connectivity();
             k = 0;
             if (0 < sz) {
                 int off = 0;
                 int base = loc * 6 + 4;
                 do {
-                    if (*(short *)((char *)g_5aef04.arr + base) == *(short *)((char *)g_5aef04.arr + 4 + off)) {
+                    if (*(short *)((char *)region_map.arr + base) == *(short *)((char *)region_map.arr + 4 + off)) {
                         int t = g_state.map.tile_flags(k);
                         w[k] = cost[t];
                     } else {

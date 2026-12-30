@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-extern char g_573258[];
+extern char str_storm_h_path_newerstorm[];
 struct __attribute__((aligned(8))) D1Nw {
     int f0; int  f4; int  f8; int  fc;
     char p10[0x11c - 0x10];
@@ -13,7 +13,7 @@ struct __attribute__((aligned(8))) D1Nw {
         f8 = 0x27f;
         fc = 0x1dc;
     }
-    static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(n, g_573258, 0x3ef, 0); }
+    static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(n, str_storm_h_path_newerstorm, 0x3ef, 0); }
     static void operator delete(void *p) { if (p) eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 char lom_gap_0[12]; };
 #include "../../include/lom/lp64.h"

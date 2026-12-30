@@ -3,13 +3,13 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/script_push.h"
-extern char g_5a7b78[];
-extern char g_5a7be4[];
+extern char game_script_vm[];
+extern char new_location_proc[];
 extern char g_5a7be8[];
 extern char g_5a7c4c[];
 extern char g_5a7c50[];
 extern char g_5aa12c[];
-extern char g_5aa78c[];
+extern char combat_attacker_army[];
 extern char g_5ab920[];
 extern char g_5ab948[];
 extern char g_5ab94c[];
@@ -59,7 +59,7 @@ extern char g_5abef0[];
 extern char g_5abef4[];
 extern char g_5abef8[];
 struct E2Uv : GameScript {
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d09a0(int a, lom_svpay b, int c) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
     void f4d05e0(int a, lom_svpay b) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
@@ -67,10 +67,10 @@ struct E2Ug {
     void f4117f0(int a) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
     void f411760() __asm__("__ZN5ArmyH14army_tu_411760Ev");
     int f416a30() __asm__("__ZN5ArmyH14army_tu_416a30Ev");
-    void f4245a0() __asm__("__ZN8G1CArmyC7f4245a0Ev");
+    void army_exit_site() __asm__("__ZN8G1CArmyC14army_exit_siteEv");
     void f4176d0(int a) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
-    void f483be0(int *p) __asm__("__ZN5G5GsG24map_remove_entity_483be0EP4G5VE");
-    void f419d00(int *p) __asm__("__ZN6ArmyCp16army_copy_419d00EPKS_");
+    void f483be0(int *p) __asm__("__ZN5G5GsG17map_delete_entityEP4G5VE");
+    void f419d00(int *p) __asm__("__ZN6ArmyCp18army_copy_snapshotEPKS_");
     void f415b10(int *p, int z) __asm__("__ZN5ArmyH14army_tu_415b10EPS_i");
     int f420560() __asm__("__ZN4Self14army_tu_420560Ev");
     int f52d160() __asm__("__ZN5G12Z57f52d160Ev");
@@ -172,23 +172,23 @@ int E2Cl::cm_load_unit2(int *q)
         *(int *)&g_5ab948 = -7;
     }
     int fl = 0;
-    if (((E2Ug *)p)->f420560() != 0 && (p[( 24 )] & 0x20) != 0 && p[( 36 )] == *LOM_I2P(int *, LOM_P2I((char (*)[])&g_5a7d90) + g_5a7d8c * 0x400)) {
-        if (p[( 20 )] == (LOM_I2P(E2Ug *, LOM_P2I((char (*)[])&g_5a7d90) + g_5a7d8c * 0x400))->f52d160())
+    if (((E2Ug *)p)->f420560() != 0 && (p[( 24 )] & 0x20) != 0 && p[( 36 )] == *LOM_I2P(int *, LOM_P2I((char (*)[])&g_5a7d90) + local_player_record_index * 0x400)) {
+        if (p[( 20 )] == (LOM_I2P(E2Ug *, LOM_P2I((char (*)[])&g_5a7d90) + local_player_record_index * 0x400))->f52d160())
             fl = 1;
     }
     ((E2Ug *)p)->f4117f0(0);
     if ((p[(24)] & 0x1c00000) != 0)
-        ((E2Ug *)p)->f4245a0();
+        ((E2Ug *)p)->army_exit_site();
     ((E2Ug *)p)->f4176d0(0);
     ((E2Ug *)&g_5aa12c)->f483be0(p);
     if (fl != 0)
-        (*(E2Uv **)&g_5a7b78)->f4d09a0(*(int *)&g_5a7be4, LOM_GPAY(*(int *)&g_5a7be8), 0);
+        (*(E2Uv **)&game_script_vm)->f4d09a0(*(int *)&new_location_proc, LOM_GPAY(*(int *)&g_5a7be8), 0);
     if (e != 0) {
         e[(594)] = -1;
-        ((E2Ug *)&g_5aa78c)->f419d00(e);
+        ((E2Ug *)&combat_attacker_army)->f419d00(e);
     }
     if (r != 0 && w >= 0 && w <= 7) {
-        E2Uv *vm = *(E2Uv **)&g_5a7b78;
+        E2Uv *vm = *(E2Uv **)&game_script_vm;
         if (lom_script_push_int(vm, 1, w)) {
         } else {
             vm->error_code = 3;
@@ -196,7 +196,7 @@ int E2Cl::cm_load_unit2(int *q)
             vm->error_code = 0;
             vm->error_aux = 0;
         }
-        (*(E2Uv **)&g_5a7b78)->f4d05e0(*(int *)&g_5a7c4c, LOM_GPAY(*(int *)&g_5a7c50));
+        (*(E2Uv **)&game_script_vm)->f4d05e0(*(int *)&g_5a7c4c, LOM_GPAY(*(int *)&g_5a7c50));
     }
     return 1;
 }

@@ -58,14 +58,14 @@ void __cdecl op_getplayergroupintoformation(GameScript *vm)
         int id = LOM_SLOT(vm);
         EngPlayerRec *p = (id >= 0 && id < 16) ? &g_players[id] : 0;
         if (p == 0) {
-            g->set_error_message(g_55c710);
+            g->set_error_message(msg_no_player);
             return;
         }
         char *q = (char *)p + (5928);
         if (q != 0) {
             int x = ((W4c3B4A51C0 *)(g_5aa12c + (29616)))->f4a51c0(c6, c5);
             int y = ((W4c3B4A51C0 *)(g_5aa12c + (29616)))->f4a51c0(c4, c3);
-            ((W4c3B498900 *)q)->f498900(c7, x, y, c2, c1);
+            ((W4c3B498900 *)q)->lst_group_into_formation(c7, x, y, c2, c1);
         }
     }
     return;

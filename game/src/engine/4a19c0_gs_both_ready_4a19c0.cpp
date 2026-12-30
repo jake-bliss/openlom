@@ -19,5 +19,5 @@ void J2Gs::f4a19c0()
         y = 1;
 #endif
     if (x && y)
-        ((G7Gs *)this)->f4a1a30();
+        ((G7Gs *)this)->combat_spells_used_send();
 }

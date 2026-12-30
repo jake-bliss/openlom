@@ -28,17 +28,17 @@ struct G6Pl3 : G6PlB {
 #endif
 };
 struct G6ImpArr : G6ImpArr_c {
-    void *f492db0(int i);
+    void *graphic_get_button_frame(int i);
     void *f492de0(int i);
     int f492fd0(int a, lom_iptr b, int c);
 };
 int G6ImpArr::f492fd0(int a, lom_iptr b, int c)
 {
-    int i = f491c70();
-    G6Imp *s = f491c20(i);
+    int i = graphic_find_free_slot();
+    G6Imp *s = graphic_slot_at(i);
     if (s == 0)
         return -1;
-    void *k = f492db0(a);
+    void *k = graphic_get_button_frame(a);
     if (k == 0)
         return -1;
     void *k2 = f492de0(c);

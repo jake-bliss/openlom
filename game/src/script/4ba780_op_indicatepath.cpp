@@ -14,5 +14,5 @@ void __cdecl op_indicatepath(GameScript *vm)
         vm->set_error_message(g_55d658);
         return;
     }
-    ((B4fbc50 *)g_5ae974)->f4fbc50(LOM_P2I(r));
+    ((B4fbc50 *)map_entity_table)->f4fbc50(LOM_P2I(r));
 }

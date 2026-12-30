@@ -10,7 +10,7 @@
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -29,7 +29,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"

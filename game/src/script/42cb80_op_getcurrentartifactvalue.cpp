@@ -3,6 +3,6 @@
 void __cdecl op_getcurrentartifactvalue(GameScript *vm)
 {
     W4a4B427e40 *p = W4a4_427b80(*(int *)g_5788c4);
-    int r = p->f427e40();
+    int r = p->art_type_current_value();
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

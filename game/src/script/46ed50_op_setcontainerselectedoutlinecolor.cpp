@@ -20,13 +20,13 @@ void __cdecl op_setcontainerselectedoutlinecolor(GameScript *vm)
     if (!script_value_decode(&v, LOM_SLOT_ADDR(vm), (int *)&f10, &fc))
         goto bad;
     {
-        char *o = ((B4927f0 *)g_5a7b50)->f4927f0(LOM_SLOT(vm));
+        char *o = ((B4927f0 *)imp_table)->graphic_get_container(LOM_SLOT(vm));
         if (o == 0) {
             g->set_error_message(g_557a68);
             return;
         }
         if (c >= 0 && b >= 0 && a >= 0)
-            *(int *)(o + (108)) = ((B474ee0_d2 *)&g_dialog_reg)->f474ee0(c, b, a);
+            *(int *)(o + (108)) = ((B474ee0_d2 *)&g_dialog_reg)->rgb_to_pixel16(c, b, a);
         else
             *(int *)(o + (108)) = -1;
     }

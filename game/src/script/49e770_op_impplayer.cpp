@@ -8,11 +8,11 @@ void __cdecl op_impplayer(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    void *p = ((W4a1B5a7b50 *)&g_reg_5a7b50)->f492850(a);
+    void *p = ((W4a1B5a7b50 *)&g_reg_5a7b50)->graphic_get_imp(a);
     if (p == 0) {
         vm->set_error_message(g_55c8bc);
         return;
     }
-    int r = ((W4a1B5a7b50 *)&g_reg_5a7b50)->f4924a0(p);
+    int r = ((W4a1B5a7b50 *)&g_reg_5a7b50)->graphic_new_imp_player(p);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

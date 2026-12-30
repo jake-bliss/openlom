@@ -13,6 +13,6 @@ void __cdecl op_loadlightningpal(GameScript *vm)
         vm->throw_error(0xe);
         s = 0;
     }
-    int r = ((B4a4100 *)g_584ca8)->f4a4100(s);
+    int r = ((B4a4100 *)g_584ca8)->lightning_load_palette(s);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

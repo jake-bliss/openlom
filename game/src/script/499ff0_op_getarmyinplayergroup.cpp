@@ -32,7 +32,7 @@ void __cdecl op_getarmyinplayergroup(GameScript *vm)
     }
     EngPlayerRec *p = (c >= 0 && c < 16) ? &g_players[c] : 0;
     if (p == 0) {
-        vm->set_error_message(g_55c710);
+        vm->set_error_message(msg_no_player);
         return;
     }
     B498aa0 *q = (B498aa0 *)((char *)p + (5928));

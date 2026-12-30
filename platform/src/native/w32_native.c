@@ -4,6 +4,7 @@
 #include <strings.h>
 #include <unistd.h>
 #include <stdint.h>
+#include "lom_enhanced.h"
 #include "lom_platform.h"
 #include "lom_native.h"
 #include "../mods/mods_key.h"
@@ -308,6 +309,9 @@ void *CreateWindowExA(unsigned ex, const char *cn, const char *title, unsigned s
     }
     if (id == LOM_WINDOW_MAIN) {
         lom_window_desc d = {x, y, w, h, env_mode(), env_headless() != 0, title};
+#ifdef _WIN32
+        lom_log(LOM_LOG_INFO, "game mode %s", lom_mode_get() == LOM_MODE_ENHANCED ? "Enhanced" : "Classic");
+#endif
         if (lom_window_open(&d) != LOM_OK) {
             g_win[id].dying = 0;
             set_err(ERR_INVALID_WINDOW_HANDLE);
@@ -977,13 +981,14 @@ int GetExitCodeThread(void *h, unsigned long *code)
     return 1;
 }
 
-static void tm_unlink(struct tm_ent *e)
+static int tm_unlink(struct tm_ent *e)
 {
     for (struct tm_ent **pp = &g_tm; *pp; pp = &(*pp)->next)
         if (*pp == e) {
             *pp = e->next;
-            break;
+            return 1;
         }
+    return 0;
 }
 
 static void tm_fire(void *u)
@@ -991,10 +996,10 @@ static void tm_fire(void *u)
     struct tm_ent *e = u;
     if (e->dead) return;
     if (!(e->flags & TIME_PERIODIC)) {
-        if (__atomic_exchange_n(&e->dead, 1, __ATOMIC_SEQ_CST)) return;
         pthread_mutex_lock(&g_mx);
-        tm_unlink(e);
+        int ours = tm_unlink(e);
         pthread_mutex_unlock(&g_mx);
+        if (!ours) return;
         e->cb(e->id, 0, e->user, 0, 0);
         lom_timer_stop(e->t);
         free(e);

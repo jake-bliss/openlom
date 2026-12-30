@@ -11,11 +11,11 @@ struct __attribute__((aligned(8))) Loc4af2c0 {
     Loc4af2c0(const char *s) __asm__("__ZN4G6LsC1EPPc");
 };
 struct Pool4af2c0 {
-    int f4923e0(void *, Loc4af2c0 *) __asm__("__ZN8G6ImpArr7f4923e0Ell");
-    Item4af2c0 *f492850(int) __asm__("__ZN8G6ImpArr7f492850Ei");
+    int graphic_new_imp(void *, Loc4af2c0 *) __asm__("__ZN8G6ImpArr15graphic_new_impEll");
+    Item4af2c0 *graphic_get_imp(int) __asm__("__ZN8G6ImpArr15graphic_get_impEi");
 };
-extern Pool4af2c0 g_5a7b50;
-extern int g_5aa780;
+extern Pool4af2c0 imp_table;
+extern int sprite_zoom_mode;
 extern int g_5aa780b;
 void *__stdcall f4b0b80(int, lom_iptr, int) __asm__("__Z9g7_4b0b80jPii");
 int __stdcall cls9_tu_4af2c0(int *pidx, int *pstamp, int a, lom_iptr b, int c)
@@ -25,9 +25,9 @@ int __stdcall cls9_tu_4af2c0(int *pidx, int *pstamp, int a, lom_iptr b, int c)
         if (!r)
             return -1;
         Loc4af2c0 loc((const char *)&g_55cc18);
-        *pidx = g_5a7b50.f4923e0(r, &loc);
-        *pstamp = g_5aa780;
-        Item4af2c0 *x = g_5a7b50.f492850(*pidx);
+        *pidx = imp_table.graphic_new_imp(r, &loc);
+        *pstamp = sprite_zoom_mode;
+        Item4af2c0 *x = imp_table.graphic_get_imp(*pidx);
         if (x)
             x->f49ab90(1);
         return *pidx;
@@ -38,7 +38,7 @@ int __stdcall cls9_tu_4af2c0(int *pidx, int *pstamp, int a, lom_iptr b, int c)
         void *bb = f4b0b80(a, b, c);
         if (!bb)
             return -1;
-        Item4af2c0 *y = g_5a7b50.f492850(*pidx);
+        Item4af2c0 *y = imp_table.graphic_get_imp(*pidx);
         if (!y)
             return -1;
         if (!y->f49b450(bb, 0))

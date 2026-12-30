@@ -10,11 +10,11 @@ struct D5Z0 {
     void f4bc910() __asm__("__ZN4G8Tn7f4bc910Ev");
 };
 struct D5Q {
-    void f524230() __asm__("__Z23pool_each_523160_524230P7G12Pool");
-    void f4af530() __asm__("__ZN7T4af53014cls9_tu_4af530Ev");
-    void f4b0f10() __asm__("__ZN4G7Ar7f4b0f10Ev");
-    void f42e1b0() __asm__("__Z25spell_free_all_tab_42e1b0P8G1DSpTab");
-    void f43c2e0() __asm__("__ZN4Self14bldg_tu_43c2e0Ev");
+    void f524230() __asm__("__Z28unit_type_table_release_impsP7G12Pool");
+    void f4af530() __asm__("__ZN7T4af53026missile_types_release_impsEv");
+    void mount_types_release_imps() __asm__("__ZN4G7Ar24mount_types_release_impsEv");
+    void f42e1b0() __asm__("__Z27aura_type_table_free_imagesP8G1DSpTab");
+    void f43c2e0() __asm__("__ZN4Self30building_info_list_free_imagesEv");
     void f4f1890() __asm__("__ZN8G10EvArr22imp_release_all_4f1890Ev");
     void f50d110() __asm__("__ZN7T50d11014tsprite_50d110Ev");
 };
@@ -28,10 +28,10 @@ struct D5Lo : G9TmCall {
 struct D5Cb {
     void f4f76b0() __asm__("__ZN6Pool7614pool_tu_4f76b0Ev");
     void f4a90b0(int a) __asm__("__ZN10MapX4a90b09fn_4a90b0Ei");
-    void f4c6660();
+    void region_map_label_connectivity();
 };
 struct D5Z1 {
-    void f47c6e0(LOM_VPI a, int b) __asm__("__ZN6G4CCom7f47c6e0EPij");
+    void path_request_submit(LOM_VPI a, int b) __asm__("__ZN6G4CCom19path_request_submitEPij");
 };
 #ifdef __LP64__
 #define D5SB ((D5Z0 *)lom_gv_5aa12c)
@@ -48,11 +48,11 @@ int AppObj::scene_switch_5000f0(int mode)
     Rect4 t;
     tb->f481610(mode);
 #ifdef __LP64__
-    ((G4CUiCall *)lom_gv_5a9e04)->f472b10();
+    ((G4CUiCall *)lom_gv_5a9e04)->drag_box_stop();
 #else
-    ((G4CUiCall *)((char *)this + 0x2531c))->f472b10();
+    ((G4CUiCall *)((char *)this + 0x2531c))->drag_box_stop();
 #endif
-    f47b4b0(0);
+    edit_mode_set(0);
     if (g_5733fc == 8) {
         t = f22f1c;
         t.d = 0x17f;
@@ -72,14 +72,14 @@ int AppObj::scene_switch_5000f0(int mode)
     while (f25318 != 0) {
         WinRec *n = f25318;
         WinRec *nx = n->next;
-        n->f48ed70(-1);
+        n->dialog_close(-1);
         f25318 = nx;
     }
     if (chg) {
 #ifdef __LP64__
     ((D5Q *)lom_gv_5cd2ec)->f524230();
     ((D5Q *)lom_gv_5cd2f8)->f4af530();
-    ((D5Q *)lom_gv_5cd328)->f4b0f10();
+    ((D5Q *)lom_gv_5cd328)->mount_types_release_imps();
     ((D5Q *)lom_gv_5cd334)->f42e1b0();
     ((D5Q *)lom_gv_5cd310)->f43c2e0();
     ((D5Q *)lom_gv_5aee6c)->f4f1890();
@@ -87,7 +87,7 @@ int AppObj::scene_switch_5000f0(int mode)
 #else
         ((D5Q *)((char *)this + 0x48804))->f524230();
         ((D5Q *)((char *)this + 0x48810))->f4af530();
-        ((D5Q *)((char *)this + 0x48840))->f4b0f10();
+        ((D5Q *)((char *)this + 0x48840))->mount_types_release_imps();
         ((D5Q *)((char *)this + 0x4884c))->f42e1b0();
         ((D5Q *)((char *)this + 0x48828))->f43c2e0();
         ((D5Q *)((char *)this + 0x2a384))->f4f1890();
@@ -109,10 +109,10 @@ int AppObj::scene_switch_5000f0(int mode)
             p += 0x100;
         }
     }
-    b = f4754c0();
+    b = display_lock_back_buffer();
     if (b != 0) {
         memset(b->data, 0, b->h * b->w);
-        f4755a0(b);
+        display_unlock_back_buffer(b);
         Rect4 r;
         r.a = 0;
         r.b = 0;
@@ -130,11 +130,11 @@ int AppObj::scene_switch_5000f0(int mode)
 #ifdef __LP64__
         ((D5Cb *)lom_gv_5ae958)->f4a90b0(*(int *)((char *)this + sel * 0x400 + (145468)));
         if ((mode != 3 || g_583100 != 2) && ((D5Lo *)lom_gv_5aef04)->ready == 0)
-            ((D5Lo *)lom_gv_5aef04)->f4c6660();
+            ((D5Lo *)lom_gv_5aef04)->region_map_label_connectivity();
 #else
         ((D5Cb *)((char *)this + 0x29e70))->f4a90b0(*(int *)((char *)this + sel * 0x400 + 0x232a8));
         if ((mode != 3 || g_583100 != 2) && *(int *)((char *)this + 0x2a5d4) == 0)
-            ((D5Cb *)((char *)this + 0x2a41c))->f4c6660();
+            ((D5Cb *)((char *)this + 0x2a41c))->region_map_label_connectivity();
 #endif
     }
     if (f23090 != 0) {
@@ -142,6 +142,6 @@ int AppObj::scene_switch_5000f0(int mode)
         f23090->error_aux = 0;
         f23090->exec_value(*(unsigned *)((char *)this + ( ( lom_ix ( mode * 8 ) - 0 ) / 8 * 16 + 0 ) + ( 144408 )), LOM_SVSTORED(*(int *)((char *)this + ( ( lom_ix ( mode * 8 ) - 0 ) / 8 * 16 + 0 ) + ( 144416 ))));
     }
-    ((D5Z1 *)tb)->f47c6e0(0, 0);
+    ((D5Z1 *)tb)->path_request_submit(0, 0);
     return 1;
 }

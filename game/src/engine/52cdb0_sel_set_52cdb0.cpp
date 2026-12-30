@@ -7,7 +7,7 @@ struct D2Hs : G12Z7 {
 struct __attribute__((aligned(8))) D2Un7 {
     char p00[0x1c];
     char lom_gap_0[28]; int f1c;
-    void f41fda0() __asm__("__ZN5Ar41f14army_tu_41fda0Ev");
+    void f41fda0() __asm__("__ZN5Ar41f16army_center_viewEv");
 };
 struct D2Rd {
     void f481610(int v) __asm__("__ZN10E2Gs48161013time_set_viewEi");
@@ -26,7 +26,7 @@ struct __attribute__((aligned(8))) D2Gm {
 };
 int D2Gm::sel_set(int sel)
 {
-    int isOne = g_5a7d90[g_5a7d8c].f2e8 == 1;
+    int isOne = g_5a7d90[local_player_record_index].f2e8 == 1;
     int r;
     D2Un7 *u;
     int pos;
@@ -35,13 +35,13 @@ int D2Gm::sel_set(int sel)
     if (!isOne)
         ((D2Rd *)((char *)lom_gv_5aa12c))->f481610(*(int *)((char *)this + sel * 0x400 + (146212)));
     ((D2Hs *)((char *)this + cur * 0x400 + (145468)))->f52c730(1);
-    r = ((D2Hs *)((char *)this + cur * 0x400 + (145468)))->f52d140();
+    r = ((D2Hs *)((char *)this + cur * 0x400 + (145468)))->sel_get_current_army_id();
     if (r < 0) {
-        if (((D2Hs *)((char *)this + cur * 0x400 + (145468)))->f52d0e0() < 0)
-            ((D2Hs *)((char *)this + cur * 0x400 + (145468)))->f52c930();
+        if (((D2Hs *)((char *)this + cur * 0x400 + (145468)))->sel_get_current_city_id() < 0)
+            ((D2Hs *)((char *)this + cur * 0x400 + (145468)))->sel_next_army();
     } else {
         u = (D2Un7 *)((G12Cb *)&g_5aa12c)->f482ac0(r, 0);
-        if (g_5a7d90[g_5a7d8c].f2e8 != 6 && u != 0) {
+        if (g_5a7d90[local_player_record_index].f2e8 != 6 && u != 0) {
             u->f41fda0();
             pos = lom_cld(8, &(u->f1c));
             ((D2Mm *)((char *)&g_584ae8 + (12000)))->f51ab30(pos % g_5ae9c4, pos / g_5ae9c4, 0x140, 0xc0);

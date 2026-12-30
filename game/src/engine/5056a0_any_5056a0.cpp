@@ -2,24 +2,17 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/c_g6wincall.h"
-struct G10Nn {
-    G10Nn *next;
-    char pad[0x7c];
-};
-struct G10Na {
-    char p[0x25318];
-    char lom_gap_0[1440]; G10Nn *head;
-    char q[0x255a0 - 0x2531c];
-    char lom_gap_1[300]; G10Nn *tab;
-    G6WinCall *f5005f0(unsigned id) __asm__("__ZN5G10Tb14tab_get_5005f0Ej");
+#include "../../include/lom/types/app_obj.h"
+#include "../../include/lom/types/win_rec.h"
+struct G10Na : AppObj {
     int any_5056a0(unsigned id);
 };
 int G10Na::any_5056a0(unsigned id)
 {
-    G6WinCall *w = f5005f0(id);
+    WinRec *w = win_get_dialog(id);
     if (w) {
-        for (G10Nn *n = head; n; n = n->next) {
-            if (w->f48fc00(LOM_PD32(n, tab) + 0x11000000))
+        for (WinRec *n = f25318; n; n = n->next) {
+            if (w->dialog_contains_child(LOM_PD32(n, f255a0) + 0x11000000))
                 return 1;
         }
     }

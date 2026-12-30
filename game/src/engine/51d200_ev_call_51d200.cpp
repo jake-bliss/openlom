@@ -10,7 +10,7 @@ struct __attribute__((aligned(8))) D2Ec {
 };
 int D2Ec::ev_call_51d200(D2Sv *out, int k)
 {
-    D2Vm *v = g_5a7b78;
+    D2Vm *v = game_script_vm;
     g_573be0 = f68;
     D2Sv pv;
     pv.tag = 1;
@@ -26,8 +26,8 @@ int D2Ec::ev_call_51d200(D2Sv *out, int k)
         v->err = 0;
         v->aux = 0;
     }
-    g_5a7b78->f4d09a0(a0, LOM_SVSTORED(a4), 0);
-    v = g_5a7b78;
+    game_script_vm->f4d09a0(a0, LOM_SVSTORED(a4), 0);
+    v = game_script_vm;
     D2Sv t;
     if (v->sp < v->lim) {
         D2Sv *st = v->stack;

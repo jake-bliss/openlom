@@ -32,7 +32,7 @@ static inline int W2c1ClrErr(GameScript *vm)
 extern char g_55d838[];
 int __cdecl f4bcae0(int a, int *out);
 #include "../records/B4beef0.h"
-extern char g_5727cc[];
+extern char msg_no_doodad[];
 extern char g_572924[];
 extern char g_572970[];
 extern char g_57299c[];
@@ -61,7 +61,7 @@ extern char g_5ae8e8[];
 #include "../records/B4bfdf0.h"
 #include "../records/B491c20.h"
 #include "../records/B508f70.h"
-extern char g_5aea30[];
+extern char terrain_types[];
 extern char g_579274[];
 extern char g_572950[];
 #include "../records/B49a3e0.h"
@@ -87,7 +87,7 @@ extern char g_5aa1dc[];
 extern char *g_5aa1e4;
 #include "../records/B4562f0.h"
 #include "../records/B405130.h"
-extern char g_5577cc[];
+extern char msg_army_not_found[];
 #include "../records/B407cf0.h"
 #include "../records/B406460.h"
 static inline int W2c3ClrErr(GameScript *vm)
@@ -103,7 +103,7 @@ static inline int W2c3ClrErr(GameScript *vm)
 extern char g_585b94[];
 #include "../records/B498880.h"
 #include "../records/B498e70.h"
-extern char g_55c710[];
+extern char msg_no_player[];
 
 #include "../records/B4988d0.h"
 #include "../records/B485080.h"
@@ -148,7 +148,7 @@ static inline int w2c4_clr_err(GameScript *vm)
 #include "../records/B4b7df0.h"
 extern char g_55d438[];
 extern char g_572718[];
-extern char g_572890[];
+extern char msg_no_button[];
 extern char g_5728d4[];
 extern char g_573a60[];
 extern char g_573a3c[];
@@ -159,7 +159,7 @@ extern char g_5736d0[];
 #include "../records/B500050.h"
 extern char g_5730b0[];
 extern char g_572af0[];
-extern char g_5aea30[];
+extern char terrain_types[];
 extern int g_5aea44;
 extern int *g_5aea50;
 #include "../records/B5091c0.h"
@@ -169,7 +169,7 @@ extern int *g_5aea50;
 #include "../records/B462e10.h"
 #include "../records/B4050e0_d2.h"
 #include "../records/B4bddd0_d2.h"
-extern char g_55d8b8[];
+extern char msg_invalid_parameters[];
 #include "../records/B407270_d2.h"
 #include "../records/B4348c0_d2.h"
 #include "../records/B493330_d2.h"
@@ -192,8 +192,8 @@ extern char g_57289c[];
 extern char g_573e68[];
 extern char g_573f6c[];
 #include "../records/B4bef40_d2.h"
-extern char g_55c908[];
-extern char g_55c8e0[];
+extern char msg_getplayerintelinfo_no_me[];
+extern char msg_no_you_player[];
 extern int g_587878;
 extern int g_587874;
 #include "../records/B51ab90_d2.h"
@@ -203,7 +203,7 @@ extern char g_572850[];
 extern char g_579274[];
 #include "../records/B49f300_d2.h"
 #include "../records/B4061f0_d2.h"
-extern int g_5a9dd0[];
+extern int highlight_colors[];
 extern char g_5743b8[];
 #include "../records/B507a90_d2.h"
 #include "../../types/s469ae0_d2.h"
@@ -267,9 +267,9 @@ extern char g_55d7f4[];
 #include "../records/W4c4Sl.h"
 #include "../records/W4c4Un.h"
 #include "../records/W4c4Rp_2.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/W4c4Bm.h"
-extern char g_57260c[];
+extern char msg_no_page[];
 #include "../records/W4c4Pg.h"
 extern char g_572614[];
 #include "../records/W4c4B491c20.h"

@@ -10,9 +10,9 @@
 #endif
 void G10Ev::f4f0f60()
 {
-    G8Ob *o = ((G8Im *)&g_5a7b50)->f492850(IMG_ID);
+    G8Ob *o = ((G8Im *)&imp_table)->graphic_get_imp(IMG_ID);
     if (o != 0) {
-        o->f49ab20();
+        o->imp_free();
         IMG_KIND = -1;
         ((G8Ra *)&g_584ae8)->f4f6670(o);
     }

@@ -3,12 +3,12 @@
 extern int g_5ae9c4;
 extern int *g_5ae970;
 struct Ob4ae { char p[8]; int f08; };
-struct Dr4ae { int f427880(int *, int) __asm__("__ZN7G1CRuns7f427880EPii"); };
-extern Dr4ae g_5aeefc;
+struct Dr4ae { int path_pool_next_step(int *, int) __asm__("__ZN7G1CRuns19path_pool_next_stepEPii"); };
+extern Dr4ae path_step_pool;
 extern Map g_5ae958;
 struct Ov4ae { void f469ae0(Ob4ae *) __asm__("__ZN8G3DLight16light_offset_posEPf"); };
 extern Ov4ae g_5876d0;
-struct __attribute__((aligned(8))) Sl4ae { char p[0x4c]; int f521e30() __asm__("__ZN5G11Id10bit_521e30Ev"); char lom_gap_0[44]; };
+struct __attribute__((aligned(8))) Sl4ae { char p[0x4c]; int f521e30() __asm__("__ZN5G11Id16unit_type_is_airEv"); char lom_gap_0[44]; };
 struct __attribute__((aligned(8))) Ac4ae {
     char p00[0x1c];
     char lom_gap_0[28]; int pos;
@@ -38,7 +38,7 @@ void Ac4ae::cls9_tu_4ae5e0(Ob4ae *o, int a1, int a2)
         int st = AF(int, 2184);
         if (st >= 0) {
             int dd;
-            while ((dd = g_5aeefc.f427880(&st, 0)) != 8) {
+            while ((dd = path_step_pool.path_pool_next_step(&st, 0)) != 8) {
                 int nx = g_5ae970[dd + p * 8];
                 int n2 = f4209e0(nx);
                 int cc = f421020(p, nx);

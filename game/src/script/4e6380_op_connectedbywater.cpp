@@ -17,10 +17,10 @@ void __cdecl op_connectedbywater(GameScript *vm)
         g->throw_error(0xe);
     }
     int a = LOM_SLOT(vm);
-    if (g_5aef04.ready == 0)
-        g_5aef04.f4c6660();
-    if (b >= 0 && a >= 0 && b < g_5aef04.n && a < g_5aef04.n)
-        r = g_5aef04.eqc(b, a);
+    if (region_map.ready == 0)
+        region_map.region_map_label_connectivity();
+    if (b >= 0 && a >= 0 && b < region_map.n && a < region_map.n)
+        r = region_map.eqc(b, a);
     else
         r = 0;
     VM_PUSH_LOCALVAL(g, 1, r ? -1 : 0);

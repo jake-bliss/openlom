@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T452c2016city_dtor_452c20Ej")
+#define LOM_BIND_0 __asm__("__ZN7T452c2016city_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4City6vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4City6vslot3EPi")
@@ -24,7 +24,7 @@ struct XfQ {
 };
 extern XfQ g_5876d0;
 struct CityZ : Entity {
-    Map *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Map *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 struct City : CityZ {
     virtual void vslot7();
@@ -32,15 +32,15 @@ struct City : CityZ {
 void City::vslot7()
 {LOM_UNSHIFTED("src/eng/451500_city_on_place_451500.cpp: view parted base: T:CityZ@src/eng/451500_city_on_place_451500.cpp + 0x0 as T:Entity@src/eng/451500_city_on_place_451500.cpp");
     if (lom_cld(8, &(EF(int, 88))) != 0) {
-        if (f4c6fc0() != 0) {
+        if (map_get() != 0) {
             int l1 = location;
-            int x = l1 % f4c6fc0()->lw;
+            int x = l1 % map_get()->lw;
             int l2 = location;
-            int y = l2 / f4c6fc0()->lw;
+            int y = l2 / map_get()->lw;
             float v[11];
-            v[0] = (float)(x - (f4c6fc0()->cw >> 1));
-            v[1] = (float)(y - (f4c6fc0()->ch >> 1));
-            v[2] = f4c6fc0()->f4a5210_call(x, y);
+            v[0] = (float)(x - (map_get()->cw >> 1));
+            v[1] = (float)(y - (map_get()->ch >> 1));
+            v[2] = map_get()->f4a5210_call(x, y);
             g_5876d0.f469ae0(v);
             lom_cst(8, &(pos_x),  ((int)v[3]));
             lom_cst(8, &(pos_y),  ((int)v[4]));

@@ -1,4 +1,4 @@
 #pragma once
 struct W4a4B484050 {
-    void f484050() __asm__("__Z21net_post_pkt60_484050v");
+    void f484050() __asm__("__Z20send_autoplay_packetv");
 };

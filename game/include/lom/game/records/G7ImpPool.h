@@ -1,4 +1,4 @@
 struct G7ImpPool {
     G7Imp *head;
-    G7Imp *f49f170();
+    G7Imp *imp_pool_get();
 };

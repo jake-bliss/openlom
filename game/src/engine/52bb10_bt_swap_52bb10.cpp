@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/pools.h"
-extern unsigned g_5a7bf4;
+extern unsigned army_changed_proc;
 extern int *g_5a7bf8;
 struct D2Bw : G12Bt {
     int bt_swap(int from, int to);
@@ -37,7 +37,7 @@ int D2Bw::bt_swap(int from, int to)
                 ((G12Un48 *)u1)->f30 |= 2;
             ((int *)this)[(i + 2) * 3] = to;
             ((int *)((char *)this + i * 12 + 0x1c))[0] = 0;
-            ((G12Vm *)g_5a7b78)->f4d05e0(g_5a7bf4, g_5a7bf8);
+            ((G12Vm *)game_script_vm)->f4d05e0(army_changed_proc, g_5a7bf8);
             return 1;
         }
     }

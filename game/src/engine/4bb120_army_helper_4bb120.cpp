@@ -11,6 +11,6 @@ struct __attribute__((aligned(8))) T4bb120 : G8Tn {
 };
 void T4bb120::army_helper_4bb120(lom_iptr a)
 {
-    if (f4bb560())
+    if (player_is_local())
         k.m(a);
 }

@@ -20,12 +20,12 @@ struct E2Lv {
         char raw[76];
     };
 
-    void f4b1c20(char a1, char a2, int a3);
-    void f4b1cc0(int a1, char a2, int a3);
-    void f4b1d00(int a1, char a2, int a3);
-    int f4b1d40();
-    char * f4b1db0(char a1);
-    int f4b30e0(char *a1);
+    void net_option_set_value(char a1, char a2, int a3);
+    void net_option_set_min(int a1, char a2, int a3);
+    void net_option_set_max(int a1, char a2, int a3);
+    int net_options_turn_time_limit_ms();
+    char * net_option_at(char a1);
+    int net_set_scenario_name(char *a1);
 };
 
 struct E2Mk {
@@ -39,7 +39,7 @@ struct E2Mk {
     int h;   
 
     void f468320(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void f4a9e60(unsigned a1, unsigned a2);
+    void map_or_loc_flags_if_masked(unsigned a1, unsigned a2);
     void f4a9f50();
     void f4aac90();
 };
@@ -47,7 +47,7 @@ struct E2Mk {
 struct E2Sw4 {
     unsigned char pad000[8];
 
-    int f4bf0a0(void *a1);
+    int bitset_write(void *a1);
 };
 
 struct E2Sw1 {
@@ -96,23 +96,23 @@ struct E2Sw5 {
     int f_15b0;   
     unsigned char pad15b4[1716];
 
-    int f40b7d0(void *a1);
-    int f40c230(void *a1);
-    int f40ccf0(void *a1);
-    int f40d9f0(void *a1);
-    int f40e4e0(void *a1);
-    int f40f600(void *a1);
+    int tick_alarm_list_save(void *a1);
+    int turn_alarm_list_save(void *a1);
+    int event_alarm_list_save(void *a1);
+    int move_alarm_list_save(void *a1);
+    int discover_alarm_list_save(void *a1);
+    int champion_brain_list_save(void *a1);
     int f482af0(char *a1);
     int f4839a0(void *a1, void *a2, void *a3);
-    int f4a5440(void *a1);
-    int f4a54e0(void *a1);
+    int map_write_cells(void *a1);
+    int map_write_loc_flags(void *a1);
     int f4bce20(void *a1);
-    int f4c4010(void *a1);
-    int f4c7390(void *a1);
-    int f4c8fc0(void *a1);
+    int quest_list_write(void *a1);
+    int region_map_write(void *a1);
+    int scenario_flags_write(void *a1);
     int f4f6bc0(void *a1);
-    int f52b3b0(void *a1);
-    int f52d040(void *a1);
+    int polymorph_table_save(void *a1);
+    int sel_save_to_file(void *a1);
 };
 
 struct Region2 {
@@ -132,29 +132,29 @@ struct Region2 {
     int a5[16];   
     int w198;   
 
-    void f4c51a0();
-    void f4c51d0();
-    Region2 * f4c5200();
-    void f4c5210();
-    char * f4c5220();
-    void f4c5230(char *a1);
-    int f4c52a0(int a1);
-    int f4c52c0(int a1);
-    void f4c52e0(int a1, int a2);
-    void f4c5310(int a1, int a2);
+    void map_region_init();
+    void map_region_free();
+    Region2 * map_region_ctor();
+    void map_region_dtor_thunk();
+    char * map_region_get_name();
+    void map_region_set_name(char *a1);
+    int map_region_has_race(int a1);
+    int map_region_has_faith(int a1);
+    void map_region_set_race(int a1, int a2);
+    void map_region_set_faith(int a1, int a2);
     EntR * f4c54b0(int a1, EntR *a2);
     void f4c5800();
-    int f4c5840(void *a1);
-    int f4c5950(void *a1);
-    void f4c6f70();
-    Cq421 * f4c6fb0();
-    char * f4c6fc0();
+    int map_region_write(void *a1);
+    int map_region_read(void *a1);
+    void map_region_free_neighbor_list();
+    Cq421 * region_map_get();
+    char * map_get();
     void f4c6fd0(int a1, unsigned a2, int *a3, GameScript *a4);
     short * f4c70f0(int a1, unsigned a2);
     short * f4c7150(short *a1, unsigned a2);
-    int f4c71c0(int a1, int *a2, int *a3, int *a4);
-    void f4c7240(unsigned a1, int *a2, GameScript *a3);
-    int f4c72e0(int a1, int a2);
+    int map_region_get_strengths(int a1, int *a2, int *a3, int *a4);
+    void map_region_enum_adjacent_regions(unsigned a1, int *a2, GameScript *a3);
+    int map_region_add_adjacency(int a1, int a2);
     int f4c8660();
     int f4c8670();
 };

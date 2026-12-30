@@ -24,12 +24,12 @@ struct Q : ArmyUnit {
     void a(int);
 };
 struct QG {
-    void m(int *) __asm__("__ZN7G1CRuns7f427950EPi");
+    void m(int *) __asm__("__ZN7G1CRuns22path_pool_release_pathEPi");
 };
-extern QG g_5aeefc;
+extern QG path_step_pool;
 #ifdef __LP64__
 struct ArmyR {
-    void army_tu_4122a0(void *);
+    void army_read(void *);
 };
 #endif
 struct ArmyC : ArmyA {
@@ -38,15 +38,15 @@ struct ArmyC : ArmyA {
 int ArmyC::vslot10(lom_iptr a)
 {
 #ifdef __LP64__
-    ((ArmyR *)this)->army_tu_4122a0((void *)a);
+    ((ArmyR *)this)->army_read((void *)a);
 #else
     ((Q *)this)->a(a);
 #endif
     if (PF(this, int, 2184) >= 0)
-        g_5aeefc.m(&PF(this, int, 2184));
+        path_step_pool.m(&PF(this, int, 2184));
     if (g_sort_mode == 2)
         ((Q *)this)->army_tu_414430();
-    else if (((Q *)this)->army_tu_4154a0() > 0)
+    else if (((Q *)this)->army_count_boats() > 0)
         ((Q *)this)->army_tu_413550();
     else
         ((Q *)this)->army_tu_413b30();

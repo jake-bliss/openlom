@@ -44,7 +44,7 @@ void __cdecl op_startordermode(GameScript *vm)
         return;
     case 20:
         W4C1_MD->f503040(1);
-        W4C1_SO->f52eaf0();
+        W4C1_SO->sel_order_surrender();
         W4C1_MD->f503040(0);
         return;
     case 21:
@@ -52,7 +52,7 @@ void __cdecl op_startordermode(GameScript *vm)
         return;
     case 23:
         W4C1_MD->f503040(1);
-        W4C1_SO->f52eb40();
+        W4C1_SO->sel_order_rally();
         W4C1_MD->f503040(0);
         return;
     case 24:
@@ -68,14 +68,14 @@ void __cdecl op_startordermode(GameScript *vm)
         return;
     case 27:
         W4C1_MD->f503040(1);
-        W4C1_SO->f52ea80();
+        W4C1_SO->sel_order_detect_thief();
         W4C1_MD->f503040(0);
         return;
     case 28:
-        W4C1_SO->f52fcf0();
+        W4C1_SO->sel_use_left_artifact();
         return;
     case 29:
-        W4C1_SO->f52fd60();
+        W4C1_SO->sel_use_right_artifact();
         return;
     case 30:
         W4C1_MD->f503040(21);

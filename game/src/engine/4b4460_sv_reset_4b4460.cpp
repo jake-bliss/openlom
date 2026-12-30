@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/lp64.h"
-extern char g_55cfc4[];
-extern char g_5af194[];
+extern char net_multisave_dir_name[];
+extern char player_table[];
 extern "C" __declspec(dllimport) int __stdcall CreateDirectoryA(const char *, void *);
 #include "../../include/lom/direct.h"
 extern "C" char *__cdecl strcpy(char *, const char *);
@@ -19,7 +19,7 @@ G7Sv *__fastcall g7_4b4460(G7Sv *s)
     s->f4bb4 = 0;
     int off = 0;
     s->f4bb8 = 0;
-    char *cur = (char *)&g_5af194;
+    char *cur = (char *)&player_table;
     s->f4bbc = 0;
     s->f4bc0 = 0;
     s->f4bc4 = 0;
@@ -36,7 +36,7 @@ G7Sv *__fastcall g7_4b4460(G7Sv *s)
         bp++;
         cur += LOM_PLSTRIDE;
     } while (off <= 0x1d83f);
-    CreateDirectoryA((const char *)&g_55cfc4, 0);
+    CreateDirectoryA((const char *)&net_multisave_dir_name, 0);
     pad[1] = 0;
     lom_cst(8, &(s->f8),  (0));
     s->f4c10 = 0;

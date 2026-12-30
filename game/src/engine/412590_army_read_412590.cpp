@@ -62,7 +62,7 @@ struct B10bCp {
     char f5d8;
     void f411760() __asm__("__ZN5ArmyH14army_tu_411760Ev");
     B10bCp *f418f10(const B10bCp *s) __asm__("__ZN7Base44c21army_copy_base_418f10EPKS_");
-    B10bCp *f419d00(const B10bCp *s) __asm__("__ZN6ArmyCp16army_copy_419d00EPKS_");
+    B10bCp *f419d00(const B10bCp *s) __asm__("__ZN6ArmyCp18army_copy_snapshotEPKS_");
 };
 #define B10B_TAIL(D, s) do { \
         (D).f44 = (s)->f44; \
@@ -114,7 +114,7 @@ extern B10bCp g_5ab344, g_5ab920, g_5abefc, g_5ac4d8, g_5acab4, g_5ad090;
 extern int g_5adc48, g_5adc4c;
 extern Map g_5ae958;
 struct B10bRd : ArmyA {
-    int f4122a0(void *fp) __asm__("__ZN5ArmyR14army_tu_4122a0EPv");
+    int f4122a0(void *fp) __asm__("__ZN5ArmyR9army_readEPv");
     void f41da60() __asm__("__ZN5ArmyH21army_pick_leader_slotEv");
     void f4117f0(int) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
     const B10bCp *cp() { return (const B10bCp *)this; }
@@ -128,12 +128,12 @@ int ArmyC::vslot9(void *fp)
     unsigned fl = flags;
     if (!(~fl & 0x100)) {
         if (!(fl & 0x1800000)) {
-            if (owner == g_5aa7d4) {
+            if (owner == combat_attacker_player) {
                 f41da60();
                 g_5ab344.f411760();
                 B10B_CP(g_5ab344, cp());
                 g_5ab344.base.d[(20)] = -6;
-            } else if (owner == g_5aadb0) {
+            } else if (owner == combat_defender_player) {
                 f41da60();
                 g_5ab920.f411760();
                 B10B_CP(g_5ab920, cp());
@@ -208,11 +208,11 @@ place:
     g_5ae958.insert_entity(this, location);
     fl = lom_cld(8, &(flags));
     if (fl & 0x400) {
-        if (owner == g_5aa7d4) {
+        if (owner == combat_attacker_player) {
             g_5abefc.f419d00(cp());
             return 1;
         }
-        if (owner == g_5aadb0)
+        if (owner == combat_defender_player)
             g_5ac4d8.f419d00(cp());
         return 1;
     }
@@ -221,19 +221,19 @@ place:
             lom_cst(8, &(flags),  (fl & ~0x800));
             return 1;
         }
-        if (owner == g_5aa7d4) {
+        if (owner == combat_attacker_player) {
             g_5acab4.f419d00(cp());
             return 1;
         }
-        if (owner == g_5aadb0)
+        if (owner == combat_defender_player)
             g_5ad090.f419d00(cp());
         return 1;
     }
-    if (owner == g_5aa7d4) {
+    if (owner == combat_attacker_player) {
         g_5adc48 = lom_cld(8, &(id));
         return 1;
     }
-    if (owner == g_5aadb0)
+    if (owner == combat_defender_player)
         g_5adc4c = lom_cld(8, &(id));
     return 1;
 }

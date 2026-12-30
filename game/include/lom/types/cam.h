@@ -91,29 +91,29 @@ struct Cq421 {
     int f1b4;
     int f1b8;
     char cs[24];
-    void f4c5aa0();
-    void f4c5af0();
-    void f4c5c00();
-    unsigned f4c5e60(int i);
-    int f4c5e90(int a, int b);
-    int * f4c5ec0(int id);
-    int f4c5ef0(int w, int h);
-    void f4c5f90(int a, int b, int c, int d);
+    void region_map_reset();
+    void region_map_clear_all_tallies();
+    void region_map_free();
+    unsigned region_map_id_at_cell(int i);
+    int region_map_id_at_xy(int a, int b);
+    int * region_map_get_region(int id);
+    int region_map_alloc(int w, int h);
+    void region_map_mark_border_line(int a, int b, int c, int d);
     int f4c60f0(int pos, int dir);
-    int f4c61c0(int pos, int dir);
-    int f4c6230();
-    void f4c6270();
-    int f4c62a0(int *q, char tag);
-    int f4c63c0(int pos, short tag);
-    int f4c64e0(int pos, short tag);
-    void f4c6660();
-    int f4c7390(void *fp);
-    void f4c8cf0();
+    int region_map_wrapped_neighbor(int pos, int dir);
+    int region_map_alloc_work_queue();
+    void region_map_free_work_queue();
+    int region_map_flood_region_id(int *q, char tag);
+    int region_map_flood_land_label(int pos, short tag);
+    int region_map_flood_water_label(int pos, short tag);
+    void region_map_label_connectivity();
+    int region_map_write(void *fp);
+    void region_map_clear_cells();
 };
 
 struct Ctls {
-    static int * __stdcall f493330(int a);
-    static W4b3Edit * __stdcall f493360(int id);
+    static int * __stdcall graphic_get_button(int a);
+    static W4b3Edit * __stdcall graphic_get_edit_box(int id);
 };
 
 struct Ctn {
@@ -162,7 +162,7 @@ struct D2Fe {
 };
 
 struct D2Gp {
-    int f4abdc0(int a, int b);
+    int map_loc_in_player_sight(int a, int b);
 };
 
 struct __attribute__((aligned(8))) D2Or {
@@ -212,8 +212,8 @@ struct Dood2 {
     int c;
     int d;
     int e;
-    int f495a40();
-    void f495a90();
+    int doodad_is_valid();
+    void doodad_clamp_rect();
 };
 
 struct E2Cl2 {
@@ -236,7 +236,7 @@ struct __attribute__((aligned(8))) E2Cm {
     void f4bf640(int a);
     void f4bf760(int p);
     int f4bf800(int *out, int k);
-    int f4bf8d0(int k, int *o);
+    int diplomacy_data_get(int k, int *o);
 };
 
 struct G10Bt {
@@ -350,7 +350,7 @@ struct G11Ch {
     char lom_gap_11[100]; unsigned char rec[76];
     char lom_gap_12[44]; unsigned char pad110[1064];
     char lom_gap_13[616]; int w538;
-    G11Nd * f4102e0(int *);
+    G11Nd * army_find_champion_with_brain(int *);
     int f419460();
     int f51c170();
 };
@@ -372,8 +372,8 @@ struct G11Ck {
     int fd4;
     int fd8;
     int fdc;
-    Cq421 * f4c6fb0();
-    void f51b8b0();
+    Cq421 * region_map_get();
+    void ai_resize_region_data();
     static G11Ch * __stdcall f51bd00(G11Ch *prev);
     static D5It * __stdcall f51bd40(int h, D5It *prev);
     int f51c100(G11Obj *o);
@@ -417,55 +417,55 @@ struct G11Gr3 {
     int f15d4;
     int f15d8;
     unsigned char pad15dc[1676];
-    void f42d4f0();
+    void fx_set_free();
     void f4bb0c0(int a);
     void f4bb0e0(int a);
     void f4bb140(void * a);
     void f4bb160(int a);
     void f4bb180();
     void f4bb460();
-    int f4bb560();
+    int player_is_local();
     int f4bb5a0();
     int f4bb660();
     void f4bb770();
-    void f4bb7b0(unsigned tag, lom_iptr p, int b, int a);
+    void player_set_flag_imp(unsigned tag, lom_iptr p, int b, int a);
     void f4bbe50();
-    void f4bbf20(int a);
+    void player_set_controller(int a);
     void f4bbf80(int a, int b, int c);
     void f4bc910();
-    int f4bc950(int a, int b);
-    void f4bc970(GameScript *vm, unsigned tag, lom_svpay p);
-    void f4bca80();
+    int player_set_bar_imps(int a, int b);
+    void player_enum_historic_events(GameScript *vm, unsigned tag, lom_svpay p);
+    void player_free_historic_events();
     void f4bcb00();
     void f4bcb20();
     void f4bcb40(void * a);
-    int f4bcb60(int i);
-    int f4bcb90(int i);
+    int player_get_contact_count(int i);
+    int player_inc_contact_count(int i);
     static int __stdcall f4bd210(void * a);
-    int f4bd5b0(int i);
+    int player_set_leader_unit_type(int i);
     void f4bdad0(int *p);
-    int * f4bdca0(int i, int kind);
-    static int __stdcall f4bddd0(int a, int b, int *out);
-    static int __stdcall f4bde00(int idx, int b, int a);
-    int f4bded0();
-    int f4bdf10();
-    int f4bdf60(int k);
-    int f4be0c0(int k);
+    int * player_resource_ptr(int i, int kind);
+    static int __stdcall player_resource_get(int a, int b, int *out);
+    static int __stdcall player_resource_set(int idx, int b, int a);
+    int player_count_parties();
+    int player_count_units();
+    int player_unit_upkeep(int k);
+    int player_net_income(int k);
     static int __stdcall f4be140(int k);
     void f4bee00();
     int f4bfd00(int a);
     int f4bfd10(int a);
     int f4bfd20(int a);
     static int __stdcall f4bfd30(int a);
-    int f4c0020(int *o);
-    int f4c0110(int k);
-    void f4c0780(GameScript *vm, unsigned tag, lom_svpay p);
-    int f4c08c0(lom_iptr u, int idx);
+    int player_highest_keep_level(int *o);
+    int player_controls_faith(int k);
+    void player_enum_heirs(GameScript *vm, unsigned tag, lom_svpay p);
+    int player_set_heir_as_leader(lom_iptr u, int idx);
     void f4c1060(int *d);
     void f4c10e0();
     void f506e30();
     int f508150();
-    int f5119b0();
+    int pal_build_default_light_table();
     int f512240(int);
     int f5122a0(lom_iptr);
     unsigned char * f523350(int s);
@@ -484,13 +484,13 @@ struct G11HA {
     int f60;
     void f49f200();
     G11HA * f49f230();
-    int f49f240(void *fp);
-    int f49f2a0(void *fp);
-    int f49f300(int a);
-    void f49f320(int i, int d, int lim);
-    void f49f370(int i, int x, int lim);
+    int player_intel_read(void *fp);
+    int player_intel_write(void *fp);
+    int player_intel_get(int a);
+    void player_intel_add_clamped(int i, int d, int lim);
+    void player_intel_set_clamped(int i, int x, int lim);
     void f49f3c0(int lim);
-    void f49f410(int a);
+    void player_intel_raise_to_floor(int a);
 };
 
 struct G11Hd_3 {

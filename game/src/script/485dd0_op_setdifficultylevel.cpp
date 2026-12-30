@@ -3,7 +3,7 @@
 void __cdecl op_setdifficultylevel(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    int x;
+    int x = -1;
     switch (v.tag & 0xff) {
     case 1: x = v.i; break;
     case 2: x = v.i >> 8; break;

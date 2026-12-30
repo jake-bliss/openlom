@@ -41,11 +41,11 @@ extern char g_57281c[];
 #include "../records/W4c5B495a40.h"
 #include "../records/W4c5B495db0.h"
 #include "../records/W4c5B496340.h"
-extern char g_572864[];
+extern char msg_bad_arguments[];
 #include "../records/W4c5B492e10.h"
 #include "../records/W4c5B492ee0.h"
 #include "../records/W4c5B492fd0.h"
-extern char g_55d8b8[];
+extern char msg_invalid_parameters[];
 #include "../records/W4c5B493110.h"
 #include "../records/W4c5B493200.h"
 extern char g_5728dc[];
@@ -72,7 +72,7 @@ extern char g_5728dc[];
 #include "../records/W4c5B4a5170.h"
 #include "../records/W4c5B47fe30.h"
 extern char g_5ae958[];
-extern int g_5ae98c;
+extern int map_entity_high_index;
 extern int g_5ae998;
 
 #include "../records/W4c5S527.h"

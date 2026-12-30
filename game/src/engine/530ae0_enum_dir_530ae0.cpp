@@ -18,8 +18,8 @@ extern int __cdecl f53b7b0(char *dir);
 extern int __cdecl f53af20(char *pat, D2Fd *fd);
 extern int __cdecl f53b050(int h, D2Fd *fd);
 extern int __cdecl f53aa30(char *a, char *b, int n);
-extern char g_55e260[];
-extern char g_55e264[];
+extern char script_dot_dir_name[];
+extern char script_dotdot_dir_name[];
 struct __attribute__((aligned(8))) D2Fe {
     int f00;
     void enum_dir(char *dir, char *pat, unsigned tag, int *ptr, D2Vm *vm);
@@ -37,7 +37,7 @@ void D2Fe::enum_dir(char *dir, char *pat, unsigned tag, int *ptr, D2Vm *vm)
     lom_cst(8, &(f00),  (0));
     h = f53af20(pat, &fd);
     if (h != -1) {
-        if (f53aa30(fd.name, g_55e260, 1) != 0 && f53aa30(fd.name, g_55e264, 2) != 0) {
+        if (f53aa30(fd.name, script_dot_dir_name, 1) != 0 && f53aa30(fd.name, script_dotdot_dir_name, 2) != 0) {
             pv.tag = 8;
             D2_NAME(pv, fd.name);
             if (vm->sp != 0) {
@@ -58,7 +58,7 @@ void D2Fe::enum_dir(char *dir, char *pat, unsigned tag, int *ptr, D2Vm *vm)
                 return;
         }
         while (f53b050(h, &fd) == 0) {
-            if (f53aa30(fd.name, g_55e260, 1) != 0 && f53aa30(fd.name, g_55e264, 2) != 0) {
+            if (f53aa30(fd.name, script_dot_dir_name, 1) != 0 && f53aa30(fd.name, script_dotdot_dir_name, 2) != 0) {
                 pv.tag = 8;
                 D2_NAME(pv, fd.name);
                 if (vm->sp != 0) {

@@ -6,7 +6,7 @@ int G7Pq::f4b3680(char *name)
     if (m->ds == 0)
         return 0;
     G7Sb *s = &m->stream[0];
-    s->f4b32c0();
+    s->snd_stream_close();
     s->mode = 3;
-    return s->f4b3580(name, 0) != 0;
+    return s->snd_stream_start_file(name, 0) != 0;
 }

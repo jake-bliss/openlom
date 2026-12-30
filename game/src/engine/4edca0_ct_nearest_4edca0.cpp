@@ -23,7 +23,7 @@ int G9Ct::f4edca0(int a, int b, int c)
             if (pl[a].a == 0)
                 return a;
         } else {
-            if (((G9Ez *)e)->f4c1cf0() == 0 && ((G9Ez *)e)->f48 == b && ((G9Ez *)e)->f415e90(c) != 0)
+            if (((G9Ez *)e)->army_is_prisoner() == 0 && ((G9Ez *)e)->f48 == b && ((G9Ez *)e)->f415e90(c) != 0)
                 return a;
         }
     }
@@ -45,7 +45,7 @@ int G9Ct::f4edca0(int a, int b, int c)
                     int k2 = f4a8300(j, 0);
                     if (k2 != -1) {
                         G9Ez *e2 = (G9Ez *)((G9Cx *)&g_5aa12c)->f482ac0(k2, 0);
-                        if (e2 != 0 && e2->f4c1cf0() == 0 && e2->f48 == b && e2->f415e90(c) != 0) {
+                        if (e2 != 0 && e2->army_is_prisoner() == 0 && e2->f48 == b && e2->f415e90(c) != 0) {
                             int d = f4a8a50(a, j);
                             if (d < best) {
                                 best = d;

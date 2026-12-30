@@ -30,7 +30,7 @@ int G1CArmyS::f427440(int def)
     if (best < 0 || best >= unit_count)
         return 0;
     G1CSlotS *s = (G1CSlotS *)&slots[best];
-    if (!s->f527820(def))
+    if (!s->unit_permanent_polymorph(def))
         return 0;
     d = g1c_def(def);
     if (d != 0 && d->f164 == 0x24 && d->f1c == 1) {
@@ -38,6 +38,6 @@ int G1CArmyS::f427440(int def)
         if (l != 0)
             lom_cst(8, &(l->f10),  (0));
     }
-    g_5a7b78->f4d09a0(g_5a7be4, LOM_GPAY(g_5a7be8), 0);
+    game_script_vm->f4d09a0(new_location_proc, LOM_GPAY(g_5a7be8), 0);
     return 1;
 }

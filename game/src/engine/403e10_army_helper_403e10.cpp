@@ -16,11 +16,11 @@ void ArmyH::army_helper_403e10(Entity *a)
     }
     int d = g_state.map.direction(a->location, ((ArmyOrder *)this)->dest);
     if (d == 8) {
-        ((ArmyUnit *)this)->army_init_4010d0(a);
+        ((ArmyUnit *)this)->army_reset_order_to_idle(a);
         return;
     }
     int dist = g_state.map.chebyshev(a->location, ((ArmyOrder *)this)->dest);
-    if (!((QM *)&g_state.map)->f4edc30(((ArmyOrder *)this)->dest, PF(a, int, 168)) && dist < 3) {
+    if (!((QM *)&g_state.map)->map_loc_free_for_terrain_mask(((ArmyOrder *)this)->dest, PF(a, int, 168)) && dist < 3) {
         int l = a->location;
         lom_cst(8, &(((ArmyOrder *)this)->kind),  (0xd));
         lom_cst(8, &(((ArmyOrder *)this)->dest),  (l));

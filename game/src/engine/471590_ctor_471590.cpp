@@ -4,13 +4,13 @@
 extern "C" void *__stdcall f533864(int, const char *, int, int);
 void __stdcall f539ff0(void *, int, int, void *, void *);
 extern "C" void f474e40(void) __asm__("__ZN5G4CB97f474e40Ev");
-extern "C" void f4717a0(void) __asm__("__ZN12J1Surf4717a07f4717a0Ev");
+extern "C" void tracked_surface_dtor(void) __asm__("__ZN12J1Surf4717a020tracked_surface_dtorEv");
 template <int N, int Z> struct J1Mc {
     char p[N];
     J1Mc()
     {
-        g_583648 += 0x20;
-        ((Surf *)this)->f494610();
+        surface_memory_bytes += 0x20;
+        ((Surf *)this)->surface_clear_fields();
         if (Z) {
 #ifdef __LP64__
             *(int *)(p + 0x40) = 0;
@@ -23,8 +23,8 @@ template <int N, int Z> struct J1Mc {
     }
     ~J1Mc()
     {
-        g_583648 -= 0x20;
-        ((Surf *)this)->f495590();
+        surface_memory_bytes -= 0x20;
+        ((Surf *)this)->surface_free();
     }
 };
 struct J1Bc : J1BaseDt {
@@ -45,7 +45,7 @@ struct J1Ct471590 {
 };
 J1Ct471590::J1Ct471590()
 {
-    f539ff0(arr, LOM_SZ(0x38, 0x58), 4, (void *)f474e40, (void *)f4717a0);
+    f539ff0(arr, LOM_SZ(0x38, 0x58), 4, (void *)f474e40, (void *)tracked_surface_dtor);
     lom_cst(8, &(*(int *)this),  (0));
     lom_cst(8, &(*(int *)((char *)this + (536))),  (0));
     *(int *)((char *)this + (544)) = -1;
@@ -57,7 +57,7 @@ J1Ct471590::J1Ct471590()
     *(int *)((char *)this + (8)) = 0x10;
     *(int *)((char *)this + (12)) = 0x10;
     if (b0c.f10)
-        f53385e(b0c.f10, g_555130, 0x3f6, 0);
+        f53385e(b0c.f10, str_storm_h_path_lomse, 0x3f6, 0);
     b0c.f10 = 0;
     b0c.f0 = 0;
     b0c.f4 = 0;
@@ -68,7 +68,7 @@ J1Ct471590::J1Ct471590()
     q[1] = 0;
     q[2] = 0x27f;
     q[3] = 0x1df;
-    b0c.f10 = f533864(LOM_SZ(0x180, 0x300), g_555130, 0x3fa, 0);
+    b0c.f10 = f533864(LOM_SZ(0x180, 0x300), str_storm_h_path_lomse, 0x3fa, 0);
     if (b0c.f10)
         b0c.f4 = 0x18;
     int *r = (int *)((char *)this + (56));
@@ -92,8 +92,8 @@ extern "C" void lom_ui_release_4717b0(void *obj)
     if (t->f170)
         lom_delete(t->f170);
     for (int i = 3; i >= 0; i--) {
-        g_583648 -= 0x20;
-        ((Surf *)(t->arr + i * LOM_SZ(0x38, 0x58)))->f495590();
+        surface_memory_bytes -= 0x20;
+        ((Surf *)(t->arr + i * LOM_SZ(0x38, 0x58)))->surface_free();
     }
     lom_destroy(&(t->m12c));
     lom_destroy(&(t->mf4));

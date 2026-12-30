@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T51139019tsprite_dtor_511390Ej")
+#define LOM_BIND_0 __asm__("__ZN7T51139028tsprite_scalar_deleting_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN7Holder66vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN7Holder66vslot3EPi")
@@ -22,8 +22,8 @@
 #include "../../include/lom/lp64.h"
 extern char g_rec_5af194[];
 #ifdef __LP64__
-extern char g_5af194[];
-#define PLAYER_BASE ((char *)&g_5af194)
+extern char player_table[];
+#define PLAYER_BASE ((char *)&player_table)
 #else
 #define PLAYER_BASE g_rec_5af194
 #endif
@@ -37,15 +37,15 @@ int Cls50::vslot5(int a, int b, int c)
     lom_iptr s;
     int bp;
     char *p;
-    if (g_rec_5a8078[g_5a7d8c].state == 6 && tspr(this).f54 < 0) {
+    if (g_rec_5a8078[local_player_record_index].state == 6 && tspr(this).f54 < 0) {
         lom_cst(8, &(tspr(this).f14),  (1000));
         return 1;
     }
     r = c;
     if (c < 0) {
         int loc = tspr(this).location;
-        int idx = f4c6fc0()->f54[loc].b;
-        if (idx > f4c6fc0()->f4c) {
+        int idx = map_get()->f54[loc].b;
+        if (idx > map_get()->f4c) {
             r = 0;
             lom_cst(8, &(tspr(this).f14),  (1000));
         } else {
@@ -59,7 +59,7 @@ int Cls50::vslot5(int a, int b, int c)
         return 0;
     }
     f4f6890(a, b, r);
-    if (g_rec_5a8078[g_5a7d8c].state == 6 && (flags & 2) == 0) {
+    if (g_rec_5a8078[local_player_record_index].state == 6 && (flags & 2) == 0) {
         Entity *e = PF(this, Entity *, 176);
         if (e == 0 || (e->flags & 0x20) == 0)
             return 1;
@@ -90,12 +90,12 @@ int Cls50::vslot5(int a, int b, int c)
         p = 0;
     if (p && PF(p, S12Sub2 *, 80)) {
         S12Sub2 *o = PF(p, S12Sub2 *, 80);
-        int n = o->f49d8f0();
+        int n = o->imp_player_frame_count();
         if (n > 0) {
             int t = (tspr(this).id + g_5af134) % n;
-            o->f49da80(bp);
+            o->imp_player_set_sequence(bp);
             lom_cst(8, &(o->f0c),  (t - 1));
-            o->f49d9a0();
+            o->imp_player_step_frame();
             o->f49cd80(PF(p, int, 5904) + a, PF(p, int, 5908) + b, -1, 0, 2);
         }
     }

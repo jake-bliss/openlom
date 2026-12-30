@@ -2,5 +2,5 @@
 #include "../../include/lom/game/army/turn_lists.h"
 G1CArtTab::~G1CArtTab()
 {
-    f427df0();
+    art_type_table_free();
 }

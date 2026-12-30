@@ -12,7 +12,7 @@ struct __attribute__((aligned(8))) D2Pq {
 };
 int D2Pq::ev_pop_522080(D2Po *o, int a, int b)
 {
-    D2Vm *v = g_5a7b78;
+    D2Vm *v = game_script_vm;
     D2Sv pv;
     pv.tag = 1;
     pv.i = a;
@@ -27,7 +27,7 @@ int D2Pq::ev_pop_522080(D2Po *o, int a, int b)
         v->err = 0;
         v->aux = 0;
     }
-    v = g_5a7b78;
+    v = game_script_vm;
     pv.tag = 1;
     pv.i = b;
     if (v->sp != 0) {
@@ -41,8 +41,8 @@ int D2Pq::ev_pop_522080(D2Po *o, int a, int b)
         v->err = 0;
         v->aux = 0;
     }
-    g_5a7b78->f4d05e0(o->f104, o->f108);
-    v = g_5a7b78;
+    game_script_vm->f4d05e0(o->f104, o->f108);
+    v = game_script_vm;
     D2Sv t;
     if (v->sp < v->lim) {
         D2Sv *st = v->stack;

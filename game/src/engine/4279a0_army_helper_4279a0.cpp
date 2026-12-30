@@ -5,7 +5,7 @@ struct Buf {
     lom_iptr data;
     int size;
     void army_helper_4279a0(int idx);
-    void a(int *) __asm__("__ZN7G1CRuns7f427950EPi");
+    void a(int *) __asm__("__ZN7G1CRuns22path_pool_release_pathEPi");
 };
 void Buf::army_helper_4279a0(int idx)
 {

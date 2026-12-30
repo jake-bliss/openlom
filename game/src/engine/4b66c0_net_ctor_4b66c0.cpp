@@ -3,7 +3,7 @@ static const int lom_cv0[] = {0,4,160,172,176,884};
 static const int lom_cs0[] = {0,4,8,12,16,20};
 #include "../../include/lom/game/map/map_engine.h"
 #include "../../include/lom/direct.h"
-extern char g_55d2e0[];
+extern char net_str_need_id[];
 #define N(T, o) (*(T *)((char *)this + (o)))
 G7Ni::G7Ni()
 {
@@ -15,7 +15,7 @@ G7Ni::G7Ni()
     g_5cd368 = 0;
     f4b6900((char *)this + (276), 0x19);
     f4b6900((char *)this + (240), 0x1f);
-    strcpy((char *)this + (276), (const char *)&g_55d2e0);
+    strcpy((char *)this + (276), (const char *)&net_str_need_id);
     for (int i = 0; i < 4; i++) {
         char *r = (char *)this + (16) + i * 0x25;
         memset(r, 0, 0x25);

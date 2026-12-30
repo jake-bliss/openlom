@@ -1,2 +1,2 @@
 #pragma once
-struct W4c1C40efd0 { int f40efd0(W4c1Cb *o) __asm__("__ZN8G1CListC7f40efd0EP8G1CNodeC"); };
+struct W4c1C40efd0 { int champion_brain_list_set(W4c1Cb *o) __asm__("__ZN8G1CListC23champion_brain_list_setEP8G1CNodeC"); };

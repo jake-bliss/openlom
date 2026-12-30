@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_selectnothingproc(GameScript *vm)
 {
-    g_5a7bc4 = vm->pop_inline();
+    script_user_procs = vm->pop_inline();
 }

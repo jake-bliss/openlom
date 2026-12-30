@@ -5,6 +5,6 @@ void __cdecl op_wonisenabled_q(GameScript *vm)
 {
     ScriptValue o;
     o.tag = 1;
-    o.i = g_5d1e88 ? 0 : -1;
+    o.i = won_enabled_flag ? 0 : -1;
     vm_push_valarg(vm, o);
 }

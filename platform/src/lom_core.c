@@ -1,9 +1,8 @@
 #include "lom_platform.h"
+#include "lom_headless.h"
 #include "lom_internal.h"
+#include "lom_timer.h"
 #include <SDL3/SDL.h>
-#ifdef __APPLE__
-#include <malloc/malloc.h>
-#endif
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,35 +43,6 @@ static struct {
 
 static SDL_AtomicInt g_frames;
 static void (*g_on_frame)(void);
-
-struct lom_mutex { SDL_Mutex *m; };
-
-struct lom_event {
-    SDL_Mutex *m;
-    SDL_Condition *c;
-    bool manual, set;
-#ifndef __APPLE__
-    int waiting;
-#endif
-};
-
-struct lom_thread {
-    SDL_Thread *t;
-    int (*fn)(void *);
-    void *user;
-    int status;
-};
-
-struct lom_timer {
-    SDL_Thread *t;
-    SDL_Mutex *m;
-    SDL_Condition *c;
-    bool stop, detached, paced, fire, unpaced;
-    uint32_t period, next;
-    lom_timer_cb cb;
-    void *user;
-    SDL_ThreadID id;
-};
 
 static void put32(uint8_t *p, uint32_t v) { for (int i = 0; i < 4; i++) p[i] = (uint8_t)(v >> (8 * i)); }
 static void put64(uint8_t *p, uint64_t v) { for (int i = 0; i < 8; i++) p[i] = (uint8_t)(v >> (8 * i)); }
@@ -380,7 +350,7 @@ static void paced_fire(uint32_t v)
     SDL_UnlockMutex(C.timer_lock);
 }
 
-static void paced_remove(lom_timer *t)
+void lom_paced_remove(lom_timer *t)
 {
     SDL_LockMutex(C.timer_lock);
     int n = SDL_GetAtomicInt(&C.paced_n);
@@ -391,6 +361,27 @@ static void paced_remove(lom_timer *t)
             break;
         }
     SDL_UnlockMutex(C.timer_lock);
+}
+
+void lom_paced_start(lom_timer *t, SDL_ThreadFunction run)
+{
+    if (C.init && C.mode != LOM_TAPE_OFF) {
+        SDL_LockMutex(C.timer_lock);
+        int n = SDL_GetAtomicInt(&C.paced_n);
+        SDL_ThreadID me = SDL_GetCurrentThreadID();
+        if (!C.paced_owner) C.paced_owner = me;
+        if (n < PACED_MAX && C.paced_owner == me) {
+            t->paced = true;
+            t->next = lom_ticks_peek() + t->period;
+        }
+        if (t->paced && t->m && t->c) t->t = SDL_CreateThread(run, "lom-timer", t);
+        if (t->t) {
+            C.paced[n] = t;
+            SDL_SetAtomicInt(&C.paced_n, n + 1);
+        }
+        SDL_UnlockMutex(C.timer_lock);
+        if (!t->paced) SDL_Log("lom timer: started off the pacing thread or past %d paced timers, this one follows wall time", PACED_MAX);
+    }
 }
 
 uint32_t lom_ticks_site(uint32_t site)
@@ -567,334 +558,6 @@ void lom_tape_stats_get(lom_tape_stats *out)
     SDL_UnlockMutex(C.tape_lock);
 }
 
-lom_mutex *lom_mutex_create(void)
-{
-    lom_mutex *m = SDL_calloc(1, sizeof *m);
-    if (!m) return NULL;
-    m->m = SDL_CreateMutex();
-    if (!m->m) { SDL_free(m); return NULL; }
-    return m;
-}
-
-void lom_mutex_lock(lom_mutex *m) { SDL_LockMutex(m->m); }
-void lom_mutex_unlock(lom_mutex *m) { SDL_UnlockMutex(m->m); }
-
-void lom_mutex_destroy(lom_mutex *m)
-{
-    if (!m) return;
-    SDL_DestroyMutex(m->m);
-    SDL_free(m);
-}
-
-lom_event *lom_event_create(bool manual_reset, bool initial)
-{
-    lom_event *e = SDL_calloc(1, sizeof *e);
-    if (!e) return NULL;
-    e->m = SDL_CreateMutex();
-    e->c = SDL_CreateCondition();
-    if (!e->m || !e->c) {
-        if (e->m) SDL_DestroyMutex(e->m);
-        if (e->c) SDL_DestroyCondition(e->c);
-        SDL_free(e);
-        return NULL;
-    }
-    e->manual = manual_reset;
-    e->set = initial;
-    return e;
-}
-
-void lom_event_set(lom_event *e)
-{
-    SDL_LockMutex(e->m);
-    e->set = true;
-    if (e->manual) SDL_BroadcastCondition(e->c);
-    else SDL_SignalCondition(e->c);
-    SDL_UnlockMutex(e->m);
-}
-
-void lom_event_reset(lom_event *e)
-{
-    SDL_LockMutex(e->m);
-    e->set = false;
-    SDL_UnlockMutex(e->m);
-}
-
-bool lom_event_wait(lom_event *e, int32_t timeout_ms)
-{
-    bool ok;
-    SDL_LockMutex(e->m);
-#ifndef __APPLE__
-    e->waiting++;
-#endif
-    if (timeout_ms < 0) {
-        while (!e->set) SDL_WaitCondition(e->c, e->m);
-    } else {
-        uint64_t end = SDL_GetTicksNS() + (uint64_t)timeout_ms * 1000000ull;
-        while (!e->set) {
-            uint64_t now = SDL_GetTicksNS();
-            if (now >= end) break;
-            uint64_t left = (end - now + 999999ull) / 1000000ull;
-            SDL_WaitConditionTimeout(e->c, e->m, left > 0x7fffffff ? 0x7fffffff : (int32_t)left);
-        }
-    }
-    ok = e->set;
-#ifndef __APPLE__
-    e->waiting--;
-#endif
-    if (ok && !e->manual) e->set = false;
-    SDL_UnlockMutex(e->m);
-    return ok;
-}
-
-void lom_event_destroy(lom_event *e)
-{
-    if (!e) return;
-#ifndef __APPLE__
-    SDL_LockMutex(e->m);
-    int waiting = e->waiting;
-    SDL_UnlockMutex(e->m);
-    if (waiting) return;
-#endif
-    SDL_DestroyCondition(e->c);
-    SDL_DestroyMutex(e->m);
-    SDL_free(e);
-}
-
-static int SDLCALL thread_main(void *p)
-{
-    lom_thread *t = p;
-    t->status = t->fn(t->user);
-    return t->status;
-}
-
-lom_thread *lom_thread_start(int (*fn)(void *), void *user)
-{
-    lom_thread *t = SDL_calloc(1, sizeof *t);
-    if (!t) return NULL;
-    t->fn = fn;
-    t->user = user;
-    t->t = SDL_CreateThread(thread_main, "lom", t);
-    if (!t->t) { SDL_free(t); return NULL; }
-    return t;
-}
-
-int lom_thread_join(lom_thread *t)
-{
-    int st = 0;
-    if (!t) return LOM_E_ARG;
-    SDL_WaitThread(t->t, &st);
-    SDL_free(t);
-    return st;
-}
-
-static void timer_wall(lom_timer *t)
-{
-    uint64_t period = (uint64_t)t->period * 1000000ull;
-    uint64_t next = SDL_GetTicksNS() + period;
-    while (!t->stop) {
-        uint64_t now = SDL_GetTicksNS();
-        if (now < next) {
-            uint64_t left = (next - now + 999999ull) / 1000000ull;
-            SDL_WaitConditionTimeout(t->c, t->m, (int32_t)left);
-            continue;
-        }
-        next += period;
-        if (next <= now) next = now + period;
-        SDL_UnlockMutex(t->m);
-        t->cb(t->user);
-        SDL_LockMutex(t->m);
-    }
-}
-
-static int SDLCALL timer_main(void *p)
-{
-    lom_timer *t = p;
-    SDL_LockMutex(t->m);
-    timer_wall(t);
-    bool detached = t->detached;
-    SDL_UnlockMutex(t->m);
-    if (detached) {
-        SDL_DestroyCondition(t->c);
-        SDL_DestroyMutex(t->m);
-        SDL_free(t);
-    }
-    return 0;
-}
-
-static int SDLCALL timer_paced_main(void *p)
-{
-    lom_timer *t = p;
-    SDL_LockMutex(t->m);
-    while (!t->stop) {
-        if (!t->fire) {
-            if (t->unpaced) break;
-            SDL_WaitCondition(t->c, t->m);
-            continue;
-        }
-        SDL_UnlockMutex(t->m);
-        t->cb(t->user);
-        SDL_LockMutex(t->m);
-        t->fire = false;
-        SDL_BroadcastCondition(t->c);
-    }
-    timer_wall(t);
-    t->fire = false;
-    SDL_BroadcastCondition(t->c);
-    bool detached = t->detached;
-    SDL_UnlockMutex(t->m);
-    if (detached) {
-        paced_remove(t);
-        SDL_DestroyCondition(t->c);
-        SDL_DestroyMutex(t->m);
-        SDL_free(t);
-    }
-    return 0;
-}
-
-lom_timer *lom_timer_start(uint32_t period_ms, lom_timer_cb cb, void *user)
-{
-    if (!cb || !period_ms) return NULL;
-    lom_timer *t = SDL_calloc(1, sizeof *t);
-    if (!t) return NULL;
-    t->period = period_ms;
-    t->cb = cb;
-    t->user = user;
-    t->m = SDL_CreateMutex();
-    t->c = SDL_CreateCondition();
-    if (C.init && C.mode != LOM_TAPE_OFF) {
-        SDL_LockMutex(C.timer_lock);
-        int n = SDL_GetAtomicInt(&C.paced_n);
-        SDL_ThreadID me = SDL_GetCurrentThreadID();
-        if (!C.paced_owner) C.paced_owner = me;
-        if (n < PACED_MAX && C.paced_owner == me) {
-            t->paced = true;
-            t->next = lom_ticks_peek() + period_ms;
-        }
-        if (t->paced && t->m && t->c) t->t = SDL_CreateThread(timer_paced_main, "lom-timer", t);
-        if (t->t) {
-            C.paced[n] = t;
-            SDL_SetAtomicInt(&C.paced_n, n + 1);
-        }
-        SDL_UnlockMutex(C.timer_lock);
-        if (!t->paced) SDL_Log("lom timer: started off the pacing thread or past %d paced timers, this one follows wall time", PACED_MAX);
-    }
-    if (!t->paced && t->m && t->c) t->t = SDL_CreateThread(timer_main, "lom-timer", t);
-    if (!t->t) {
-        if (t->m) SDL_DestroyMutex(t->m);
-        if (t->c) SDL_DestroyCondition(t->c);
-        SDL_free(t);
-        return NULL;
-    }
-    t->id = SDL_GetThreadID(t->t);
-    return t;
-}
-
-void lom_timer_stop(lom_timer *t)
-{
-    if (!t) return;
-    if (SDL_GetCurrentThreadID() == t->id) {
-        SDL_LockMutex(t->m);
-        t->stop = true;
-        t->detached = true;
-        SDL_UnlockMutex(t->m);
-        SDL_DetachThread(t->t);
-        return;
-    }
-    if (t->paced) paced_remove(t);
-    SDL_LockMutex(t->m);
-    t->stop = true;
-    SDL_BroadcastCondition(t->c);
-    SDL_UnlockMutex(t->m);
-    SDL_WaitThread(t->t, NULL);
-    SDL_DestroyCondition(t->c);
-    SDL_DestroyMutex(t->m);
-    SDL_free(t);
-}
-
-#ifdef __APPLE__
-void *lom_alloc(size_t bytes, bool zero) { (void)zero; return SDL_calloc(1, bytes ? bytes : 1); }
-void lom_free(void *p) { SDL_free(p); }
-size_t lom_block_size(const void *p) { return malloc_size(p); }
-#else
-typedef struct lom_block { struct lom_block *next; const void *p; size_t bytes; } lom_block;
-static lom_block *g_blocks[1 << 16];
-static SDL_SpinLock g_blocks_lock;
-
-static lom_block **block_slot(const void *p)
-{
-    lom_block **at = &g_blocks[((uintptr_t)p >> 4) & 0xffff];
-    while (*at && (*at)->p != p) at = &(*at)->next;
-    return at;
-}
-
-void *lom_alloc(size_t bytes, bool zero)
-{
-    (void)zero;
-    void *p = SDL_calloc(1, bytes ? bytes : 1);
-    lom_block *b = p ? SDL_malloc(sizeof *b) : NULL;
-    if (!b) { SDL_free(p); return NULL; }
-    SDL_LockSpinlock(&g_blocks_lock);
-    lom_block **at = block_slot(p);
-    if (*at) { (*at)->bytes = bytes; SDL_free(b); }
-    else { *b = (lom_block){NULL, p, bytes}; *at = b; }
-    SDL_UnlockSpinlock(&g_blocks_lock);
-    return p;
-}
-
-void lom_free(void *p)
-{
-    if (!p) return;
-    SDL_LockSpinlock(&g_blocks_lock);
-    lom_block **at = block_slot(p), *b = *at;
-    if (b) *at = b->next;
-    SDL_UnlockSpinlock(&g_blocks_lock);
-    SDL_free(b);
-    SDL_free(p);
-}
-
-static bool block_bytes(const void *p, size_t *bytes)
-{
-    SDL_LockSpinlock(&g_blocks_lock);
-    lom_block *b = *block_slot(p);
-    if (b) *bytes = b->bytes;
-    SDL_UnlockSpinlock(&g_blocks_lock);
-    return b != NULL;
-}
-
-size_t lom_block_size(const void *p)
-{
-    size_t bytes;
-    return block_bytes(p, &bytes) ? bytes : 0;
-}
-
-static size_t vec_cookie_bytes(const void *a, size_t *bytes)
-{
-    for (size_t cookie = 8; cookie <= 16; cookie += 8)
-        if (block_bytes((const char *)a - cookie, bytes)) return cookie;
-    SDL_Log("lom: %p is not an array from new[]", a);
-    abort();
-}
-
-size_t lom_vec_cookie(const void *a)
-{
-    size_t bytes;
-    return vec_cookie_bytes(a, &bytes);
-}
-
-size_t lom_vec_elsize(const void *a)
-{
-    size_t bytes, cookie = vec_cookie_bytes(a, &bytes), count = *(const size_t *)((const char *)a - 8);
-    return count ? (bytes - cookie) / count : 0;
-}
-
-void *lom_array_new(size_t bytes) __asm__("_Znam");
-void *lom_array_new(size_t bytes) { void *p = lom_alloc(bytes, false); if (!p) abort(); return p; }
-void lom_array_delete(void *p) __asm__("_ZdaPv");
-void lom_array_delete(void *p) { lom_free(p); }
-void lom_array_delete_sized(void *p, size_t bytes) __asm__("_ZdaPvm");
-void lom_array_delete_sized(void *p, size_t bytes) { (void)bytes; lom_free(p); }
-#endif
-
 void lom_guid(uint8_t out[16])
 {
     for (int i = 0; i < 4; i++) {
@@ -945,8 +608,7 @@ void lom_cnt_add(int id, long n)
 
 void lom_message_box(const char *title, const char *text)
 {
-    const char *off = getenv("LOM_T3_HEADLESS"), *driver = getenv("SDL_VIDEODRIVER");
-    if ((off && off[0] && off[0] != '0') || (driver && !SDL_strcasecmp(driver, "dummy"))) {
+    if (lom_headless()) {
         lom_log(LOM_LOG_INFO, "message box: %s: %s", title ? title : "", text ? text : "");
         return;
     }

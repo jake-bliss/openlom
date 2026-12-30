@@ -14,5 +14,5 @@
 #endif
 LOM_RT G9Sp::f4ee130(int a)
 {
-    return ((G9Ct *)f4c6fc0())->f4ede30(a, PF(this, int, 168));
+    return ((G9Ct *)map_get())->f4ede30(a, PF(this, int, 168));
 }

@@ -4,8 +4,8 @@
 void __cdecl op_enumproviders(GameScript *vm)
 {
     int r;
-    if (g_5d1e84)
-        r = g_5d1e84->enum_providers();
+    if (network_session)
+        r = network_session->enum_providers();
     else
         r = 1;
     VM_PUSH_LOCALVAL(vm, 1, r);

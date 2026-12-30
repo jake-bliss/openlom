@@ -6,10 +6,10 @@ int __stdcall f46fd80(int, const char *, int) __asm__("__Z14sigs_enum_portiPKci"
 int J1Sigs2::f46ff80(int arg)
 {
     int z = 0;
-    g_583258 = -1;
+    modem_device_index = -1;
     g_58325c = z;
     f533882(LOM_P2I(f46fd80));
-    if (g_583258 >= z && f46fe60(g_583258)) {
+    if (modem_device_index >= z && f46fe60(modem_device_index)) {
         int h = a3b4[0];
         f3c8 = h;
         f2c4 = z;

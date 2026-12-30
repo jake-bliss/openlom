@@ -45,9 +45,9 @@ int ArmyH::army_tu_4154e0(int kind, int apply)
     }
     if (apply != 0 && want >= 0) {
         if (idxA > 0)
-            ((ArmyUnit *)this)->army_swap_groups_422fa0(0, idxA);
+            ((ArmyUnit *)this)->army_swap_commander_groups(0, idxA);
         else if (idxB > 0)
-            ((ArmyUnit *)this)->army_swap_groups_422fa0(0, idxB);
+            ((ArmyUnit *)this)->army_swap_commander_groups(0, idxB);
     }
     return idxA;
 }

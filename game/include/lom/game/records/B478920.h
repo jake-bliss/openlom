@@ -1,2 +1,2 @@
 #pragma once
-struct B478920 { void f478920() __asm__("__ZN9G4CSndObj7f478920Ev"); };
+struct B478920 { void sound_stop_owner_channels() __asm__("__ZN9G4CSndObj25sound_stop_owner_channelsEv"); };

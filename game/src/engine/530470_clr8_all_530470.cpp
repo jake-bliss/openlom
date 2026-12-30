@@ -8,7 +8,7 @@ int __stdcall g12_530470(int *p)
 {
     int v = *p;
     G12Army *a;
-    for (a = g_5ae974.f4fbed0(0); a != 0; a = g_5ae974.f4fbed0(LOM_PARG(a))) {
+    for (a = map_entity_table.f4fbed0(0); a != 0; a = map_entity_table.f4fbed0(LOM_PARG(a))) {
         if (a->owner == v)
             ((G12Un48 *)a)->f30 &= 0xfffffff7;
     }

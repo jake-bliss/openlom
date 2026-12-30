@@ -8,9 +8,9 @@ struct G10Rn {
     void f4fe020() __asm__("__ZN5G10Cl10clr_4fe020Ev");
     void run_clr_4fe180();
 };
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 void G10Rn::run_clr_4fe180()
 {
-    g_5a7b78->exec_value(a, LOM_SVSTORED(b));
+    game_script_vm->exec_value(a, LOM_SVSTORED(b));
     f4fe020();
 }

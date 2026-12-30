@@ -24,6 +24,6 @@ struct G7Ow {
     char p[0x4b2c];
     G7Vt *o;
     int f4b4560();
-    int f4b64d0();
-    int f4b6af0(int a);
+    int net_close();
+    int net_request_leader(int a);
 };

@@ -24,10 +24,10 @@ int ArmyH::army_find_ally_407a10()
                 if (e->owner == this->owner) {
                     if (((ArmyUnit *)e)->f407d50() == 0 && ((ArmyUnit *)e)->f420620() == 0 && PF(e, int, 200) != 0x32 &&
                         PF(e, char, 2360) == PF(this, char, 2360) && PF(e, int, 200) != 1) {
-                        lom_cst(8, &(PF(this, int, 200)),  ((lom_cld(8, &PF(e, int, 200)))));
-                        lom_cst(8, &(PF(this, int, 208)),  ((lom_cld(8, &PF(e, int, 208)))));
-                        lom_cst(8, &(PF(this, int, 216)),  ((lom_cld(8, &PF(e, int, 216)))));
-                        lom_cst(8, &(PF(this, int, 224)),  ((lom_cld(8, &PF(e, int, 224)))));
+                        lom_cst(8, &(this->f68),  ((lom_cld(8, &PF(e, int, 200)))));
+                        lom_cst(8, &(this->f6c),  ((lom_cld(8, &PF(e, int, 208)))));
+                        lom_cst(8, &(this->f70),  ((lom_cld(8, &PF(e, int, 216)))));
+                        lom_cst(8, &(this->f74),  ((lom_cld(8, &PF(e, int, 224)))));
                         ret = 1;
                         lom_cst(8, &(PF(e, int, 240)),  (0));
                         return ret;
@@ -51,9 +51,9 @@ int ArmyH::army_find_ally_407a10()
         } while (i <= lim);
     }
     if (best != -1 && found == 1) {
-        lom_cst(8, &(PF(this, int, 200)),  (2));
-        lom_cst(8, &(PF(this, int, 208)),  (best));
-        lom_cst(8, &(PF(this, int, 216)),  (-1));
+        lom_cst(8, &(this->f68),  (2));
+        lom_cst(8, &(this->f6c),  (best));
+        lom_cst(8, &(this->f70),  (-1));
         lom_cst(8, &(PF(last, int, 240)),  (0));
         ret = 1;
     }

@@ -7,7 +7,7 @@ int W4c4Mg::f4b9010()
     int A[4], B[4];
     W4c4Gd t;
     int n, i, j, cnt = 0;
-    n = g_5d1e84 ? ((W4c4Ps *)g_5d1e84)->f100 : 0;
+    n = network_session ? ((W4c4Ps *)network_session)->f100 : 0;
     if (n < 1) n = 1;
     if (n > 0) {
         memset(A, 0, n * 4);
@@ -18,7 +18,7 @@ int W4c4Mg::f4b9010()
             int found = 0;
             for (j = 1; j <= n; j++) {
                 if (B[j - 1] == 0) {
-                    ((W4c4Mg8 *)g_5cd358)->f4b8fa0(j, &t);
+                    ((W4c4Mg8 *)g_5cd358)->net_get_computer_guid(j, &t);
                     if (memcmp(&gd[i], &t, 16) == 0) {
                         B[j - 1]++;
                         found = 1;
@@ -39,7 +39,7 @@ int W4c4Mg::f4b9010()
                 for (j = 1; j <= n; j++)
                     if (B[j - 1] == 0) break;
                 if (j <= n) {
-                    ((W4c4Mg8 *)g_5cd358)->f4b8fa0(j, &t);
+                    ((W4c4Mg8 *)g_5cd358)->net_get_computer_guid(j, &t);
                     gd[i] = t;
                     B[j - 1]++;
                     A[i]++;

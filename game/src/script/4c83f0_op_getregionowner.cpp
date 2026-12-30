@@ -8,7 +8,7 @@ void __cdecl op_getregionowner(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    char *o = ((W4a3B4c5ec0 *)&g_5aef04)->f4c5ec0(id);
+    char *o = ((W4a3B4c5ec0 *)&region_map)->region_map_get_region(id);
     if (o == 0) {
         vm->set_error_message(g_55da60);
         VM_PUSH_LOCALVAL(vm, 1, -1);

@@ -9,8 +9,8 @@ void __cdecl op_spellrequest(GameScript *vm)
     ScriptValue v = vm->pop_inline();
     if ((unsigned char)v.tag)
 #ifdef __LP64__
-        lom_spell_push(g_5ccff4, g_584c1c, (int)v.tag, LOM_SVV(v).v);
+        lom_spell_push(spell_request_queue, spell_cast_data, (int)v.tag, LOM_SVV(v).v);
 #else
-        ((W2Sp *)g_5ccff4)->f4ef4f0(g_584c1c, v);
+        ((W2Sp *)spell_request_queue)->spell_queue_add_request(spell_cast_data, v);
 #endif
 }

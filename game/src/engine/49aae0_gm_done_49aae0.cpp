@@ -11,5 +11,5 @@ extern void *g_5d1f6c;
 void G6Gm::f49aae0()
 {
     f4f5410(((char *)this + (343776)));
-    g_5836f8.f495590();
+    g_5836f8.surface_free();
 }

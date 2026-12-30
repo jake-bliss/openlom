@@ -4,9 +4,9 @@
 #include "../../include/lom/types/c_g1bt.h"
 #include "../../include/lom/types/army_unit.h"
 struct G1AQr5 {
-    int f489b70(void *) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
+    int f489b70(void *) __asm__("__ZN10D3Ph489b7015net_packet_sendEP10D3Pk489b70");
 };
-int __cdecl f40ae20(int) __asm__("__Z23combat_cmd_class_40ae20i");
+int __cdecl f40ae20(int) __asm__("__Z27army_command_argument_classi");
 struct G1AGs5 : GameState {
     int army_post_command_4052d0(int id, int cmd, int arg, int loc, char flag);
 };
@@ -16,7 +16,7 @@ int G1AGs5::army_post_command_4052d0(int id, int cmd, int arg, int loc, char fla
         Entity *e = g_state.find(id, 0);
         if (e == 0 || ((G1BT *)e)->combat_unit_blocked_flags_407d50() != 0)
             return 0;
-        loc = map.army_nearest_loc_4072f0(e);
+        loc = map.army_nearest_retreat_loc(e);
         if (loc == -1)
             return 0;
     }
@@ -42,7 +42,7 @@ int G1AGs5::army_post_command_4052d0(int id, int cmd, int arg, int loc, char fla
         }
     }
     G1APkt m;
-    ((G5PktD *)&m)->pkt_init_kind_48cc70(0x44);
+    ((G5PktD *)&m)->packet_init_with_type(0x44);
     m.w15 = id;
     m.w1d = arg;
     m.w21 = loc;

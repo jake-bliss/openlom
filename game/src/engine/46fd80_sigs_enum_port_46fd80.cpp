@@ -12,8 +12,8 @@ int __stdcall sigs_enum_port(int, const char *name, int)
         && !g4ds_contains(name, " COM2")
         && !g4ds_contains(name, " COM3")
         && !g4ds_contains(name, " COM4")) {
-        if (g_5d1e84->checkport(g_58325c))
-            g_583258 = g_58325c;
+        if (network_session->checkport(g_58325c))
+            modem_device_index = g_58325c;
     }
     g_58325c++;
     return 1;

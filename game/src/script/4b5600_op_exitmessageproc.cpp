@@ -5,6 +5,6 @@
 void __cdecl op_exitmessageproc(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_584410.tag = v.tag;
-    LOM_SVW(g_584410, LOM_SVV(v));
+    exit_message_proc.tag = v.tag;
+    LOM_SVW(exit_message_proc, LOM_SVV(v));
 }

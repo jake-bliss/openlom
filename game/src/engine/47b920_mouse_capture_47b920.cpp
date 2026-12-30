@@ -25,7 +25,7 @@ struct __attribute__((aligned(8))) D3Ui47b920 {
     char lom_gap_2[1212]; int idx;
     char p232a8[0x232ac - 0x232a8];
     char rec[1];
-    int f500bf0(int x, int y) __asm__("__ZN5E3Cur18edge_scroll_500bf0Eii");
+    int f500bf0(int x, int y) __asm__("__ZN5E3Cur21ui_update_edge_scrollEii");
     int mouse_capture_47b920(int msg, int x, int y);
 };
 extern int g_5832fc;

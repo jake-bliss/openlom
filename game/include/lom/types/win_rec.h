@@ -35,7 +35,11 @@ struct WinRec : WinHead {
     char f58[64];
     lom_iptr f78;
     int f7c;
-    void f48ed70(int) __asm__("__ZN5G5Win7f48ed70Ei");
+    void dialog_close(int) __asm__("__ZN5G5Win12dialog_closeEi");
+    int dialog_contains_child(unsigned) __asm__("__ZN5G6Win21dialog_contains_childEj");
+    void dialog_set_focus_item(int) __asm__("__ZN5G6Win21dialog_set_focus_itemEi");
+    int dialog_has_items() __asm__("__ZN4G5Ui16dialog_has_itemsEv");
+    void dialog_allocate_items(int) __asm__("__ZN4G5Ui21dialog_allocate_itemsEi");
 };
 
 #ifdef __LP64__

@@ -310,7 +310,7 @@ extern "C" double sqrt(double);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -320,17 +320,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -361,7 +361,7 @@ int __cdecl h53a110(void);
 
 #include "../records/Elem10.h"
 
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../records/MapQ.h"
 
@@ -379,13 +379,13 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 struct __attribute__((aligned(8))) E2Prog {
     int a; char lom_gap_0[4]; int  b; char lom_gap_1[4]; int  cap; int  pos; int  mode;
     E2Prog() LOM_BIND_19;
-    void f4875f0() __asm__("__ZN7G5Prog217prog_close_4875f0Ev");
-    void f487610(int n) __asm__("__ZN7G5Prog317prog_begin_487610Ei");
-    void f487650(int v) __asm__("__ZN7G5Prog416prog_step_487650Ei");
+    void f4875f0() __asm__("__ZN7G5Prog218progress_bar_closeEv");
+    void f487610(int n) __asm__("__ZN7G5Prog318progress_bar_beginEi");
+    void f487650(int v) __asm__("__ZN7G5Prog417progress_bar_stepEi");
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
 };
 struct E2Bu {
-    void f504c30() __asm__("__ZN5G10Bu12paint_504c30Ev");
+    void f504c30() __asm__("__ZN5G10Bu22view_clear_back_bufferEv");
 };
 struct E2Gm : GameState {
     void f483fe0(char a, char b, char c) __asm__("__lom_abi_6536c3652c");
@@ -396,19 +396,19 @@ extern "C" int __cdecl strncmp(const char *, const char *, unsigned);
 extern "C" int __cdecl f548ec0(void *fp);
 extern "C" int __cdecl f548e10(int n);
 struct E2Open {
-    void *f4fe6e0(const char *name) __asm__("__ZN5G10Op11open_4fe6e0EPc");
+    void *f4fe6e0(const char *name) __asm__("__ZN5G10Op21file_open_local_or_cdEPc");
 };
 struct E2Fi {
     int f451970() __asm__("__ZN4Self14city_tu_451970Ev");
-    int f440e90() __asm__("__ZN4Self14bldg_tu_440e90Ev");
+    int f440e90() __asm__("__ZN4Self21building_barter_valueEv");
 };
 struct E2Pk {
-    int f50b9a0() __asm__("__ZN5G11Pk14pick_id_50b9a0Ev");
-    int f50b9d0() __asm__("__ZN6G11Pk215pick_id2_50b9d0Ev");
+    int f50b9a0() __asm__("__ZN5G11Pk20combat_get_winner_idEv");
+    int f50b9d0() __asm__("__ZN6G11Pk219combat_get_loser_idEv");
 };
 struct E2Tn {
-    int f4bcb60(int i) __asm__("__ZN4G8Tn7f4bcb60Ei");
-    int f4bcb90(int i) __asm__("__ZN4G8Tn7f4bcb90Ei");
+    int player_get_contact_count(int i) __asm__("__ZN4G8Tn24player_get_contact_countEi");
+    int player_inc_contact_count(int i) __asm__("__ZN4G8Tn24player_inc_contact_countEi");
 };
 struct E2Vm {
     char p00[0x50];
@@ -418,16 +418,16 @@ struct E2Vm {
     char lom_gap_1[20]; int f90;
     char lom_gap_2[4]; char p94[0x10];
     char lom_gap_3[16]; int fa4;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned tag, int *p) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f4d09a0(int a, lom_svpay b, int c) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
 };
 struct __attribute__((aligned(8))) E2Sl {
     int first;
     char lom_gap_0[4]; char p[0x4c - 4];
-    unsigned f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
+    unsigned unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
     int f525fc0() __asm__("__ZN5G12Sl7f525fc0Ev");
-    int f525f40(int v) __asm__("__ZN5G12Sl7f525f40Ei");
+    int unit_set_leader_flag(int v) __asm__("__ZN5G12Sl20unit_set_leader_flagEi");
 char lom_gap_1[40]; };
 struct E2En {
     virtual void v0();
@@ -454,7 +454,7 @@ struct E2En {
     char lom_gap_4[108]; E2Sl sl[1];
 };
 struct E2Tab {
-    E2En *f4fbed0(E2En *prev) __asm__("__ZN5G10Ls15lst_find_4fbed0EP5G10Fe");
+    E2En *f4fbed0(E2En *prev) __asm__("__ZN5G10Ls22entity_table_next_armyEP5G10Fe");
 };
 struct __attribute__((aligned(8))) E2Ct {
     char p0[0x50];
@@ -484,7 +484,7 @@ struct E2Bd {
 };
 struct E2Pl {
     char p[0x1d84];
-    void f4bbb70(int *a, int *b) __asm__("__ZN10E2Tn4bbb7019tn_find_slot_4bbb70EPiS0_");
+    void f4bbb70(int *a, int *b) __asm__("__ZN10E2Tn4bbb7023player_find_leader_slotEPiS0_");
     void f4bdad0(E2Sl *s) __asm__("__ZN4G8Tn7f4bdad0EPi");
 };
 struct E2Gf : GameState {

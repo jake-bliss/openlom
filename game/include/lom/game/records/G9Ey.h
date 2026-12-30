@@ -7,6 +7,6 @@ struct __attribute__((aligned(8))) G9Ey {
     char lom_gap_3[4]; char p20[0x30 - 0x20];
     char lom_gap_4[16]; unsigned f30;
     int f407d70() __asm__("__ZN4G1BT22army_flag_bit28_407d70Ev");
-    int f407d60() __asm__("__ZN4G1BT22army_flag_bit10_407d60Ev");
+    int f407d60() __asm__("__ZN4G1BT17army_is_retreatedEv");
     int f407d80() __asm__("__ZN4G1BT22army_flag_bit11_407d80Ev");
 };

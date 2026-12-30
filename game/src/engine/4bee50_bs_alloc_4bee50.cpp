@@ -1,12 +1,12 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/turn_sync.h"
-extern const char g_55d8cc[];
+extern const char msg_invalid_spell_knowledge_access[];
 int G8Bs::f4bee50(int n)
 {
     if (n < 1)
         return 0;
-    int w = n + 0x1f >> 5;
-    if (data != 0 && (cnt + 0x1f >> 5) != w) {
+    int w = (n + 0x1f) >> 5;
+    if (data != 0 && ((cnt + 0x1f) >> 5) != w) {
         if (data != 0)
             f53385e(data, eng_dbg_file, 0x3eb, 0);
         data = 0;

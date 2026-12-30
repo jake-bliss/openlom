@@ -43,9 +43,9 @@ extern "C" int lom_sn_a120(const void *);
 #define E2X10(s) (s).a[4]
 #define E2ADDR(s) (s).a
 #endif
-#define E2G48 g_583648
+#define E2G48 surface_memory_bytes
 #define E2G4C g_58364c
-extern int g_583648;
+extern int surface_memory_bytes;
 extern int g_58364c;
 #ifdef __LP64__
 extern "C" void lom_log(int, const char *, ...);
@@ -75,7 +75,7 @@ extern int *g_583734;
 #endif
 extern unsigned char g_583738;
 extern int g_55c738;
-extern int g_5d2094;
+extern int debug_step_blit_flags;
 struct E2Pr {
     int *s;
     int a;
@@ -102,31 +102,31 @@ struct E2Cv {
     int a[8];
 #endif
     int f2() { return E2H(this); }
-    void f494610() __asm__("__ZN4G6Pl7f494610Ev");
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
+    void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
     void f496560(E2Pr *r, int x, int y, int z) __asm__("__ZN5D4Pl418pl_blit_dim_496560EP4D4Spiih");
     void f496c10(E2Pr *r, int x, int y, int z, int b) __asm__("__ZN5D4Pl519pl_blit_dim2_496c10EP4D4Spiihh");
-    void f496340(E2Pr *r, int x, int y, int z) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
-    void f496880(E2Pr *r, int x, int y, int z, int b) __asm__("__ZN5D4Pl620pl_blit_shade_496880EP4D4Spiihh");
+    void f496340(E2Pr *r, int x, int y, int z) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
+    void f496880(E2Pr *r, int x, int y, int z, int b) __asm__("__ZN5D4Pl625surface_blit_keyed_shadowEP4D4Spiihh");
     void f496f70(E2Pr *r, int x, int y, int z) __asm__("__ZN5D4Pl318pl_blit_dim_496f70EP4D4Spiih");
     void f495640(E2Pr *r, int x, int y, short c, int z, int v, int o) __asm__("__ZN4D4Ds18map_outline_495640EP4D4Mpiisiii");
-    int f47efd0(int r, int g, int b) __asm__("__ZN5D1Pal18pal_nearest_47efd0Eiii");
-    void f4946d0(int x0, int y0, int x1, int y1, short c) __asm__("__ZN4D4Ln16line_clip_4946d0Eiiiii");
-    void f494630(int *p, int *r) __asm__("__ZN4G6Pl7f494630EPS_Pi");
+    int f47efd0(int r, int g, int b) __asm__("__ZN5D1Pal26font_surface_nearest_colorEiii");
+    void f4946d0(int x0, int y0, int x1, int y1, short c) __asm__("__ZN4D4Ln17surface_draw_lineEiiiii");
+    void surface_set_sub_rect(int *p, int *r) __asm__("__ZN4G6Pl20surface_set_sub_rectEPS_Pi");
 };
 struct E2Sf : E2Cv {
-    E2Sf() { E2G48 += 0x20; f494610(); }
+    E2Sf() { E2G48 += 0x20; surface_clear_fields(); }
 #ifdef __LP64__
     E2Sf(int *p, int *q, lom_iptr r) __asm__("__ZN4G6PlC1EP5G6DdsP4G6O2P4G6O3");
 #else
     E2Sf(int *p, int *q, int r);
 #endif
-    ~E2Sf() { E2G48 -= 0x20; f495590(); }
+    ~E2Sf() { E2G48 -= 0x20; surface_free(); }
 };
 extern ResMgr g_584ae8;
 struct E2Ip {
     int f49e700(unsigned a, unsigned b) __asm__("__ZN4G7R123render_blit_rect_49e700Eii");
-    int *f49d360() __asm__("__ZN4G6Sw7f49d360Ev");
+    int *imp_player_get_surface() __asm__("__ZN4G6Sw22imp_player_get_surfaceEv");
     void f49cc80(int *o) __asm__("__ZN4G6Sw7f49cc80EPi");
     unsigned imp_draw_49cd80(unsigned x, unsigned y, int a, int b, int c);
 };
@@ -144,7 +144,7 @@ unsigned E2Ip::imp_draw_49cd80(unsigned px, unsigned py, int p3, int p4, int p5)
     else if (((void *)PF(this, G6Ho *, 120)->h) == 0) lom_id[3]++;
 #endif
     if (f49e700(px, py) == 0 && PF(this, G6Fr *, 56) != 0 && ((int *)PF(this, G6Ho *, 120)) != 0 && ((void *)PF(this, G6Ho *, 120)->h) != 0) {
-        int *pc = f49d360();
+        int *pc = imp_player_get_surface();
         if (pc == 0) { LOM_ID(4); LOM_CNT(9); }
         if (pc != 0) {
             int pl[2];
@@ -171,7 +171,7 @@ unsigned E2Ip::imp_draw_49cd80(unsigned px, unsigned py, int p3, int p4, int p5)
                 E2G4C += 0x14;
                 r.a = 0;
                 r.s = E2ADDR(s);
-                E2Cv *c = (E2Cv *)g_584ae8.f4754c0();
+                E2Cv *c = (E2Cv *)g_584ae8.display_lock_back_buffer();
                 if (c == 0) LOM_ID(6);
                 if (c != 0) {
                     LOM_ID(7);
@@ -220,7 +220,7 @@ unsigned E2Ip::imp_draw_49cd80(unsigned px, unsigned py, int p3, int p4, int p5)
                             bot = E2H(c);
                         if (g_55c738 != 0)
                             g_584ae8.clip_500650(ox, oy, x + ow, bot);
-                        if ((g_5d2094 & 2) != 0)
+                        if ((debug_step_blit_flags & 2) != 0)
                             g_584ae8.rect_menu_4779b0(ox, oy, x + ow, bot, 0xaaaa);
                     } else {
                         LOM_CNT(23);
@@ -255,7 +255,7 @@ unsigned E2Ip::imp_draw_49cd80(unsigned px, unsigned py, int p3, int p4, int p5)
                                 if (e <= (LOM_UNSHIFTED("src/eng/49cd80_imp_draw_49cd80.cpp:253: []: object of unknown layout"), rc[3]))
                                     f.cl[3] = e;
                                 if (f.cl[0] <= f.cl[2] && f.cl[1] <= f.cl[3]) {
-                                    pieces.f494630((int *)c, f.cl);
+                                    pieces.surface_set_sub_rect((int *)c, f.cl);
                                     unsigned ux = x - f.cl[0];
                                     int uy = y - f.cl[1];
                                     switch (p5) {
@@ -277,7 +277,7 @@ unsigned E2Ip::imp_draw_49cd80(unsigned px, unsigned py, int p3, int p4, int p5)
                                     }
                                     if (-1 < p3)
                                         pieces.f495640(&r, ux, uy, (short)p3, 0, v, 1);
-                                    if ((g_5d2094 & 0x10) != 0)
+                                    if ((debug_step_blit_flags & 0x10) != 0)
                                         g_584ae8.rect_menu_4779b0(f.cl[0], f.cl[1], f.cl[2], f.cl[3], 0xaaaa);
                                 }
                                 f.idx++;

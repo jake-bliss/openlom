@@ -7,7 +7,7 @@ int T4517e0::city_tu_4517e0()
 {
     int r;
     for (int i = 0; i < 8; i++) {
-        r = f4c6fc0()->loc_step(location, i, 0x80000);
+        r = map_get()->loc_step(location, i, 0x80000);
         if (r != location)
             return r;
     }

@@ -12,9 +12,9 @@ void __cdecl op_enumaiterrainsprites(GameScript *vm)
 ok:
     if (W2c1ClrErr(vm))
         return;
-    W4b4TSprite *e = ((W4b4TSList *)g_5ae974)->f4fbe60(0, 1);
+    W4b4TSprite *e = ((W4b4TSList *)map_entity_table)->f4fbe60(0, 1);
     while (e != 0) {
-        W4b4TSprite *next = ((W4b4TSList *)g_5ae974)->f4fbe60(e, 1);
+        W4b4TSprite *next = ((W4b4TSList *)map_entity_table)->f4fbe60(e, 1);
         if (e->ai >= 0 && (!(e->flags & 0x80) || e->f50c7f0())) {
             VM_PUSH_LOCALVAL(vm, 1, e->id);
             vm->exec_value_sv(p);

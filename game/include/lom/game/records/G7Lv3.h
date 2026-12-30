@@ -1,3 +1,3 @@
 struct G7Lv3 {
-    void f4b1c20(char a, char b, int c);
+    void net_option_set_value(char a, char b, int c);
 };

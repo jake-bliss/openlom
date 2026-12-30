@@ -11,7 +11,7 @@ struct Grp {
     void fin(int);
 };
 struct Ent {
-    void fin(int) __asm__("__ZN8G1CArmyC7f4237d0Ei");
+    void fin(int) __asm__("__ZN8G1CArmyC13army_teleportEi");
 };
 struct Self : Entity {
     void bldg_helper_448e40(int p);

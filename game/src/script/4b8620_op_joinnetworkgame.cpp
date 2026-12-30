@@ -10,8 +10,8 @@ void __cdecl op_joinnetworkgame(GameScript *vm)
         vm->raise_error(0xe);
         goto push;
     }
-    if (g_5d1e84)
-        r = g_5d1e84->join_game(x);
+    if (network_session)
+        r = network_session->join_game(x);
     else
         r = 0;
     if (r == 0)

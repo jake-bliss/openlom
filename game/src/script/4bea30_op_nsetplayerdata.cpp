@@ -30,5 +30,5 @@ err:
         }
     }
     if (fetch_player(vm, &p))
-        ((B4bebc0 *)g_5aa12c)->f4bebc0(*(int *)((char *)p + (5872)), c, b, a);
+        ((B4bebc0 *)g_5aa12c)->player_send_set_data(*(int *)((char *)p + (5872)), c, b, a);
 }

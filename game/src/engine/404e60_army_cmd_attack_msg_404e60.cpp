@@ -18,11 +18,11 @@ int G1AHy::army_cmd_attack_msg_404e60(int id, int loc)
     m.d[4] = lom_cld(8, &(e->location));
     m.d[2] = -1;
     m.d[8] = 0;
-    return g_state.f47c6e0(&m, 2);
+    return g_state.path_request_submit(&m, 2);
 }
 #else
 struct G1AGs1 {
-    void f47c6e0(void *m, int flags);
+    void path_request_submit(void *m, int flags);
 };
 struct G1AHy : GameState {
     void army_cmd_attack_msg_404e60(int id, int loc);
@@ -41,6 +41,6 @@ void G1AHy::army_cmd_attack_msg_404e60(int id, int loc)
     m.d[4] = e->location;
     m.d[2] = -1;
     m.d[8] = 0;
-    ((G1AGs1 *)&g_state)->f47c6e0(&m, 2);
+    ((G1AGs1 *)&g_state)->path_request_submit(&m, 2);
 }
 #endif

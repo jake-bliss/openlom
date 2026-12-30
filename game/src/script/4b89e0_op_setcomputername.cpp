@@ -17,8 +17,8 @@ void __cdecl op_setcomputername(GameScript *vm)
     }
     if (s != 0) {
         int ok;
-        if (g_5d1e84 != 0)
-            ok = ((B4b80a0 *)g_5d1e84)->f4b80a0(s, 0);
+        if (network_session != 0)
+            ok = ((B4b80a0 *)network_session)->net_set_local_computer_name(s, 0);
         else
             ok = 1;
         if (!ok)

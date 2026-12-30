@@ -8,7 +8,7 @@ void __cdecl op_spritetype(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    int *p = g_5ae974.f4f6000(a);
+    int *p = map_entity_table.f4f6000(a);
     if (p == 0) {
         VM_PUSH_LOCALVAL(vm, 1, -1);
     } else {

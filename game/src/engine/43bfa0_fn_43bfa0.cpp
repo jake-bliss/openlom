@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/script_push.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 #ifdef __LP64__
 typedef unsigned long G43Rv;
 typedef long G43Sv;
@@ -28,13 +28,13 @@ G43Rv Self::go(int a)
         return 0;
     pop_val = lom_cld(8, &(payload));
     if ((tag & 0xff) == 6 && (tag & 0x100) == 0) {
-        LOM_PUSH_FIELDS(g_5a7b78, (1), a);
-        LOM_PUSH_FIELDS(g_5a7b78, (1), (int)s24);
-        LOM_PUSH_FIELDS(g_5a7b78, (1), (int)s26);
-        LOM_PUSH_FIELDS(g_5a7b78, (1), v2c);
+        LOM_PUSH_FIELDS(game_script_vm, (1), a);
+        LOM_PUSH_FIELDS(game_script_vm, (1), (int)s24);
+        LOM_PUSH_FIELDS(game_script_vm, (1), (int)s26);
+        LOM_PUSH_FIELDS(game_script_vm, (1), v2c);
     }
-    g_5a7b78->exec_value(tag, LOM_SVSTORED(payload));
-    GameScript *vm = g_5a7b78;
+    game_script_vm->exec_value(tag, LOM_SVSTORED(payload));
+    GameScript *vm = game_script_vm;
     LOM_POP_RAW(vm, pop_tag, pop_val);
     if ((pop_tag & 0xff) == 0)
         return 0;

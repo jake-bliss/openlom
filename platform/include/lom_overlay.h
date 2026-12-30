@@ -25,5 +25,6 @@ int lom_overlay_hits(lom_overlay_hit *out, int max);
 void lom_overlay_stats_get(lom_overlay_stats *st);
 void lom_overlay_hold(bool on);
 void lom_overlay_slow(int ms);
+void lom_overlay_max_age(int ms);
 
 #endif

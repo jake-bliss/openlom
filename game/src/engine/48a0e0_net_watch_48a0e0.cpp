@@ -4,7 +4,7 @@
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
 extern int g_5835e0;
-struct G5NetT { int f4b7890(int pl) __asm__("__ZN3G8N7f4b7890Ei"); };
+struct G5NetT { int net_computer_slot_by_id(int pl) __asm__("__ZN3G8N23net_computer_slot_by_idEi"); };
 struct G5GsAV : GameState { void net_watch_48a0e0(); void f480060(int a) __asm__("__lom_abi_be04570807"); };
 void G5GsAV::net_watch_48a0e0()
 {
@@ -18,8 +18,8 @@ void G5GsAV::net_watch_48a0e0()
         if ((*(unsigned char *)(p + (5920)) & 2) == 0) {
             int r;
             int pn = pl + 1;
-            if (g_5d1e84 != 0)
-                r = ((G5NetT *)g_5d1e84)->f4b7890(pn);
+            if (network_session != 0)
+                r = ((G5NetT *)network_session)->net_computer_slot_by_id(pn);
             else
                 r = 0;
             if (r == 0)

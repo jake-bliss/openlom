@@ -11,7 +11,7 @@ void __cdecl op_getarmycontainers(GameScript *vm)
     }
     {
         char *o = ((B482ac0 *)g_5aa12c)->f482ac0(id, 0);
-        if (o == 0) { o = (char *)((B485080 *)g_5aa12c)->f485080(id, 0x3f); if (o == 0) { VM_PUSH_LOCALVAL(vm, 1, 0); } else { int r = ((B4e7170 *)o)->f4e7170(); VM_PUSH_LOCALVAL(vm, 1, r); } } else { int r = ((B4e7170 *)o)->f4e7170(); VM_PUSH_LOCALVAL(vm, 1, r); }
+        if (o == 0) { o = (char *)((B485080 *)g_5aa12c)->f485080(id, 0x3f); if (o == 0) { VM_PUSH_LOCALVAL(vm, 1, 0); } else { int r = ((B4e7170 *)o)->army_layout_selection_groups(); VM_PUSH_LOCALVAL(vm, 1, r); } } else { int r = ((B4e7170 *)o)->army_layout_selection_groups(); VM_PUSH_LOCALVAL(vm, 1, r); }
         return;
     }
 full:

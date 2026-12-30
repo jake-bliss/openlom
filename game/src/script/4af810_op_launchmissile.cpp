@@ -41,8 +41,8 @@ void __cdecl op_launchmissile(GameScript *vm)
     LM_DECR(&m.f18, (int *)&P, &S)
     if (!g->pop_int(&m.f10)) return;
     if (!g->pop_int(&m.f0c)) return;
-    b = ((W4c4B4f6000 *)g_5ae974)->f4f6000(m.f0c);
-    e = ((W4c4B4f6000 *)g_5ae974)->f4f6000(m.f18);
+    b = ((W4c4B4f6000 *)map_entity_table)->f4f6000(m.f0c);
+    e = ((W4c4B4f6000 *)map_entity_table)->f4f6000(m.f18);
     u = ((W4c4B485080 *)g_5aa12c)->f485080(m.f0c, 0x2f);
     P = ((W4c4B485080 *)g_5aa12c)->f485080(m.f18, 0x2f);
     if (u && m.f10 >= 0 && m.f10 < u[(38)])
@@ -55,7 +55,7 @@ void __cdecl op_launchmissile(GameScript *vm)
         m.f08 = lom_cld(8, &(e[(14)]));
     if (m.f00 < 0 || m.f00 >= *(int *)(g_5ae958 + (192))) {
         g->set_error_message(g_55cd14);
-    } else if (!((W4c4B4b0230 *)g_5ae958)->f4b0230(m.f08)) {
+    } else if (!((W4c4B4b0230 *)g_5ae958)->map_loc_index_valid(m.f08)) {
         g->set_error_message(g_55ccec);
     } else {
         if (!u)

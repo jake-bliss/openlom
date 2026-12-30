@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_setunitmaintenanceproc(GameScript *vm)
 {
-    g_5d2f40 = vm->pop_inline();
+    unit_maintenance_proc = vm->pop_inline();
 }

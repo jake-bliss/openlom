@@ -25,7 +25,7 @@ void __cdecl op_addtogroup(GameScript *vm)
     }
     char *e = ((B482ac0 *)g_5aa12c)->f482ac0(id, 0);
     if (e == 0) {
-        vm->set_error_message(g_555960);
+        vm->set_error_message(msg_no_army);
         return;
     }
     int o = *(int *)(e + (144));
@@ -33,8 +33,8 @@ void __cdecl op_addtogroup(GameScript *vm)
     if (p != 0) {
         W4b2Group *g = (W4b2Group *)(p->b + (5928));
         if (g != 0) {
-            g->f498630(e);
-            g->f498500(e, v);
+            g->lst_remove_member(e);
+            g->lst_add_to_group(e, v);
         }
     }
 }

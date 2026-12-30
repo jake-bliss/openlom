@@ -15,8 +15,8 @@ int G9Ni::f4eab70(void *hwnd, int a, int b, int c)
                 MessageBoxA(i14, "Failure has occured with Internet play.", "Failure", 0x10);
                 return r;
             }
-            g_584718 = CreateEventA(0, 1, 0, 0);
-            if (f4eac00() == 0)
+            ni_ack_event = CreateEventA(0, 1, 0, 0);
+            if (net_sigs_wait_new_game_ack() == 0)
                 r = -1;
         } else {
             i8 = 1;

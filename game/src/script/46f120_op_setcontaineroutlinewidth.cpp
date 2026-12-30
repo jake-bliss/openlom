@@ -13,7 +13,7 @@ void __cdecl op_setcontaineroutlinewidth(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    char *o = ((B4927f0 *)g_5a7b50)->f4927f0(id);
+    char *o = ((B4927f0 *)imp_table)->graphic_get_container(id);
     if (o == 0) {
         vm->set_error_message(g_557a68);
         return;

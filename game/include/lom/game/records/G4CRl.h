@@ -4,5 +4,5 @@ struct G4CRl {
     int area;
     int pad;
     int *arr;
-    void f477c10(int);
+    void dirty_region_remove_at(int);
 };

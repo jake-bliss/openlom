@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/battle/army_orders_script.h"
 #include "../../include/lom/lp64.h"
-extern VmQ *g_5a7b78;
+extern VmQ *game_script_vm;
 int TableB9::load_c(void *fp, int append)
 {
     if (fp == 0)
@@ -30,6 +30,6 @@ int TableB9::load_c(void *fp, int append)
         ((EntSlot10 *)e)->slot10(fp);
     }
     if (g_5787c8)
-        g_5a7b78->f4d05e0(*(int *)&g_5787c8, LOM_GPAY(g_5787cc));
+        game_script_vm->f4d05e0(*(int *)&g_5787c8, LOM_GPAY(g_5787cc));
     return 1;
 }

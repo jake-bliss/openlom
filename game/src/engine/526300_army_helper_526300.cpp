@@ -10,10 +10,10 @@ struct Eff {
     unsigned flags;                              
     int f14, f18;
     Eff *next;                                   
-    int f526f70(Eff *list) __asm__("__ZN6G12Eff7f526f70EPS_");                      
+    int unit_effect_merge(Eff *list) __asm__("__ZN6G12Eff17unit_effect_mergeEPS_");                      
 };
 struct EffPool {
-    Eff *f44c430() __asm__("__ZN7G2dPool7f44c430Ev");
+    Eff *unit_modifier_pool_alloc_node() __asm__("__ZN7G2dPool29unit_modifier_pool_alloc_nodeEv");
 };
 struct UnitObj {
     char p00[0x2c];
@@ -24,8 +24,8 @@ struct USlot {
     char p00[0x18];
     char lom_gap_0[16]; Eff *effects;                                
     char p1c[0x4c - 0x1c];
-    UnitObj *f5291e0() __asm__("__ZN5G12Sl7f5291e0Ev");
-    void f526fe0(Eff *e) __asm__("__ZN5G12Sl7f526fe0EP6G12Eff");
+    UnitObj *unit_get_figure_group() __asm__("__ZN5G12Sl21unit_get_figure_groupEv");
+    void unit_add_effect(Eff *e) __asm__("__ZN5G12Sl15unit_add_effectEP6G12Eff");
 char lom_gap_1[24]; };
 struct InfSet {
     void f5261a0(int cap) __asm__("__ZN7T5261a010obj_5261a0Ei");
@@ -41,13 +41,13 @@ struct InfArmy : Entity {
 };
 extern InfSet g_5d2f20;
 extern EffPool g_5d2f50;
-extern int g_5d3810;
+extern int infect_proc;
 extern int g_5d3814;
-extern VmQ *g_5a7b78;
+extern VmQ *game_script_vm;
 
 void __cdecl army_helper_526300(InfArmy *a)
 {
-    if ((char)g_5d3810 == 0)
+    if ((char)infect_proc == 0)
         return;
     g_5d2f20.f5261a0(0x2d);
     int k;
@@ -57,7 +57,7 @@ void __cdecl army_helper_526300(InfArmy *a)
         for (e = s->effects; e != 0; e = e->next)
             if (e->flags & 0x400)
                 g_5d2f20.f526250(e->id, k);
-        UnitObj *u = s->f5291e0();
+        UnitObj *u = s->unit_get_figure_group();
         if (u != 0) {
             for (int j = 0; j < u->count; j++)
                 for (e = u->lists[j]; e != 0; e = e->next)
@@ -79,7 +79,7 @@ void __cdecl army_helper_526300(InfArmy *a)
             }
         }
         int from;
-        UnitObj *u = a->slots[src].f5291e0();
+        UnitObj *u = a->slots[src].unit_get_figure_group();
         if (u != 0) {
             int cnt = u->count;
             int missing = 0;
@@ -111,14 +111,14 @@ void __cdecl army_helper_526300(InfArmy *a)
                     }
                     if (has)
                         continue;
-                    { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, id); }
-                    { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, val); }
-                    { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, a->id); }
-                    { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, src); }
-                    { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, a->id); }
-                    { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, src); }
-                    g_5a7b78->f4d05e0(g_5d3810, LOM_GPAY(g_5d3814));
-                    VmQ *vm = g_5a7b78;
+                    { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, id); }
+                    { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, val); }
+                    { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, a->id); }
+                    { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, src); }
+                    { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, a->id); }
+                    { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, src); }
+                    game_script_vm->f4d05e0(infect_proc, LOM_GPAY(g_5d3814));
+                    VmQ *vm = game_script_vm;
                     ScriptValue v;
                     LOM_POP_VALUE_RAISE(vm, v);
                     int r, fx;
@@ -130,8 +130,8 @@ void __cdecl army_helper_526300(InfArmy *a)
                     if (r == 0)
                         continue;
                     for (e = u->lists[from]; e != 0; e = e->next) {
-                        if (e->id == id && (e->flags & 0x400) && e->f526f70(*pl) == 0) {
-                            Eff *c = g_5d2f50.f44c430();
+                        if (e->id == id && (e->flags & 0x400) && e->unit_effect_merge(*pl) == 0) {
+                            Eff *c = g_5d2f50.unit_modifier_pool_alloc_node();
                             if (c != 0) {
                                 *c = *e;
                                 c->next = *pl;
@@ -145,14 +145,14 @@ void __cdecl army_helper_526300(InfArmy *a)
         for (k = 0; k < a->count; k++) {
             if (src == k || g_5d2f20.f526210(id, k) != 0)
                 continue;
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, id); }
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, val); }
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, a->id); }
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, src); }
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, a->id); }
-            { VmQ *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, k); }
-            g_5a7b78->f4d05e0(g_5d3810, LOM_GPAY(g_5d3814));
-            VmQ *vm = g_5a7b78;
+            { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, id); }
+            { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, val); }
+            { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, a->id); }
+            { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, src); }
+            { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, a->id); }
+            { VmQ *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, k); }
+            game_script_vm->f4d05e0(infect_proc, LOM_GPAY(g_5d3814));
+            VmQ *vm = game_script_vm;
             ScriptValue v = vm->pop_inline();
             int r;
             if (vmc_dec_int(&v, &r) == 0) {
@@ -163,12 +163,12 @@ void __cdecl army_helper_526300(InfArmy *a)
                 continue;
             for (e = a->slots[src].effects; e != 0; e = e->next)
                 if (e->id == id && (e->flags & 0x400))
-                    a->slots[k].f526fe0(e);
-            UnitObj *u2 = a->slots[src].f5291e0();
+                    a->slots[k].unit_add_effect(e);
+            UnitObj *u2 = a->slots[src].unit_get_figure_group();
             if (u2 != 0 && from >= 0)
                 for (e = u2->lists[from]; e != 0; e = e->next)
                     if (e->id == id && (e->flags & 0x400))
-                        a->slots[k].f526fe0(e);
+                        a->slots[k].unit_add_effect(e);
         }
     }
 }

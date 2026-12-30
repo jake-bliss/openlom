@@ -3,7 +3,7 @@
 #include "include/lom/lp64.h"
 #include "lom_state_check.h"
 
-extern "C" GameScript *g_5a7b78;
+extern "C" GameScript *game_script_vm;
 extern "C" int lom_state_live(const void *p, unsigned long need);
 
 namespace {
@@ -100,7 +100,7 @@ ScriptDictEntry *lookup(GameScript *vm, const char *name, NameRec **rec)
 extern "C" unsigned long lom_state_vm_blocks(const void **out, unsigned long max)
 {
     unsigned long n = 0;
-    for (AllocNode *a = g_5a7b78 ? g_5a7b78->alloc_list : 0; a; a = a->next, n++)
+    for (AllocNode *a = game_script_vm ? game_script_vm->alloc_list : 0; a; a = a->next, n++)
         if (n < max)
             out[n] = a->block;
     return n;
@@ -108,12 +108,12 @@ extern "C" unsigned long lom_state_vm_blocks(const void **out, unsigned long max
 
 extern "C" int lom_state_name_room(void)
 {
-    return g_5a7b78 ? g_5a7b78->name_capacity - g_5a7b78->name_next - NAME_SPARE : -1;
+    return game_script_vm ? game_script_vm->name_capacity - game_script_vm->name_next - NAME_SPARE : -1;
 }
 
 extern "C" int lom_state_name_kind(const char *name, const char **reaches)
 {
-    GameScript *vm = g_5a7b78;
+    GameScript *vm = game_script_vm;
     NameRec *rec;
     ScriptDictEntry *e = lookup(vm, name, &rec);
     if (!e)

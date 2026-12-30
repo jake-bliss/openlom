@@ -4,7 +4,7 @@
 extern "C" char *__cdecl strcpy(char *, const char *);
 #pragma intrinsic(strcpy)
 extern "C" void *f539610(const char *name, const char *mode);
-extern char g_5844e8[];
+extern char script_dbg_name_buf[];
 struct D4Sd {
     char p0[0x88];
     char lom_gap_0[104]; int f88;
@@ -36,7 +36,7 @@ char *D4Sd::script_dbg_find_4d5ca0(int *a, int idx, int *o1, int *o2)
         return 0;
     }
     {
-        g_5844e8[0] = 0;
+        script_dbg_name_buf[0] = 0;
         int cnt = ((ScriptArray *)a)->count;
         unsigned r = eng_fread(&rec, 1, 1, f);
         while (r == 1) {
@@ -45,7 +45,7 @@ char *D4Sd::script_dbg_find_4d5ca0(int *a, int idx, int *o1, int *o2)
                 r = eng_fread(name, 0x104, 1, f);
                 if (r != 1) goto done;
                 *o1 = 0;
-                strcpy(g_5844e8, name);
+                strcpy(script_dbg_name_buf, name);
                 *o2 = 0;
                 cnt = ((ScriptArray *)a)->count;
                 break;
@@ -54,10 +54,10 @@ char *D4Sd::script_dbg_find_4d5ca0(int *a, int idx, int *o1, int *o2)
                 if (r != 1) goto done;
                 cnt = ((ScriptArray *)a)->count;
                 if (id == (int)a) {
-                    strcpy(g_5844e8, name);
+                    strcpy(script_dbg_name_buf, name);
                     eng_free(f);
                     if (reopen) fp = f539610(path, "ab");
-                    return g_5844e8;
+                    return script_dbg_name_buf;
                 }
                 break;
             case 2:

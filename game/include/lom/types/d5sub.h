@@ -8,7 +8,7 @@ struct D5Sub : G7Pq {
     unsigned char padfb4[1024];
     int field13b4;
     void f4b2fb0();
-    void f4b40b0(int);
+    void snd_play_faith_music(int);
 };
 
 struct Dlgs {
@@ -29,5 +29,5 @@ struct Dlgs {
 };
 
 struct E1Al {
-    int * f48d810(int);
+    int * dialog_item_at(int);
 };

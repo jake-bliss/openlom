@@ -12,7 +12,7 @@ static inline int dec_to(const ScriptValue *p, int *o)
 void __cdecl op_setsatellitechildoffsets(GameScript *vm)
 {
     OffPair *p;
-    for (p = &g_5564b8[2]; p >= &g_5564b8[0]; p--) {
+    for (p = &satellite_child_offsets[2]; p >= &satellite_child_offsets[0]; p--) {
         ScriptValue v1 = vm->pop_inline();
         if (!dec_to(&v1, &p->b)) {
             vm->throw_error(0xe);

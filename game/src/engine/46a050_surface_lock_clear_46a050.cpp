@@ -85,7 +85,7 @@ int G3JDd::surface_lock_clear_46a050(int a)
         d.dwSize = 0x6c;
         int r = g_585174->lock(0, &d, 1, 0);
         if (r == 0x887601c2) {
-            ((G4CGfx &)g_584ae8).f475360();
+            ((G4CGfx &)g_584ae8).display_restore_primary();
             r = g_585174->lock(0, &d, 1, 0);
         }
         if (r != 0)

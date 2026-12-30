@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-struct G { void h() __asm__("__ZN5G4CUi7f473930Ev"); };
+struct G { void h() __asm__("__ZN5G4CUi12tooltip_hideEv"); };
 extern G g1;
 extern int gflag, gz;
 void op_disablemap()

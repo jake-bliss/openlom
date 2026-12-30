@@ -34,4 +34,4 @@ extern "C" double sqrt(double);
 Entity *__cdecl f47cbd0();
 extern "C" __declspec(dllimport) void __stdcall h54d0f8(const char *);
 int __cdecl h53a110(void);
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);

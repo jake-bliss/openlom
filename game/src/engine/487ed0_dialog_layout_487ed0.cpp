@@ -2,11 +2,11 @@
 #include "../../include/lom/game/interface/hud_time.h"
 extern int g_58364c;
 struct D3Pool487ed0 {
-    void *f491ec0(int id) __asm__("__ZN8G6ImpArr7f491ec0Ei");
+    void *graphic_get_page(int id) __asm__("__ZN8G6ImpArr16graphic_get_pageEi");
 };
-extern D3Pool487ed0 g_5a7b50;
+extern D3Pool487ed0 imp_table;
 struct D3Win487ed0 {
-    void f496340(void *p, int a, int b, int c) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void f496340(void *p, int a, int b, int c) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
 };
 struct D3Cnt487ed0 {
     void *p;
@@ -59,7 +59,7 @@ void __stdcall dialog_layout_487ed0(int sel, int id)
     t[21] = 0x8e;
     t[22] = 0x6a;
     t[23] = 0xb2;
-    D3Win487ed0 *w = (D3Win487ed0 *)g_5a7b50.f491ec0(id);
+    D3Win487ed0 *w = (D3Win487ed0 *)imp_table.graphic_get_page(id);
     if (w != 0) {
         D3Cnt487ed0 o(w, t[sel + 0x10], 0x112, 0x12, 0x12);
         int y = t[sel];

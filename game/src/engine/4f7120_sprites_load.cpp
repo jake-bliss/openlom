@@ -42,8 +42,8 @@ int TableB9::load_a(void *fp, int append, int tail)
     if (append)
         f4f76b0();
     if (tail) {
-        eng_fread(g_5ccd70, 0xb4, 1, fp);
-        eng_fread(g_5cce24, 0xb4, 1, fp);
+        eng_fread(combat_attacker_unit_outcomes, 0xb4, 1, fp);
+        eng_fread(combat_defender_unit_outcomes, 0xb4, 1, fp);
     }
     lom_cst(8, &(no_sort),  (0));
     build_sorted_b();

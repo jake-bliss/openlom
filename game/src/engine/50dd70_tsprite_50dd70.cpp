@@ -2,7 +2,7 @@
 #include "../../include/lom/game/units/unit_classes.h"
 #ifdef __LP64__
 struct Sp60 {
-    void f50da70(void *);
+    void tsprite_load(void *);
 };
 #endif
 struct T50dd70 {
@@ -20,7 +20,7 @@ struct M50dd70 : Map {
 int Cls50::vslot9(void *x)
 {
 #ifdef __LP64__
-    ((Sp60 *)this)->f50da70(x);
+    ((Sp60 *)this)->tsprite_load(x);
 #else
     a((int)x);
 #endif

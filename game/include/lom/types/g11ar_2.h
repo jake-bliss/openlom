@@ -24,8 +24,8 @@ struct G11Sb2 {
     int on;
     int pad;
     unsigned char pad8[24];
-    int f47bf30();
-    int f47bf70();
+    int path_job_has_request();
+    int path_job_has_result();
 };
 
 struct __attribute__((aligned(8))) G11Sc {

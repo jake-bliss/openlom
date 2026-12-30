@@ -17,7 +17,7 @@ void __cdecl op_getterrain(GameScript *vm)
             g->error_code = 0xe;
         } else {
             int t = W4B4_MAP->f4a5240(x, LOM_SLOT(vm));
-            int r = ((W4b4TerrTab *)g_5aea30)->f508f10(t);
+            int r = ((W4b4TerrTab *)terrain_types)->f508f10(t);
             int n = g->sp;
             if (n != 0) {
                 n--;

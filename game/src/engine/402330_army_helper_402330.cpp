@@ -3,14 +3,14 @@
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/army_order.h"
 struct Q {
-    int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
-    int f420600() __asm__("__ZN6ArmySl16army_slot_420600Ev");
+    int f4205e0() __asm__("__ZN6ArmySl27army_current_unit_is_rangedEv");
+    int f420600() __asm__("__ZN6ArmySl23army_current_unit_rangeEv");
     int f420620() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
     int f458170() __asm__("__Z16gate_state_not_7v");
     int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
-    int f5071c0(int) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
-    void f4193e0(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
-    void f41efa0(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    int f5071c0(int) __asm__("__ZN5G11Ia25army_is_visible_to_playerEi");
+    void f4193e0(int) __asm__("__ZN5ArmyH16army_turn_towardEi");
+    void f41efa0(int) __asm__("__ZN5Ent4114army_set_stateEi");
     void f407900() __asm__("__ZN4G1BT25combat_rally_group_407900Ev");
 };
 extern int g_55514c;
@@ -55,7 +55,7 @@ void ArmyH::army_helper_402330(Entity *a)
             if (dir == 8)
                 goto stop;
             if (d > lim) {
-                if (((ArmyUnit *)this)->army_step_407fd0(a, t, d, dir, lim, t->location) != 0)
+                if (((ArmyUnit *)this)->army_step_toward(a, t, d, dir, lim, t->location) != 0)
                     return;
                 Entity *n = f401760(a, ((ArmyOrder *)this)->dest, rng);
                 if (n == 0)
@@ -93,7 +93,7 @@ void ArmyH::army_helper_402330(Entity *a)
             return;
         }
     }
-    ((ArmyUnit *)this)->army_init_4010d0(a);
+    ((ArmyUnit *)this)->army_reset_order_to_idle(a);
 stop:
     ((ArmyUnit *)this)->army_helper_401730(a);
 }

@@ -11,7 +11,7 @@ struct __attribute__((aligned(8))) G3GList2 {
     char pad2[0x5e0 - 0x494];
     char lom_gap_0[328]; int f5e0;
     void f462d80() __asm__("__ZN7G3GList18collect_class0_idsEv");
-    void f4986b0() __asm__("__ZN5G6Lst7f4986b0Ev");
+    void lst_clear_groups() __asm__("__ZN5G6Lst16lst_clear_groupsEv");
     void list_reset_462e10();
 };
 void G3GList2::list_reset_462e10()
@@ -24,5 +24,5 @@ void G3GList2::list_reset_462e10()
     f5e0 = 0;
     f462d80();
     fc = -1;
-    f4986b0();
+    lst_clear_groups();
 }

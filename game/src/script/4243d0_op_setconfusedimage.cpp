@@ -21,7 +21,7 @@ err:
         g->raise_error(0xe);
         return;
     }
-    *(lom_iptr *)&g_5787e8 = ((B492760 *)g_5a7b50)->f492760(a);
+    *(lom_iptr *)&g_5787e8 = ((B492760 *)imp_table)->graphic_get_doodad(a);
     g_5787f0 = LOM_SLOT(vm);
     g_5787f4 = c;
 }

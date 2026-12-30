@@ -4,5 +4,5 @@ struct G7Bb {
     char q[0x4bcc - 0x4b30];
     unsigned w4bcc;
     void f4b4ba0();
-    void f4b4c20(int a, int b);
+    void net_post_checksum_packet(int a, int b);
 };

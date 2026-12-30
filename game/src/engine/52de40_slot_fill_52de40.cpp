@@ -29,7 +29,7 @@ void __fastcall D2Fz::slot_fill()
     if (n < 0x1e) {
         int k;
         int i;
-        start = g_5ae98c;
+        start = map_entity_high_index;
         end = g_5ae998;
         if (n > 0) {
             k = 0;
@@ -41,7 +41,7 @@ void __fastcall D2Fz::slot_fill()
                     int *q = &slot[(i + 2) * 3 - 6];
                     int id = end;
                     do {
-                        ArmyUnit *e = ((EntityTable *)&g_5ae974)->get_army(id);
+                        ArmyUnit *e = ((EntityTable *)&map_entity_table)->get_army(id);
                         if (e != 0 && e->class_id == 0 && u->combat_unit_blocked_flags_407d50() == 0 && e->owner == u->f48 && e->f5ac == u->f5ac) {
                             int j = 0;
                             if (i > 0) {

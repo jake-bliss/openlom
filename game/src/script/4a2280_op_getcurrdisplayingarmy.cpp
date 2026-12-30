@@ -2,7 +2,7 @@
 #include "../../include/lom/game/script/ops_w2c.h"
 void __cdecl op_getcurrdisplayingarmy(GameScript *vm)
 {
-    int slot = g_5a7d8c;
+    int slot = local_player_record_index;
     if (g_rec_5a8078[slot].state == 3) {
         int cur = *(int *)((char *)&g_584ae8 + slot * 0x400 + (145468));
         if (cur == g_combat_a) {

@@ -277,7 +277,7 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -287,17 +287,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -343,16 +343,16 @@ extern "C" __declspec(dllimport) void *__stdcall SetCursor(void *);
 extern "C" __declspec(dllimport) void *__stdcall LoadCursorA(void *, const char *);
 extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int, int);
 extern int g_5a7adc;
-struct G4CImp { void f49da80(int) __asm__("__ZN4G6Sw7f49da80Ei"); };
+struct G4CImp { void imp_player_set_sequence(int) __asm__("__ZN4G6Sw23imp_player_set_sequenceEi"); };
 struct G4CRes { void f503040(int) __asm__("__ZN4D1Us8ui_stateEi"); };
 struct G4CRc { int l, t, r, b; };
-struct G4CBox { void f471490() __asm__("__ZN11J1Obj4714907f471490Ev"); G4CRc *f471540(G4CRc *out) __asm__("__lom_abi_4151f57876"); };
+struct G4CBox { void f471490() __asm__("__ZN11J1Obj4714907f471490Ev"); G4CRc *widget_get_rect(G4CRc *out) __asm__("__lom_abi_4151f57876"); };
 struct __attribute__((aligned(8))) G4CClip {
     char p00[0x14];
     char lom_gap_0[4]; int cl; int  ct; int  cr; int  cb;
-    int f476010(G4CRc r);
+    int dirty_region_add_rect(G4CRc r);
     int f476fb0(G4CRc r);
-    int f476270(G4CRc r);
+    int dirty_region_merge_rect(G4CRc r);
     int f477010(G4CRc r) __asm__("__lom_abi_ec0c9fa94e");
 };
 struct __attribute__((aligned(8))) G4CSv { unsigned tag; char lom_gap_0[4]; int i; };
@@ -364,10 +364,10 @@ struct G4CVm {
     char lom_gap_1[20]; int err;
     char lom_gap_2[4]; char p94[0xa4 - 0x94];
     char lom_gap_3[16]; int aux;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned, lom_svpay) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
-extern G4CVm *g_5a7b78;
+extern G4CVm *game_script_vm;
 extern char g_5aa08c[];
 struct G4CCur { int a; void *h; unsigned f; };
 struct G4CUi {
@@ -396,27 +396,27 @@ struct G4CUi {
     unsigned f178;
     char p17c[4];
     int f180; int  f184; int  f188; int  f18c; int  f190; int  f194; int  f198;
-    int f471900();
+    int cursor_drag_box_active();
     void f471950() __asm__("__ZN4E1Ui8ui_frameEv");
-    void f472260();
-    void f4722d0(int x, int y);
-    void f472720();
-    int f472740(unsigned a);
-    void f472ac0();
+    void cursor_overlay_erase();
+    void cursor_set_position(int x, int y);
+    void cursor_redraw();
+    int cursor_set_type(unsigned a);
+    void drag_box_start();
     void f472700(int a, int b, int c);
-    void f472b10();
+    void drag_box_stop();
     void f472b80(int a, int b);
-    int *f472bf0();
+    int *drag_box_rect_pointer();
     void f473870(int a);
-    void f473930();
-    void f473990();
-    void f4739e0();
-    void f473a40(int *r);
-    void f4747d0(int x, int y, int c);
-    G4CCur f474a60();
-    void f474a90(G4CCur *in);
-    void f474ad0();
-    void f474af0();
+    void tooltip_hide();
+    void tooltip_reset();
+    void tooltip_tick();
+    void tooltip_set_borders(int *r);
+    void cursor_warp(int x, int y, int c);
+    G4CCur cursor_save_state();
+    void cursor_restore_state(G4CCur *in);
+    void cursor_show_system();
+    void cursor_show_wait();
 };
 struct G4CBuf5 {
     int f0, f4, f8, fc;
@@ -424,13 +424,13 @@ struct G4CBuf5 {
     void f4726d0();
 };
 
-extern int g_583650, g_583648;
+extern int g_583650, surface_memory_bytes;
 struct G4CV4 {
     int a, b, c, d;
     G4CV4();
     G4CV4(const G4CV4 &o);
 };
-struct G4CBase94 { void f494610() __asm__("__ZN4G6Pl7f494610Ev"); };
+struct G4CBase94 { void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv"); };
 struct __attribute__((aligned(8))) G4CB9 : G4CBase94 {
     char p00[0x20];
     char lom_gap_0[32]; int f20; int  f24;
@@ -449,7 +449,7 @@ struct __attribute__((aligned(8))) G4CPix {
     unsigned char s914;
     char p915[3];
     unsigned char s918;
-    void f474e70(unsigned *r, unsigned *g, unsigned *b, unsigned px);
+    void pixel16_to_rgb(unsigned *r, unsigned *g, unsigned *b, unsigned px);
 };
 struct G4CSurf {
     virtual int __stdcall v0();
@@ -520,17 +520,17 @@ struct G4CGfx {
     char p00[0x680];
     char lom_gap_0[224]; G4CDDraw *dd;
     G4CSurf *surf[1];
-    int f4750b0(int i, int w, int h, int bpp);
-    int f4751e0();
-    void f475360();
-    void f4755a0(int *p);
-    void f4756c0(int *p);
-    void f475370();
-    struct G4CStat *f4754c0();
-    struct G4CStat *f4755e0();
-    void f4753d0();
+    int display_create_offscreen_surface(int i, int w, int h, int bpp);
+    int display_init_directdraw();
+    void display_restore_primary();
+    void display_unlock_back_buffer(int *p);
+    void display_unlock_render_buffer(int *p);
+    void display_shutdown();
+    struct G4CStat *display_lock_back_buffer();
+    struct G4CStat *display_lock_render_buffer();
+    void display_present_back_buffer();
 };
-extern int __cdecl g4c_4756f0(int hr, const char *what) __asm__("__Z7f4756f0i");
+extern int __cdecl g4c_4756f0(int hr, const char *what) __asm__("__Z18ddraw_check_resulti");
 extern int __stdcall g4c_533840(int guid, void *out, int outer);
 struct G4CPix2 {
     char p00[0x684];
@@ -546,28 +546,28 @@ struct G4CPix2 {
     unsigned char s918;
     char p919;
     unsigned short m91a; unsigned short  m91c; unsigned short  m91e;
-    int f474ee0(int r, int g, int b);
-    void f474f30(int i);
+    int rgb_to_pixel16(int r, int g, int b);
+    void display_detect_pixel_format(int i);
 };
 
-struct G4CObj95 { void f495590() __asm__("__ZN4G6Pl7f495590Ev"); };
+struct G4CObj95 { void surface_free() __asm__("__ZN4G6Pl12surface_freeEv"); };
 extern G4CObj95 g_5832a8, g_583288;
-extern int g_5832e4, g_5832e8;
-extern int __cdecl f4756f0(int hr);
-extern int __cdecl f4756f0(int hr, const char *what) __asm__("__Z7f4756f0i");
-extern int __cdecl f475710(int code) __asm__("__Z25ddraw_error_string_475710i");
+extern int sound_queue_memory_bytes, g_5832e8;
+extern int __cdecl ddraw_check_result(int hr);
+extern int __cdecl ddraw_check_result(int hr, const char *what) __asm__("__Z18ddraw_check_resulti");
+extern int __cdecl f475710(int code) __asm__("__Z18ddraw_error_stringi");
 extern void __cdecl f53a320(char *base, int n, int sz, int (__cdecl *cmp)(const void *, const void *));
 extern int __cdecl f476f50(const void *a, const void *b) __asm__("__Z1fP1PS0_");
 struct G4CQ {
     int n, a, b, c;
     char *data;
-    void f476f70();
-    void f476f90();
+    void dirty_region_sort();
+    void dirty_region_clear_fields();
 };
 #include "../records/G4CT3.h"
 extern void __cdecl f478910();
-extern void __cdecl f475580();
-extern void __cdecl f4756a0();
+extern void __cdecl tracked_static_surface_a_dtor();
+extern void __cdecl tracked_static_surface_b_dtor();
 struct G4CSndI {
     virtual int __stdcall v0();
     virtual int __stdcall v1();
@@ -582,7 +582,7 @@ extern int __stdcall f533858(int a, void *out, int b);
 struct G4CSnd {
     char p00[0x13b4];
     char lom_gap_0[468]; G4CSndI *i13b4;
-    int f4783d0();
+    int sound_manager_init_directsound();
 };
 
 struct G4CRel { virtual int __stdcall v0(); virtual int __stdcall v1(); virtual int __stdcall rel(); };
@@ -592,9 +592,9 @@ struct G4CS {
     int *slot[0x32];
     char pad[0x17c - 0x14 - 0x32 * 4];
     int ent[1];
-    void f478fb0();
-    void f478f60(int *p) __asm__("__ZN9G4CSndObj7f478f60EP5G4CSn");
-    void f479050(int *dst, G4CRel **pp);
+    void sound_release_static_slots();
+    void sound_subtract_buffer_bytes(int *p) __asm__("__ZN9G4CSndObj27sound_subtract_buffer_bytesEP5G4CSn");
+    void sound_release_slot(int *dst, G4CRel **pp);
 };
 struct __attribute__((aligned(8))) G4CSf {
     char p00[0x136c];
@@ -602,13 +602,13 @@ struct __attribute__((aligned(8))) G4CSf {
     int f1370;
     char pad[0x13b4 - 0x1374];
     char lom_gap_1[20]; void *f13b4;
-    void f479b40(int v);
-    void f479c30(int v);
+    void sound_set_effects_volume(int v);
+    void sound_set_speech_volume(int v);
 };
 extern int g_5832f0;
 struct __attribute__((aligned(8))) G4CE {
     int a[0x34];
-    void f47ac30(int v);
+    void ambient_list_add(int v);
     G4CE *f47a730();
     void f47a770();
 char lom_gap_0[16]; };
@@ -617,9 +617,9 @@ extern void __stdcall f539eb0(void *, int, int, void (__cdecl *)());
 struct __attribute__((aligned(8))) G4CA {
     char p00[0x788];
     char lom_gap_0[248]; int f788;
-    void f47a7b0() __asm__("__ZN9G4CSndObj7f47a7b0Ev");
-    void f47a830(int i) __asm__("__ZN9G4CSndObj7f47a830Ei");
-    void f47aea0(int v);
+    void sound_stop_ambient_loop() __asm__("__ZN9G4CSndObj23sound_stop_ambient_loopEv");
+    void sound_play_ambient_loop(int i) __asm__("__ZN9G4CSndObj23sound_play_ambient_loopEi");
+    void sound_set_terrain_ambience(int v);
 };
 #include "../records/G4CBq.h"
 struct G4CB {
@@ -637,40 +637,40 @@ struct G4CB5 {
     int a;
     int e[6][5];
     int f7c, f80;
-    void f47b520();
+    void edit_input_enable();
 };
 #include "../../types/g4_records.h"
 
 struct G4CCq {
-    void f4c4b10(int a, int b) __asm__("__ZN4G8Bm7f4c4b10Eii");
-    int f4c4c60(void *p) __asm__("__ZN6G9Ring7f4c4c60EPv");
-    int f4c4d00() __asm__("__ZN6G9Ring7f4c4d00Ev");
-    int f4c4c10(void *p) __asm__("__ZN6G9Ring7f4c4c10EPv");
+    void ring_queue_init(int a, int b) __asm__("__ZN4G8Bm15ring_queue_initEii");
+    int ring_queue_pop(void *p) __asm__("__ZN6G9Ring14ring_queue_popEPv");
+    int ring_queue_count() __asm__("__ZN6G9Ring16ring_queue_countEv");
+    int ring_queue_push(void *p) __asm__("__ZN6G9Ring15ring_queue_pushEPv");
 };
 struct __attribute__((aligned(8))) G4CL1 {
     int on;
     char lom_gap_0[4]; int pad;
     char lom_gap_1[4]; G4CCq q;
-    int f47bf30();
-    int f47bfb0(void *p);
+    int path_job_has_request();
+    int path_job_pop_request(void *p);
 };
 struct __attribute__((aligned(8))) G4CL2 {
     int on;
     char lom_gap_0[4]; char p04[0x1c];
     char lom_gap_1[20]; G4CCq q;
-    int f47bf70();
-    int f47bfe0(void *p);
-    int f47c010(void *p);
-    void f47be20(lom_iptr a, lom_iptr b);
-    void f47c4b0();
+    int path_job_has_result();
+    int path_job_push_result(void *p);
+    int path_job_pop_result(void *p);
+    void path_job_queues_init(lom_iptr a, lom_iptr b);
+    void path_job_queues_drain();
 };
 struct G4CL3 {
     char p00[0x228b4];
     char lom_gap_0[24924]; void *ev;
     void *th;
     G4CL2 sub;
-    int f47c7e0(void *p);
-    void f47c520();
+    int path_job_take_result(void *p);
+    void path_worker_start_thread();
 };
 struct G4CY { void f531bf0() __asm__("__ZN5D2Z9b7z9_initEv"); };
 struct G4CEn;
@@ -680,33 +680,33 @@ struct __attribute__((aligned(8))) G4CWa {
     char q[0x2e8 - 0xc4];
     int f4b17d0(G4CEn *e, int a, int b, int c) __asm__("__ZN5G7Map7f4b17d0EP4G7Eniii");
     int f4b13a0(int i) __asm__("__ZN4G7Zz7f4b13a0Ei");
-    int f4b1490(void *a, void *b) __asm__("__ZN4G7Zz7f4b1490EP5ArmyCPi");
-    int f4b18c0(G4CEn *e, int a, int b, void *c, void *d) __asm__("__ZN5G7Map7f4b18c0EPviiPcPi");
+    int army_compute_path(void *a, void *b) __asm__("__ZN4G7Zz17army_compute_pathEP5ArmyCPi");
+    int map_path_make_straight_moves(G4CEn *e, int a, int b, void *c, void *d) __asm__("__ZN5G7Map28map_path_make_straight_movesEPviiPcPi");
 };
 struct __attribute__((aligned(8))) G4CWb : G4CWa, G4CY {};
-extern G4CWb *__cdecl f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+extern G4CWb *__cdecl map_get() __asm__("__ZN4G9Ct7map_getEv");
 
 struct G4CRl {
     int n, x, area, pad;
     int *arr;
-    void f477c10(int i);
+    void dirty_region_remove_at(int i);
 };
 struct G4CVec {
     int cap; char lom_gap_0[4]; int  cnt;
     lom_iptr *data;
-    int f478070(lom_iptr v);
+    int sound_queue_add(lom_iptr v);
 };
 struct G4CSn { virtual int __stdcall v0(); virtual int __stdcall v1(); virtual int __stdcall rel(); virtual int __stdcall caps(void *p); virtual int __stdcall v4(); virtual int __stdcall v5(); virtual int __stdcall v6(); virtual int __stdcall v7(); virtual int __stdcall v8(); virtual int __stdcall st(unsigned *o); virtual int __stdcall v10(); virtual int __stdcall v11(); virtual int __stdcall play(int a, int b, int c); virtual int __stdcall v13(); virtual int __stdcall v14(); virtual int __stdcall vol(int a); virtual int __stdcall v16(); virtual int __stdcall v17(); virtual int __stdcall stop(); virtual int __stdcall v19(); virtual int __stdcall restore(); };
 struct G4CS2 {
     G4CSn *slot[5];
     char pad[0xf0 - 0x14];
     char lom_gap_0[220]; int ent[5][7];
-    int f4784f0();
+    int sound_find_free_channel();
 };
 
-extern int g_5832ec;
-extern char g_58662c[];
-struct G4CPtr { void *b; void *fp; void f4b32c0() __asm__("__ZN4G7Sb7f4b32c0Ev"); };
+extern int sound_memory_bytes;
+extern char snd_stream_critsec[];
+struct G4CPtr { void *b; void *fp; void snd_stream_close() __asm__("__ZN4G7Sb16snd_stream_closeEv"); };
 struct G4CSndObj {
     G4CSn *slotA[5];
     G4CSn *slotB[0x32];
@@ -728,41 +728,41 @@ struct G4CSndObj {
     int f13ac;
     char lom_gap_4[4]; char p13b0[0x13b4 - 0x13b0];
     char lom_gap_5[4]; void *f13b4;
-    int f478920();
-    void f478a20();
-    int f478b80(int id);
-    int f478570(int id, int *slot);
-    void f478f60(G4CSn *p);
-    void f478ff0();
-    void f479640();
-    void f479a00(int v);
-    void f479d10(int v);
-    void f47a7b0();
-    void f47a830(int i);
-    void f47aed0(int i);
-    void f47a8b0(int i, int x);
-    void f4b40b0(int i) __asm__("__ZN4G7Mu7f4b40b0Ei");
-    int f478410();
-    void f4794b0(int v);
+    int sound_stop_owner_channels();
+    void sound_stop_all_channels();
+    int sound_load_static(int id);
+    int sound_load_wav_buffer(int id, int *slot);
+    void sound_subtract_buffer_bytes(G4CSn *p);
+    void sound_release_idle_dynamic_slots();
+    void music_fade_out();
+    void music_set_volume(int v);
+    void sound_set_ambient_volume(int v);
+    void sound_stop_ambient_loop();
+    void sound_play_ambient_loop(int i);
+    void sound_ambient_tick(int i);
+    void sound_play_ambient_effect_random_pan(int i, int x);
+    void snd_play_faith_music(int i) __asm__("__ZN4G7Mu20snd_play_faith_musicEi");
+    int sound_manager_shutdown();
+    void sound_play_smart(int v);
     void f478c00(int v) __asm__("__ZN5E1Snd15snd_play_478c00Ei");
 };
 extern SoundManager g_585408;
-struct G4CCs { void f47af50() __asm__("__ZN11D3Wld47af5027map_dominant_terrain_47af50Ev"); int f4a61e0(int a, int b) __asm__("__lom_abi_c657faba73"); int f4a6e60(int a, int b) __asm__("__ZN3Map7find_idEii"); };
+struct G4CCs { void f47af50() __asm__("__ZN11D3Wld47af5027map_update_terrain_ambienceEv"); int f4a61e0(int a, int b) __asm__("__lom_abi_c657faba73"); int f4a6e60(int a, int b) __asm__("__ZN3Map7find_idEii"); };
 extern G4CCs g_5ae958;
 extern int __cdecl f53a110();
-struct G4CLnk { G4CLnk *next; void f48ed70(int a) __asm__("__ZN5G5Win7f48ed70Ei"); };
+struct G4CLnk { G4CLnk *next; void dialog_close(int a) __asm__("__ZN5G5Win12dialog_closeEi"); };
 struct G4CBb {
     char p00[0x25318];
     char lom_gap_0[1440]; G4CLnk *head;
     char pad[0x255a4 - 0x2531c];
     char lom_gap_1[304]; char tail[1];
-    void f47b4b0(int p);
+    void edit_mode_set(int p);
 };
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void *);
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);
 extern void *__cdecl f53aaa0(void *fn, int a, void *arg);
-extern void __stdcall f47c800(void *p);
+extern void __stdcall path_worker_thread(void *p);
 extern void __stdcall f539ff0(void *base, int sz, int n, void *ctor, void *dtor);
 extern void __stdcall f47f4e0() __asm__("__ZN7G5Rec14C1Ev");
 extern void __stdcall f47f510() __asm__("__Z21ui_counter_dec_47f510v");
@@ -773,7 +773,7 @@ struct G4CT {
     G4CEnt ent[0x100];
     int f1c10;
     G4CT *f47eb20(lom_iptr w, int x, int y, int z);
-    int f47ef30(unsigned char *s, int n);
+    int font_text_width(unsigned char *s, int n);
 };
 extern G4CUi g_5a9e04;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
@@ -783,8 +783,8 @@ struct __attribute__((aligned(8))) G4CQq {
     char d[0x18];
     G4CQq() __asm__("__lom_thisret___ZN4G8Bm7f4c4af0Ev");
     ~G4CQq() __asm__("__lom_thisret___ZN4G8Bm7f4c4b00Ev");
-    void f4c4bb0() __asm__("__ZN4G9Rb7f4c4bb0Ev");
-    int f4c4c10(void *p) __asm__("__ZN6G9Ring7f4c4c10EPv");
+    void ring_queue_free() __asm__("__ZN4G9Rb15ring_queue_freeEv");
+    int ring_queue_push(void *p) __asm__("__ZN6G9Ring15ring_queue_pushEPv");
 char lom_gap_0[16]; };
 struct G4CLQ {
     void *ev;
@@ -796,14 +796,14 @@ struct G4CLQ {
     int on;
     G4CLQ();
     ~G4CLQ();
-    int f47be80(void *p);
-    int f47bfb0(void *p) __asm__("__ZN5G4CL17f47bfb0EPv");
-    void f47c040(void *p) __asm__("__ZN10D3Pn47c04017army_place_47c040EPi");
+    int path_job_submit_request(void *p);
+    int path_job_pop_request(void *p) __asm__("__ZN5G4CL120path_job_pop_requestEPv");
+    void f47c040(void *p) __asm__("__ZN10D3Pn47c04024path_worker_compute_moveEPi");
     void f47c280(void *p);
     void f47c370(void *p);
     void f47c350() __asm__("__Z11tail_47c350v");
-    int f47bfe0(void *p) __asm__("__ZN5G4CL27f47bfe0EPv");
-    struct G4CWb *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    int path_job_push_result(void *p) __asm__("__ZN5G4CL220path_job_push_resultEPv");
+    struct G4CWb *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
 #include "../records/G4CPl.h"
@@ -827,8 +827,8 @@ struct G4CCom {
     G4CLQ lq;
     G4CEn *f485080(int id, int k) __asm__("__ZN9GameState11lookup_armyEii");
     int f47c610(int *p);
-    int f47c6e0(int *p, unsigned fl);
-    int f47c7e0(void *p) __asm__("__ZN5G4CL37f47c7e0EPv");
+    int path_request_submit(int *p, unsigned fl);
+    int path_job_take_result(void *p) __asm__("__ZN5G4CL320path_job_take_resultEPv");
     int f480850(void *p) __asm__("__lom_abi_513bd4c8f5");
     void f47c8b0();
 };
@@ -862,38 +862,38 @@ char lom_gap_1[24]; };
 extern int __cdecl f53a090(char *buf, const char *fmt, ...);
 struct G4CStat {
     lom_iptr a; int b; char lom_gap_0[4]; int  c; char lom_gap_1[4]; int  d; char lom_gap_2[4]; int  e; char lom_gap_3[4]; int  f; LOM_PAD(4); lom_iptr g; lom_iptr h;
-    void f494610() __asm__("__ZN4G6Pl7f494610Ev");
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
+    void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
     G4CStat()
     {
-        g_583648 += 0x20;
-        f494610();
+        surface_memory_bytes += 0x20;
+        surface_clear_fields();
     }
     ~G4CStat()
     {
-        g_583648 -= 0x20;
-        f495590();
+        surface_memory_bytes -= 0x20;
+        surface_free();
     }
 };
 struct G4CFS { char *p; int w; char lom_gap_0[4]; int h; char lom_gap_1[4]; int pitch; };
 struct G4CGl { int a0, a1, a2, a3, a4, a5; unsigned char b0, b1, b2, b3; };
 struct G4CFnt {
     G4CFS *s; int adv; int h; int sp; G4CGl g[256];
-    int f47ee90(char *str, int lim);
-    int f47edc0(int x, int y, char *str);
-    void f47eb90(unsigned c, int x, int y) __asm__("__ZN10D3Bb47eb9018sprite_bbox_47eb90Ejii");
+    int font_line_break_length(char *str, int lim);
+    int font_collect_letters(int x, int y, char *str);
+    void f47eb90(unsigned c, int x, int y) __asm__("__ZN10D3Bb47eb9018font_measure_glyphEjii");
 };
 struct G4CR { int l, t, r, b; };
 struct G4CDr { void f494e60(G4CR r, unsigned a) __asm__("__lom_abi_874d79de90"); void f494a50(int a, int b, int c, int d, unsigned e) __asm__("__ZN4E2Ln8line_xorEiiiij"); };
 struct G4CRL {
     int n; int p4, p8, pc; G4CR *r;
-    void f477910(G4CDr *d, unsigned a);
+    void dirty_region_draw_outlines(G4CDr *d, unsigned a);
 };
 struct G4CS5 { int v[5]; };
 struct G4CRs { int f47b920(unsigned m, int x, int y) __asm__("__ZN10D3Ui47b92020mouse_capture_47b920Eiii"); };
-struct G4CRn { int f47b6d0(); int f47b7b0(int k); int f47b570(unsigned m, int x, int y); };
+struct G4CRn { int edit_input_gesture_code(); int edit_input_get_data(int k); int edit_input_handle_mouse(unsigned m, int x, int y); };
 struct G4CWh { void *h; int f4c9810() __asm__("__ZN5G9Dlg7f4c9810Ev"); };
-extern int g_5d2ca0;
+extern int app_quit_flag;
 
 extern unsigned g_5a7c74, g_5a7c78;
 struct G4CRcv { int id, a, b, n, e, f, g, h, i; char data[0xc8]; unsigned char fl; char pad[0xf8 - 0xed]; };

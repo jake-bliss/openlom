@@ -37,7 +37,7 @@ struct E2Rs3 : G10Fr {
 };
 struct E2Qm {
 #ifdef __LP64__
-    int f4f55d0(unsigned char *a, int b, void **out, int c) __asm__("__ZN5G10Qm11next_4f55d0EliPPvi");
+    int f4f55d0(unsigned char *a, int b, void **out, int c) __asm__("__ZN5G10Qm13imp_pool_loadEliPPvi");
 #else
     int f4f55d0(lom_iptr a, int b, int *out, int c);
 #endif
@@ -64,8 +64,8 @@ struct E2Sn {
 #else
     int a110, a114, a118;
 #endif
-    void f49ab20() __asm__("__ZN4G6Sn7f49ab20Ev");
-    int f49b220() __asm__("__ZN4G6Sn7f49b220Ev");
+    void imp_free() __asm__("__ZN4G6Sn8imp_freeEv");
+    int imp_load_palette() __asm__("__ZN4G6Sn16imp_load_paletteEv");
     void f49ae00(unsigned char *name, int *q) __asm__("__ZN4E2Im22imp_build_action_remapEPKcP4E2Ed");
     int sn_load(unsigned char *name, int *p2);
 };
@@ -105,11 +105,11 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
             LOM_SL("same-name a0=%p", (void *)a0);
             return 1;
         }
-        f49ab20();
+        imp_free();
         if (g_5d1f6c != 0) {
             if (a0 != 0) {
                 g_583718 -= a0->sz;
-                a0->obj_free_4f5800();
+                a0->imp_record_free();
             }
             E2Fl fl((char *)name, 4, 0, 0, 4);
             LOM_SL("fl a=%p c=%ld", (void *)fl.a, (long)fl.c);
@@ -144,7 +144,7 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
                 if (info != 0) {
                     int h = E2U16(info, 6);
                     int w = E2U16(info, 4);
-                    g_res.f49b180(3, w, h, 8);
+                    g_res.gfx_fit_surface(3, w, h, 8);
                 }
                 strcpy((char *)this + (24), (char *)name);
                 if (p2 != 0) {
@@ -161,7 +161,7 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
                 if (a114 != 0)
                     f49ae00(name, (int *)&a110);
                 if (a0 != 0 && E2INFO(a0) != 0 && E2U16(E2INFO(a0), 0x1a) >= 1) {
-                    f49b220();
+                    imp_load_palette();
                     return 1;
                 }
                 LOM_SL("no seq a0=%p info=%p w1a=%d", (void *)a0, a0 ? (void *)E2INFO(a0) : (void *)0, a0 && E2INFO(a0) ? (int)E2INFO(a0)->w1a : -1);
@@ -193,7 +193,7 @@ struct E2Qm {
 };
 extern E2Qm *g_5d1f6c;
 struct E2Gr {
-    int f49b180(int idx, int a, int b, int c);
+    int gfx_fit_surface(int idx, int a, int b, int c);
 };
 struct E2Fl {
     int a, b, c, d, e;
@@ -204,8 +204,8 @@ struct E2Sn {
     E2Rs3 *a0;
     char pd[0x110 - 4];
     int a110, a114, a118;
-    void f49ab20();
-    int f49b220();
+    void imp_free();
+    int imp_load_palette();
     void f49ae00(unsigned char *name, int *q);
     int sn_load(unsigned char *name, int *p2);
 };
@@ -214,7 +214,7 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
     if (name != 0) {
         if (f547b90((char *)name, (char *)this + 0xc) == 0)
             return 1;
-        f49ab20();
+        imp_free();
         if (g_5d1f6c != 0) {
             if (a0 != 0) {
                 g_583718 -= a0->sz;
@@ -232,7 +232,7 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
                 if (info != 0) {
                     int h = info->w6;
                     int w = info->w4;
-                    ((E2Gr *)&g_res)->f49b180(3, w, h, 8);
+                    ((E2Gr *)&g_res)->gfx_fit_surface(3, w, h, 8);
                 }
                 strcpy((char *)this + 0xc, (char *)name);
                 if (p2 != 0) {
@@ -243,7 +243,7 @@ int E2Sn::sn_load(unsigned char *name, int *p2)
                 if (a114 != 0)
                     f49ae00(name, &a110);
                 if (a0 != 0 && a0->info != 0 && a0->info->w1a >= 1) {
-                    f49b220();
+                    imp_load_palette();
                     return 1;
                 }
                 OutputDebugStringA("no sequence set data\r\n");

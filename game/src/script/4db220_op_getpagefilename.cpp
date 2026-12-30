@@ -12,7 +12,7 @@ void __cdecl op_getpagefilename(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    W4b3Pic *p = (W4b3Pic *)W4B3_PAGES->f491ec0(LOM_SLOT(vm));
+    W4b3Pic *p = (W4b3Pic *)W4B3_PAGES->graphic_get_page(LOM_SLOT(vm));
     if (p == 0) {
         W4b3Pic **q = W4B3_PAGES2->f492de0(LOM_SLOT(vm));
         if (q != 0)

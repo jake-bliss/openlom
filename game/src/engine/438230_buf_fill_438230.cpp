@@ -59,9 +59,9 @@ int G2BQ::f438230(G2BArmyS *ar, int p2, int p3, unsigned mask)
             rec.d = p2;
             int ok;
             if (s->f529140() == 0)
-                ok = b.f4381f0((int *)&rec);
+                ok = b.ai_cand_list_push((int *)&rec);
             else
-                ok = a.f4381f0((int *)&rec);
+                ok = a.ai_cand_list_push((int *)&rec);
             if (ok == 0)
                 return 0;
         }

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 struct SprB {
-    int g(int a) __asm__("__ZN4G6Sw7f49dcc0Ei");
+    int g(int a) __asm__("__ZN4G6Sw22imp_player_set_headingEi");
 };
 struct Holder {
     char pad[0x2c];

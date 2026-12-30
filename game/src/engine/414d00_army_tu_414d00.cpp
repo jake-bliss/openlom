@@ -11,26 +11,26 @@ struct Qm {
 };
 struct ArmyH : ArmyUnit {
     int army_tu_414d00(char *o);
-    Ty *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Ty *map_get() __asm__("__ZN4G9Ct7map_getEv");
     int f4e72b0(int) __asm__("__lom_abi_2c87786065");
 };
 int ArmyH::army_tu_414d00(char *o)
 {
     unsigned fl;
-    if (((ArmyUnit *)this)->army_tu_4154a0() <= 0)
+    if (((ArmyUnit *)this)->army_count_boats() <= 0)
         return 1;
     unsigned b = (unsigned char)o[0x24];
     if ((b & 8) != 0)
         return 1;
     int cls = location;
-    Ty *ty = f4c6fc0();
+    Ty *ty = map_get();
     Qm *qm = (Qm *)&g_5ae958;
     qm->f4a9a60(&fl, ty->tbl[(b & 7) + cls * 8]);
-    ((ArmyUnit *)this)->f4e7300();
+    ((ArmyUnit *)this)->army_layout_unit_groups();
     if ((fl & 0x80000) != 0) {
         if ((fl & 0x40000) != 0)
             goto L19;
-        if (((ArmyUnit *)this)->army_tu_414b80(PF(o, unsigned, 8)) == 0) {
+        if (((ArmyUnit *)this)->army_any_boat_in_mask(PF(o, unsigned, 8)) == 0) {
             if (((ArmyUnit *)this)->army_tu_414c40(PF(o, unsigned, 8)) != 0)
                 return 1;
             if (((ArmyUnit *)this)->army_tu_414be0(PF(o, unsigned, 8)) != 0)
@@ -58,7 +58,7 @@ int ArmyH::army_tu_414d00(char *o)
     if ((fl & 0x40000) == 0)
         return 1;
 L19:
-    if ((fl & 0x80000) == 0 && ((ArmyUnit *)this)->army_tu_414b80(PF(o, unsigned, 8)) != 0)
+    if ((fl & 0x80000) == 0 && ((ArmyUnit *)this)->army_any_boat_in_mask(PF(o, unsigned, 8)) != 0)
         return 0;
     return 1;
 }

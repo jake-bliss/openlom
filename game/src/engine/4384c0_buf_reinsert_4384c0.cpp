@@ -5,7 +5,7 @@ static const int lom_cn0[] = {8};
 
 int G2BA::f4384c0(int idx, int limit, int pos, int *out)
 {
-    int *e = f438390(idx);
+    int *e = ai_cand_list_selected_get(idx);
     int n = 0;
     int j;
     int k = limit - f48 + 1;

@@ -9,7 +9,7 @@ struct __attribute__((aligned(8))) G11Tb {
     char lom_gap_0[72]; G11Se arr[16];
     char pad2[0x1d84 - 0xd28 - 16 * 0x88];
 char lom_gap_1[500]; };
-extern G11Tb g_5af194[16];
+extern G11Tb player_table[16];
 struct G11Obj {
     int f4c8660() __asm__("__ZN4G9Ob7f4c8660Ev");
 };
@@ -23,7 +23,7 @@ int G11Ck::chk_51c100(G11Obj *o)
     int j = o->f4c8660();
     int i = cur;
     if (j != i) {
-        G11Tb *t = (i >= 0 && i < 16) ? &g_5af194[i] : 0;
+        G11Tb *t = (i >= 0 && i < 16) ? &player_table[i] : 0;
         G11Se *s = (j >= 0 && j < 16) ? &t->arr[j] : 0;
         if (s && (s->f & 0x40))
             return 0;

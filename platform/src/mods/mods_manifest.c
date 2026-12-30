@@ -36,18 +36,19 @@ static int version_parts(const char *s, long out[4])
     return !*s;
 }
 
-static void check_version(lom_mod *m)
+const char *lom_mod_version_problem(const char *min_openlom)
 {
     long want[4], have[4] = {LOM_VERSION_MAJOR, LOM_VERSION_MINOR, LOM_VERSION_PATCH, LOM_VERSION_TEST};
-    if (!version_parts(m->min_openlom, want)) {
-        trouble(m, "cannot read min_openlom", m->min_openlom);
-        return;
-    }
-    for (int i = 0; i < 4; i++) {
-        if (want[i] == have[i]) continue;
-        if (want[i] > have[i]) trouble(m, "needs a newer openlom", m->min_openlom);
-        return;
-    }
+    if (!version_parts(min_openlom, want)) return "cannot read min_openlom";
+    for (int i = 0; i < 4; i++)
+        if (want[i] != have[i]) return want[i] > have[i] ? "needs a newer openlom" : NULL;
+    return NULL;
+}
+
+static void check_version(lom_mod *m)
+{
+    const char *problem = lom_mod_version_problem(m->min_openlom);
+    if (problem) trouble(m, problem, m->min_openlom);
 }
 
 static void take(lom_mod *m, char *dst, size_t cap, const char *key, const char *value)

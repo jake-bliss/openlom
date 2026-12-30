@@ -1,6 +1,6 @@
 #pragma once
 
-extern int g_5a7d8c;
+extern int local_player_record_index;
 enum ScriptTag {
     TAG_NULL = 0, TAG_INT = 1, TAG_FIXED = 2, TAG_FLOAT = 4, TAG_NAME = 5, TAG_PROC = 6,
     TAG_ARRAY = 7, TAG_STRING = 8, TAG_NATIVE = 9, TAG_MARK = 0xa, TAG_ARRAY_END = 0xb,
@@ -203,14 +203,14 @@ extern int g_5aa258;
 extern int g_5aa7d0;
 extern int g_5ae8b8;
 extern int g_5ae8c4;
-extern int g_5ae9b4;
+extern int map_grid_width;
 extern int g_5ae9b8;
 extern int g_5aec24;
-extern int g_5aee70;
+extern int spell_count;
 extern int g_5af0b4;
 extern int g_5af0e0;
 extern int g_5af0f4;
-extern int g_5af130;
+extern int current_turn;
 extern int g_5af134;
 extern int g_5af140;
 extern int g_5af144;
@@ -226,7 +226,7 @@ extern ScriptValue g_5aa1a0;
 extern ScriptValue g_5aa1a8;
 extern ScriptValue g_5aa1b0;
 extern ScriptValue g_5aa1bc;
-extern ScriptValue g_5aa1c4;
+extern ScriptValue enter_exit_progress_filename_proc;
 extern ScriptValue g_5aa1fc;
 extern ScriptValue g_5aa204;
 extern ScriptValue g_5aa20c;
@@ -247,10 +247,10 @@ extern ScriptValue g_5ae8d4;
 extern ScriptValue g_5ae8dc;
 extern ScriptValue g_5aec28;
 extern ScriptValue g_5aec30;
-extern ScriptValue g_5aeee8;
-extern int g_5aa7d4;
+extern ScriptValue quest_reset_proc;
+extern int combat_attacker_player;
 extern int g_5577c8;
-extern int g_5aadb0;
+extern int combat_defender_player;
 extern unsigned char g_583100;
 extern char g_55b46c[];
 extern char g_55b4c0[];
@@ -262,7 +262,7 @@ extern int g_5ae8e4;
 extern int g_5ae9a0;
 extern int g_5ae9a4;
 extern int g_5ae9a8;
-extern float g_5ae964;
+extern float max_slope;
 extern char g_55cbe0[];
 extern char g_55cbf4[];
 extern int g_5af0e4;

@@ -15,14 +15,14 @@ struct __attribute__((aligned(8))) E1W3 {
     int v[3];
 char lom_gap_0[12]; };
 struct __attribute__((aligned(8))) E1Sv {
-    int v[0x178];
+    int v[606];
     void f418f10(const E1Sv *o) __asm__("__ZN7Base44c21army_copy_base_418f10EPKS_");
-    void f419d00(const E1Sv *o) __asm__("__ZN6ArmyCp16army_copy_419d00EPKS_");
-char lom_gap_0[920]; };
+    void f419d00(const E1Sv *o) __asm__("__ZN6ArmyCp18army_copy_snapshotEPKS_");
+};
 struct E1Mp {
-    void f4a93f0(int a, int b, int c, int d) __asm__("__ZN5G7Map7f4a93f0Eiiii");
+    void map_set_view_rect(int a, int b, int c, int d) __asm__("__ZN5G7Map17map_set_view_rectEiiii");
     int f4a8540() __asm__("__ZN5G7Map7f4a8540Ev");
-    int f4a9470() __asm__("__ZN6J2Bolt7f4a9470Ev");
+    int map_build_combat_map() __asm__("__ZN6J2Bolt20map_build_combat_mapEv");
     int f4a8580(int a) __asm__("__ZN5G7Map7f4a8580Ei");
 };
 struct E1Ar {
@@ -54,7 +54,7 @@ extern int g_573428, g_57935c, g_579358;
 extern char *g_55b890;
 extern ResMgr g_584ae8;
 extern E1Gc g_579458;
-extern int g_5ae9c4, g_5ae9c8;
+extern int g_5ae9c4, map_height;
 void __cdecl f53a760(char *s);
 #define MP ((E1Mp *)mpb)
 #define CN ((SelfArmy420310 *)cnb)
@@ -112,23 +112,23 @@ int E1Ld::load_state(E1Sv *s)
     g_573428 = id;
     int mx = id % mw;
     int my = id / mw;
-    MP->f4a93f0(mx - 1, my - 1, mx + 1, my + 1);
+    MP->map_set_view_rect(mx - 1, my - 1, mx + 1, my + 1);
     g_57935c = id % mw;
     g_579358 = id / mw;
     MP->f4a8540();
     if (f482af0(f453ab0()) == 0)
         return 0;
     f53a760(g_55b890);
-    if (MP->f4a9470() == 0) {
+    if (MP->map_build_combat_map() == 0) {
         f45c9e0();
         return 0;
     }
     f481610(4);
     MP->f4a8580(0);
     CN->f460440();
-    g_584ae8.set_origin_51a860(r500c, r5010);
+    g_584ae8.map_view_set_scroll_limit_pixels(r500c, r5010);
     int ga = g_5ae9c4;
-    int gb = g_5ae9c8;
+    int gb = map_height;
     g_579458.f45a0e0(ga, gb);
     CN->f420310();
     int k = s->v[(36)];

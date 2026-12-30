@@ -7,7 +7,7 @@
 #else
 #define LockH int
 #endif
-extern char *g_5ae9ac;
+extern char *map_cells;
 extern int g_5aeb88;
 extern char *g_5aeb84;
 extern int g_5aec3c;
@@ -20,9 +20,9 @@ extern int g_5aec3c;
 #endif
 struct Vx512 { int a[5]; };
 struct Sn512 {
-    LockH f4755e0() __asm__("__ZN6G4CGfx7f4755e0Ev");
+    LockH display_lock_render_buffer() __asm__("__ZN6G4CGfx26display_lock_render_bufferEv");
     void f500650(Rect4) __asm__("__lom_abi_9092bb7100");
-    void f4756c0(LockH) __asm__("__ZN6G4CGfx7f4756c0EPi");
+    void display_unlock_render_buffer(LockH) __asm__("__ZN6G4CGfx28display_unlock_render_bufferEPi");
 };
 struct Cl512 : G4CClip {};
 extern Cl512 g_5a7a14;
@@ -33,7 +33,7 @@ struct Sc512 {
 #else
     int (Sc512::*fn)(int, int, Rect4);
 #endif
-    void f512710(LockH, Vx512 *, Vx512 *, Vx512 *, TexT);
+    void tri_draw_textured_lit(LockH, Vx512 *, Vx512 *, Vx512 *, TexT);
     void fn_512350(int x, int y);
 };
 #ifdef __LP64__
@@ -50,12 +50,12 @@ void Sc512::fn_512350(int x, int y)
     q.d = EF(int, 500) * 2 - EF(int, 516) + 0x17f;
     int k = VIEW_FN(x, y, q);
     if (k < 0) return;
-    LockH h = ((Sn512 &)g_584ae8).f4755e0();
+    LockH h = ((Sn512 &)g_584ae8).display_lock_render_buffer();
     if (h == 0) {
         EF(int, 131832) = 1;
         return;
     }
-    char *cp = g_5ae9ac + (EF(int, 131824) * y + x) * 8;
+    char *cp = map_cells + (EF(int, 131824) * y + x) * 8;
     int cv = *(short *)cp;
     int *t;
     if (cv >= 0 && cv < g_5aeb88)
@@ -84,8 +84,8 @@ void Sc512::fn_512350(int x, int y)
         V[1].a[3] = V[0].a[3] = t[1] << 16;
         V[3].a[2] = V[1].a[2] = ((t[2] + t[0]) << 16) - 0x10000;
         V[3].a[3] = V[2].a[3] = ((t[3] + t[1]) << 16) - 0x10000;
-        f512710(h, &V[0], &V[1], &V[2], EF(TexT, 656));
-        f512710(h, &V[3], &V[2], &V[1], EF(TexT, 656));
+        tri_draw_textured_lit(h, &V[0], &V[1], &V[2], EF(TexT, 656));
+        tri_draw_textured_lit(h, &V[3], &V[2], &V[1], EF(TexT, 656));
     }
     int i0, i1, i2, i3;
     if (g_5aec3c == 0) { i0 = 2; i1 = 0; i2 = 1; i3 = 3; }
@@ -100,7 +100,7 @@ void Sc512::fn_512350(int x, int y)
     r.d = (V[i3].a[1] >> 16) - EF(int, 440);
     if (r.d >= 0x180) r.d = 0x17f;
     ((Sn512 &)g_584ae8).f500650(r);
-    g_5a7a14.f476010(r);
-    ((Sn512 &)g_584ae8).f4756c0(h);
+    g_5a7a14.dirty_region_add_rect(r);
+    ((Sn512 &)g_584ae8).display_unlock_render_buffer(h);
     *(volatile int *)&x;
 }

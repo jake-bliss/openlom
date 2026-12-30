@@ -12,6 +12,6 @@ void __cdecl op_enumregioncities(GameScript *vm)
             return;
         }
     }
-    W4a2B4c57c0 *o = ((W4a2B4c5ec0 *)&g_5aef04)->f4c5ec0(id);
-    o->f4c57e0(a.tag, LOM_SVV(a), vm);
+    W4a2B4c57c0 *o = ((W4a2B4c5ec0 *)&region_map)->region_map_get_region(id);
+    o->map_region_enum_cities(a.tag, LOM_SVV(a), vm);
 }

@@ -19,7 +19,7 @@ void __cdecl op_lbm(GameScript *vm)
         }
     }
     if (s != 0) {
-        int id = W4B3_PAGES->f491df0(s);
+        int id = W4B3_PAGES->graphic_load_page_lbm(s);
         if (id < 0) {
             c3_sprintf(buf, g_5726bc, s);
             vm->set_error_message(buf);

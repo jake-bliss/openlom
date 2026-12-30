@@ -18,12 +18,12 @@ struct G {
 #ifndef __LP64__
 ArmyUnit *__stdcall find482ac0(int, int);
 #endif
-extern int g_5a7d8c;
-extern int g_5a7be4, g_5a7be8;
+extern int local_player_record_index;
+extern int new_location_proc, g_5a7be8;
 #ifdef __LP64__
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 #else
-extern G *g_5a7b78;
+extern G *game_script_vm;
 #endif
 int __stdcall army_tu_41e0d0(Msg *m)
 {
@@ -36,15 +36,15 @@ int __stdcall army_tu_41e0d0(Msg *m)
         return 0;
     int f = 0;
     if (e->f420560() && (e->flags & 0x20))
-        if (e->owner == PF(g_5a7d90, int, g_5a7d8c << 10))
-            if (e->id == ((Rec *)g_5a7d90)[g_5a7d8c].a())
+        if (e->owner == PF(g_5a7d90, int, local_player_record_index << 10))
+            if (e->id == ((Rec *)g_5a7d90)[local_player_record_index].a())
                 f = 1;
     e->f41e170(m->f4);
     if (f)
 #ifdef __LP64__
-        g_5a7b78->exec_checked(g_5a7be4, LOM_GPAY(g_5a7be8), 0);
+        game_script_vm->exec_checked(new_location_proc, LOM_GPAY(g_5a7be8), 0);
 #else
-        g_5a7b78->a(g_5a7be4, g_5a7be8, 0);
+        game_script_vm->a(new_location_proc, g_5a7be8, 0);
 #endif
     return 1;
 }

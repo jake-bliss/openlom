@@ -23,7 +23,7 @@ G7Mp::G7Mp()
     lom_cst(8, &(fa8),  (0L));
     lom_cst(8, &(fac),  (0L));
     *(float *)&f274 = 0.09375f;
-    f4b13f0();
+    map_path_init();
     f2e4 = 0;
     lom_cst(8, &(f2d0),  (0));
     lom_cst(8, &(f2d8),  (0));

@@ -15,7 +15,7 @@ int G1DNode::f42c300(int aid, int idx)
         G1DCls4 *c = ((G1DCls4 *)g_5aa12c.n4d40)->f4efe80(PF(d, int, 16));
         if (c != 0) {
             K.f170 = PF(d, int, 16);
-            int rf = g_rec_5a7d90[g_5a7d8c].first;
+            int rf = g_rec_5a7d90[local_player_record_index].first;
             K.f194 = aid;
             K.f190 = rf;
             K.f198 = idx;

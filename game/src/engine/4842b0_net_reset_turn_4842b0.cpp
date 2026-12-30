@@ -4,7 +4,7 @@ extern char g_5cd18c[];
 extern int g_573428;
 extern int g_5834f8;
 void f46f360(void) __asm__("__Z13sigs_shutdownv");
-struct G5Sub2 { void f52b260() __asm__("__ZN5G12LC7f52b260Ev"); };
+struct G5Sub2 { void polymorph_table_clear() __asm__("__ZN5G12LC21polymorph_table_clearEv"); };
 struct G5GsS : GameState { int net_reset_turn_4842b0(int *p); };
 int G5GsS::net_reset_turn_4842b0(int *p)
 {
@@ -15,13 +15,13 @@ int G5GsS::net_reset_turn_4842b0(int *p)
     *(int *)((char *)this + (32136)) = 0;
     g_5834f8 = 0;
     map.table.clear();
-    ((G5Sub2 *)&g_5cd18c)->f52b260();
-    if (g_rec_5a8078[g_5a7d8c].state != 1)
+    ((G5Sub2 *)&g_5cd18c)->polymorph_table_clear();
+    if (g_rec_5a8078[local_player_record_index].state != 1)
         g_res.scene_switch_5000f0(1);
     int same;
-    if (g_5d1e84 != 0) {
-        int a = g_5d1e84->f390;
-        int b = g_5d1e84->f4b7dd0();
+    if (network_session != 0) {
+        int a = network_session->f390;
+        int b = network_session->net_local_computer_id();
         same = a == b;
     } else {
         same = 1;

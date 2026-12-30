@@ -42,7 +42,7 @@ void __cdecl op_buybuildingoffaith(GameScript *vm)
             if (sp != 0) {
                 int x;
                 if (((OgSp *)sp)->f50f7b0(&x) != 0) {
-                    int k = g_5ae974.f452a50(x);
+                    int k = map_entity_table.f452a50(x);
                     if (k != -1) {
                         Entity *b = g_state.find(k, 3);
                         if (b != 0 && sp->get_link() == b->get_link()) {

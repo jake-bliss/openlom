@@ -23,10 +23,10 @@ void __cdecl op_enterbuilding(GameScript *vm)
         OutputDebugStringA(g_556668);
     char *e = ((B482ac0 *)g_5aa12c)->f482ac0(T.b, 2);
     if (e != 0) {
-        if (((W2bV3c *)e)->s15() == g_5a7d90[g_5a7d8c].f0
-            && ((W2bV3c *)army)->s15() != g_5a7d90[g_5a7d8c].f0
+        if (((W2bV3c *)e)->s15() == g_5a7d90[local_player_record_index].f0
+            && ((W2bV3c *)army)->s15() != g_5a7d90[local_player_record_index].f0
             && (*(unsigned char *)(e + (96)) & 2))
-            ((W4b1_52bb10 *)&g_5a7d90[g_5a7d8c])->f52bb10(*(int *)(e + (80)), -1);
+            ((W4b1_52bb10 *)&g_5a7d90[local_player_record_index])->f52bb10(*(int *)(e + (80)), -1);
         ((W4b1_4225a0 *)army)->f4225a0(e, 0);
     }
 }

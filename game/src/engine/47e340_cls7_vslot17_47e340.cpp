@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T47e99016cls7_dtor_47e990Ej")
+#define LOM_BIND_0 __asm__("__ZN7T47e99020follower_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4Cls76vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN4Cls76vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4Cls76vslot3EPi")
@@ -46,7 +46,7 @@ void Cls7::vslot17(Dc *dc)
             int yy = pos_y;
             yy += fbc;
             Rect4 *p = fb8->sw_rect(&tmp, pos_x, yy);
-            dc->f476010(*p);
+            dc->dirty_region_add_rect(*p);
         }
         int x = 0;
         int y = 0;

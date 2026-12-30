@@ -5,16 +5,16 @@
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/dragobj.h"
 struct G3SEntB {
-    int f47ef30(char *, int) __asm__("__ZN4G4CT7f47ef30EPhi");
+    int font_text_width(char *, int) __asm__("__ZN4G4CT15font_text_widthEPhi");
 };
 struct G3SResB {
-    int f4918d0() __asm__("__ZN6G6ImpQ7f4918d0Ev");
+    int graphic_width() __asm__("__ZN6G6ImpQ13graphic_widthEv");
 };
 struct G3SImpB {
-    G3SResB *f491c20(int) __asm__("__ZN8G6ImpArr7f491c20Ei");
+    G3SResB *graphic_slot_at(int) __asm__("__ZN8G6ImpArr15graphic_slot_atEi");
     G3SEntB *f492de0(int) __asm__("__ZN8G6ImpArr7f492de0Ei");
 };
-extern G3SImpB g_5a7b50;
+extern G3SImpB imp_table;
 struct G3SObjB {
     int script_str_46bfc0();
 };
@@ -22,20 +22,20 @@ int G3SObjB::script_str_46bfc0()
 {
     if (LOM_CTN(int, 0x34, 84) < 1)
         return 0;
-    G3SResB *r = g_5a7b50.f491c20(LOM_CTN(int, 0x28, 72));
+    G3SResB *r = imp_table.graphic_slot_at(LOM_CTN(int, 0x28, 72));
     if (r == 0)
         return 0;
-    G3SEntB *e = g_5a7b50.f492de0(LOM_CTN(int, 8, 16));
+    G3SEntB *e = imp_table.f492de0(LOM_CTN(int, 8, 16));
     if (e != 0) {
         G3DSv t;
         t.i = ( lom_cld ( 8 , & LOM_CTNW(int, 0x24, 64)) ) ;
         unsigned fl = LOM_CTN(unsigned, 0x20, 56);
         if ((char)fl == 6 && (fl & 0x100) == 0) {
-            g3d_push1(g_5a7b78, LOM_CTN(int, 0x2c, 76));
-            g3d_push1(g_5a7b78, LOM_CTN(int, 0x30, 80));
-            g3d_push1(g_5a7b78, LOM_CTN(int, 0x34, 84));
-            g_5a7b78->f4d05e0(LOM_CTN(unsigned, 0x20, 56), LOM_CTN_PROC24);
-            G3DVm *vm = g_5a7b78;
+            g3d_push1(game_script_vm, LOM_CTN(int, 0x2c, 76));
+            g3d_push1(game_script_vm, LOM_CTN(int, 0x30, 80));
+            g3d_push1(game_script_vm, LOM_CTN(int, 0x34, 84));
+            game_script_vm->f4d05e0(LOM_CTN(unsigned, 0x20, 56), LOM_CTN_PROC24);
+            G3DVm *vm = game_script_vm;
             char tag;
             LOM_STRBITS val;
             if (vm->sp < PF(vm, int, 172)) {
@@ -69,12 +69,12 @@ int G3SObjB::script_str_46bfc0()
             if (val != 0) {
                 char *str = (char *)val;
                 int len = strlen(str);
-                int a = e->f47ef30(str, len);
-                if (r->f4918d0() < a)
-                    return e->f47ef30(str, len);
-                return r->f4918d0();
+                int a = e->font_text_width(str, len);
+                if (r->graphic_width() < a)
+                    return e->font_text_width(str, len);
+                return r->graphic_width();
             }
         }
     }
-    return r->f4918d0();
+    return r->graphic_width();
 }

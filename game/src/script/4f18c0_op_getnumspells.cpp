@@ -1,10 +1,10 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/machine.h"
-extern int g_5aee6c;
+extern int spell_table;
 void __cdecl op_getnumspells(GameScript *vm)
 {
     ScriptValue v;
-    v.i = g_5aee6c;
+    v.i = spell_table;
     v.tag = 1;
     vm_push_valarg(vm, v);
 }

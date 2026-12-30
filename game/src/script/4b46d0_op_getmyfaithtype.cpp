@@ -3,8 +3,8 @@
 void __cdecl op_getmyfaithtype(GameScript *vm)
 {
     int n;
-    if (g_5d1e84 != 0)
-        n = g_5d1e84->f4b7dd0();
+    if (network_session != 0)
+        n = network_session->net_local_computer_id();
     else
         n = 1;
     int r = ((W4a4B4b6030 *)g_5cd358)->f4b6030(n - 1);

@@ -6,11 +6,11 @@ struct __attribute__((aligned(8))) D4Own {
     char lom_gap_0[60]; int f68;
 };
 struct D4Ls {
-    ArmyUnit *f4fbe60(ArmyUnit *prev, int k) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei");
+    ArmyUnit *f4fbe60(ArmyUnit *prev, int k) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei");
 };
-extern D4Ls g_5ae974;
+extern D4Ls map_entity_table;
 struct D4Pl {
-    void f4bbb70(int *a, int *b) __asm__("__ZN10E2Tn4bbb7019tn_find_slot_4bbb70EPiS0_");
+    void f4bbb70(int *a, int *b) __asm__("__ZN10E2Tn4bbb7023player_find_leader_slotEPiS0_");
 };
 struct D4Cs {
     char p[0x18];
@@ -40,7 +40,7 @@ void D4Cs::cs_scan_4baa90()
         if (g_state.lookup_army(a, 0x2f) != 0) {
             f2c = a;
             int cnt = 0;
-            for (ArmyUnit *ar = g_5ae974.f4fbe60(0, 0); ar != 0; ar = g_5ae974.f4fbe60(ar, 0)) {
+            for (ArmyUnit *ar = map_entity_table.f4fbe60(0, 0); ar != 0; ar = map_entity_table.f4fbe60(ar, 0)) {
                 if (ar->chk_51c170() != 0)
                     cnt++;
             }
@@ -52,7 +52,7 @@ void D4Cs::cs_scan_4baa90()
                 f38 = f30 != 0 ? cnt : 0;
             }
             if (f38 != 0 && cnt != 0) {
-                for (ArmyUnit *ar = g_5ae974.f4fbe60(0, 0); ar != 0; ar = g_5ae974.f4fbe60(ar, 0)) {
+                for (ArmyUnit *ar = map_entity_table.f4fbe60(0, 0); ar != 0; ar = map_entity_table.f4fbe60(ar, 0)) {
                     int i = 0;
                     if (ar->chk_51c170() != 0) {
                         int sum = 0;

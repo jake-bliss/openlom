@@ -3,7 +3,7 @@
 #include "../../include/lom/lp64.h"
 G6Pl2::G6Pl2(lom_iptr a)
 {
-    g_583648 += 0x20;
-    f494610();
+    surface_memory_bytes += 0x20;
+    surface_clear_fields();
     f495370(a);
 }

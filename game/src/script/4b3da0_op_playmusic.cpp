@@ -15,5 +15,5 @@ void __cdecl op_playmusic(GameScript *vm)
     } else {
         s = a.s;
     }
-    ((W2Mu *)&g_585408)->f4b3620(s, 0);
+    ((W2Mu *)&g_585408)->snd_play_file_on_slot(s, 0);
 }

@@ -283,7 +283,7 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -293,17 +293,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -350,7 +350,7 @@ int __cdecl f504f00(int, int);
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -369,7 +369,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
@@ -411,7 +411,7 @@ extern int g_583654, g_58364c, g_583650, g_58365c, g_5789b8, g_58362c;
 #include "../records/G6Pay.h"
 #define G6D(n) virtual int __stdcall d##n();
 #include "../records/G6Dds.h"
-int __cdecl f4756f0(int, const char *);
+int __cdecl ddraw_check_result(int, const char *);
 #include "../records/G6Rm.h"
 
 #include "../records/G6Pl.h"
@@ -442,7 +442,7 @@ extern int g_58676c, g_586774, g_5867b0, g_5867a8, g_5867a4, g_5867a0, g_5867b4;
 extern G6Res g_5cd34c;
 
 #include "../records/G6ImpArr.h"
-extern G6ImpArr g_5a7b50;
+extern G6ImpArr imp_table;
 #include "../records/G6C3.h"
 #include "../records/G6Adv_2.h"
 extern "C" void *__cdecl memmove(void *, const void *, unsigned);
@@ -454,7 +454,7 @@ extern unsigned char g_583630;
 #include "../records/G6Tx.h"
 int __stdcall f47f420(char *, int, int, int);
 #include "../records/G6Ui.h"
-extern G6Ui *g_5a7b78;
+extern G6Ui *game_script_vm;
 
 #include "../records/G6Nd.h"
 #include "../records/G6Cr.h"
@@ -467,13 +467,13 @@ extern G6Pm g_5ae958;
 #include "../records/G6Sl.h"
 #include "../records/G6Sa.h"
 extern G6Sa g_5aebd0;
-extern int g_5ae9c4, g_5ae9c8;
+extern int g_5ae9c4, map_height;
 #include "../records/G6Gx.h"
 extern G6Gx g_5aa12c;
 void __cdecl f45a360(int *, int *, char);
 #include "../records/G6Sh.h"
 
-extern G6Pe g_5af194[16];
+extern G6Pe player_table[16];
 #include "../records/G6Xx.h"
 #include "../records/G6Hk.h"
 extern "C" __declspec(dllimport) int __stdcall g_54d284(void *, int, int, int, int);
@@ -497,11 +497,11 @@ extern int g_5aec3c;
 
 #include "../records/G6Gs.h"
 extern int g_58371c;
-extern unsigned g_5853ec, g_5853f0, g_5853f4, g_5853f8, g_5853fc, g_585400;
+extern unsigned pixel_red_shift, g_5853f0, pixel_green_shift, g_5853f8, pixel_blue_shift, g_585400;
 #include "../records/G6Dsc.h"
-extern G6Dd *g_585168;
+extern G6Dd *dd_object;
 extern G6Dsc g_583660;
-extern int g_583720, g_58372c;
+extern int imp_surface_desc_ready, g_58372c;
 extern G6Dds *g_585178;
 extern int g_583724, g_583728;
 
@@ -522,7 +522,7 @@ int __stdcall f53385e(void *p, const char *file, int line, int z);
 
 int __cdecl f4a2380(const char *name, char *buf);
 void *__stdcall eng_dbg_alloc(int, const char *, int, int);
-extern int g_5cc9d4;
+extern int current_player;
 #include "../records/G8Q5.h"
 #include "../records/G8Q6.h"
 #include "../records/G8Q7.h"
@@ -550,7 +550,7 @@ int __cdecl f53a090(char *buf, const char *fmt, ...);
 #include "../records/G8Gst.h"
 #include "../records/G8Bt.h"
 
-void __stdcall f4bebc0(int a, int b, int c, int d);
+void __stdcall player_send_set_data(int a, int b, int c, int d);
 extern "C" int f539660(const void *, int, int, void *);
 extern "C" int f5397f0(void *, int, int, void *);
 #include "../records/G8Tb.h"
@@ -558,10 +558,10 @@ extern "C" int f5397f0(void *, int, int, void *);
 
 #include "../records/G8Sl.h"
 #include "../records/G8Rv.h"
-void __stdcall f4c03b0(int a, const char *s);
-int __stdcall f4c1320(int a, int b, int c, char d);
-int __stdcall f4c19b0(int a, int b);
-int __stdcall f4c1b40(int a, int b);
+void __stdcall player_send_set_name(int a, const char *s);
+int __stdcall army_send_free_prisoners(int a, int b, int c, char d);
+int __stdcall army_send_stealth_mode(int a, int b);
+int __stdcall army_send_prisoner_and_escort(int a, int b);
 #pragma pack(push, 1)
 #include "../../types/g8pn.h"
 #pragma pack(pop)

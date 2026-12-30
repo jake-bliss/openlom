@@ -63,7 +63,7 @@ int G9Ob::f4c8670()
             P = 0;
         else
             P = pp;
-        if (P != 0 && f4c52a0(*(int *)(P + (5876))))
+        if (P != 0 && map_region_has_race(*(int *)(P + (5876))))
             return k;
         o += 0x1d84;
         k++;

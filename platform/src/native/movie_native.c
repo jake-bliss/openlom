@@ -41,6 +41,7 @@ static int skipped_under_drive(const char *name)
     for (const char *p = name; *p; p++)
         if (*p == '/' || *p == '\\') base = p + 1;
     if (strcasecmp(base, "intro.smk") && strcasecmp(base, "imptitle.smk") && strcasecmp(base, "credits.smk")) return 0;
+    if (getenv("LOM_NET_REJOIN")) return 1;
     if (getenv("LOM_DRIVE_BOOTVIDEO")) return 0;
     return getenv("LOM_DRIVE") || getenv("LOM_DRIVE_FIFO");
 }
@@ -167,6 +168,9 @@ void *lom_movie_open(const char *name, unsigned flags, int extra)
     movie_sync(m);
     sound_init(m, flags);
     lom_smk_clock_start(s, lom_ticks_site(LOM_TICK_SMK_START));
+#ifdef _WIN32
+    lom_log(LOM_LOG_INFO, "movie opened: %s", name);
+#endif
     return m;
 }
 

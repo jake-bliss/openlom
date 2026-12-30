@@ -11,7 +11,7 @@ void __cdecl op_getchampionbrainavailable(GameScript *vm)
         goto report;
     }
     {
-        lom_iptr o = LOM_P2I(((B40f4e0 *)g_5aeed0)->f40f4e0(id));
+        lom_iptr o = LOM_P2I(((B40f4e0 *)g_5aeed0)->champion_brain_list_find(id));
         if (o == 0) {
             vm->set_error_message(g_5557ac);
             VM_PUSH_LOCALVAL(vm, 1, 0);

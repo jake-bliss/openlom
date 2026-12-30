@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 struct Cls {
     virtual void vp_();
-    int impl(int a, int b, int c, int d) __asm__("__ZN4Self9fn_4f68b0EjjiP2Pr");
+    int impl(int a, int b, int c, int d) __asm__("__ZN4Self11entity_drawEjjiP2Pr");
 };
 struct Cls4 : Cls {
     virtual int vslot5(int a, int b, int c);

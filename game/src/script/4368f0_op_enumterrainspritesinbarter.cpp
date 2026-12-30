@@ -11,6 +11,6 @@ void __cdecl op_enumterrainspritesinbarter(GameScript *vm)
             vm->throw_error(0xe);
             return;
         }
-        ((B435dd0 *)g_584cd4)->f435dd0(vm, id, a.tag, LOM_SVV(a));
+        ((B435dd0 *)g_584cd4)->barter_enum_terrain_sprites(vm, id, a.tag, LOM_SVV(a));
     }
 }

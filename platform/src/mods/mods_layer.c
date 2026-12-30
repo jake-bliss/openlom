@@ -35,7 +35,7 @@ static struct {
 } g_applied[LOM_MOD_LIMIT];
 static lom_mod_label g_labels[LOM_MOD_LIMIT];
 static char g_hex[65];
-static lom_mods_print g_print = {g_hex, 0, g_labels};
+static lom_mods_print g_print = {g_hex, 0, g_labels, ""};
 
 /* A mod's override.mpq and patch.mpq, strongest first. */
 enum { PACKS = 2, ARCHIVE_COUNT = sizeof ARCHIVES / sizeof *ARCHIVES };
@@ -464,6 +464,30 @@ static void close_packs(void)
     }
 }
 
+/* The list online play asked for, for this run only; the player's own enabled.txt is not touched. */
+static char g_over[LOM_MOD_LIMIT * (LOM_MOD_ID + 1) + 2];
+static int g_overridden;
+
+int lom_mods_overridden(void) { return g_overridden; }
+
+static void take_override(void)
+{
+    const char *v = SDL_getenv("LOM_NET_MODS");
+    if (!v) return;
+    g_overridden = SDL_strlcpy(g_over, v, sizeof g_over) < sizeof g_over;
+    SDL_unsetenv_unsafe("LOM_NET_MODS");
+}
+
+static int override_list(char ids[][LOM_MOD_ID + 2])
+{
+    int count = 0;
+    for (const char *p = g_over; *p && count < LOM_MOD_LIMIT; p += strcspn(p, ","), p += *p == ',') {
+        snprintf(ids[count], LOM_MOD_ID + 2, "%.*s", (int)strcspn(p, ","), p);
+        count += lom_mod_id_ok(ids[count]) != 0;
+    }
+    return count;
+}
+
 static void load_folder(const char *folder)
 {
     char root[PATH_CAP], ids[LOM_MOD_LIMIT][LOM_MOD_ID + 2];
@@ -473,7 +497,7 @@ static void load_folder(const char *folder)
     int n = snprintf(root, sizeof root, "%s%s", cwd ? cwd : "", folder);
     SDL_free(cwd);
     if (n >= (int)sizeof root) return;
-    int count = lom_mods_read_list(root, ids);
+    int count = g_overridden ? override_list(ids) : lom_mods_read_list(root, ids);
     lom_mod *mods = count ? calloc((size_t)count, sizeof *mods) : 0;
     if (!mods) return;
     for (int i = 0; i < count; i++) {
@@ -557,30 +581,45 @@ static int is_clutter(const char *key)
     return !strcmp(name, "desktop.ini") || !strcmp(name, "thumbs.db");
 }
 
+static void print_mod(lom_sha256 *all, int rank)
+{
+    int mod = g_order[rank];
+    lom_sha256_add(all, "M", 1);
+    for (int k = 0; k < PACKS; k++) {
+        if (!g_pack_path[mod][k]) continue;
+        lom_sha256_add(all, PACK_NAMES[k], strlen(PACK_NAMES[k]) + 1);
+        print_file(all, g_pack_path[mod][k]);
+    }
+    for (size_t i = 0; i < g_count; i++) {
+        const entry *e = &g_entries[i];
+        if (e->rank != rank || is_clutter(e->key)) continue;
+        lom_sha256_add(all, e->append ? "A" : "E", 1);
+        lom_sha256_add(all, e->key, strlen(e->key) + 1);
+        if (!ends_with(e->key, "\\")) print_file(all, e->path);
+    }
+}
+
 const lom_mods_print *lom_mods_fingerprint(void)
 {
+    const lom_files_state *files = lom_known_state();
+    g_print.files = files->using_copy || files->game.kind == LOM_FILES_ORIGINAL ? ""
+                    : files->game.kind == LOM_FILES_MOD && files->game.id            ? files->game.id
+                                                                                     : "-";
     g_print.count = g_plan.on;
-    for (int i = 0; i < g_plan.on; i++) g_labels[i] = (lom_mod_label){g_applied[i].name, g_applied[i].version};
     if (g_hex[0]) return &g_print;
+    static uint8_t each[LOM_MOD_LIMIT][32];
     lom_sha256 all;
     uint8_t digest[32];
     lom_sha256_init(&all);
     lom_sha256_add(&all, "openlom mods 1", 15);
     for (int rank = 1; rank <= g_plan.on; rank++) {
-        int mod = g_order[rank];
-        lom_sha256_add(&all, "M", 1);
-        for (int k = 0; k < PACKS; k++) {
-            if (!g_pack_path[mod][k]) continue;
-            lom_sha256_add(&all, PACK_NAMES[k], strlen(PACK_NAMES[k]) + 1);
-            print_file(&all, g_pack_path[mod][k]);
-        }
-        for (size_t i = 0; i < g_count; i++) {
-            const entry *e = &g_entries[i];
-            if (e->rank != rank || is_clutter(e->key)) continue;
-            lom_sha256_add(&all, e->append ? "A" : "E", 1);
-            lom_sha256_add(&all, e->key, strlen(e->key) + 1);
-            if (!ends_with(e->key, "\\")) print_file(&all, e->path);
-        }
+        lom_sha256 one;
+        lom_sha256_init(&one);
+        print_mod(&one, rank);
+        lom_sha256_end(&one, each[rank - 1]);
+        print_mod(&all, rank);
+        g_labels[rank - 1] =
+            (lom_mod_label){g_applied[rank - 1].name, g_applied[rank - 1].version, g_applied[rank - 1].id, each[rank - 1]};
     }
     lom_sha256_end(&all, digest);
     for (int i = 0; i < 32; i++) snprintf(g_hex + 2 * i, 3, "%02x", digest[i]);
@@ -730,6 +769,7 @@ const lom_mod_plan *lom_mods_init(const char *player_mods)
     g_probe = 0;
     g_probe_len = 0;
     g_menu = lom_mods_menu_wanted();
+    take_override();
 #ifdef LOM_TEST_HOOKS
     const char *probe = getenv("LOM_MODS_PROBE");
     if (probe && probe[0]) g_probe = SDL_LoadFile(probe, &g_probe_len);

@@ -80,22 +80,22 @@ void __cdecl op_setunittypesound(GameScript *vm)
     }
     if (x1 == 0x17) {
         if (!((G12Rec *)rec)->f525190(x0))
-            g->set_error_message(g_57418c);
+            g->set_error_message(msg_set_unit_type_sound_failed);
         return;
     }
     if (x1 == 0x18) {
         if (!((G12Rec *)rec)->f5251c0(x0))
-            g->set_error_message(g_57418c);
+            g->set_error_message(msg_set_unit_type_sound_failed);
         return;
     }
     if (x1 == 0x19) {
         if (!((G12Rec *)rec)->f5251f0(x0))
-            g->set_error_message(g_57418c);
+            g->set_error_message(msg_set_unit_type_sound_failed);
         return;
     }
     if (x1 >= 0 && x1 < 0x1a) {
         *(int *)(rec + x1 * 4 + (756)) = (LOM_UNSHIFTED("src/vm/525430_op_setunittypesound.cpp:96: st: integer of unknown width: some slots here are pointers"), x0);
         return;
     }
-    g->set_error_message(g_57418c);
+    g->set_error_message(msg_set_unit_type_sound_failed);
 }

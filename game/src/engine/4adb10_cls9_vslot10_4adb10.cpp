@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T4b020016cls9_dtor_4b0200Ej")
+#define LOM_BIND_0 __asm__("__ZN7T4b020019missile_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN7Holder66vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4Cls96vslot3EPi")
@@ -24,7 +24,7 @@ struct T4adb10 : Entity {
 };
 #ifdef __LP64__
 struct __attribute__((aligned(8))) Self {
-    void cls9_tu_4ada10(void *);
+    void missile_read_fields(void *);
 char lom_gap_0[8]; };
 #endif
 struct Cls9 : T4adb10 {
@@ -33,7 +33,7 @@ struct Cls9 : T4adb10 {
 int Cls9::vslot10(lom_iptr a)
 {
 #ifdef __LP64__
-    ((Self *)this)->cls9_tu_4ada10((void *)a);
+    ((Self *)this)->missile_read_fields((void *)a);
 #else
     m(a);
 #endif

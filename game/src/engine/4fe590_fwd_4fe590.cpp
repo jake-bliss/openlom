@@ -11,5 +11,5 @@ struct __attribute__((aligned(8))) G10Fq {
 };
 void G10Fq::fwd_4fe590()
 {
-    s.f4c9830(a, b);
+    s.script_window_open(a, b);
 }

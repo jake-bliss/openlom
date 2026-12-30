@@ -6,7 +6,7 @@ struct G1DNode {
     int id, f4, f8, fc;
     unsigned f10;
     G1DNode *next;
-    void f428190(int a, int b, unsigned c, int *d);
+    void art_node_run_script(int a, int b, unsigned c, int *d);
     int f42c300(int a, int b);
 };
 
@@ -16,13 +16,13 @@ struct __attribute__((aligned(8))) G1DOwner {
 };
 
 struct G1DArtReg {
-    lom_iptr f427d10(int type);
+    lom_iptr art_type_table_get(int type);
 };
 
 struct G1DItem {
     int id, cnt, extra;
-    int f42c460(int a, int i);
-    int f42c500(int a, int i, int c);
+    int art_unit_can_wield(int a, int i);
+    int art_unit_can_use_spell(int a, int i, int c);
 };
 
 struct G1DObj {

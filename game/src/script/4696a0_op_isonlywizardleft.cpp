@@ -2,7 +2,7 @@
 #include "../../include/lom/game/script/ops_w4a_p1.h"
 void __cdecl op_isonlywizardleft(GameScript *vm)
 {
-    EntityTable *t = (EntityTable *)g_5ae974;
+    EntityTable *t = (EntityTable *)map_entity_table;
     int hi = t->max_used;
     int n = 0;
     for (int i = t->first_dynamic; i <= hi; i++) {

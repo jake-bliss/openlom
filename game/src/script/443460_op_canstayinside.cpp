@@ -3,7 +3,7 @@
 #include "../../include/lom/direct.h"
 #include "../../include/lom/nfield.h"
 void __cdecl canstayinside_q(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/443460_op_canstayinside.cpp: view parted flow: V:__Z15canstayinside_qP10GameScript:c:61472@src/vm/443460_op_canstayinside.cpp + 0x0 as T:B13@src/eng/43e910_bldg_tu_43e910.cpp");
+{LOM_UNSHIFTED("src/vm/443460_op_canstayinside.cpp: view parted flow: V:__Z15canstayinside_qP10GameScript:c:61472@src/vm/443460_op_canstayinside.cpp + 0x0 as T:B13@src/eng/43e910_building_enum_possible.cpp");
     int r = 0;
     ScriptValue a = ((OgVM *)vm)->pop_raise_inline();
     int x, fx;

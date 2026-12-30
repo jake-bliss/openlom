@@ -9,7 +9,7 @@ void ArmyH::army_helper_404d00(Entity *a)
 {
     Entity *e = g_state.find(((ArmyOrder *)this)->f0c, 0);
     if (e != 0) {
-        ((ArmyUnit *)a)->cls9_tu_4aeff0(e);
+        ((ArmyUnit *)a)->missile_fire_from_unit(e);
         if (g_state.f47c9e0_call(e->owner))
             ((ArmyUnit *)((char *)e + (200)))->army_react_404ae0(a, e);
     }

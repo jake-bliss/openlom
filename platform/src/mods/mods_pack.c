@@ -1,4 +1,5 @@
 #include "mods_pack.h"
+#include "mods_refuse.h"
 #include "lom_storm.h"
 #include "mods_sha256.h"
 #include <stdio.h>
@@ -80,12 +81,6 @@ static int digest_is(const uint8_t *data, size_t n, const uint8_t *want)
     return !memcmp(got, want, sizeof got);
 }
 
-static int refuse(char *why, size_t n, const char *what)
-{
-    snprintf(why, n, "%s", what);
-    return 0;
-}
-
 typedef struct {
     uint32_t at, size;
 } span;
@@ -104,13 +99,13 @@ static int gather(job *j, reader *r, char *why, size_t n)
     uint32_t filled = 0, differ = 0;
     j->source = calloc(j->sources ? j->sources : 1, sizeof *j->source);
     j->base = malloc(j->base_size ? j->base_size : 1);
-    if (!j->source || !j->base) return refuse(why, n, "Not enough memory");
+    if (!j->source || !j->base) return lom_refuse(why, n, "Not enough memory");
     for (uint32_t i = 0; i < j->sources; i++) {
         char name[NAME_N];
         uint16_t len = le16(take(r, 2));
         const uint8_t *raw = len < NAME_N ? take(r, len) : NULL;
         const uint8_t *size_at = take(r, 4), *digest = take(r, 32);
-        if (!raw || !digest || le32(size_at) > j->base_size - filled) return refuse(why, n, "Its recipe is damaged");
+        if (!raw || !digest || le32(size_at) > j->base_size - filled) return lom_refuse(why, n, "Its recipe is damaged");
         memcpy(name, raw, len);
         name[len] = 0;
         uint32_t size = le32(size_at);
@@ -126,7 +121,7 @@ static int gather(job *j, reader *r, char *why, size_t n)
         snprintf(why, n, "Your game files are changed. This needs the original ones.");
         return 0;
     }
-    return filled == j->base_size || refuse(why, n, "Its recipe is damaged");
+    return filled == j->base_size || lom_refuse(why, n, "Its recipe is damaged");
 }
 
 static int unpack(job *j, const uint8_t *zst, size_t zst_len, char *why, size_t n)
@@ -137,7 +132,7 @@ static int unpack(job *j, const uint8_t *zst, size_t zst_len, char *why, size_t 
              !ZSTD_isError(ZSTD_DCtx_refPrefix(d, j->base, j->base_size));
     size_t got = ok ? ZSTD_decompressDCtx(d, j->target, j->target_size, zst, zst_len) : 0;
     ZSTD_freeDCtx(d);
-    return (ok && !ZSTD_isError(got) && got == j->target_size) || refuse(why, n, "Its changes cannot be unpacked. The package is damaged");
+    return (ok && !ZSTD_isError(got) && got == j->target_size) || lom_refuse(why, n, "Its changes cannot be unpacked. The package is damaged");
 }
 
 /* One entry's bytes as they go into the archive, its flags and its unpacked size. */
@@ -180,13 +175,13 @@ static int write_archive(job *j, FILE *f, char *why, size_t n)
     uint8_t *blocks = calloc(j->entries ? j->entries : 1, 16), *hashes = malloc((size_t)j->slots * 16), head[HEAD_N] = {0};
     uint64_t end = HEAD_N;
     int ok = blocks && hashes;
-    if (!ok) refuse(why, n, "Not enough memory");
+    if (!ok) lom_refuse(why, n, "Not enough memory");
     for (uint32_t i = 0; ok && i < j->entries; i++) {
         uint8_t *owned;
         uint32_t packed, flags, size;
         const uint8_t *data = entry_bytes(j, j->entry + (size_t)i * ENTRY_N, &owned, &packed, &flags, &size);
-        if (!data || end + packed > OUT_MAX) ok = refuse(why, n, "An entry does not match its recipe");
-        else if (!write_at(f, (uint32_t)end, data, packed)) ok = refuse(why, n, "Cannot write it. Is the disk full?");
+        if (!data || end + packed > OUT_MAX) ok = lom_refuse(why, n, "An entry does not match its recipe");
+        else if (!write_at(f, (uint32_t)end, data, packed)) ok = lom_refuse(why, n, "Cannot write it. Is the disk full?");
         put32(blocks + (size_t)i * 16, (uint32_t)end);
         put32(blocks + (size_t)i * 16 + 4, ok ? packed : 0);
         put32(blocks + (size_t)i * 16 + 8, ok ? size : 0);
@@ -201,7 +196,7 @@ static int write_archive(job *j, FILE *f, char *why, size_t n)
         if (number == DELETED) put32(h + 12, DELETED);
         else if (number != EMPTY) {
             if (number >= j->entries) {
-                ok = refuse(why, n, "Its recipe is damaged");
+                ok = lom_refuse(why, n, "Its recipe is damaged");
                 break;
             }
             const uint8_t *e = j->entry + (size_t)number * ENTRY_N;
@@ -224,7 +219,7 @@ static int write_archive(job *j, FILE *f, char *why, size_t n)
         put32(head + 28, j->entries);
         ok = write_at(f, hash_at, hashes, (size_t)j->slots * 16) && write_at(f, block_at, blocks, (size_t)j->entries * 16) &&
              write_at(f, 0, head, HEAD_N);
-        if (!ok) refuse(why, n, "Cannot write it. Is the disk full?");
+        if (!ok) lom_refuse(why, n, "Cannot write it. Is the disk full?");
     }
     free(blocks);
     free(hashes);
@@ -248,7 +243,7 @@ static int read_back(const job *j, const char *path, char *why, size_t n)
     }
     if (f) fclose(f);
     free(blocks);
-    return ok || refuse(why, n, "What was written does not read back correctly");
+    return ok || lom_refuse(why, n, "What was written does not read back correctly");
 }
 
 int lom_mods_pack_archive(const char *original, const uint8_t *recipe, size_t recipe_len, const uint8_t *zst, size_t zst_len,
@@ -257,7 +252,7 @@ int lom_mods_pack_archive(const char *original, const uint8_t *recipe, size_t re
     reader r = {recipe, recipe_len, 0};
     const uint8_t *head = take(&r, HEAD_N);
     job j = {0};
-    if (!head || memcmp(head, "LOMR", 4) || le32(head + 4) != VERSION) return refuse(why, n, "Its recipe is not one this version reads");
+    if (!head || memcmp(head, "LOMR", 4) || le32(head + 4) != VERSION) return lom_refuse(why, n, "Its recipe is not one this version reads");
     j.sector_shift = le32(head + 8);
     j.slots = le32(head + 12);
     j.entries = le32(head + 16);
@@ -266,13 +261,13 @@ int lom_mods_pack_archive(const char *original, const uint8_t *recipe, size_t re
     j.target_size = le32(head + 28);
     if (j.sector_shift > SHIFT_MAX || !j.slots || j.slots > SLOTS || (j.slots & (j.slots - 1)) || j.entries > j.slots ||
         j.sources > SLOTS || j.base_size > BASE_MAX || j.target_size > TARGET_MAX)
-        return refuse(why, n, "Its recipe is damaged");
-    if (!(j.pack = lom_storm_pack_open(original))) return refuse(why, n, "Your game's archive cannot be read");
+        return lom_refuse(why, n, "Its recipe is damaged");
+    if (!(j.pack = lom_storm_pack_open(original))) return lom_refuse(why, n, "Your game's archive cannot be read");
     int ok = gather(&j, &r, why, n);
     if (ok) {
         j.entry = take(&r, (size_t)j.entries * ENTRY_N);
         j.slot = take(&r, (size_t)j.slots * 4);
-        if (r.bad || r.left) ok = refuse(why, n, "Its recipe is damaged");
+        if (r.bad || r.left) ok = lom_refuse(why, n, "Its recipe is damaged");
     }
     ok = ok && unpack(&j, zst, zst_len, why, n);
     if (ok) {
@@ -282,10 +277,10 @@ int lom_mods_pack_archive(const char *original, const uint8_t *recipe, size_t re
 #else
         FILE *f = fopen(out, "wbx");
 #endif
-        if (!f) ok = refuse(why, n, "Cannot write it");
+        if (!f) ok = lom_refuse(why, n, "Cannot write it");
         else {
             ok = write_archive(&j, f, why, n);
-            if (fclose(f) && ok) ok = refuse(why, n, "Cannot write it. Is the disk full?");
+            if (fclose(f) && ok) ok = lom_refuse(why, n, "Cannot write it. Is the disk full?");
             ok = ok && read_back(&j, out, why, n);
             if (!ok) remove(out);
         }

@@ -9,14 +9,14 @@ struct __attribute__((aligned(8))) CT {
     int kind;
 };
 struct SlotP {
-    CT *ct() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    CT *ct() __asm__("__ZN5G11Id20unit_type_get_recordEv");
 };
 struct Self : BldgUnit {
     int *bldg_tu_446be0(int *out);
 };
 int *Self::bldg_tu_446be0(int *out)
 {
-    Entity *b = bldg_walk_43e7b0();
+    Entity *b = building_get_city();
     if (b != 0) {
         if (b->get_link() == get_link() && (*(int *)((char *)(void *)((lom_iptr)(b) | 0) + (304))) <= 0)
             lom_cst(8, &(PF(this, int, 136)),  (0));

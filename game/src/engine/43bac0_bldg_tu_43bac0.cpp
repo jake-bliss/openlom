@@ -3,7 +3,7 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/bldg_unit.h"
 struct G {
-    int a(int, int, int, int) __asm__("__ZN9Rec58bArr14bldg_tu_43c310Eiiii");
+    int a(int, int, int, int) __asm__("__ZN9Rec58bArr23building_info_list_findEiiii");
 };
 extern G g_5cd310;
 struct Self : BldgUnit {

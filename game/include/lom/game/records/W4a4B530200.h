@@ -1,2 +1,2 @@
 #pragma once
-struct W4a4B530200 { int f530200(EngUnit **u, int *idx) __asm__("__ZN5G12Z77f530200EPPiS0_"); };
+struct W4a4B530200 { int sel_get_army_and_unit(EngUnit **u, int *idx) __asm__("__ZN5G12Z721sel_get_army_and_unitEPPiS0_"); };

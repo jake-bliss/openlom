@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cn0[] = {0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128};
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
+#include "../../include/lom/maps/offmap19.h"
+
 #include "../../include/lom/game/core/pools.h"
 struct D2Sy : G12Sl {
     int sl_distribute(int amt);
@@ -23,8 +23,8 @@ int D2Sy::sl_distribute(int amt)
     ret = 0;
     if (amt < 1)
         return 0;
-    f527e90(0x2f, &amt);
-    u = f5291e0();
+    unit_get_attr_total(0x2f, &amt);
+    u = unit_get_figure_group();
     if (u == 0) {
         rem = f04 + rem;
         f04 = rem;
@@ -40,13 +40,13 @@ int D2Sy::sl_distribute(int amt)
             cnt = &u->count;
             if (0 < u->count) {
                 do {
-                    if (u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)] < amt) {
+                    if (u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)] < amt) {
                         rem--;
-                        u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)]++;
+                        u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)]++;
                         if (rem < 1)
                             goto done;
                     }
-                    if (u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)] < amt)
+                    if (u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)] < amt)
                         ok = 0;
                     i++;
                 } while (i < *cnt);
@@ -54,9 +54,9 @@ int D2Sy::sl_distribute(int amt)
         } while (!ok);
         if (rem < 1 || ud->f120 <= *cnt)
             break;
-        lom_cst(lom_cnw(lom_cn0, 17, (char *)&(u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]) - (char *)(u->amt) + 40), &(u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]),  (rem));
-        if (u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)] > amt) {
-            lom_cst(lom_cnw(lom_cn0, 17, (char *)&(u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]) - (char *)(u->amt) + 40), &(u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]),  (amt));
+        lom_cst(lom_cnw(lom_cn0, 17, (char *)&(u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]) - (char *)(u->amt) + 40), &(u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]),  (rem));
+        if (u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)] > amt) {
+            lom_cst(lom_cnw(lom_cn0, 17, (char *)&(u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]) - (char *)(u->amt) + 40), &(u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(*cnt) * 4) - 40) / 4)]),  (amt));
             rem -= amt;
         }
         ret = 1;
@@ -69,9 +69,9 @@ done:
     f04 = 0;
     if (0 < u->count) {
         do {
-            if (u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)] > amt)
-                lom_cst(lom_cnw(lom_cn0, 17, (char *)&(u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)]) - (char *)(u->amt) + 40), &(u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)]),  (amt));
-            f04 += u->amt[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 40) / 4)];
+            if (u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)] > amt)
+                lom_cst(lom_cnw(lom_cn0, 17, (char *)&(u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)]) - (char *)(u->amt) + 40), &(u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)]),  (amt));
+            f04 += u->amt[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(i) * 4) - 40) / 4)];
             i++;
         } while (i < u->count);
     }

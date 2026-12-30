@@ -84,7 +84,7 @@ void __cdecl op_removeunitmodifiers(GameScript *vm)
     }
     u = (W4c6RmUnit *)g_state.lookup_army(a4, 0x2f);
     if (u != 0 && a3 >= 0 && a3 < u->cnt) {
-        ((W4c6RmSlot *)(u->slots + ((lom_ix(a3 * 0x4c) - 0) / 76 * 120 + 0)))->f5270c0(a1, a2);
+        ((W4c6RmSlot *)(u->slots + ((lom_ix(a3 * 0x4c) - 0) / 76 * 120 + 0)))->unit_remove_effects(a1, a2);
         u->f41dc40();
         return;
     }

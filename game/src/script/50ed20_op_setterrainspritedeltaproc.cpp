@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_setterrainspritedeltaproc(GameScript *vm)
 {
-    g_5d2d00 = vm->pop_inline();
+    map_terrain_sprite_delta_proc = vm->pop_inline();
 }

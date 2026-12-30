@@ -37,12 +37,12 @@ void __cdecl op_setdoodadinfo(GameScript *vm)
                 g->set_error_message(g_572798);
                 return;
             }
-            unsigned *pg = ((B491ec0 *)g_5a7b50)->f491ec0(pid);
+            unsigned *pg = ((B491ec0 *)imp_table)->graphic_get_page(pid);
             if (pg == 0) {
                 g->set_error_message(g_5727ec);
                 return;
             }
-            int *o = (int *)((B492760 *)g_5a7b50)->f492760(LOM_SLOT(vm));
+            int *o = (int *)((B492760 *)imp_table)->graphic_get_doodad(LOM_SLOT(vm));
             if (LOM_SLOT(vm) < 0) {
                 g->set_error_message(g_5727d8);
                 return;

@@ -2,12 +2,12 @@
 #include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 struct L52e6d0Cb {
-    static void f405130(void *a, void *b) __asm__("__Z28army_cmd_attack_siege_405130P6EntityS0_");
+    static void f405130(void *a, void *b) __asm__("__Z25army_command_aimed_attackP6EntityS0_");
     static void f404ee0(void *a, void *b) __asm__("__Z20army_cmd_join_404ee0P6EntityS0_");
 };
 #endif
 struct __attribute__((aligned(8))) D2U7 : G12Un48 {
-    int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
+    int f4205e0() __asm__("__ZN6ArmySl27army_current_unit_is_rangedEv");
 };
 struct D2Z7 : G12Z6 {
     void sq_rotate(G12Un48 *u);

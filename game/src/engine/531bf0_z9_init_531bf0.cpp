@@ -10,13 +10,13 @@ struct D2Z9b {
     char lom_gap_1[4]; char p10[8];
     char lom_gap_2[8]; lom_iptr f18; lom_iptr  f1c;
     void f531b20(int n) __asm__("__ZN4D2Z98z9_allocEi");
-    void f531c70(int n) __asm__("__ZN4D5Dj15dijkstra_531c70Ei");
+    void f531c70(int n) __asm__("__ZN4D5Dj26map_compute_distance_fieldEi");
     void __fastcall z9_init();
 };
 void __fastcall D2Z9b::z9_init()
 {
     int w = g_5ae9c4;
-    int h = g_5ae9c8;
+    int h = map_height;
     int n = h * w;
     f0c = w;
     if (f08 != n) {

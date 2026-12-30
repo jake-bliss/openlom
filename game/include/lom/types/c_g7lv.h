@@ -1,6 +1,6 @@
 #pragma once
 
 struct G7Lv {
-    char *f4b1db0(int) __asm__("__ZN4G7Lv7f4b1db0Ec");
-    int f4b1d40() __asm__("__ZN4G7Lv7f4b1d40Ev");
+    char *net_option_at(int) __asm__("__ZN4G7Lv13net_option_atEc");
+    int net_options_turn_time_limit_ms() __asm__("__ZN4G7Lv30net_options_turn_time_limit_msEv");
 };

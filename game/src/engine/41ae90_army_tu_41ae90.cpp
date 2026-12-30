@@ -2,18 +2,18 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/c_g11id.h"
-extern char g_5aeefc[];
+extern char path_step_pool[];
 struct MpV {
-    Map *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Map *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 struct Ca {
-    int f427880(int *, int) __asm__("__ZN7G1CRuns7f427880EPii");
+    int path_pool_next_step(int *, int) __asm__("__ZN7G1CRuns19path_pool_next_stepEPii");
 };
 extern float g_54d438, g_54d43c;
 extern int *g_5ae970;
 struct ArmyZ : ArmyA {
     void army_tu_41ae90();
-    Map *map() { return ((MpV *)this)->f4c6fc0(); }
+    Map *map() { return ((MpV *)this)->map_get(); }
     int f420580() __asm__("__ZN6ArmyQL18army_player_420580Ev");
 };
 void ArmyZ::army_tu_41ae90()
@@ -53,7 +53,7 @@ void ArmyZ::army_tu_41ae90()
         return;
     }
     f.k = ( lom_cld ( 8 , & PF(this, int, 2184 ) ));
-    int dir = ((Ca *)&g_5aeefc)->f427880(&f.k, 0);
+    int dir = ((Ca *)&path_step_pool)->path_pool_next_step(&f.k, 0);
     float S = f.h + f.out[2];
     f.n = 1;
     int e = g_5ae970[dir + this->location * 8];
@@ -79,7 +79,7 @@ void ArmyZ::army_tu_41ae90()
                 f.lo = T;
             if (f.k < 0)
                 break;
-            dir = ((Ca *)&g_5aeefc)->f427880(&f.k, 0);
+            dir = ((Ca *)&path_step_pool)->path_pool_next_step(&f.k, 0);
             e = g_5ae970[dir + e * 8];
             f.n++;
             if (dir == 8)

@@ -16,6 +16,6 @@ void __cdecl op_marketbartervalue(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r = ((B4348c0_d2 *)g_584cd4)->f4348c0(a, b);
+    int r = ((B4348c0_d2 *)g_584cd4)->barter_side_market_value(a, b);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 struct L52e610Cb {
-    static void f4051f0(void *a, void *b) __asm__("__Z17army_cmd_6_4051f0P6EntityS0_");
+    static void f4051f0(void *a, void *b) __asm__("__Z19army_command_subdueP6EntityS0_");
 };
 #endif
 void G12Z6::f52e610(G12Un48 *a)

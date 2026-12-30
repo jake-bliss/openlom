@@ -36,9 +36,9 @@ struct G6K7 { char pad[0x14]; G6Z **k; };
 
 struct G6Sd {
     int a, id;
-    int f493f50(int *r, int px, int py);
+    int remap_bounds(int *r, int px, int py);
     unsigned f493f80();
-    int f493ea0(void * p1, int p2, int p3, int p4, int p5);
+    int remap_draw(void * p1, int p2, int p3, int p4, int p5);
 };
 
 struct __attribute__((aligned(8))) G6V7 { char pad[0x1c]; char lom_gap_0[8]; unsigned f1c; };
@@ -111,7 +111,7 @@ struct G6Ls {
     int n, a8;
     G6Ls(char **p);
     G6Ls(char **p, int q);
-    int f49dd80(const char *s);
+    int name_list_find(const char *s);
 };
 
 struct G6Bm {

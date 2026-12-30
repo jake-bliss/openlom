@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_armychangedproc(GameScript *vm)
 {
-    g_5a7bf4 = vm->pop_inline();
+    army_changed_proc = vm->pop_inline();
 }

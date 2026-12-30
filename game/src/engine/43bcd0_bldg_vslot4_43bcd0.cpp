@@ -4,14 +4,14 @@
 #ifdef __LP64__
 struct G6Pl;
 struct G6Sw {
-    void f49d510(G6Pl *, int, int, int, int);
+    void imp_player_blit(G6Pl *, int, int, int, int);
 };
-#define BLDG_DRAW(o, a, b, c) ((G6Sw *)(o))->f49d510((G6Pl *)(a), b, c, -1, 1)
+#define BLDG_DRAW(o, a, b, c) ((G6Sw *)(o))->imp_player_blit((G6Pl *)(a), b, c, -1, 1)
 #else
 #define BLDG_DRAW(o, a, b, c) (o)->b(a, b, c, -1, 1)
 #endif
 struct O {
-    void a(int) __asm__("__ZN4G6Sw7f49da80Ei");
+    void a(int) __asm__("__ZN4G6Sw23imp_player_set_sequenceEi");
     void b(int, int, int, int, int);
 };
 struct Self {

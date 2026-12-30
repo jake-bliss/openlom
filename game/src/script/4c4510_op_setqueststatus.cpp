@@ -18,10 +18,10 @@ void __cdecl op_setqueststatus(GameScript *vm)
             return;
         }
     }
-    if (((W4b3_4c3b60 *)g_5cd2e0)->f4c3b60(id)) {
-        int i = ((W4b3_4c3ea0 *)&g_5aeedc)->f4c3ea0(id);
-        ((W4b3_4c3ef0 *)&g_5aeedc)->f4c3ef0(i, (char)st);
+    if (((W4b3_4c3b60 *)quest_definition_table)->f4c3b60(id)) {
+        int i = ((W4b3_4c3ea0 *)&quest_log)->quest_list_find(id);
+        ((W4b3_4c3ef0 *)&quest_log)->quest_list_set_status(i, (char)st);
     }
     if (st == 1)
-        g_vm_5a7b78->exec_value(g_5aeee8.tag, LOM_SVV(g_5aeee8));
+        g_vm_5a7b78->exec_value(quest_reset_proc.tag, LOM_SVV(quest_reset_proc));
 }

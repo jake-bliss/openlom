@@ -16,11 +16,11 @@ struct G9Lx {
     void *f868;
     char p86c[0x874 - 0x86c];
     char lom_gap_8[8]; lom_iptr f874; int f878; int  f87c;
-    void f4d4b10(G9Sw *out, unsigned *key) __asm__("__ZN2Lx7f4d4b10EP3ValPc");
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void script_lex_next_token(G9Sw *out, unsigned *key) __asm__("__ZN2Lx21script_lex_next_tokenEP3ValPc");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned a, int *b) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f4d2ac0(unsigned a, int *b) __asm__("__ZN10GameScript13release_valueEj9lom_svpay");
-    void f4d41c0(char *msg) __asm__("__ZN4G9Sx7f4d41c0EPc");
+    void script_raise_error_message(char *msg) __asm__("__ZN4G9Sx26script_raise_error_messageEPc");
     int f4d4a10(unsigned *key);
-    void f4d48a0(const char *name);
+    void script_run_file(const char *name);
 };

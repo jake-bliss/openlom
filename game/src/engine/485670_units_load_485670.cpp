@@ -8,8 +8,8 @@ struct J1E12 {
     lom_iptr c;
     J1E12() __asm__("__lom_thisret___ZN6G3CTri18triple_init_462c60Ev");
     ~J1E12() __asm__("__lom_thisret___ZN8G3CHold813release_obj_8Ev");
-    static void *operator new[](__SIZE_TYPE__ n) { return f533864(LOM_SZ32(n), g_555130, 0x3fa, 0); }
-    static void operator delete[](void *p) { if (p) f53385e(p, g_555130, 0x3f6, 0); }
+    static void *operator new[](__SIZE_TYPE__ n) { return f533864(LOM_SZ32(n), str_storm_h_path_lomse, 0x3fa, 0); }
+    static void operator delete[](void *p) { if (p) f53385e(p, str_storm_h_path_lomse, 0x3f6, 0); }
 };
 struct J1Ob485670 {
     char p0[0x1c];
@@ -24,10 +24,10 @@ struct J1Ob485670 {
     int f54;
     J1VDel *f58;
     int f5c;
-    unsigned f407d60() __asm__("__ZN4G1BT22army_flag_bit10_407d60Ev");
+    unsigned f407d60() __asm__("__ZN4G1BT17army_is_retreatedEv");
     int f50c7f0() __asm__("__ZN1T17tsprite_all_readyEv");
-    void f50c830() __asm__("__ZN4Self17tsprite_tu_50c830Ev");
-    lom_uptr f50c500() __asm__("__ZN4Self17tsprite_tu_50c500Ev");
+    void f50c830() __asm__("__ZN4Self32tsprite_instantiate_dungeon_armyEv");
+    lom_uptr f50c500() __asm__("__ZN4Self22tsprite_query_map_fileEv");
 };
 #ifdef __LP64__
 extern int __stdcall g7_4a5390(void *fp);
@@ -42,7 +42,7 @@ struct J1Idx485670 {
 };
 struct J1Rm485670 {
 #ifdef __LP64__
-    void *f4fe6e0(char *) __asm__("__ZN5G10Op11open_4fe6e0EPc");
+    void *f4fe6e0(char *) __asm__("__ZN5G10Op21file_open_local_or_cdEPc");
 #else
     void *f4fe6e0(unsigned);
 #endif
@@ -53,7 +53,7 @@ struct __attribute__((aligned(8))) J1Ar485670 {
 };
 struct J1G485670 : GameState {
     int units_load_485670(J1Ob485670 *ob, int flag);
-    void f483be0(J1Ob485670 *) __asm__("__ZN5G5GsG24map_remove_entity_483be0EP4G5VE");
+    void f483be0(J1Ob485670 *) __asm__("__ZN5G5GsG17map_delete_entityEP4G5VE");
     J1Ar485670 *f485080(int, int) __asm__("__ZN9GameState11lookup_armyEii");
 };
 extern "C" void f5394d0(void *);

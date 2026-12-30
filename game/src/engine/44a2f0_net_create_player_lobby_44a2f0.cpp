@@ -10,7 +10,7 @@ extern G2cGuid g_5568a8;
 int G2cNet::m44a2f0(int arg)
 {
     G2cDpName n;
-    if (m44a460(0) == 0)
+    if (netsession_lobby_connect(0) == 0)
         return 0;
     *(G2cGuid *)((char *)this + (1048)) = g_5568a8;
     Sleep(0x64);
@@ -20,7 +20,7 @@ int G2cNet::m44a2f0(int arg)
     n.shortName = host;
     n.longName = host;
     G2C(int, 896) = (int)CreateEventA(0, 0, 0, 0);
-    int rc = f4756f0(G2C(G2cDp3 *, 1216)->s6((int *)((char *)this + ( 724 )), &n, (void *)G2C(int, 896), 0, 0, 0),
+    int rc = ddraw_check_result(G2C(G2cDp3 *, 1216)->s6((int *)((char *)this + ( 724 )), &n, (void *)G2C(int, 896), 0, 0, 0),
                      "lpDirectPlay3A->CreatePlayer(&ThisComputerDPID,&dpName,dphEvent,NULL,0,0)");
     f4b69a0("%s: Creating Player", rc, 0);
     if (rc != 1)
@@ -31,7 +31,7 @@ int G2cNet::m44a2f0(int arg)
     }
     G2C(int, 304) = 3;
     G2C(int, 928) = 1;
-    f4b7dd0();
+    net_local_computer_id();
     G2C(int, 928) = 1;
     G2C(int, 228) = 1;
     G2C(int, 892) = 0;

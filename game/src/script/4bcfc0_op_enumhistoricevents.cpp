@@ -20,5 +20,5 @@ void __cdecl op_enumhistoricevents(GameScript *vm)
         vm->set_error_message(g_55d814);
         return;
     }
-    ((B4bc970 *)pl)->f4bc970(vm, p.tag, LOM_SVV(p));
+    ((B4bc970 *)pl)->player_enum_historic_events(vm, p.tag, LOM_SVV(p));
 }

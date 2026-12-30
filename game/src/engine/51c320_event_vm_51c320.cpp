@@ -12,8 +12,8 @@ void D2Ev::f51c320()
         int again = fbc;
         if (fbc == 0) {
             f51d200(&f.sv, 5);
-            g_5a7b78->f4d09a0(f.sv.tag, LOM_SVSTORED(f.sv.i), 1);
-            D2Vm *v = g_5a7b78;
+            game_script_vm->f4d09a0(f.sv.tag, LOM_SVSTORED(f.sv.i), 1);
+            D2Vm *v = game_script_vm;
             unsigned tag;
             if (v->sp < v->lim) {
                 int i = ++v->sp;
@@ -49,7 +49,7 @@ void D2Ev::f51c320()
             fbc = 1;
         }
         f51d200(&f.sv, again ? 7 : 6);
-        g_5a7b78->f4d09a0(f.sv.tag, LOM_SVSTORED(f.sv.i), 0);
+        game_script_vm->f4d09a0(f.sv.tag, LOM_SVSTORED(f.sv.i), 0);
     }
 done:
     f51c6b0();

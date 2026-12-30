@@ -5,7 +5,7 @@ void __cdecl op_distractorder(GameScript *vm)
 {
     LOM_SLOT_DECL(vm)
     GameScript *g = vm;
-    int a, fx, z, pay;
+    int a, fx, z, pay = 0;
     unsigned tag;
     float ff;
     do { if ((g)->sp < (g)->stack_limit) { ScriptValue *_s = (g)->stack; int _n = (g)->sp + 1; (g)->sp = _n; (tag) = lom_cld(8, &(_s[_n - 1].tag)); (pay) = lom_cld(8, &(_s[_n - 1].i)); } else { (g)->throw_error(6); (tag) = 0; } } while (0);

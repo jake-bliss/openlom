@@ -14,7 +14,7 @@ struct E1Vq {
     char lom_gap_1[20]; int err;
     char lom_gap_2[4]; char p94[0xa4 - 0x94];
     char lom_gap_3[16]; int aux;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned tag, int *p) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
 struct E1Jb {
@@ -25,21 +25,21 @@ struct E1Jb {
     void *arg;
 };
 struct E1Cr {
-    int f47bf30() __asm__("__ZN5G4CL17f47bf30Ev");
-    int f47bf70() __asm__("__ZN5G4CL27f47bf70Ev");
-    int f47be80(E1Jb *j) __asm__("__ZN5G4CLQ7f47be80EPv");
+    int path_job_has_request() __asm__("__ZN5G4CL120path_job_has_requestEv");
+    int path_job_has_result() __asm__("__ZN5G4CL219path_job_has_resultEv");
+    int path_job_submit_request(E1Jb *j) __asm__("__ZN5G4CLQ23path_job_submit_requestEPv");
 };
 struct E1Sx {
-    void f4381d0() __asm__("__ZN4G2BQ7f4381d0Ev");
+    void ai_group_lists_reset() __asm__("__ZN4G2BQ20ai_group_lists_resetEv");
     void f438230(int *o, int a, int b, unsigned c) __asm__("__ZN4G2BQ7f438230EP8G2BArmySiij");
     void f4385d0(int a, unsigned b, unsigned c) __asm__("__ZN4G2BQ7f4385d0Eiij");
 };
 struct E1Ou {
     int f51c170() __asm__("__ZN5G11Ch10chk_51c170Ev");
-    int f420b80(int a, int b, unsigned c, int d, int e, int f) __asm__("__ZN5ArmyW14army_tu_420b80Eiiiiii");
-    int *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    int f420b80(int a, int b, unsigned c, int d, int e, int f) __asm__("__ZN5ArmyW20army_order_long_moveEiiiiii");
+    int *f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
     __int64 f5221f0(int a, int b) __asm__("__lom_abi_af2c2996b6");
-    void f4bbb70(int *a, int *b) __asm__("__ZN10E2Tn4bbb7019tn_find_slot_4bbb70EPiS0_");
+    void f4bbb70(int *a, int *b) __asm__("__ZN10E2Tn4bbb7023player_find_leader_slotEPiS0_");
 };
 struct E1Cc {
     int *f485080(int id, int k) __asm__("__ZN9GameState11lookup_armyEii");
@@ -48,19 +48,19 @@ struct E1Tr {
     void trade_poll();
     unsigned f437680(int *u) __asm__("__ZN6G2BSel7f437680EP10G2BSelArmy");
     int f437760() __asm__("__ZN6G2BSel7f437760Ev");
-    int f4c50a0(int *a, int *b) __asm__("__ZN4G9Cq7f4c50a0EPcPi");
+    int net_byte_queue_get_msg(int *a, int *b) __asm__("__ZN4G9Cq22net_byte_queue_get_msgEPcPi");
     static void f437fa0();
 };
-extern E1Vq *g_5a7b78;
+extern E1Vq *game_script_vm;
 extern E1Cc g_5aa12c;
-extern EntityTable g_5ae974;
+extern EntityTable map_entity_table;
 extern E1Cr g_5cc9e8;
 extern int g_5cca50;
-extern char g_5af194[];
+extern char player_table[];
 #define E1F(o) (*(int *)((char *)this + (o)))
 #define E1PUSH(T, V) \
     do { \
-        E1Vq *vm = g_5a7b78; \
+        E1Vq *vm = game_script_vm; \
         if (vm->sp != 0) { \
             int s = vm->sp - 1; \
             vm->sp = s; \
@@ -91,7 +91,7 @@ void E1Tr::trade_poll()
         unsigned mode = E1F(88) & 0xff;
         if (mode == 0) {
             E1Sx *sub = (E1Sx *)((char *)this + (120));
-            sub->f4381d0();
+            sub->ai_group_lists_reset();
             int sel = -1;
             int k = 0;
             if (0 < E1F(304)) {
@@ -167,7 +167,7 @@ void E1Tr::trade_poll()
                     }
                     m = 1 << (pick & 0x1f);
                 }
-                int *o = g_5ae974.get_2(E1F(80));
+                int *o = map_entity_table.get_2(E1F(80));
                 if (o != 0)
                     ((E1Ou *)u)->f420b80(o[( 14 )], 0x10040, m, E1F(80), -1, 0);
             }
@@ -192,33 +192,33 @@ void E1Tr::trade_poll()
                     off += 0x10;
                 } while (k < E1F(304));
             }
-            do { E1Vq *vm = g_5a7b78; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = (*(int *)((char *)this + (80))); } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
-            do { E1Vq *vm = g_5a7b78; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = (*(int *)((char *)this + (108))); } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
+            do { E1Vq *vm = game_script_vm; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = (*(int *)((char *)this + (80))); } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
+            do { E1Vq *vm = game_script_vm; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = (*(int *)((char *)this + (108))); } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
             if (pu == 0) {
-                do { E1Vq *vm = g_5a7b78; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = -1; } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
+                do { E1Vq *vm = game_script_vm; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = -1; } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
             } else {
-                do { E1Vq *vm = g_5a7b78; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = lom_cld(8, &(pu[(20)])); } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
+                do { E1Vq *vm = game_script_vm; if (vm->sp != 0) { int s = vm->sp - 1; vm->sp = s; lom_cst(8, &(vm->stack[s].tag),  (1)); vm->stack[s].val = lom_cld(8, &(pu[(20)])); } else { vm->err = 3; vm->f4d4550(); vm->err = 0; vm->aux = 0; } } while (0);
             }
-            { extern unsigned long lom_sv_unbox(unsigned, unsigned) __asm__("_lom_sv_unbox"); g_5a7b78->f4d05e0(E1F(100), (int *)lom_sv_unbox(E1F(100), E1F(104))); }
+            { extern unsigned long lom_sv_unbox(unsigned, unsigned) __asm__("_lom_sv_unbox"); game_script_vm->f4d05e0(E1F(100), (int *)lom_sv_unbox(E1F(100), E1F(104))); }
         }
         E1F(72) = 0;
     }
 L_poll:
-    if (g_5cc9e8.f47bf30() == 0 && g_5cc9e8.f47bf70() == 0 && g_5cca50 == 0) {
+    if (g_5cc9e8.path_job_has_request() == 0 && g_5cc9e8.path_job_has_result() == 0 && g_5cca50 == 0) {
         int *pl = (int *)((char *)this + (76));
         int lim = 0x24;
-        int r = f4c50a0(pl, &lim);
+        int r = net_byte_queue_get_msg(pl, &lim);
         while (r != 0) {
             int idx = *pl;
             char *pp;
             if (idx < 0 || idx > 0xf)
                 pp = 0;
             else
-                pp = g_5af194 + ((lom_ix(idx * 0x1d84) - 0) / 7556 * 8384 + 0);
+                pp = player_table + ((lom_ix(idx * 0x1d84) - 0) / 7556 * 8384 + 0);
             if (pp != 0 && f437760() != 0) {
                 int *bestu = 0;
                 int bestn = 0;
-                g_5ae974.lst_find_4fbed0(0);
+                map_entity_table.entity_table_next_army(0);
                 int *rec;
                 if ((char)E1F(88) == 0) {
                     struct { int b, pad, a; } T;
@@ -256,7 +256,7 @@ L_poll:
                 }
                 {
                     int *ref = ((E1Ou *)rec)->f521e00();
-                    int *c = g_5ae974.lst_find_4fbed0(0);
+                    int *c = map_entity_table.entity_table_next_army(0);
                     while (c != 0) {
                         if (c[( 14 )] != E1F(112)) {
                             int *cr = ((E1Ou *)lom_urow(c, 0))->f521e00();
@@ -290,7 +290,7 @@ L_poll:
                                 bestn = score;
                             }
                         }
-                        c = g_5ae974.lst_find_4fbed0(c);
+                        c = map_entity_table.entity_table_next_army(c);
                     }
                     if (bestu != 0) {
                         E1Jb jb;
@@ -306,7 +306,7 @@ L_poll:
                         (void)0;
                         { extern void lom_job_set(void *, int, int) __asm__("_lom_job_set"); extern int lom_cb_reg(void *) __asm__("_lom_cb_reg"); lom_job_set(&jb, 2, lom_cb_reg(this)); }
                         EnterCriticalSection(cs);
-                        if (g_5cc9e8.f47be80(&jb) != 0)
+                        if (g_5cc9e8.path_job_submit_request(&jb) != 0)
                             E1F(72) = 1;
                         LeaveCriticalSection(cs);
                         if (E1F(72) == 1)
@@ -315,7 +315,7 @@ L_poll:
                 }
             }
         L_next:
-            r = f4c50a0(pl, &lim);
+            r = net_byte_queue_get_msg(pl, &lim);
         }
     }
 }

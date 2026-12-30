@@ -1,16 +1,16 @@
 #pragma once
 struct E4Pl {
     lom_iptr a0; int w; char lom_gap_0[4]; int  h; char lom_gap_1[4]; int  pitch; char lom_gap_2[4]; int  x10; char lom_gap_3[4]; int  flags; char lom_gap_4[4]; int  f18; char lom_gap_5[4]; int  f1c;
-    void f494610() __asm__("__ZN4G6Pl7f494610Ev");
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
+    void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
     E4Pl()
     {
-        g_583648 += 0x20;
-        f494610();
+        surface_memory_bytes += 0x20;
+        surface_clear_fields();
     }
     ~E4Pl()
     {
-        g_583648 -= 0x20;
-        f495590();
+        surface_memory_bytes -= 0x20;
+        surface_free();
     }
 };

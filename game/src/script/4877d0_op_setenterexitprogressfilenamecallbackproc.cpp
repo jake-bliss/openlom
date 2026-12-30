@@ -4,6 +4,6 @@
 void __cdecl op_setenterexitprogressfilenamecallbackproc(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_5aa1c4.tag = v.tag;
-    LOM_SVW(g_5aa1c4, LOM_SVV(v));
+    enter_exit_progress_filename_proc.tag = v.tag;
+    LOM_SVW(enter_exit_progress_filename_proc, LOM_SVV(v));
 }

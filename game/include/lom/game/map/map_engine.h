@@ -60,9 +60,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -110,7 +110,7 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #define LOM_GS_PUSH_VALUE_SYM __asm__("__ZN10GameScript4pushEj9lom_svpay")
 #define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
 #include "../../types/script.h"
@@ -392,7 +392,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #pragma intrinsic(memset)
@@ -413,7 +413,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB_2.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -423,17 +423,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -451,19 +451,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -483,9 +483,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -503,7 +503,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -515,8 +515,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 #pragma once
 
@@ -528,7 +528,7 @@ extern int g_5d2d04;
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -547,7 +547,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
@@ -589,7 +589,7 @@ extern G7Blit *g_583730;
 #include "../records/G7Imp.h"
 #include "../records/G7ImpPool.h"
 extern G7ImpPool g_5836f4;
-void __cdecl g7_49f130(G7Imp *p);
+void __cdecl imp_player_free(G7Imp *p);
 struct GameScript;
 #include "../records/G7Gs.h"
 #include "../records/G7Bits.h"
@@ -604,31 +604,31 @@ struct G7Rd {
     G7Rd(const char *name, int a, int b, int c, int d) __asm__("__lom_thisret___ZN4E3Rd16file_read_4fe720EPKcjPcii");
     ~G7Rd() __asm__("__lom_thisret___ZN5G10Fi14free_if_4fe9c0Ev");
 };
-int __cdecl g7_4a2ae0(int h, unsigned char *buf, int arg);
+int __cdecl lbm_extract_palette(int h, unsigned char *buf, int arg);
 #include "../records/G7Arm.h"
-extern unsigned g_583740, g_583744, g_5837b0;
+extern unsigned g_583740, lightning_draw_start_tick, lightning_draw_max_ms;
 unsigned __cdecl f53a110(void);
 #include "../records/G7El.h"
 #include "../records/G7Cq.h"
 #include "../records/G7N920.h"
 #include "../records/G7Ey.h"
-extern lom_iptr g_583898;
+extern lom_iptr lightning_current;
 #include "../records/G7Sl.h"
 #include "../records/G7Cr.h"
-extern G7Cr g_583750;
+extern G7Cr lightning_field_table;
 extern G7El g_583758;
 void __cdecl g7_4a42d0();
-void __cdecl g7_4a4330();
-extern int g_5837b8;
+void __cdecl lightning_init_field_table();
+extern int lightning_field_defs;
 extern unsigned char g_5853f0, g_5853f8, g_585400;
-extern int g_5853ec, g_5853f4, g_5853fc;
+extern int pixel_red_shift, pixel_green_shift, pixel_blue_shift;
 #include "../records/G7Pb.h"
-int __cdecl g7_4a2380(const char *name, int arg);
+int __cdecl gfx_load_lbm_palette(const char *name, int arg);
 int __cdecl g7_548ed0(unsigned char *a, const void *b, int n);
-extern char g_55c980[];
+extern char bmhd_chunk_tag[];
 #include "../records/G7Cmd.h"
 
-extern float g_54da78;
+extern float flt_zero;
 int __stdcall g7_4a5390(void *fp);
 int __cdecl g7_53a140(void *fp, int off, int whence);
 struct G7En;
@@ -637,7 +637,7 @@ struct G7En;
 unsigned __cdecl f53a110(void);
 
 #include "../records/G7Tb4.h"
-extern double g_54dae8;
+extern double const_neg_half_double;
 
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
 
@@ -654,13 +654,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetTempPathA(unsigned l
 int __cdecl f53af20(char *pat, G7Ff *d);
 int __cdecl f53b050(int h, G7Ff *d);
 void __cdecl f53a790(const char *s);
-extern short g_5cd1c0;
+extern short combat_proc_id;
 void __stdcall g7_4a8700(short id);
 #include "../records/G7Fs.h"
 extern G7Fs g_5876d0;
-extern char g_556168[];
-extern char g_5572ec[];
-extern int g_55b1b0;
+extern char str_mode_wb[];
+extern char str_fopen_rb[];
+extern int save_version;
 void *__cdecl f539610(char *name, char *mode);
 char *__cdecl g7_4a4810();
 int __stdcall g7_4a61e0(int a, int b);
@@ -673,22 +673,22 @@ void __cdecl g7_4afe20();
 #include "../records/G7Tri_2.h"
 #include "../../types/g7vt.h"
 #include "../records/G7Ob2.h"
-extern G7Ob2 g_5cd2c4;
-extern int g_5851a0;
+extern G7Ob2 net_packet_queue;
+extern int net_multiplayer_flag;
 #include "../records/G7PI.h"
 #include "../records/G7T1.h"
 #include "../records/G7T2.h"
 #include "../records/G7GsA.h"
 int __stdcall g7_4b6030(int a);
 struct G7Nm {
-    void f4b3620(const char *s, int a) __asm__("__ZN4G7Pq7f4b3620EPci");
+    void snd_play_file_on_slot(const char *s, int a) __asm__("__ZN4G7Pq21snd_play_file_on_slotEPci");
 };
 #include "../../types/g7nb.h"
 extern int g_583ad4;
-extern int g_583ad8;
-void __stdcall f4b1e60(int *a, int *b, int c) __asm__("__Z9g7_4b1e60PiS_i");
+extern int net_file_checksum;
+void __stdcall f4b1e60(int *a, int *b, int c) __asm__("__Z26net_checksum_scenario_filePiS_i");
 void __stdcall g7_4b1e40(int a);
-void __stdcall g7_4b6520(int a);
+void __stdcall net_set_multiplayer_flag(int a);
 #include "../records/G7Zz.h"
 #include "../records/G7Cmb.h"
 #include "../records/G7AE.h"
@@ -698,12 +698,12 @@ void __stdcall g7_4b6520(int a);
 struct G7GsB : GameState {
     void f483cf0() __asm__("__ZN5G5GsL23net_xfer_timeout_483cf0Ev");
     void f483cd0() __asm__("__ZN5G5GsK21net_xfer_clear_483cd0Ev");
-    int f4b2310();
+    int net_send_options_packet();
     int f483c50(int i) __asm__("__ZN5G5GsI22net_player_stat_483c50Ei");
-    void f4b7b50(int a, int b) __asm__("__ZN4G8Gs7f4b7b50Eii");
+    void net_post_assign_leader_packet(int a, int b) __asm__("__ZN4G8Gs29net_post_assign_leader_packetEii");
     int f4b7b10(int a, int b) __asm__("__lom_abi_74d9743384");
-    int f483010(char *name, void *rec, char *tail) __asm__("__ZN10E2Gs48301020file_open_hdr_483010EPKcPcS2_");
-    void f4c03b0(int i, char *p) __asm__("__lom_abi_f9c4fd2274");
+    int f483010(char *name, void *rec, char *tail) __asm__("__ZN10E2Gs48301026save_file_read_header_onlyEPKcPcS2_");
+    void player_send_set_name(int i, char *p) __asm__("__lom_abi_f9c4fd2274");
 };
 #include "../records/G7Rs.h"
 
@@ -713,16 +713,16 @@ struct G7Nw2;
 #include "../records/G7Gs3.h"
 #include "../records/G7S12.h"
 #include "../records/G7Un.h"
-extern G7Un *g_5a7b78;
-extern unsigned g_584430;
-extern int g_584434;
+extern G7Un *game_script_vm;
+extern unsigned open_wait_net_dialog_proc;
+extern int net_open_wait_dialog_proc_value;
 extern unsigned g_584438;
-extern int g_58443c;
+extern int net_close_wait_dialog_proc_value;
 extern int g_5843e4;
 extern unsigned g_5843e8;
-extern int g_5843ec;
+extern int net_stat_log_proc_value;
 void __cdecl g7_4b69b0();
-void __cdecl g7_4b69e0();
+void __cdecl net_run_close_wait_dialog_proc();
 void __cdecl g7_4b4940();
 #include "../records/G7E30.h"
 #include "../records/G7Gr_2.h"
@@ -738,16 +738,16 @@ int __cdecl g7_4b6b70(int i);
 
 #include "../records/G7Cp.h"
 #include "../records/G7Is.h"
-extern G7Is g_5a7b50;
+extern G7Is imp_table;
 #include "../records/G7Rm.h"
 struct G7Lv {
-    char *f4b1db0(char idx);
-    char *f4b1db0(int idx) __asm__("__ZN4G7Lv7f4b1db0Ec");
-    int f4b1d40();
-    void f4b1c20(char a, char b, int c);
-    void f4b1cc0(int idx, char v, int notify);
-    void f4b1d00(int idx, char v, int notify);
-    void f4b30e0(char *name);
+    char *net_option_at(char idx);
+    char *net_option_at(int idx) __asm__("__ZN4G7Lv13net_option_atEc");
+    int net_options_turn_time_limit_ms();
+    void net_option_set_value(char a, char b, int c);
+    void net_option_set_min(int idx, char v, int notify);
+    void net_option_set_max(int idx, char v, int notify);
+    void net_set_scenario_name(char *name);
 };
 struct G7Ifc;
 
@@ -768,35 +768,35 @@ struct G7Ks {
 };
 struct G7Nw2;
 #include "../records/G7Kt.h"
-extern unsigned g_584428;
-extern int g_58442c;
+extern unsigned assign_leader_callback;
+extern int net_assign_leader_callback_payload;
 int __cdecl f4b6b30(int i) __asm__("__Z9g7_4b6b30i");
 int __cdecl f4b6b70(int i) __asm__("__Z9g7_4b6b70i");
 #include "../records/G7Tb.h"
 extern char g_583ac4;
 extern char g_583ac5;
 extern char g_583ac6;
-extern int g_584418;
-extern unsigned g_584420;
-extern unsigned g_5843f8;
-extern int g_5843fc;
+extern int net_current_screen;
+extern unsigned net_game_select_callback_last_ms;
+extern unsigned net_game_select_callback;
+extern int net_game_select_proc_value;
 int __cdecl g7_4b48e0();
-extern char g_58662c[];
-extern void *g_5867bc;
+extern char snd_stream_critsec[];
+extern void *snd_directsound;
 #include "../records/G7Pk_2.h"
-extern char g_55ce54[];
+extern char str_format_s[];
 int __cdecl f53a090(char *buf, const char *fmt, ...);
 struct G7Fp {
     int p0;
     void *fp;
     void f4b3c50();
-    void f4b3990() __asm__("__Z9g7_4b3990Pc");
+    void f4b3990() __asm__("__Z23snd_find_wav_data_chunkPc");
 };
 #include "../records/G7A.h"
 #include "../records/G7Rm2.h"
 extern char g_58674d;
 extern int g_5863b8;
-extern int g_584cd0;
+extern int ui_hotkeys_enabled;
 
 #include "../records/G7Sx1.h"
 #include "../records/G7Sx2.h"
@@ -811,15 +811,15 @@ void __stdcall g7_4b6900(char *p, int n);
 #include "../records/G7Sl2.h"
 int __stdcall g7_4a9e00(int id);
 #include "../records/G7Lv2.h"
-G7Z1 *__fastcall g7_4b3290(G7Z1 *p);
+G7Z1 *__fastcall snd_stream_ctor(G7Z1 *p);
 
 #include "../records/G7Rt.h"
 #include "../records/G7M2.h"
-extern int g_584440, g_584444, g_584448, g_58444c;
+extern int net_pending_leave_flags, g_584444, g_584448, g_58444c;
 #include "../records/G7Nw2.h"
 #include "../records/G7Bb.h"
 extern int g_586644;
-void __fastcall g7_4b2d60(G7Pk *p);
+void __fastcall net_send_typed_chat(G7Pk *p);
 struct G7NiMem {
     G7NiMem() __asm__("__lom_thisret___ZN4G9Cq7f4c4e20Ev");
     ~G7NiMem() __asm__("__lom_thisret___ZN4G9Cq7f4c4e40Ev");
@@ -833,7 +833,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern int g_586770, g_586778;
 #include "../records/G7Lv3.h"
 int __stdcall g7_4a9ea0(int a, int b);
-void __fastcall g7_4b3990(char *t);
+void __fastcall snd_find_wav_data_chunk(char *t);
 
 extern "C" int __cdecl strncmp(const char *, const char *, unsigned);
 #include "../records/G7UiM.h"
@@ -841,24 +841,24 @@ extern "C" int __cdecl strncmp(const char *, const char *, unsigned);
 void __fastcall f4b2820(G7Ui4 *p) __asm__("__Z9g7_4b2820Pc");
 #include "../records/G7Cn.h"
 
-extern unsigned g_584408;
-extern int g_58440c;
-extern char g_583ef0[];
+extern unsigned scenario_name_proc;
+extern int net_scenario_name_proc_value;
+extern char net_scenario_path_buffer[];
 
-extern int g_5aa7d4, g_5aadb0;
+extern int combat_attacker_player, combat_defender_player;
 int __fastcall g7_4b4970(G7Bb *b);
 lom_uptr __stdcall g7_4b0b80(unsigned tag, int *pl, int p3);
-char *__cdecl g7_4b54c0();
+char *__cdecl net_get_scenario_path();
 int __cdecl f548ec0(void *fp);
 int __cdecl f548e10(int n);
-int __stdcall g7_4b1e60(int *p1, int *p2, int p3);
+int __stdcall net_checksum_scenario_file(int *p1, int *p2, int p3);
 
 extern char g_579274[];
 G7Sv *__fastcall g7_4b4460(G7Sv *s);
-extern int g_584aa0, g_584aa4, g_584ae4, g_584424;
-void __fastcall g7_4b4a50(int *s);
+extern int g_584aa0, g_584aa4, g_584ae4, exe_checksum;
+void __fastcall net_checksum_init(int *s);
 #include "../../types/g7mu.h"
-extern int g_55ce64;
+extern int music_pick_toggle;
 
 extern int g_583650;
 #include "../../types/g7rc.h"
@@ -889,8 +889,8 @@ struct __attribute__((aligned(8))) G7Mp {
     G7Mm4 m4;
     G7Mp();
     ~G7Mp();
-    void f4b13f0() __asm__("__ZN4G7Zz7f4b13f0Ev");
-    void f4b1460() __asm__("__ZN4G7Zz7f4b1460Ev");
+    void map_path_init() __asm__("__ZN4G7Zz13map_path_initEv");
+    void map_path_free() __asm__("__ZN4G7Zz13map_path_freeEv");
     void f4a4b00(int a) __asm__("__ZN3Map11free_arraysEi");
 };
 extern int g_555148;
@@ -908,9 +908,9 @@ extern G7Sc g_5a7a14;
 extern int g_5a7aa4;
 extern G7Rect *g_5a7ab4;
 
-extern char g_55aef8[], g_55aef0[];
-extern unsigned short *g_584cbc;
-extern short *g_58525c;
+extern char snd_wav_fmt_chunk_tag[], snd_wav_data_chunk_tag[];
+extern unsigned short *lightning_palette_colors;
+extern short *ui_locked_surface_pixels;
 extern int g_585248;
 #include "../records/G7Ob.h"
 
@@ -925,7 +925,7 @@ int __cdecl g7_53ac20(void *fp);
 #include "../records/G7Vn3.h"
 #include "../records/G7Ow2.h"
 #include "../records/G7Ey2.h"
-extern G7Ey2 *g_5831dc;
+extern G7Ey2 *sigs_session;
 #include "../records/G7Y.h"
 #include "../records/G7Z.h"
 

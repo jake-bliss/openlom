@@ -1,5 +1,5 @@
 #pragma once
 struct G7T1 {
-    void f4b4b60(int a) __asm__("__ZN5G7Sl27f4b4b60Ei");
+    void net_checksum_find_slot(int a) __asm__("__ZN5G7Sl222net_checksum_find_slotEi");
     void f4b4b90();
 };

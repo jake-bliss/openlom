@@ -9,18 +9,22 @@ struct __attribute__((aligned(8))) D5En {
 struct D5Tb {
     D5En *f482ac0(int id, int k) __asm__("__ZN9GameState4findEii");
 };
-struct D5Sv {
-    int f0;
-    void f52d240() __asm__("__ZN4G12Z7f52d240Ev");
-    void f52c0c0(int x, int y, int a, int b, int c) __asm__("__ZN4E4Gg17group_move_52c0c0Eiiiii");
+struct D5Sv : GameState {
+    void sel_find_current_army() __asm__("__ZN4G12Z21sel_find_current_armyEv");
+    void f52c0c0(int x, int y, int a, int b, int c) __asm__("__ZN4E4Gg14sel_group_moveEiiiii");
     int f52e830(int x, int y, int a) __asm__("__ZN4D2Zn7sq_nearEiii");
     int f52e8f0(int x, int y, int a) __asm__("__ZN4D2Zm12sq_near_unitEiii");
 };
-struct __attribute__((aligned(8))) D5Hc {
-    char p00[0x1b8];
-    char lom_gap_0[192]; int mode;
-    char p1bc[0x232a4 - 0x1bc];
-    char lom_gap_1[1236]; int sel;
+struct Entity;
+struct Map;
+struct Player;
+struct ArmyUnit;
+struct BldgUnit;
+struct CityUnit;
+struct SpriteUnit;
+struct TransientUnit;
+#include "../../include/lom/types/app_obj.h"
+struct __attribute__((aligned(8))) D5Hc : AppObj {
     unsigned f502e40() __asm__("__ZN5G10Ps13lookup_502e40Ev");
     void f502eb0(int a, int b, int c, int d) __asm__("__ZN4E3Mw15mouse_up_502eb0Eiiii");
     void ui_click_501200(int unused, int x, int y);
@@ -42,7 +46,7 @@ void D5Hc::ui_click_501200(int unused, int x, int y)
     unsigned h;
     D5En *e;
     if (y >= 0x180) {
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(0x2b);
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(0x2b);
         g_573410 = -999;
         return;
     }
@@ -53,17 +57,17 @@ void D5Hc::ui_click_501200(int unused, int x, int y)
         own = lom_cld(8, &(e->f48));
         ent = lom_cld(8, &(e->f44));
     }
-    if (mode == 10) {
-        ((D5Sv *)((char *)this + sel * 0x400 + (145468)))->f52d240();
+    if (f1b8 == 10) {
+        ((D5Sv *)((char *)this + sel * 0x400 + (145468)))->sel_find_current_army();
         ((D5Sv *)((char *)this + sel * 0x400 + (145468)))->f52c0c0(x, y, 1, 0, 0);
-        mode = 0;
+        f1b8 = 0;
         return;
     }
     g_573410 = ent;
-    switch (mode) {
+    switch (f1b8) {
     case 2:
     case 4:
-        cell = ((Map *)((char *)this + (184536)))->fn_4a6180(x, y);
+        cell = ((Map *)((char *)this + (184536)))->map_loc_at_screen(x, y);
         f502eb0(0x200, cell, ent, own);
         return;
     case 3:
@@ -123,12 +127,12 @@ void D5Hc::ui_click_501200(int unused, int x, int y)
         if (ent == -1) {
             if (((D5Sv *)((char *)this + sel * 0x400 + (145468)))->f52e830(x, y, 0) != 0) {
                 u = ((G4CUiCall *)((char *)this + (153792)))->f472df0(h, 1);
-                ((G4CUiCall *)((char *)this + (153792)))->f472740(u);
+                ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u);
                 return;
             }
         }
         u = ((G4CUiCall *)((char *)this + (153792)))->f472df0(h, 2);
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(u);
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u);
         return;
     case 0x1d: {
         int s = sel;
@@ -145,23 +149,23 @@ void D5Hc::ui_click_501200(int unused, int x, int y)
             h = *(unsigned *)(pl + (5880));
             if (ent == -1) {
                 u = ((G4CUiCall *)((char *)this + (153792)))->f472df0(h, 2);
-                ((G4CUiCall *)((char *)this + (153792)))->f472740(u);
+                ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u);
                 return;
             }
             if (((D5Sv *)((char *)this + sel * 0x400 + (145468)))->f52e8f0(x, y, 0) != 0) {
                 u = ((G4CUiCall *)((char *)this + (153792)))->f472df0(h, 1);
-                ((G4CUiCall *)((char *)this + (153792)))->f472740(u);
+                ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u);
                 return;
             }
             u = ((G4CUiCall *)((char *)this + (153792)))->f472df0(h, 2);
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(u);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u);
             return;
         }
         u = 0x2c;
         break;
     }
     }
-    ((G4CUiCall *)((char *)this + (153792)))->f472740(u);
+    ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u);
 }
 #ifdef __LP64__
 extern "C" char *lom_player_at(int i)

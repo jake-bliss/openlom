@@ -10,12 +10,12 @@ void __cdecl op_setbuttonrepeat(GameScript *vm)
     }
     EngDialog *d;
     if (fetch_dialog(vm, &d)) {
-        int *r = ((B48d810 *)d)->f48d810(a);
+        int *r = ((B48d810 *)d)->dialog_item_at(a);
         if (r == 0) {
             vm->set_error_message(g_55c54c);
             return;
         }
-        int *b = ((W4a1B493330 *)&g_reg_5a7b50)->f493330(r[(4)]);
+        int *b = ((W4a1B493330 *)&g_reg_5a7b50)->graphic_get_button(r[(4)]);
         if (b == 0) {
             vm->set_error_message(g_55c52c);
             return;

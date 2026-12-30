@@ -24,7 +24,7 @@ int Self::cls7_helper_42dbb0(int u)
             if (f & 1) {
                 f |= 2;
                 lom_cst(8, &((((ImpSet *)this)->w20)),  (f));
-                f42d4f0();
+                fx_set_free();
                 return 1;
             }
         }
@@ -40,7 +40,7 @@ int Self::cls7_helper_42dbb0(int u)
             if (f & 1) {
                 f |= 2;
                 lom_cst(8, &((((ImpSet *)this)->w20)),  (f));
-                f42d4f0();
+                fx_set_free();
                 return 1;
             }
         }

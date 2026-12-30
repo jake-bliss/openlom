@@ -1,1 +1,1 @@
-struct EntR : Entity { int f522870(); void f4c2450(); void f41e170(int); };
+struct EntR : Entity { int f522870(); void army_restore_from_prisoner(); void f41e170(int); };

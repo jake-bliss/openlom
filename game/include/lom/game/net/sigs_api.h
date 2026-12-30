@@ -59,9 +59,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -109,9 +109,9 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #define LOM_GS_PUSH_VALUE_SYM __asm__("__ZN10GameScript4pushEj9lom_svpay")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
 #include "../../types/script.h"
 
@@ -392,7 +392,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -413,7 +413,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -423,17 +423,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -451,19 +451,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -483,9 +483,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -503,7 +503,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -515,8 +515,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 struct G4dsNetBase {
     G4dsNetBase() __asm__("__ZN4G7NiC2Ev");                     
@@ -543,16 +543,16 @@ struct G4dsSigs : G4dsNetBase {
     virtual void v13() __asm__("__Z20army_stub_105_44b460v");
     virtual void v14() __asm__("__ZN6G10Nop11nop1_4f2be0Ei");
     virtual int  v15();                
-    virtual int  v16() __asm__("__ZN7J1Sigs27f46f3f0Ev");                
+    virtual int  v16() __asm__("__ZN7J1Sigs217sigs_session_openEv");                
     virtual int  v17();                
     virtual int  v18();                
     virtual int  v19();                
-    virtual int  v20(int, int) __asm__("__ZN7J1Sigs27f46f7c0EPhi");        
-    virtual int  v21(void *m) __asm__("__ZN7J1Sigs27f46f760EPh");         
+    virtual int  v20(int, int) __asm__("__ZN7J1Sigs225sigs_session_send_messageEPhi");        
+    virtual int  v21(void *m) __asm__("__ZN7J1Sigs228sigs_session_receive_messageEPh");         
     void *del_dtor(int flags);         
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };
-extern G4dsSigs *g_5831dc;             
+extern G4dsSigs *sigs_session;             
 
 struct SNet {
     char b000[0xcc];
@@ -578,7 +578,7 @@ struct SNet {
     int  f394;                         
     int  checkport(int n) __asm__("__ZN7J1Sigs27f46fe60Ei");             
 };
-extern SNet *g_5d1e84;                 
+extern SNet *network_session;                 
 
 struct G4dsSigs2 : G4dsNetBase {
     char data[0x3cc - 4];
@@ -586,12 +586,12 @@ struct G4dsSigs2 : G4dsNetBase {
     int a3ec[8];                       
     G4dsSigs2();                       
     ~G4dsSigs2(); virtual void scalar_dtor_slot(unsigned);              
-    virtual void w1(void *) __asm__("__ZN7J1Sigs27f470210Ev");           
+    virtual void w1(void *) __asm__("__ZN7J1Sigs228snet_session_destroy_libraryEv");           
     virtual int  w2(const char *);     
-    virtual int  w3(int index) __asm__("__ZN7J1Sigs27f470010Ei");        
+    virtual int  w3(int index) __asm__("__ZN7J1Sigs229snet_session_join_listed_gameEi");        
     virtual int  w4(const char *);     
     virtual int  w5(void *) __asm__("__ZN7J1Sigs27f46ff80Ei");           
-    virtual void w6() __asm__("__ZN7J1Sigs27f470e30Ev");                 
+    virtual void w6() __asm__("__ZN7J1Sigs228snet_session_refresh_playersEv");                 
     void join(const char *s) __asm__("__ZN7J1Sigs27f46fc50EPKc");          
     void start(int n);                 
     void *del_dtor2(int flags);        
@@ -646,25 +646,25 @@ extern int g_5831e4;
 extern char g_5cd358[];    
 extern char g4ds_str_55795c[];   
 extern char g4ds_str_557984[];   
-extern int g_583258;       
+extern int modem_device_index;       
 extern int g_58325c;       
-extern int g_5d1f0c[];     
+extern int net_send_sequence_by_player[];     
 struct CSigsPlayer { char name[0x28]; };
 extern CSigsPlayer g_583138[];   
 extern int g_557a78;       
-extern char g_5aa64c[];    
-extern void *g_55b1b0;     
-extern int g_5851a0;       
+extern char net_multiplayer_options[];    
+extern void *save_version;     
+extern int net_multiplayer_flag;       
 extern void *g_584d54;     
-extern int g_58443c[];     
+extern int net_close_wait_dialog_proc_value[];     
 extern void *g_5a9e04;     
-extern int g_583120;       
-extern int g_583108;       
-extern int g_583118;       
-extern int g_58310c;       
-extern int g_58311c;       
+extern int container_drag_state;       
+extern int container_drag_current_x;       
+extern int container_drag_press_x;       
+extern int container_drag_current_y;       
+extern int container_drag_press_y;       
 extern int g_583128;       
-extern int g_583124;       
+extern int container_drag_press_time;       
 extern "C" void g4ds_swap(int *, int *) __asm__("__Z1fPiS_");    
 struct G4dsEvt { void show(int, int, int); };   
 #include "../../types/g4dsqevt.h"      
@@ -683,9 +683,9 @@ extern "C" void __stdcall g4ds_api_snet_destroy(void) __asm__("_lom_native_SNet1
 extern "C" int __stdcall g4ds_api_set_cb(int id, void *fn);                     
 extern "C" char *g4ds_strncpy(char *dst, const char *src, unsigned n) __asm__("_lom_crt_strncpy");           
 
-struct G4dsPre { int m() __asm__("__Z16cksum_str_505f10v"); };         
+struct G4dsPre { int m() __asm__("__Z19net_checksum_stringv"); };         
 #include "../records/G4dsMgr.h"     
 struct G4dsSess { int m7dd0(); void m8b80(); void dtor2(const char *, int, int); };   
 extern char g_579274[];              
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError(void);   
-extern GameScript *g_5a7b78;         
+extern GameScript *game_script_vm;         

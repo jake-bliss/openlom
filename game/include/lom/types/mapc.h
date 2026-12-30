@@ -95,7 +95,7 @@ struct MapD {
 
     int f4a5170(int a1, int a2);
     float f4a5210(int a1, int a2);
-    int f4a55d0(int a1, int a2);
+    int map_fit_terrain_to_elevation(int a1, int a2);
     void f4a59d0(int a1, int a2, float a3);
     int f4a5cb0(int a1, int a2, int a3);
     int f4a5ed0(int a1, int a2, int a3);

@@ -60,9 +60,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -110,7 +110,7 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #include "../../types/script.h"
 
 typedef void (__cdecl *ScriptOp)(GameScript *vm);
@@ -390,7 +390,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #pragma intrinsic(memset)
@@ -411,7 +411,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -421,17 +421,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -449,19 +449,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -481,9 +481,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -501,7 +501,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -513,8 +513,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 #pragma pack(push, 1)
 #include "../../types/g5pkt.h"
@@ -524,7 +524,7 @@ extern int g_5d2d04;
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -545,37 +545,37 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
 extern int g5_reg[4];
 extern char g5_s55c340[];
-struct __attribute__((aligned(8))) G5ImpP { int g0[4]; char lom_gap_0[4]; int g10; int f497b00(int a, int b) __asm__("__ZN4D4Tx13tx_key_497b00Eii"); void f497ac0(int a) __asm__("__ZN4G6Tx7f497ac0Ei"); };
+struct __attribute__((aligned(8))) G5ImpP { int g0[4]; char lom_gap_0[4]; int g10; int f497b00(int a, int b) __asm__("__ZN4D4Tx15edit_box_on_keyEii"); void edit_box_set_focused(int a) __asm__("__ZN4G6Tx20edit_box_set_focusedEi"); };
 #include "../records/G5ImpQ.h"
-struct G5ImpO { lom_iptr g0[3]; unsigned fl;                  void f495900(int a) __asm__("__ZN5G6Pl37f495900Ei"); };
+struct G5ImpO { lom_iptr g0[3]; unsigned fl;                  void button_set_pressed(int a) __asm__("__ZN5G6Pl318button_set_pressedEi"); };
 #include "../records/G5ImpY.h"
 struct G5Surf;
 struct G5Win {
     void f48dbf0(int a, unsigned b, int c);
     void f48dc80(int a, unsigned b, int c);
-    unsigned f48e300(unsigned a, int b, int c, int d);
+    unsigned dialog_item_hit_test(unsigned a, int b, int c, int d);
     void f48e470(int a, unsigned b, int c) __asm__("__ZN5E2Win9win_eventEiji");
-    void f48ee50(int *p, int a);
-    G5Rect *f48eb70(G5Rect *r);
-    void f48dfc0(int a);
-    G5Rect *f48ec90(G5Rect *r);
-    int f48e8a0();
-    void f48f020(G5Surf *s);
+    void dialog_item_draw(int *p, int a);
+    G5Rect *dialog_item_bounds(G5Rect *r);
+    void dialog_item_set_focus(int a);
+    G5Rect *dialog_bounds(G5Rect *r);
+    int dialog_open_nested();
+    void dialog_paint(G5Surf *s);
     void f48f230(int a, int b);
-    void f490290(int x, int y) __asm__("__ZN5G6Win7f490290Eii");
-    void f48f370(int a, int b);
-    int f48ed70(int a);
-    int f48ec30(G5Rect *r, int a, int b);
-    void f48e9a0(lom_iptr a);
-    void f48ea90(int a);
-    void f48eb00(int a);
-    int f48e260(int a, int b, int c, int d);
+    void dialog_set_position(int x, int y) __asm__("__ZN5G6Win19dialog_set_positionEii");
+    void dialog_redraw_items(int a, int b);
+    int dialog_close(int a);
+    int dialog_bounds_at(G5Rect *r, int a, int b);
+    void dialog_open(lom_iptr a);
+    void dialog_set_x(int a);
+    void dialog_set_y(int a);
+    int dialog_contains_point(int a, int b, int c, int d);
 };
 extern "C" __declspec(dllimport) int __stdcall PtInRect(const G5Rect *r, long x, long y);
 extern G5Win *g_583614;

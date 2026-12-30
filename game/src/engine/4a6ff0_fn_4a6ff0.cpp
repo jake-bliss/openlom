@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 struct ObsL {
-    char f4acea0(int a, int b) __asm__("__ZN4G7Tb7f4acea0Eii");
+    char map_same_region(int a, int b) __asm__("__ZN4G7Tb15map_same_regionEii");
 };
 struct Self : Map {
     int fn_4a6ff0(int from, unsigned mask, int ref);
@@ -18,14 +18,14 @@ int Self::fn_4a6ff0(int from, unsigned mask, int ref)
         else if ((mask & 0x40000) && (mask & 0x80000))
             ok = 1;
         else if (mask & 0x40000) {
-            if (g_5aef04.ready == 0)
-                g_5aef04.f4c6660();
-            if (from < 0 || ref < 0 || g_5aef04.n <= from || g_5aef04.n <= ref)
+            if (region_map.ready == 0)
+                region_map.region_map_label_connectivity();
+            if (from < 0 || ref < 0 || region_map.n <= from || region_map.n <= ref)
                 ok = 0;
             else
-                ok = g_5aef04.arr[from].b == g_5aef04.arr[ref].b;
+                ok = region_map.arr[from].b == region_map.arr[ref].b;
         } else if (mask & 0x80000)
-            ok = ((ObsL *)&g_5aef04)->f4acea0(from, ref);
+            ok = ((ObsL *)&region_map)->map_same_region(from, ref);
         else
             ok = 0;
         if (ok)
@@ -39,17 +39,17 @@ int Self::fn_4a6ff0(int from, unsigned mask, int ref)
             else if ((mask & 0x40000) && (mask & 0x80000))
                 m = 1;
             else if (mask & 0x40000) {
-                if (g_5aef04.ready == 0)
-                    g_5aef04.f4c6660();
-                if (i >= 0 && ref >= 0 && i < g_5aef04.n && ref < g_5aef04.n)
-                    m = g_5aef04.arr[i].b == g_5aef04.arr[ref].b;
+                if (region_map.ready == 0)
+                    region_map.region_map_label_connectivity();
+                if (i >= 0 && ref >= 0 && i < region_map.n && ref < region_map.n)
+                    m = region_map.arr[i].b == region_map.arr[ref].b;
                 else
                     m = 0;
             } else if (mask & 0x80000) {
-                if (g_5aef04.ready == 0)
-                    g_5aef04.f4c6660();
-                if (i >= 0 && ref >= 0 && i < g_5aef04.n && ref < g_5aef04.n)
-                    m = g_5aef04.arr[i].c == g_5aef04.arr[ref].c;
+                if (region_map.ready == 0)
+                    region_map.region_map_label_connectivity();
+                if (i >= 0 && ref >= 0 && i < region_map.n && ref < region_map.n)
+                    m = region_map.arr[i].c == region_map.arr[ref].c;
                 else
                     m = 0;
             } else

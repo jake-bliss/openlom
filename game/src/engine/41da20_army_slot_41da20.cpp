@@ -15,5 +15,5 @@ struct ArmySl : ArmyA {
 };
 SLOT_RET ArmySl::army_slot_41da20()
 {
-    SLOT_TAIL ((SlotM *)&slots[cur])->m();
+    SLOT_TAIL ((SlotM *)&slots[f50])->m();
 }

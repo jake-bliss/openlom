@@ -14,7 +14,7 @@ void __cdecl op_setbargraph(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int *p = ((B4927c0 *)g_5a7b50)->f4927c0(id);
+    int *p = ((B4927c0 *)imp_table)->graphic_get_bargraph(id);
     if (p == 0) {
         vm->set_error_message(g_555fc8);
         return;

@@ -12,8 +12,8 @@ struct E1Mp : Map {
 extern E1Nb g_5ae8e8;
 extern unsigned char g_5ae935;
 extern int g_5ae92c;
-extern GameScript *g_5a7b78;
-extern int g_5a7d84;
+extern GameScript *game_script_vm;
+extern int generic_event_proc;
 extern int g_5a7d88;
 
 #define E1CHK(X, Y) \
@@ -26,7 +26,7 @@ extern int g_5a7d88;
 
 #define E1PUSH(T, V) \
     do { \
-        GameScript *vm = g_5a7b78; \
+        GameScript *vm = game_script_vm; \
         ScriptValue nv; \
         nv.tag = T; \
         nv.i = V; \
@@ -37,7 +37,7 @@ extern int g_5a7d88;
             st[s] = nv; \
         } else { \
             vm->error_code = 3; \
-            vm->script_report_4d4550(); \
+            vm->script_report_current_error(); \
             vm->error_code = 0; \
             vm->error_aux = 0; \
         } \
@@ -106,20 +106,20 @@ void E1Mp::combat_step()
     o->vslot11();
     touch_cells2_456fe0(x, y, dir);
     cell_mask_edit_456670(x, y, dir, 1);
-    if (g_5a7d84 == 0)
+    if (generic_event_proc == 0)
         return;
     E1PUSH(1, 0);
     E1PUSH(1, 0);
     E1PUSH(1, 0xb);
-    g_5a7b78->exec_checked(g_5a7d84, LOM_GPAY(g_5a7d88), -2);
-    GameScript *vm = g_5a7b78;
+    game_script_vm->exec_checked(generic_event_proc, LOM_GPAY(g_5a7d88), -2);
+    GameScript *vm = game_script_vm;
     if (vm->sp < vm->stack_limit) {
         int s = vm->sp + 1;
         vm->sp = s;
         pv = vm->stack[s - 1];
     } else {
         vm->error_code = 6;
-        vm->script_report_4d4550();
+        vm->script_report_current_error();
         vm->error_code = 0;
         vm->error_aux = 0;
         pv.tag = 0;
@@ -131,7 +131,7 @@ void E1Mp::combat_step()
         break;
     default:
         vm->error_code = 0xe;
-        vm->script_report_4d4550();
+        vm->script_report_current_error();
         vm->error_code = 0;
         vm->error_aux = 0;
     }

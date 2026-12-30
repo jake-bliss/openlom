@@ -23,9 +23,9 @@ void __cdecl op_getfatebits(GameScript *vm)
     }
     int r;
     if (b == -13) {
-        r = ((B42f3c0 *)g_5adc50)->f42f3c0(0, a, &out);
+        r = ((B42f3c0 *)g_5adc50)->autocalc_count_units_with_fate(0, a, &out);
     } else if (b == -14) {
-        r = ((B42f3c0 *)g_5adc50)->f42f3c0(1, a, &out);
+        r = ((B42f3c0 *)g_5adc50)->autocalc_count_units_with_fate(1, a, &out);
     } else {
         vm->set_error_message(g_555f08);
         VM_PUSH_LOCALVAL(vm, 1, 0);

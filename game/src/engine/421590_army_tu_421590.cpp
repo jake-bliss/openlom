@@ -3,7 +3,7 @@
 struct Self {
     int army_tu_421590();
 #ifdef __LP64__
-    void a(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void a(int) __asm__("__ZN5Ent4114army_set_stateEi");
 #else
     int a(int);
 #endif

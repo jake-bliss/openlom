@@ -13,15 +13,15 @@ void __cdecl op_turnstoheal(GameScript *vm)
     if (T.cur < T.max) {
         r = 1;
         T.a = 0;
-        T.u->slots[LOM_SLOT(vm)].f527e90(0x2e, &T.a);
+        T.u->slots[LOM_SLOT(vm)].unit_get_attr_total(0x2e, &T.a);
         T.b = 0;
         T.c = 0;
         T.d = 0;
-        T.u->slots[LOM_SLOT(vm)].f527e90(0x3d, &T.b);
+        T.u->slots[LOM_SLOT(vm)].unit_get_attr_total(0x3d, &T.b);
         if (*(unsigned *)((char *)T.u + (96)) & 0x1c00000)
-            T.u->slots[LOM_SLOT(vm)].f527e90(0x3f, &T.c);
+            T.u->slots[LOM_SLOT(vm)].unit_get_attr_total(0x3f, &T.c);
         T.b += T.c;
-        T.u->slots[LOM_SLOT(vm)].f527e90(0x3e, &T.d);
+        T.u->slots[LOM_SLOT(vm)].unit_get_attr_total(0x3e, &T.d);
         int t = T.d;
         if (*(int *)T.u->slots[LOM_SLOT(vm)].p0c == T.a)
             t = T.b;

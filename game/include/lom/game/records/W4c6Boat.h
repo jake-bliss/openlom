@@ -10,7 +10,7 @@ struct __attribute__((aligned(8))) W4c6Boat {
     char lom_gap_6[4]; int ncargo;
     char lom_gap_7[4]; char p50[0xc4 - 0x50];
     char lom_gap_8[108]; char slots[1];
-    int f4207b0(int mask) __asm__("__ZN5ArmyH14army_tu_4207b0Ej");
-    void f420b80(int a, int b, int c, int d, int e, int f) __asm__("__ZN5ArmyW14army_tu_420b80Eiiiiii");
+    int f4207b0(int mask) __asm__("__ZN5ArmyH25army_masked_movement_maskEj");
+    void f420b80(int a, int b, int c, int d, int e, int f) __asm__("__ZN5ArmyW20army_order_long_moveEiiiiii");
     int f420890(int a) __asm__("__ZN4Self14army_tu_420890Ei");
 };

@@ -275,7 +275,7 @@ extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -285,17 +285,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -340,9 +340,9 @@ struct G1BNodeA {
     int idx;
     G1BNodeA() __asm__("__lom_thisret___ZN4G1BT22time_push_frame_40b0b0Ev");
     ~G1BNodeA() __asm__("__lom_thisret___Z21time_pop_frame_40b0d0v");
-    void f40b0e0(void *vm) __asm__("__ZN4G1BT25time_restore_stack_40b0e0EP5G1BVm");
-    int f40b180(int *fp) __asm__("__ZN4G1BT23time_write_stack_40b180EPv");
-    int f40b2b0(int *fp);
+    void f40b0e0(void *vm) __asm__("__ZN4G1BT20tick_alarm_node_fireEP5G1BVm");
+    int f40b180(int *fp) __asm__("__ZN4G1BT21tick_alarm_node_writeEPv");
+    int tick_alarm_node_read(int *fp);
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };
@@ -354,9 +354,9 @@ struct G1BNodeB {
     int idx;
     G1BNodeB() __asm__("__lom_thisret___ZN4G1BT21time_node_ctor_40bb10Ev");
     ~G1BNodeB() __asm__("__lom_thisret___Z21time_node_dtor_40bb30v");
-    void f40bb40(void *vm) __asm__("__ZN4G1BT21time_node_fire_40bb40EP5G1BVm");
-    int f40bbe0(int *fp);
-    int f40bd10(int *fp);
+    void f40bb40(void *vm) __asm__("__ZN4G1BT20turn_alarm_node_fireEP5G1BVm");
+    int turn_alarm_node_write(int *fp);
+    int turn_alarm_node_read(int *fp);
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };
@@ -368,8 +368,8 @@ struct G1BNodeC {
     G1BNodeC *next;
     G1BNodeC() __asm__("__lom_thisret___ZN4G1BT21time_node_ctor_40c580Ev");
     ~G1BNodeC() __asm__("__lom_thisret___Z21time_node_dtor_40c5a0v");
-    int f40c650(int *fp);
-    int f40c700(int *fp);
+    int event_alarm_node_write(int *fp);
+    int event_alarm_node_read(int *fp);
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };

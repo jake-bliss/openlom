@@ -13,7 +13,7 @@ You need your own copy of Lords of Magic Special Edition.
    Put the folder where your game is between the quotes.
 4. To add a mod, download its file yourself and use Add mod on the Mods screen.
    Get mods does not work on XP, because it needs a program called curl.
-   This XP build has no online play, so the multiplayer in the other test4
+   This XP build has no online play, so the multiplayer in the other test5
    builds is not in it.
 5. If something goes wrong, send this file:
 

@@ -8,9 +8,9 @@ void __cdecl op_getbuttonstaydown(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    char *o = (char *)((B493330 *)g_5a7b50)->f493330(x);
+    char *o = (char *)((B493330 *)imp_table)->graphic_get_button(x);
     if (o == 0) {
-        vm->set_error_message(g_572890);
+        vm->set_error_message(msg_no_button);
         return;
     }
     VM_PUSH_LOCALVAL(vm, 1, (*(int *)(o + ( 24 )) & 4) ? -1 : 0);

@@ -51,31 +51,31 @@ struct ArmyC_2 {
     int cur;
     unsigned char pad54[112];
     unsigned char slots[1140];
-    int f424750(unsigned m, int a);
-    void f426590(int n, unsigned mask);
-    int f4235e0(int i);
-    int f424ce0(int i);
-    int f424d30(int i);
-    int f424d80(int i);
-    int f424dd0(int i);
-    void f424e20(void *a, unsigned b, int *c, int i);
-    void f424e80(void *a, unsigned b, int *c, int i);
-    void f424ee0(void *a, unsigned b, int *c, int i);
-    void f424f40(void *a, unsigned b, int *c, int i);
-    NodeC * f4102e0(int *);
+    int army_teleport_units(unsigned m, int a);
+    void army_restore_health(int n, unsigned mask);
+    int army_unit_count_castable_spells(int i);
+    int army_unit_current_combat_attack_spell(int i);
+    int army_unit_current_combat_defend_spell(int i);
+    int army_unit_current_terra_spell(int i);
+    int army_unit_current_general_spell(int i);
+    void army_unit_enum_combat_attack_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_combat_defend_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_terra_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_general_spells(void *a, unsigned b, int *c, int i);
+    NodeC * army_find_champion_with_brain(int *);
     int f413180(int);
     int f414e50(unsigned int, int *);
     int f4192c0();
     int f4225a0(Entity *, int);
-    int f422e90(int, int);
-    void f4237d0(int);
-    void f423ff0(int);
-    int f4245a0();
-    int f424990(unsigned int, int);
-    int f426a10();
+    int army_swap_units(int, int);
+    void army_teleport(int);
+    void army_unit_military_units_remaining(int);
+    int army_exit_site();
+    int army_split_units_to_player(unsigned int, int);
+    int army_turns_to_destination();
     int f426b40(char *);
     int f4c2a10(int);
-    Map * f4c6fc0();
+    Map * map_get();
     int f507200();
 };
 
@@ -429,8 +429,8 @@ struct ArmyH_2 {
     int f415e90(int);
     void f4164e0(int, int);
     int f436bb0(int);
-    int f4c1c50();
-    int f4c1cf0();
+    int army_has_prisoners();
+    int army_is_prisoner();
     void f4e7ea0();
 };
 
@@ -472,7 +472,7 @@ struct ArmyH_5 {
     int cur;
     unsigned char pad54[112];
     unsigned char slots[1140];
-    Item * f429560(int, int *);
+    Item * army_find_artifact_in_units(int, int *);
     void f415b10(ArmyH_5 *, int);
 };
 
@@ -610,7 +610,7 @@ struct ArmyM {
     int f421670(int *p);
     int f41bdb0();
     void f4154e0(int, int);
-    int f422e90(int, int);
+    int army_swap_units(int, int);
 };
 
 struct __attribute__((aligned(8))) ArmyN {
@@ -620,7 +620,7 @@ struct __attribute__((aligned(8))) ArmyN {
 };
 
 struct ArmyObj {
-    int f4edc30(int, int);
+    int map_loc_free_for_terrain_mask(int, int);
 };
 
 struct ArmyObj_10 {
@@ -699,7 +699,7 @@ struct ArmyObj_18 {
 };
 
 struct ArmyObj_19 {
-    char *f432a60(int a, int b);
+    char *barter_item_for_current_player(int a, int b);
 };
 
 struct __attribute__((aligned(8))) ArmyObj_2 {
@@ -716,11 +716,11 @@ struct ArmyObj_20 {
 };
 
 struct ArmyObj_21 {
-    int f530200(void **a, int *b);
+    int sel_get_army_and_unit(void **a, int *b);
 };
 
 struct ArmyObj_22 {
-    int f42c460(int owner, int idx);
+    int art_unit_can_wield(int owner, int idx);
 };
 
 struct ArmyObj_3 {
@@ -769,9 +769,9 @@ struct ArmyPair {
     int w0;
     int w1;
     int w2;
-    int f42f3c0(int, int, unsigned *);
-    int f42f430(int, int, int);
-    int f42f480(int, int, int *);
+    int autocalc_count_units_with_fate(int, int, unsigned *);
+    int autocalc_set_unit_fate(int, int, int);
+    int autocalc_get_unit_fate(int, int, int *);
     ArmyPair();
     ~ArmyPair();
     void * f42f630(int, int, int, int *, void *, int);
@@ -840,7 +840,7 @@ struct __attribute__((aligned(8))) ArmyQ {
     int f42e5a0(GameScript *, int);
     void f4372e0();
     void f4718b0();
-    void f47c4b0();
+    void path_job_queues_drain();
     void f4a4b00(int);
     void f4bbe50();
     const Entity *cp() { return (const Entity *)this; }
@@ -877,8 +877,8 @@ struct __attribute__((aligned(8))) ArmyS {
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; unsigned char pad54[112];
     char lom_gap_3[104]; unsigned char slots[1140];
-    int f427720(int i);
-    int f427130(int);
+    int army_unit_can_transfer_artifacts(int i);
+    int army_unit_has_special_effect(int);
     int f427440(int);
 char lom_gap_4[660]; };
 
@@ -983,22 +983,22 @@ struct Arr2 {
 struct __attribute__((aligned(8))) Arr3 {
     void * p;
     int n;
-    void f41fac0() __asm__("__ZN3Arr14army_tu_41fac0Ev");
+    void f41fac0() __asm__("__ZN3Arr20formation_table_freeEv");
 };
 
 struct ArtReg {
-    int f427d10(int type);
+    int art_type_table_get(int type);
 };
 
 struct ArtTab {
     int cnt;
     int cap;
     Rec80 * arr;
-    int f427c20(int n);
-    int f427d30(Rec80 *src);
-    void f427d70(GameScript *vm, unsigned tag, lom_svpay payload);
+    int art_type_table_alloc(int n);
+    int art_type_table_add(Rec80 *src);
+    void art_type_table_enum(GameScript *vm, unsigned tag, lom_svpay payload);
     ~ArtTab();
-    void f427df0();
+    void art_type_table_free();
 };
 
 struct __attribute__((aligned(8))) Aura {
@@ -1012,13 +1012,13 @@ struct __attribute__((aligned(8))) Aura {
     ItY * o1c;
     unsigned w20;
     unsigned char pad24[7520];
-    void f42d750(int a, int b, int c);
-    int f42d620(unsigned int);
-    void f42d720();
-    void f42d4f0();
+    void fx_set_init(int a, int b, int c);
+    int fx_set_set_action(unsigned int);
+    void fx_set_stop_sound();
+    void fx_set_free();
     void f42d570(ItY **, int);
-    void f42d6b0(int);
-    int f4b7dd0();
+    void fx_play_start_sound(int);
+    int net_local_computer_id();
 };
 
 struct __attribute__((aligned(8))) B10bDep {
@@ -1027,12 +1027,12 @@ struct __attribute__((aligned(8))) B10bDep {
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; unsigned char pad54[112];
     char lom_gap_3[104]; unsigned char slots[1140];
-    int f4e7300();
-    int f4e7400(int, int *, int *, int);
+    int army_layout_unit_groups();
+    int army_unit_index_to_group_position(int, int *, int *, int);
     void turn(int *a, int *b);  
     int f4e7250(int a);
-    int f4e7170();
-    int f4e74a0(int a, int b);
+    int army_layout_selection_groups();
+    int army_group_position_to_unit_index(int a, int b);
     Map *map();
     int f413180(int);
     int f413500(int, int, int);
@@ -1042,7 +1042,7 @@ struct __attribute__((aligned(8))) B10bDep {
     int f4154a0();
     void f415c20(LOM_VPI, int);
     int f436bb0(int);
-    int f4e73e0();
+    int army_unit_group_count();
     int f4e7700();
     void f4e7ea0();
 char lom_gap_4[660]; };
@@ -1136,7 +1136,7 @@ struct B4be000 {
 };
 
 struct B4ed0d0 {
-    void f4ed0d0(int d, int c, int b, int a);
+    void net_send_add_sprite_unit(int d, int c, int b, int a);
 };
 
 struct B507a90_d2 {
@@ -1148,11 +1148,11 @@ struct Item_2 {
     short p2;
     char f4;
     char u;
-    void f432c70(int *a, int *b, int *c, int *d);
+    void barter_item_get(int *a, int *b, int *c, int *d);
     int f434680(LOM_VPI bt, int a);
-    int f432d40(char ty, int b, int c, int d);
+    int barter_item_set(char ty, int b, int c, int d);
     int f432bc0();
-    void f432be0();
+    void barter_item_revalidate_unit();
     int f434100();
     int f4344a0(Barter *, int, int);
 };
@@ -1172,34 +1172,34 @@ struct Barter {
     int f20;
     int f24;
     Item_2 it[14];
-    int f4321d0(int a);
-    int f432200(int a);
-    int f432230(int a);
-    int f432260(int a);
-    int f4322b0(int a);
-    int f432310(int a, int b);
-    int f432430(int a);
+    int barter_set_state_propose(int a);
+    int barter_set_state_accept(int a);
+    int barter_set_state_not_interested(int a);
+    int barter_set_state_renegotiate(int a);
+    int barter_set_state_cancel_renegotiate(int a);
+    int barter_set_state_attack(int a, int b);
+    int barter_session_cancel(int a);
     int f4339d0(int unused, int a);
-    int f434920(int a, int b);
+    int barter_side_perceived_value(int a, int b);
     int f435440();
-    void f435960(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435b70(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435890(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    int f435670(int pid, int packed);
-    int f435e80(int pid, int packed);
-    int f435770(int pid, int packed);
-    void f435a10(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435ac0(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435c70(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435d20(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435dd0(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
-    int f435480();
-    int f432360(void *s, void *t);
-    void f4311a0();
-    int f4321b0();
-    Item_2 * f432a60(int, int);
-    Item_2 * f432a90(int, int, int);
-    int f4348c0(int, int);
+    void barter_enum_artifacts(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_units(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_items(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    int barter_add_item(int pid, int packed);
+    int barter_item_quantity(int pid, int packed);
+    int barter_remove_item(int pid, int packed);
+    void barter_enum_spells(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_armies(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_cities(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_buildings(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_terrain_sprites(GameScript *vm, int pid, unsigned tag, lom_svpay payload);
+    int barter_passive_player();
+    int barter_session_start(void *s, void *t);
+    void barter_apply_unit_transfers();
+    int barter_is_active();
+    Item_2 * barter_item_for_current_player(int, int);
+    Item_2 * barter_item_slot(int, int, int);
+    int barter_side_market_value(int, int);
 };
 
 struct BarterSlots {
@@ -1214,10 +1214,10 @@ struct BarterSlots {
     int a8;
     int a9;
     int rest[21];
-    int f4321b0();
+    int barter_is_active();
     void clear();
     int f431310();
-    int f4348c0(int, int);
+    int barter_side_market_value(int, int);
 };
 
 struct __attribute__((aligned(8))) Base44c {
@@ -1228,20 +1228,20 @@ char lom_gap_0[68]; };
 struct __attribute__((aligned(8))) Bits {
     unsigned char * data;
     int size;
-    int f427950(int *);
-    int f427880(int *, int);
+    int path_pool_release_path(int *);
+    int path_pool_next_step(int *, int);
     void set(int i, unsigned char v);  
     int bit3(int i);  
     void f4279a0(int idx);
-    int f427760(int);
+    int path_pool_alloc(int);
     Bits();
     ~Bits();
     void a(int *);
     void m(int *, int);
     void m(int *);
-    void f4277b0();
-    int f4277e0(int);
-    int f427820(void *);
+    void path_pool_free();
+    int path_pool_find_free_run(int);
+    int path_pool_store(void *);
     int f427930(int);
 };
 
@@ -1419,8 +1419,8 @@ struct __attribute__((aligned(8))) CityQ {
     int f344;
     int f348;
     int f44ede0(void **out, int a, int c, int pl);
-    int f44ee90(int, int, int);
-    void f452410(GameScript *, unsigned int, lom_svpay);
+    int city_set_building_level(int, int, int);
+    void city_enum_possible_buildings(GameScript *, unsigned int, lom_svpay);
 };
 
 struct City_2 {
@@ -1455,7 +1455,7 @@ struct Cls4T {
     void f43c2e0();
     void f524230();
     void f4af530();
-    void f4b0f10();
+    void mount_types_release_imps();
     void f42e1b0();
     void f4f1890();
     void f50d110();
@@ -1463,10 +1463,10 @@ struct Cls4T {
     void f51a8c0(int a, int b);
     int f524340(int a, int b);
     int alloc(int n);  
-    int f5241e0(void *src);
+    int unit_type_table_add(void *src);
     int f524300(int a, int b);
-    int f42e160(Def *);
-    int f42e080(int);
+    int aura_type_table_add(Def *);
+    int aura_type_table_alloc(int);
     int get(int, int, int, int);
     char *find(int);
     void clear();
@@ -1477,14 +1477,14 @@ struct Cls4T {
     int fn(int, int, int, int);
     int g(int, int, int, int);
     void * m(int);
-    Def * f42e130(int);
+    Def * aura_type_table_get(int);
     void f45a0e0(int, int);
     void f469e80(float);
-    void f478a20();
-    void f478fb0();
-    void f478ff0();
+    void sound_stop_all_channels();
+    void sound_release_static_slots();
+    void sound_release_idle_dynamic_slots();
     void f48a340();
-    void f495590();
+    void surface_free();
     void f4b0e00();
     void f5000f0(int);
     void f5047e0(const char *, const char *, int);
@@ -1493,11 +1493,11 @@ struct Cls4T {
     int f50d030(int);
     int f50d140(void *);
     void f519980();
-    void f519a10();
+    void map_view_alloc_vertex_grid();
     void f51a860(int, int);
     void f51ab90();
-    void f5240b0();
-    int f524100(int);
+    void unit_type_table_free();
+    int unit_type_table_alloc(int);
     int f524390(int, int);
 };
 
@@ -1513,8 +1513,8 @@ struct Com {
     int f431a60(BarterSlots *);
     void f45d090(void *);
     int f47c610(int *);
-    int f47c6e0(int *, unsigned int);
-    int f47c7e0(void *);
+    int path_request_submit(int *, unsigned int);
+    int path_job_take_result(void *);
     int f480850(void *);
     void f4869d0(int);
     void f489b70(Buf *);
@@ -1544,7 +1544,7 @@ struct D1BItem {
     char kind;
     char sub;
     int f434100();
-    void f432be0();
+    void barter_item_revalidate_unit();
     int f4344a0(Barter *, int, int);
 };
 
@@ -1573,10 +1573,10 @@ struct D2Bq {
     void __fastcall f52de40();
     void f52dfa0(int *ids, int n);
     void f52c730(int on);
-    void f52bc40();
-    int f52dda0(S12Tsp *);
-    int f52d140();  
-    int f52d0e0();  
+    void selection_clear();
+    int sel_add_army(S12Tsp *);
+    int sel_get_current_army_id();  
+    int sel_get_current_city_id();  
 };
 
 struct D2Cb8 {
@@ -1590,7 +1590,7 @@ struct D2Cc {
     unsigned char pad2ec[36];
     unsigned char cur[236];
     unsigned stamp;
-    char *f52d240();
+    char *sel_find_current_army();
     int f52c0c0(int p1, int p2, int p3, int p4, int p5);
     int f52e830(int x, int y, int flag);
     int f52e8f0(int x, int y, int flag);
@@ -1599,7 +1599,7 @@ struct D2Cc {
     int f52bd80(int, int);
     S12Tsp * f52be20();
     int f52c8a0();
-    int f52d190();
+    int sel_get_current_unit_mask();
     void f52ff40(char *);
 };
 
@@ -1695,14 +1695,14 @@ struct D5Pl {
     int f15dc;
     unsigned char pad15e0[1956];
     void f4bcb40(BarterSlots *s);
-    int f4bcb90(int v);
-    int f4bcb60(int o);
-    int f4bb560();
+    int player_inc_contact_count(int v);
+    int player_get_contact_count(int o);
+    int player_is_local();
     void f4bc9c0(void *);
 };
 
 struct D5Z {
-    unsigned f52d190();
+    unsigned sel_get_current_unit_mask();
 };
 
 struct Def {
@@ -1713,9 +1713,9 @@ struct Def {
     int f42ddf0();
     void f42de70();
     Def();
-    int f42dee0(int *, int *, unsigned int, int *, int);
-    void f42dff0();
-    void f42e040(int *, unsigned int *);
+    int aura_type_load_image(int *, int *, unsigned int, int *, int);
+    void aura_type_free_images();
+    void aura_type_free_image(int *, unsigned int *);
 };
 
 struct E1Fb {
@@ -1726,7 +1726,7 @@ struct E1Fb {
     unsigned char pad10[24];
     unsigned char ev[84];
     int f4317f0(LOM_VPI unused, char *obj, int id);
-    void f4311a0();
+    void barter_apply_unit_transfers();
     int f431310();
 };
 
@@ -1744,9 +1744,9 @@ struct E2Cx {
     int a4;
     int f8;
     int ac;
-    int f4348c0(int p, int w);
+    int barter_side_market_value(int p, int w);
     int f435010(int p, int target);
-    Item_2 * f432a90(int, int, int);
+    Item_2 * barter_item_slot(int, int, int);
 };
 
 struct __attribute__((aligned(8))) E3Army {
@@ -1849,7 +1849,7 @@ struct G11Af {
     unsigned char pad5d1[3];
     unsigned f506100();
     void f506fb0(int x);
-    int f4c1c50();
+    int army_has_prisoners();
     int f4c2330();
     void f5070a0();
 };
@@ -1866,39 +1866,39 @@ struct __attribute__((aligned(8))) SlotQ {
     unsigned flags;
     int name[9];
     unsigned char pad4c[120];
-    int f527e90(int, int *);
+    int unit_get_attr_total(int, int *);
     int f525fc0();
     void f522000(int *out, int *io);
     UnitRecF *f521e00();
-    void *f5291e0();
-    unsigned int f525f10();
+    void *unit_get_figure_group();
+    unsigned int unit_is_leader();
     int f428a90();
-    unsigned int f525f20();
-    void f52b090(int a, int b);
+    unsigned int unit_is_heir();
+    void unit_set_special_effect(int a, int b);
     int f528320(int amt);
     B10bObj *f529180();
-    int f5270c0(unsigned int, int);
+    int unit_remove_effects(unsigned int, int);
     void f4285d0(int a, int b);
     int f4287c0(int v);
-    int f527200(int key, int *out);
+    int unit_get_special_attr(int key, int *out);
     int f5271e0(int key, int *out);
     int f527e60(int k, int v);
     int f527d00(int op, int *arg);
     unsigned f521f10();
-    int f528fd0();
+    int unit_figure_count();
     int f42c650();
     int f522350(int a, int b, int *out);
-    int f52b0e0(int);
+    int unit_get_special_effect(int);
     LOM_VPI f5291a0();
     int f5228b0(int a, int b);
     int f522080(void *o, int a, int b);
     LOM_VPI f5291c0();
     int f521eb0();
-    int f526fe0(G12Eff *);
+    int unit_add_effect(G12Eff *);
     int f527fa0(int k, int *o);
     void f5280f0(GameScript *vm, unsigned tag, lom_svpay payload);
-    int f521f30();
-    int f527330(ArmyH_2 *a, int idx, int uid);
+    int unit_health_percent();
+    int unit_can_polymorph(ArmyH_2 *a, int idx, int uid);
     int f529360(unsigned a, unsigned b, int c);
     int f529480(void *x);
     int f529520(void *x);
@@ -1912,7 +1912,7 @@ struct __attribute__((aligned(8))) SlotQ {
     void f529420(int v);
     void f529440(int v);
     void f529460(int v);
-    void f528ff0(int v);
+    void unit_set_hit_points(int v);
     SlotQ();
     ~SlotQ();
     ;
@@ -1935,21 +1935,21 @@ struct __attribute__((aligned(8))) SlotQ {
     int f521fc0();
     int f5221f0(int, int);
     int f525e80();
-    int f525f40(int);
-    int f525f80(int);
-    int f525fe0();
-    void f526ea0();
+    int unit_set_leader_flag(int);
+    int unit_set_heir_flag(int);
+    int unit_get_sight_radius();
+    void unit_slot_release();
     int f5274b0(SlotQ *);
     int f5277e0();
-    int f527820(int);
-    int f527860();
-    int f5278b0();
+    int unit_permanent_polymorph(int);
+    int unit_is_polymorphed();
+    int unit_get_original_type();
     void * f529140();
-    int f529200(int, unsigned int);
+    int unit_slot_init(int, unsigned int);
     void f529e40(unsigned int, int, unsigned int *, int *);
     int f52b110();
-    unsigned int f52b1d0();
-    unsigned int f52b1f0();
+    unsigned int unit_can_cast_breath();
+    unsigned int unit_can_spit_web();
     int f52b210();
     void f529e40(int);   
 };
@@ -1978,10 +1978,10 @@ struct G11Sb2 {
     int on;
     int pad;
     unsigned char pad8[24];
-    int f47bf30();
-    int f47bf70();
-    int f47be80(void *);
-    int f47bfb0(void *);
+    int path_job_has_request();
+    int path_job_has_result();
+    int path_job_submit_request(void *);
+    int path_job_pop_request(void *);
 };
 
 struct __attribute__((aligned(8))) G11Sc {
@@ -2005,7 +2005,7 @@ struct __attribute__((aligned(8))) G12Eff {
     int f14;
     int f18;
     char lom_gap_0[4]; G12Eff * next;
-    int f526f70(G12Eff *list);
+    int unit_effect_merge(G12Eff *list);
 };
 
 struct G12Guard {
@@ -2025,17 +2025,17 @@ struct __attribute__((aligned(8))) G12St {
     char lom_gap_3[4]; int f24;
     char lom_gap_4[4]; char z[32];
     char lom_gap_5[8]; int f48;
-    void f526ea0();
-    G12St * f526e40();
-    void f526e90();
+    void unit_slot_release();
+    G12St * unit_slot_ctor();
+    void unit_slot_dtor();
 };
 
 struct G12UM {
     void * head;
-    int f52b560(int id);
+    int polymorph_table_remove(int id);
     int *find(int);
-    int f52b470(SlotQ *);
-    int * f52b540(int);
+    int polymorph_table_record_unit(SlotQ *);
+    int * polymorph_table_find(int);
 };
 
 struct __attribute__((aligned(8))) G1AF0 {
@@ -2056,13 +2056,13 @@ struct G1AGs0 {
 };
 
 struct G1AGs1 {
-    void f47c6e0(void *m, int flags);
+    void path_request_submit(void *m, int flags);
     int m(int);
 };
 
 struct G1AGs2 {
     int f47c9e0(int);
-    void f47c6e0(void *, int);
+    void path_request_submit(void *, int);
 };
 
 struct __attribute__((aligned(8))) G1AGs5 {
@@ -2132,12 +2132,12 @@ char lom_gap_0[828]; };
 
 struct __attribute__((aligned(8))) G1BSlot {
     unsigned char pad0[76];
-    unsigned f52b1d0();
+    unsigned unit_can_cast_breath();
 char lom_gap_0[44]; };
 
 struct G1BSlot_2 {
     unsigned char pad0[76];
-    unsigned f52b1f0();
+    unsigned unit_can_spit_web();
 };
 
 struct G1BT2 {
@@ -2453,7 +2453,7 @@ struct G3AUnit {
 };
 
 struct G3DB {
-    void f47c4b0();
+    void path_job_queues_drain();
 };
 
 struct G3DC {
@@ -2533,7 +2533,7 @@ struct G7Tri {
     void * a;
     void * b;
     void * c;
-    void f4b0260();
+    void mount_sprites_free();
     void f4b0250();
 };
 
@@ -2562,16 +2562,16 @@ struct __attribute__((aligned(8))) ItY {
     int a11c;
     int a120;
     int f49b450(unsigned char *name, int *p2);
-    void f49ab20();
+    void imp_free();
     void f49ae00(const char *name, E2Ed *q);
     void f49ab90(int);
     ItY();
     static void *operator new(__SIZE_TYPE__);
     ItY(int a, int b);
-    void f49ab00();
-    int f49b220();
-    void f49c9d0(int);
-    void f49da80(unsigned int);
+    void imp_reset();
+    int imp_load_palette();
+    void imp_player_set_imp(int);
+    void imp_player_set_sequence(unsigned int);
 };
 
 struct __attribute__((aligned(8))) Item {
@@ -2581,10 +2581,10 @@ struct __attribute__((aligned(8))) Item {
     int fc;
     unsigned f10;
     char lom_gap_0[4]; Item * next;
-    int f42c500(int, int, int);
+    int art_unit_can_use_spell(int, int, int);
     int f42c300(int a, int b);
-    void f428190(int, int, unsigned int, int *);
-    int f42c460(int, int);
+    void art_node_run_script(int, int, unsigned int, int *);
+    int art_unit_can_wield(int, int);
 };
 
 struct K7C {
@@ -2681,13 +2681,13 @@ struct NodeC {
     int cnt;
     int f48;
     int f4c;
-    void f40eb70(GameScript *, Entity *, int);
-    int f40eec0(Entity **out, int *idx);
+    void champion_brain_run(GameScript *, Entity *, int);
+    int champion_brain_locate_owner(Entity **out, int *idx);
     NodeC();
     NodeC(const NodeC &o);
     ~NodeC();
-    int f40ec50(int *);
-    int f40ed80(int *);
+    int champion_brain_write(int *);
+    int champion_brain_read(int *);
 };
 
 struct __attribute__((aligned(8))) NodeT {
@@ -2700,7 +2700,7 @@ struct __attribute__((aligned(8))) Obj40 {
     LOMX_D_Obj40
     ~Obj40(); virtual void scalar_dtor_slot(unsigned);
     char b[60];
-    void f49c9d0(void *item);
+    void imp_player_set_imp(void *item);
     Obj40(void *item);
     static void *operator new(__SIZE_TYPE__ n);
     Obj40();
@@ -2769,13 +2769,13 @@ struct P7Obj {
     S12Sub2 * b;
     S12Sub2 * c;
     void f4b0400(int id);
-    void f4b02c0(unsigned int);
-    void f4b0310(int);
+    void mount_sprites_set_action(unsigned int);
+    void mount_sprites_set_facing(int);
     int f4b0960(int);
     void f4b0520(int a, int b);
     void s(void **, int);
     void z();
-    int f4b02a0();
+    int mount_sprites_any();
 };
 
 struct PlQ {
@@ -2818,8 +2818,8 @@ struct Rec400 {
     int state;
     unsigned char pad4[1020];
     int f52d160();
-    void f52bc40();
-    int f52d190();
+    void selection_clear();
+    int sel_get_current_unit_mask();
     void f52ff40(S12Tsp *);
 };
 
@@ -2857,7 +2857,7 @@ struct Rec80 {
     int f20;
     unsigned char vals[88];
     int f7c;
-    int f427e40();
+    int art_type_current_value();
     Rec80();
     ~Rec80();
 };
@@ -2893,34 +2893,34 @@ struct S12Sub2 {
     unsigned char a2c;
     unsigned char pad2d[3];
     unsigned char sk[16];
-    int f49dcc0(int);
+    int imp_player_set_heading(int);
     int f49cb20(int *, int *, int, int);
-    int f49da80(int);
-    int f49d8f0();
-    int f49d9a0();
+    int imp_player_set_sequence(int);
+    int imp_player_frame_count();
+    int imp_player_step_frame();
     unsigned f49cd80(unsigned x, unsigned y, int a, int b, int c);
     void f49cd50(int a, int b);
-    void f49c830();
+    void imp_player_reset();
     S12Sub2();
     S12Sub2(void *h);
     static void *operator new(__SIZE_TYPE__ n);
     void a(int);
     void b(int, int, int, int, int);
-    void f49ab20();
-    int f49b110(int);
+    void imp_free();
+    int imp_seq_is_valid(int);
     void f49c900();
-    int f49c9d0(void *);
-    void f49ca00();
-    void f49cac0();
+    int imp_player_set_imp(void *);
+    void imp_player_create_surface();
+    void imp_player_release_surface();
     void * f49cc10(void *, int, int);
     void f49cc80(int *);
-    G6Dds * f49d360();
-    int f49d510(Surf *, int, int, int, int);
+    G6Dds * imp_player_get_surface();
+    int imp_player_blit(Surf *, int, int, int, int);
     void f49d880();
-    int f49d980();
+    int imp_player_direction_count();
     int f49dc60(int, int);
     int f49dcf0(int, int);
-    S12Sub2 * f49f150(unsigned char);
+    S12Sub2 * imp_player_scalar_dtor(unsigned char);
 };
 
 struct __attribute__((aligned(8))) S12Tsp {
@@ -3036,7 +3036,7 @@ struct __attribute__((aligned(8))) S12Tsp {
     int f458170();
     int f5071c0(int p);
     int f407900();
-    Map *f4c6fc0();
+    Map *map_get();
     int f506110(G11Af *a);
     int f420580();
     void f417800(LOM_VPI);
@@ -3096,7 +3096,7 @@ struct __attribute__((aligned(8))) S12Tsp {
     void f4f5960();
     int f4f5b90(int a);
     int f507200();
-    int f506460(S12Tsp *o, int x);
+    int army_roll_stealth_detect(S12Tsp *o, int x);
     int f50f790();
     int f51bd60(int target, int *out, int cap);
     int show(int sh);
@@ -3167,8 +3167,8 @@ struct __attribute__((aligned(8))) S12Tsp {
     void f421590();
     int f421960();
     void f424080();
-    void f4245a0();
-    int f426a10();
+    void army_exit_site();
+    int army_turns_to_destination();
     int f426d20();
     void *f431160(int);
     int f451370(int, int, int);
@@ -3176,18 +3176,18 @@ struct __attribute__((aligned(8))) S12Tsp {
     int f468f70();
     void f47d690();
     int f47d900(int);
-    int f49da80(int);
-    void f49dcc0(int);
+    int imp_player_set_sequence(int);
+    void imp_player_set_heading(int);
     unsigned int f4a4c50(int);
     void f4ae5e0(void *, int, int);
     void f4ba1c0(int);
     int f4ba2b0(int, int, int);
-    int f4c1c50();
-    int f4c1cf0();
+    int army_has_prisoners();
+    int army_is_prisoner();
     int f4c2330();
-    void f4c2450();
+    void army_restore_from_prisoner();
     int f4e72b0(int);
-    void f4e7300();
+    void army_layout_unit_groups();
     void f4ee130(int);
     void f4f1e60();
     void f4f6760(int *);
@@ -3202,7 +3202,7 @@ struct __attribute__((aligned(8))) S12Tsp {
     void f51bd40(int, LOM_VPI);
     int f52bf50();
     int f532820();
-    S12Tsp * f4c6fc0(int, int, int, int, int);   
+    S12Tsp * map_get(int, int, int, int, int);   
 };
 
 struct __attribute__((aligned(8))) S525 {
@@ -3216,8 +3216,8 @@ struct __attribute__((aligned(8))) S525 {
 };
 
 struct Sb {
-    void f42d4f0();
-    void f4b0260();
+    void fx_set_free();
+    void mount_sprites_free();
 };
 
 struct Sb421 {
@@ -3241,7 +3241,7 @@ struct __attribute__((aligned(8))) Sel_2 {
     unsigned int f437680(EntR *);
     int f437760();
     unsigned int f4373e0(SelEnt *, unsigned int *);
-    int f4c50a0(int *, int *);
+    int net_byte_queue_get_msg(int *, int *);
 };
 
 struct Self {
@@ -3494,12 +3494,12 @@ struct __attribute__((aligned(8))) Self_2 {
     unsigned f24;
     char q[32];
     int f48;
-    Item *f428080(int type);
-    int f428110(int key);
-    int f428210(int *p);
-    Item *f428840(int key);
-    int f4282a0(int a, int b, int key, int mode);
-    void f428170(Item *);
+    Item *art_list_create_artifact(int type);
+    int art_list_remove_artifact(int key);
+    int art_list_can_wield(int *p);
+    Item *art_list_find_by_key(int key);
+    int art_list_set_wielded(int a, int b, int key, int mode);
+    void art_list_push_node(Item *);
     void f428770(int);
     Item * f428bf0(int);
     void * f521e00();
@@ -3602,7 +3602,7 @@ struct __attribute__((aligned(8))) Sink {
     unsigned char pad4d3a0[152];
     unsigned char f4d438;
     unsigned char pad4d439[3];
-    int f489b70(void *m) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
+    int f489b70(void *m) __asm__("__ZN10D3Ph489b7015net_packet_sendEP10D3Pk489b70");
     int f489a30(int *p, int pl);
     int f41c490(int, int, int, int);
     void f41ea40(int);
@@ -3624,7 +3624,7 @@ struct SinkY {
 };
 
 struct Slot {
-    void f524d70(void *);
+    void unit_load_slot(void *);
     void a(int, int *);
     void b(int *, int *);
     int c(int);
@@ -3681,7 +3681,7 @@ struct Slot_3 {
 struct Sort {
     void f4ba870();
     void f4ba940();
-    void f40c080(GameScript *, int, int);
+    void turn_alarm_list_run(GameScript *, int, int);
     void f40f460(GameScript *);
     Sort * f4ba850();
     void f4ba8d0(int);
@@ -3702,7 +3702,7 @@ struct __attribute__((aligned(8))) Sp60 {
     int f412090(void *);
     int f4122a0(void *);
     int f441000(int *);
-    int f50da70(void *);
+    int tsprite_load(void *);
     int f50f290(int *);
 };
 
@@ -3966,7 +3966,7 @@ struct __attribute__((aligned(8))) Tab {
     unsigned char pad28[18464];
     unsigned char t[40];
     void f4298a0(int key, int *out, int *aux);
-    Item * f4298c0(int, int *, int *);
+    Item * world_find_artifact_in_entities(int, int *, int *);
 };
 
 struct Tbl {
@@ -3993,7 +3993,7 @@ struct UnitC {
     unsigned char pad54[112];
     unsigned char slots[1140];
     int f421960();
-    int f427e40();
+    int art_type_current_value();
     void *f431160(int);
     int f440e90();
     int f451970();
@@ -4126,20 +4126,20 @@ struct W4c2Wa {
 
 #pragma pack(pop)
 
-extern FieldTable g_578080;
-extern FieldTable g_578090;
+extern FieldTable tick_alarm_field_table;
+extern FieldTable turn_alarm_field_table;
 extern Army_5781d0 g_5781d0;
-extern S12Tsp * g_5787ac;
+extern S12Tsp * attacking_entity;
 extern FormTab g_5787b8;
 extern B10bHd * g_5787d8;
 extern B10bHd * g_5787e8;
-extern B10bHd * g_5787f8;
-extern B10bHd * g_5787fc;
-extern FieldTable g_578810;
+extern B10bHd * stealth_seen_image;
+extern B10bHd * detect_thief_image;
+extern FieldTable art_node_field_table;
 extern NodeT * g_578818;
 extern G1DObj18 g_578820;
 extern G1DObj80 g_578838;
-extern FieldTable g_5788b8;
+extern FieldTable art_type_field_table;
 extern CurArt * g_5788c4;
 extern G1DPair g_5788d0;
 extern G1DPair3 g_578980;
@@ -4155,11 +4155,11 @@ extern G2dCnt g_5792f4;
 extern G2dW * g_5792f8;
 extern Tbl g_579300;
 extern G7Guard g_5836d0;
-extern FieldTable g_583750;
+extern FieldTable lightning_field_table;
 extern ArmyObj_4 g_58446c;
 extern FieldTable g_584748;
 extern FieldTable g_5848c0;
-extern E3Blk g_584c1c;
+extern E3Blk spell_cast_data;
 extern BarterSlots g_584cd4;
 extern SoundManager g_585408;
 extern VirtArmy * g_5869f4;
@@ -4171,9 +4171,9 @@ extern Sort g_5a9ddc;
 extern ArmyQ g_5ad66c;
 extern SlotQ g_5ad730;
 extern Sub g_5ae8e8;
-extern Cls4T g_5aee6c;
+extern Cls4T spell_table;
 extern Army_5aeea0 g_5aeea0;
-extern Bits g_5aeefc;
+extern Bits path_step_pool;
 extern G11Sb2 g_5cc9e8;
 extern D4Bx g_5cca70;
 extern CombatSlot g_5ccd74;
@@ -4181,7 +4181,7 @@ extern CombatSlot g_5cce28;
 extern G12UM g_5cd18c;
 extern Cls4T g_5cd2ec;
 extern UnitRecF * g_5cd2f4;
-extern Cls4T g_5cd2f8;
+extern Cls4T spell_missile_type_table;
 extern Cls4T g_5cd304;
 extern Cls4T g_5cd310;
 extern Self28 g_5cd31c;

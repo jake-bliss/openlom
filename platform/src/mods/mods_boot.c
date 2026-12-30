@@ -18,10 +18,10 @@
 #include <mach-o/dyld.h>
 #endif
 
-enum { PATH_N = 1024, ARGS_MAX = 64, ALIVE_SECONDS = 60 };
+enum { ARGS_MAX = 64, ALIVE_SECONDS = 60 };
 
 static struct {
-    char folder[PATH_N], program[PATH_N], game[PATH_N];
+    char folder[LOM_PATH_N], program[LOM_PATH_N], game[LOM_PATH_N];
     char *cwd, *arg[ARGS_MAX + 1];
     int safe, watching, restart, hooked, failed;
     SDL_AtomicInt starting;
@@ -34,7 +34,7 @@ static void mark_path(char *out, size_t n, const char *name) { SDL_snprintf(out,
 
 static int marked(const char *name, int *value)
 {
-    char path[PATH_N + 16];
+    char path[LOM_PATH_N + 16];
     size_t len = 0;
     mark_path(path, sizeof path, name);
     char *text = SDL_LoadFile(path, &len);
@@ -46,7 +46,7 @@ static int marked(const char *name, int *value)
 
 static void mark(const char *name, int value)
 {
-    char path[PATH_N + 16], text[16];
+    char path[LOM_PATH_N + 16], text[16];
     mark_path(path, sizeof path, name);
     int len = SDL_snprintf(text, sizeof text, "%d\n", value);
     if (!SDL_SaveFile(path, text, (size_t)len)) SDL_Log("mods: cannot write %s", path);
@@ -54,7 +54,7 @@ static void mark(const char *name, int value)
 
 static void unmark(const char *name)
 {
-    char path[PATH_N + 16];
+    char path[LOM_PATH_N + 16];
     mark_path(path, sizeof path, name);
     SDL_RemovePath(path);
 }
@@ -194,7 +194,7 @@ static void script_error(const char *text)
     if (!SDL_GetAtomicInt(&B.starting) || B.failed) return;
     B.failed = 1;
     SDL_Log("mods: first script error while starting: %s", text);
-    char path[PATH_N + 16], note[sizeof B.names + 8];
+    char path[LOM_PATH_N + 16], note[sizeof B.names + 8];
     mark_path(path, sizeof path, "starting");
     int len = SDL_snprintf(note, sizeof note, "1\n%s\n", B.names);
     if (!SDL_SaveFile(path, note, (size_t)len)) SDL_Log("mods: cannot write %s", path);
@@ -236,7 +236,7 @@ static const lom_mod_plan *without_mods(void)
 
 static void failed_menu(char *why, size_t n)
 {
-    char path[PATH_N + 16];
+    char path[LOM_PATH_N + 16];
     size_t len = 0;
     mark_path(path, sizeof path, "starting");
     char *note = SDL_LoadFile(path, &len);

@@ -7,5 +7,5 @@ struct ArmyH : ArmyA {
 void ArmyH::army_helper_401100()
 {
     if (!((ArmyUnit *)this)->f407d50())
-        ((ArmyUnit *)((char *)this + (200)))->army_dispatch_401570(this);
+        ((ArmyUnit *)((char *)this + (200)))->army_dispatch_order(this);
 }

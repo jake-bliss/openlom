@@ -7,7 +7,7 @@ struct T509630 {
     char lom_gap_2[8]; int *f24;
     char p28[4];
     int f2c;
-    void z() __asm__("__ZN5G11Ix18index_build_5091c0Ev");
+    void z() __asm__("__ZN5G11Ix25tileset_build_match_indexEv");
     int core_helper_509630(int a, int b);
 };
 int T509630::core_helper_509630(int a, int b)

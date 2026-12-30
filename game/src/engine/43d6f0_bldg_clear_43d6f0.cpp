@@ -3,7 +3,7 @@
 #include "../../include/lom/lp64.h"
 #ifdef __LP64__
 struct Sx9 {
-    void f4d41c0(char *) __asm__("__ZN4G9Sx7f4d41c0EPc");
+    void script_raise_error_message(char *) __asm__("__ZN4G9Sx26script_raise_error_messageEPc");
 };
 #else
 void __stdcall fn4d41c0(lom_iptr);
@@ -19,7 +19,7 @@ int Self::bldg_clear_43d6f0(lom_iptr a)
     if (!old)
         return 0;
 #ifdef __LP64__
-    ((Sx9 *)this)->f4d41c0((char *)a);
+    ((Sx9 *)this)->script_raise_error_message((char *)a);
 #else
     fn4d41c0(a);
 #endif

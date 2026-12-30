@@ -2,14 +2,14 @@
 #include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/script_push.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct D4Slot {
     char p[0x18];
     void f49f3c0(int) __asm__("__ZN5G7Att7f49f3c0Ei");
 };
 struct D4Q {
     char p[0x400];
-    char *f52d240() __asm__("__ZN4G12Z7f52d240Ev");
+    char *sel_find_current_army() __asm__("__ZN4G12Z21sel_find_current_armyEv");
     void f52ff40(char *) __asm__("__ZN4D2Zk8sq_focusEP4D2Uf");
 };
 int __cdecl f4026a0(ScriptValue *, int *, int *, float *) __asm__("__Z19script_value_decodePK11ScriptValuePiS2_Pf");
@@ -33,15 +33,15 @@ void D4Cls::cls_tick_4bb180()
             s = 0;
         if (s) {
             int n = 0x32;
-            if (g_5a7d84) {
-                GameScript *vm = g_5a7b78;
+            if (generic_event_proc) {
+                GameScript *vm = game_script_vm;
                 VM_PUSH_LOCALVAL(vm, 1, f15a8);
-                vm = g_5a7b78;
+                vm = game_script_vm;
                 VM_PUSH_LOCALVAL(vm, 1, i);
-                vm = g_5a7b78;
+                vm = game_script_vm;
                 VM_PUSH_LOCALVAL(vm, 1, 10);
-                g_5a7b78->exec_checked(g_5a7d84, LOM_GPAY(g_5a7d88), -2);
-                vm = g_5a7b78;
+                game_script_vm->exec_checked(generic_event_proc, LOM_GPAY(g_5a7d88), -2);
+                vm = game_script_vm;
                 ScriptValue v;
                 LOM_POP_VALUE_RAISE(vm, v);
                 int fx;
@@ -52,9 +52,9 @@ void D4Cls::cls_tick_4bb180()
             ((D4Slot *)(s + 0x18))->f49f3c0(n);
         }
     }
-    if (f15a8 == g_5a7d90[g_5a7d8c].f0) {
-        char *r = ((D4Q *)&g_5a7d90[g_5a7d8c])->f52d240();
+    if (f15a8 == g_5a7d90[local_player_record_index].f0) {
+        char *r = ((D4Q *)&g_5a7d90[local_player_record_index])->sel_find_current_army();
         if (r)
-            ((D4Q *)&g_5a7d90[g_5a7d8c])->f52ff40(r);
+            ((D4Q *)&g_5a7d90[local_player_record_index])->f52ff40(r);
     }
 }

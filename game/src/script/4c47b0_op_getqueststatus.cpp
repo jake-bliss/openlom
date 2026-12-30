@@ -11,14 +11,14 @@ void __cdecl op_getqueststatus(GameScript *vm)
     if (!script_value_decode(&v, LOM_SLOT_ADDR(vm), &fx, &ff)) {
         g->throw_error(0xe);
     } else {
-        if (!((W4b3_4c3b60 *)g_5cd2e0)->f4c3b60(LOM_SLOT(vm))) {
+        if (!((W4b3_4c3b60 *)quest_definition_table)->f4c3b60(LOM_SLOT(vm))) {
             VM_PUSH_LOCALVAL(g, 1, -1);
             return;
         }
-        int i = ((W4b3_4c3ea0 *)&g_5aeedc)->f4c3ea0(LOM_SLOT(vm));
-        char *q = ((W4b3_4c3ed0 *)&g_5aeedc)->f4c3ed0(i);
+        int i = ((W4b3_4c3ea0 *)&quest_log)->quest_list_find(LOM_SLOT(vm));
+        char *q = ((W4b3_4c3ed0 *)&quest_log)->quest_list_at(i);
         if (q != 0) {
-            VM_PUSH_LOCALVAL(g, 1, ((W4b3_4c3be0 *)q)->f4c3be0());
+            VM_PUSH_LOCALVAL(g, 1, ((W4b3_4c3be0 *)q)->quest_state_get_status());
             return;
         }
     }

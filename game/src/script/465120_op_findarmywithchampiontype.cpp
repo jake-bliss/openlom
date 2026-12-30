@@ -23,8 +23,8 @@ void __cdecl op_findarmywithchampiontype(GameScript *vm)
             return;
         }
     }
-    for (char *e = ((W4b2_4fbe60 *)g_5ae974)->f4fbe60(0, 0); e != 0;
-         e = ((W4b2_4fbe60 *)g_5ae974)->f4fbe60(e, 0)) {
+    for (char *e = ((W4b2_4fbe60 *)map_entity_table)->f4fbe60(0, 0); e != 0;
+         e = ((W4b2_4fbe60 *)map_entity_table)->f4fbe60(e, 0)) {
         if (*(int *)(e + (144)) == pl && ((W4b2_421940 *)e)->f421940(t)) {
             VM_PUSH_LOCALVAL(vm, 1, *(int *)(e + ( 80 )));
             return;

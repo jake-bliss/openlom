@@ -12,5 +12,5 @@ void __cdecl op_enumitemsinbarter(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B435890 *)g_584cd4)->f435890(vm, id, p.tag, LOM_SVV(p));
+    ((B435890 *)g_584cd4)->barter_enum_items(vm, id, p.tag, LOM_SVV(p));
 }

@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/machine.h"
 void __cdecl op_clearquests(GameScript *vm)
 {
-    g_5aeedc.clear();
+    quest_log.clear();
 }

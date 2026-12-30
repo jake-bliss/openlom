@@ -28,11 +28,11 @@ void __cdecl op_getchampiontarget(GameScript *vm)
             char *u = (char *)un;
             int best = -1;
             s1c = -1;
-            int hi = g_5ae98c;
+            int hi = map_entity_high_index;
             int i = g_5ae998;
             if (i <= hi) {
                 do {
-                    char *e = (char *)((W4c2CF *)g_5ae974)->f4f6000(i);
+                    char *e = (char *)((W4c2CF *)map_entity_table)->f4f6000(i);
                     if (e && *(int *)(e + (8)) == 0 && *(int *)(u + (144)) != *(int *)(e + (144)) &&
                         ((W4c2Sc *)(e + (384)))->f525e80() && !((W4c2Cu *)e)->f407d50() &&
                         ((W4c2Cu *)e)->f5071c0(*(int *)(e + (144)))) {

@@ -28,7 +28,7 @@ void B5876::f511ad0()
                 r = J3clamp(r);
                 g = J3clamp(g);
                 b = J3clamp(b);
-                *p++ = (unsigned short)(((g >> g_5853f8) << g_5853f4) + ((r >> g_5853f0) << g_5853ec) + ((b >> g_585400) << g_5853fc));
+                *p++ = (unsigned short)(((g >> g_5853f8) << pixel_green_shift) + ((r >> g_5853f0) << pixel_red_shift) + ((b >> g_585400) << pixel_blue_shift));
                 q += 3;
             } while (--c);
         } else if (j < 40) {
@@ -51,7 +51,7 @@ void B5876::f511ad0()
                 r = J3clamp(r);
                 g = J3clamp(g);
                 b = J3clamp(b);
-                *p++ = (unsigned short)(((g >> g_5853f8) << g_5853f4) + ((r >> g_5853f0) << g_5853ec) + ((b >> g_585400) << g_5853fc));
+                *p++ = (unsigned short)(((g >> g_5853f8) << pixel_green_shift) + ((r >> g_5853f0) << pixel_red_shift) + ((b >> g_585400) << pixel_blue_shift));
                 q += 3;
             } while (--c);
         } else {
@@ -62,7 +62,7 @@ void B5876::f511ad0()
                 int s = (q[0] + q[2] + q[1]) * 4;
                 int v = (int)((float)s * 0.33333334f * f);
                 v = J3clamp(v);
-                *p++ = (unsigned short)(((v >> g_5853f8) << g_5853f4) + ((v >> g_5853f0) << g_5853ec) + ((v >> g_585400) << g_5853fc));
+                *p++ = (unsigned short)(((v >> g_5853f8) << pixel_green_shift) + ((v >> g_5853f0) << pixel_red_shift) + ((v >> g_585400) << pixel_blue_shift));
                 q += 3;
             } while (--c);
         }

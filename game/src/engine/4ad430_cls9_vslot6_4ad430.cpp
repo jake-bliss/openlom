@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *)
 #include "../../include/lom/direct.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/types/sound_manager.h"
-extern char g_55cc34[];
+extern char missile_msg_reacquired_caster[];
 extern int g_5aeef4;
 struct Imp4ad430 {
     char p00[4];
@@ -18,11 +18,11 @@ struct Imp4ad430 {
     char lom_gap_2[4]; int fc;
     char lom_gap_3[4]; char p10[0x3c - 0x10];
     char lom_gap_4[44]; Imp4ad430 *f3c;
-    unsigned f49d8f0() __asm__("__ZN4G6Sw7f49d8f0Ev");
+    unsigned imp_player_frame_count() __asm__("__ZN4G6Sw22imp_player_frame_countEv");
     void f49d880() __asm__("__Z19render_thunk_49d880v");
-    void f49da80(int) __asm__("__ZN4G6Sw7f49da80Ei");
-    void f49d9a0() __asm__("__ZN4G6Sw7f49d9a0Ev");
-    int f49b110(int) __asm__("__ZN4G6Mp7f49b110Ei");
+    void imp_player_set_sequence(int) __asm__("__ZN4G6Sw23imp_player_set_sequenceEi");
+    void imp_player_step_frame() __asm__("__ZN4G6Sw21imp_player_step_frameEv");
+    int imp_seq_is_valid(int) __asm__("__ZN4G6Mp16imp_seq_is_validEi");
     int f49cb20(int *, int *, int, int) __asm__("__ZN4G6Sw7f49cb20EPiS0_ii");
 };
 struct Gs4ad430 : GameState {
@@ -30,11 +30,11 @@ struct Gs4ad430 : GameState {
 };
 extern SoundManager g_585408;
 extern int g_5867b0, g_5867a8, g_586774, g_5867a4, g_5867a0, g_5867b4;
-extern EntityTable g_5ae974;
+extern EntityTable map_entity_table;
 struct Tc4ad430 {
     Entity *f4efe80(int) __asm__("__ZN1T12cls4_get_recEi");
 };
-extern Tc4ad430 g_5aee6c;
+extern Tc4ad430 spell_table;
 extern Map g_5ae958;
 struct __attribute__((aligned(8))) Ms4ad430 {
     char p00[0x28];
@@ -74,7 +74,7 @@ struct C6 {
     char pdc[0xe4 - 0xdc];
     Imp4ad430 *fe4; Imp4ad430  *fe8;
     void f4aec10() __asm__("__ZN8C94aec1014cls9_tu_4aec10Ev");
-    void f4adc70() __asm__("__ZN7T4adc7014cls9_tu_4adc70Ev");
+    void f4adc70() __asm__("__ZN7T4adc7022missile_jitter_headingEv");
 };
 struct Cls9 : C6 {
     virtual int vslot6(int);
@@ -92,7 +92,7 @@ int Cls9::vslot6(int)
         goto l2;
     if (f2c == 0)
         goto kill;
-    n = f2c->f49d8f0();
+    n = f2c->imp_player_frame_count();
     if (f2c->fc == n - 1)
         goto kill;
 adv:
@@ -114,7 +114,7 @@ small:
         int k = m->f4;
         if (k != f7c) {
             if (k != 2 && k != 1) {
-                g_state.map_remove_entity_483be0(this);
+                g_state.map_delete_entity(this);
                 return 1;
             }
         } else {
@@ -125,7 +125,7 @@ small:
     f4aec10();
     return 1;
 kill:
-    g_state.map_remove_entity_483be0(this);
+    g_state.map_delete_entity(this);
     return 1;
 l2:
     if (!(f30 & 2))
@@ -133,15 +133,15 @@ l2:
     n = fa0++;
     n++;
     if (f88 != 0 && n > f88) {
-        g_state.map_remove_entity_483be0(this);
+        g_state.map_delete_entity(this);
         return 1;
     }
     if ((f70 & 0x100) && f1c == f4c) {
-        g_state.map_remove_entity_483be0(this);
+        g_state.map_delete_entity(this);
         return 1;
     }
     ((Vt4ad430 *)this)->s7();
-    t = g_5ae974.get(f5c);
+    t = map_entity_table.get(f5c);
     if (t != 0 && t->location == f1c) {
         if (f58 >= 0) {
             c = g_state.find(f50, 0);
@@ -154,7 +154,7 @@ l2:
             }
             r = ((Gs4ad430 &)g_state).f44c0c0(f58, &ib);
             if (r != 0) {
-                OutputDebugStringA(g_55cc34);
+                OutputDebugStringA(missile_msg_reacquired_caster);
                 f50 = ( lom_cld ( 8 , & PF(r, int, 80 ) ));
                 f54 = ib;
             }
@@ -164,12 +164,12 @@ l2:
         if (p != 0) {
             ((Ms4ad430 *)p)->f401160(this);
         } else {
-            q = g_5aee6c.f4efe80(f84);
+            q = spell_table.f4efe80(f84);
             if (q != 0)
                 ((Ms4ad430 *)q)->f4f1650(this, t->id);
         }
         if (f88 == 0) {
-            g_state.map_remove_entity_483be0(this);
+            g_state.map_delete_entity(this);
             return 1;
         }
         if (f70 & 8)
@@ -181,7 +181,7 @@ l2:
             f5c = ( lom_cld ( 8 , & PF(l, int, 80 ) ));
             ((Ms4ad430 *)l)->f401160(this);
             if (f88 == 0) {
-                g_state.map_remove_entity_483be0(this);
+                g_state.map_delete_entity(this);
                 return 1;
             }
             if (f70 & 8)
@@ -201,16 +201,16 @@ l2:
                 g_5867b4 = 0;
                 g_585408.f478c00(f90);
             }
-            if (f2c != 0 && f2c->f3c != 0 && f2c->f3c->f49b110(1)) {
+            if (f2c != 0 && f2c->f3c != 0 && f2c->f3c->imp_seq_is_valid(1)) {
                 f30 |= 4;
-                f2c->f49da80(1);
+                f2c->imp_player_set_sequence(1);
                 f2c->fc = (LOM_UNSHIFTED("src/eng/4ad430_cls9_vslot6_4ad430.cpp:211: st: access through a polymorphic slot"), -1);
-                f2c->f49d9a0();
+                f2c->imp_player_step_frame();
                 if (fe8 != 0)
-                    fe8->f49da80(1);
+                    fe8->imp_player_set_sequence(1);
                 if (fe4 == 0)
                     return 1;
-                fe4->f49da80(1);
+                fe4->imp_player_set_sequence(1);
                 return 1;
             }
             goto kill;

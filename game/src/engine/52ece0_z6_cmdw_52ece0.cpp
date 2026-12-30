@@ -7,7 +7,7 @@ struct L52ece0Cb {
 #endif
 void G12Z6::f52ece0(int v)
 {
-    int cnt = f52e1e0();
+    int cnt = sel_count_own_armies();
     if (cnt > 0) {
         int n = 0x1e;
         int *p = (int *)((char *)this + 0x18);

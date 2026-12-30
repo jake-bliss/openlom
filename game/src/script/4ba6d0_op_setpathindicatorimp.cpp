@@ -8,5 +8,5 @@ void __cdecl op_setpathindicatorimp(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    g_55d648 = x;
+    path_indicator_imp = x;
 }

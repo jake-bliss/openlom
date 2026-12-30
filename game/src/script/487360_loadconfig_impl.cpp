@@ -10,7 +10,7 @@ int W4c3Cfg::f487360()
     char *t = (char *)this;
     int fresh = 1;
     int cnt;
-    FILE *fp = fopen(g_55b4b8, g_5572ec);
+    FILE *fp = fopen(g_55b4b8, str_fopen_rb);
     if (fp != 0) {
         c3_fread(t + 0x18, 4, 1, fp);
         c3_fread(t + 0x1c, 4, 1, fp);
@@ -40,7 +40,7 @@ int W4c3Cfg::f487360()
         if (c3_fread(t + 0x28, 4, 1, fp) == 0)
             *(int *)(t + 0x28) = 0;
         c3_fread(t + (520), 4, 1, fp);
-        g_5a8080[g_5a7d8c].f0 = *(int *)(t + (520));
+        g_5a8080[local_player_record_index].f0 = *(int *)(t + (520));
         if (c3_fread(t + 8, 0x10, 1, fp) == 1)
             fresh = 0;
         if (c3_fread(&g_586784, 4, 1, fp) != 1)

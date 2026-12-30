@@ -105,7 +105,7 @@ void __cdecl op_addunitmodifier(GameScript *vm)
         m.d[0] = r;
     }
     if (fetch_unit2(g, (EngUnit **)&u, &idx)) {
-        ((W4c6ASlot *)(u->slots + ((lom_ix(idx * 0x4c) - 0) / 76 * 120 + 0)))->f526fe0(&m);
+        ((W4c6ASlot *)(u->slots + ((lom_ix(idx * 0x4c) - 0) / 76 * 120 + 0)))->unit_add_effect(&m);
         if (m.d[5] >= 0)
             u->f41dc40();
     }

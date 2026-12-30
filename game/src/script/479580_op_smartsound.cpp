@@ -8,5 +8,5 @@ void __cdecl op_smartsound(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4794b0 *)&g_585408)->f4794b0(x);
+    ((B4794b0 *)&g_585408)->sound_play_smart(x);
 }

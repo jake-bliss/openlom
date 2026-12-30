@@ -8,5 +8,5 @@ void __cdecl op_getcastdata(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4f1b70 *)g_584c1c)->f4f1b70(vm, id);
+    ((B4f1b70 *)spell_cast_data)->f4f1b70(vm, id);
 }

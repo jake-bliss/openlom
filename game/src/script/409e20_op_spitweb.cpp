@@ -13,7 +13,7 @@ void __cdecl op_spitweb(GameScript *vm)
         VM_PUSH_LOCALVAL(g, 1, 0);
         return;
     }
-    if (((B52b1f0 *)((char *)un + (384)))->f52b1f0()) {
+    if (((B52b1f0 *)((char *)un + (384)))->unit_can_spit_web()) {
         if (((W4b1_47c9e0 *)g_5aa12c)->f47c9e0(*(int *)((char *)un + (144)))) {
             if (*(unsigned char *)(a + (232)) & 0x10) {
                 VM_PUSH_LOCALVAL(g, 1, 0);

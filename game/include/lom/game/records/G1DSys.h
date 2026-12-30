@@ -1,5 +1,5 @@
 #pragma once
 struct G1DSys {
-    G1DImpObj *f492850(int) __asm__("__ZN8G6ImpArr7f492850Ei");
-    int f4923e0(lom_iptr, void *) __asm__("__ZN8G6ImpArr7f4923e0Ell");
+    G1DImpObj *graphic_get_imp(int) __asm__("__ZN8G6ImpArr15graphic_get_impEi");
+    int graphic_new_imp(lom_iptr, void *) __asm__("__ZN8G6ImpArr15graphic_new_impEll");
 };

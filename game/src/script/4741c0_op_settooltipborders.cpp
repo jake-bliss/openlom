@@ -39,5 +39,5 @@ void __cdecl op_settooltipborders(GameScript *vm)
             return;
         }
     }
-    ((B473a40 *)g_5a9e04)->f473a40(rc);
+    ((B473a40 *)g_5a9e04)->tooltip_set_borders(rc);
 }

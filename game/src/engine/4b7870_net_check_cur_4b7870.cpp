@@ -3,6 +3,6 @@
 void G8N::f4b7870()
 {
     int v = G2C(int, 928);
-    if (v == f4b7dd0())
+    if (v == net_local_computer_id())
         f51bc30();
 }

@@ -6,8 +6,8 @@ struct __attribute__((aligned(8))) G2rM {
     char lom_gap_0[4]; int f4[2];
     char lom_gap_1[4]; int fc;
     char r[0x4c - 0x10];
-    void f527e90(int, int *) __asm__("__ZN5G12Sl7f527e90ElPi");
-    int f52b0e0(int) __asm__("__ZN5G12Sl7f52b0e0Ei");
+    void unit_get_attr_total(int, int *) __asm__("__ZN5G12Sl19unit_get_attr_totalElPi");
+    int unit_get_special_effect(int) __asm__("__ZN5G12Sl23unit_get_special_effectEi");
     LOM_VPI f529180() __asm__("__ZN5G12Sl7f529180Ev");
 char lom_gap_2[36]; };
 static_assert(sizeof(G2rM) == 120, "");
@@ -17,5 +17,5 @@ struct __attribute__((aligned(8))) G2rGrp {
     char lom_gap_0[76]; int unit_count;
     char lom_gap_1[4]; char q[0xc4 - 0x50];
     char lom_gap_2[108]; G2rM fc4[1];
-    int f4c1c50() __asm__("__ZN5G8Ent7f4c1c50Ev");
+    int army_has_prisoners() __asm__("__ZN5G8Ent18army_has_prisonersEv");
 };

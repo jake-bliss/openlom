@@ -27,7 +27,7 @@ struct __attribute__((aligned(8))) G11N {
     char lom_gap_0[60]; int cur;
     G11Ob *f51bd20(void *) __asm__("__lom_abi_2d401e6f92");
     void f51c4c0(G11Ob *) __asm__("__ZN4G11N11post_51c4c0EP5G11Ob");
-    void f51c6b0() __asm__("__ZN4G11C13inc_6c_51c6b0Ev");
+    void f51c6b0() __asm__("__ZN4G11C16ai_advance_phaseEv");
     void sel_51c540();
 };
 void G11N::sel_51c540()

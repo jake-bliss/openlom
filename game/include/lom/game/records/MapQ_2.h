@@ -80,7 +80,7 @@ struct MapT {
 
     void f454200(int a1, int a2, int a3);
     float f4a5210(int a1, int a2);
-    int f4a55d0(int a1, int a2);
+    int map_fit_terrain_to_elevation(int a1, int a2);
     int f4a5cb0(int a1, int a2, int a3);
     void f4a5f40(void * a1, int a2, int a3);
     void go(float *a1, int a2, int a3);

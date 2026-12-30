@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-extern GameScript *g_5a7b78;
-extern unsigned g_5a7cf4;
+extern GameScript *game_script_vm;
+extern unsigned reset_unit_modifiers_proc;
 extern int *g_5a7cf8;
 struct VM2 {
     void run(unsigned, int *, int) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
@@ -10,10 +10,10 @@ struct Obj {
     void f(int) __asm__("__ZN4Army12army_set_f14Ei");
 };
 struct Slot {
-    int q(int) __asm__("__ZN5G12Sl7f52b0e0Ei");
-    void s(int, int) __asm__("__ZN5G12Sl7f52b090Eii");
-    void a(int, int *) __asm__("__ZN5G12Sl7f527e90ElPi");
-    void b(int *, int *) __asm__("__ZN5G11Sq10sum_522000EPiS0_");
+    int q(int) __asm__("__ZN5G12Sl23unit_get_special_effectEi");
+    void s(int, int) __asm__("__ZN5G12Sl23unit_set_special_effectEii");
+    void a(int, int *) __asm__("__ZN5G12Sl19unit_get_attr_totalElPi");
+    void b(int *, int *) __asm__("__ZN5G11Sq27unit_get_hit_points_and_maxEPiS0_");
     int c(int) __asm__("__ZN4D2Sy13sl_distributeEi");
     Obj *d() __asm__("__ZN5G12Sl7f529180Ev");
 };
@@ -59,9 +59,9 @@ void Self::bldg_helper_448a60()
                 int l4, l8;
                 ((Slot *)BH_ROW(PF(self, char *, 144), n, off))->b(&l4, &l8);
                 if (0 < l8 - l4 && ((Slot *)BH_ROW(PF(self, char *, 144), n, off))->c(l8 - l4)) {
-                    { GameScript *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, BH_ID(PF(self, char *, 144))); }
-                    { GameScript *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, n); }
-                    ((VM2 *)g_5a7b78)->run(g_5a7cf4, g_5a7cf8, -2);
+                    { GameScript *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, BH_ID(PF(self, char *, 144))); }
+                    { GameScript *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, n); }
+                    ((VM2 *)game_script_vm)->run(reset_unit_modifiers_proc, g_5a7cf8, -2);
                 }
                 Obj *ob = ((Slot *)BH_ROW(PF(self, char *, 144), n, off))->d();
                 if (ob != 0) {

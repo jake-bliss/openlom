@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 struct S47e2b0 {
-    int k(int *o, int a, int b) __asm__("__ZN4Self18cls7_helper_4b0700EP2R4ii");
+    int k(int *o, int a, int b) __asm__("__ZN4Self24mount_sprites_union_rectEP2R4ii");
 };
 struct T47e2b0 {
     virtual void vp_();

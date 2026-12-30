@@ -3,7 +3,7 @@
 extern char g_555f80[];
 extern "C" void *__cdecl memset(void *, int, unsigned);
 #pragma intrinsic(memset)
-struct B4921c0 { int f4921c0(void *) __asm__("__ZN8G6ImpArr7f4921c0El"); };
+struct B4921c0 { int graphic_new_bargraph(void *) __asm__("__ZN8G6ImpArr20graphic_new_bargraphEl"); };
 struct Bg430 {
     int f[8];
     ScriptValue p;
@@ -67,6 +67,6 @@ void __cdecl op_bargraph(GameScript *vm)
     } else {
         b.f[2] = 0;
     }
-    int r = ((B4921c0 *)&g_reg_5a7b50)->f4921c0(&b);
+    int r = ((B4921c0 *)&g_reg_5a7b50)->graphic_new_bargraph(&b);
     do { if ((vm)->sp != 0) { ScriptValue *s_ = (vm)->stack; int n_ = (vm)->sp - 1; (vm)->sp = n_; lom_cst(8, &(s_[n_].tag),  ((1))); lom_cst(8, &(s_[n_].i),  ((r))); } else { (vm)->raise_error(3); } } while (0);
 }

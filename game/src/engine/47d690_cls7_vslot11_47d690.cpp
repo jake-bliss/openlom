@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T47e99016cls7_dtor_47e990Ej")
+#define LOM_BIND_0 __asm__("__ZN7T47e99020follower_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4Cls76vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN4Cls76vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4Cls76vslot3EPi")
@@ -32,18 +32,18 @@ extern char *g_5cd2f4;
 extern char g_msg_55b110[];
 struct Ty47 {
     int f522b60() __asm__("__ZN4D2Rj8imp_syncEv");
-    int f522c90() __asm__("__ZN5SlotZ18army_helper_522c90Ev");
-    int f522de0() __asm__("__ZN5SlotZ18army_helper_522de0Ev");
+    int f522c90() __asm__("__ZN5SlotZ24unit_type_get_shadow_impEv");
+    int f522de0() __asm__("__ZN5SlotZ23unit_type_get_death_impEv");
 };
 struct Sub88 {
-    void f4b0400(int) __asm__("__ZN7T4b040018army_helper_4b0400Ei");
-    void f4b02c0(int) __asm__("__ZN6G7Tr3b7f4b02c0Ej");
-    void f4b0310(int) __asm__("__ZN6G7Tr3b7f4b0310Ei");
+    void f4b0400(int) __asm__("__ZN7T4b040022mount_sprites_set_typeEi");
+    void mount_sprites_set_action(int) __asm__("__ZN6G7Tr3b24mount_sprites_set_actionEj");
+    void mount_sprites_set_facing(int) __asm__("__ZN6G7Tr3b24mount_sprites_set_facingEi");
     void f4b0520(int, int) __asm__("__ZN7T4b052018army_helper_4b0520Eii");
 };
 struct Obj47 {
     void f49cd50(int, int) __asm__("__ZN7T49cd5015army_fwd_49cd50Eii");
-    void f49dcc0(int) __asm__("__ZN4G6Sw7f49dcc0Ei");
+    void imp_player_set_heading(int) __asm__("__ZN4G6Sw22imp_player_set_headingEi");
 };
 struct Self : BattleFigure {
     void f4f5a90(int) __asm__("__ZN7Q4f5a909fn_4f5a90Ei");
@@ -58,7 +58,7 @@ struct Cls7 : Self {
     virtual void vslot11();
 };
 void Cls7::vslot11()
-{LOM_UNSHIFTED("src/eng/47d690_cls7_vslot11_47d690.cpp: view unknown step: V:__ZN4Cls77vslot11Ev:u:53516@src/eng/47d690_cls7_vslot11_47d690.cpp + 0x0 as A:__ZN5G12Sl7f5291e0Ev:t");
+{LOM_UNSHIFTED("src/eng/47d690_cls7_vslot11_47d690.cpp: view unknown step: V:__ZN4Cls77vslot11Ev:u:53516@src/eng/47d690_cls7_vslot11_47d690.cpp + 0x0 as A:__ZN5G12Sl21unit_get_figure_groupEv:t");
     int t = f4c;
     Ty47 *ty;
     if (t < 0 || t >= g_5cd2f0 || g_5cd2f4 == 0)
@@ -73,7 +73,7 @@ void Cls7::vslot11()
         f4f5a90(-1);
         f47d4b0(-1);
         s88->f4b0400(-1);
-        s94->f42d750(-1, 0, -1);
+        s94->fx_set_init(-1, 0, -1);
         return;
     }
     f4f5a90(ty->f522b60());
@@ -84,26 +84,26 @@ void Cls7::vslot11()
     if (u == 0) {
         f4f5b30(2);
         f4f5b70(0);
-        s88->f4b02c0(2);
-        s88->f4b0310(0);
-        s94->f42d750(-1, 0, -1);
+        s88->mount_sprites_set_action(2);
+        s88->mount_sprites_set_facing(0);
+        s94->fx_set_init(-1, 0, -1);
         f74 = 0;
         on_place();
         return;
     }
     f4f5b30(u->f544);
     f4f5b70(u->facing());
-    s88->f4b02c0(f47d680(u->f544));
+    s88->mount_sprites_set_action(f47d680(u->f544));
     f47d630(u->f544);
-    s88->f4b0310(u->facing());
+    s88->mount_sprites_set_facing(u->facing());
     if (fb8 != 0)
-        fb8->f49dcc0(u->facing());
+        fb8->imp_player_set_heading(u->facing());
     if (fc0 != 0)
-        fc0->f49dcc0(u->facing());
+        fc0->imp_player_set_heading(u->facing());
     int k = f48;
     if (k > -1 && k < u->unit_count) {
         ((G12Sl *)(USLOT(u, k)))->army_helper_5284c0(&b, &a, &d, &c);
-        s94->f42d750(b, a, -1);
+        s94->fx_set_init(b, a, -1);
         if (PF(this, Obj47 *, 88) != 0)
             PF(this, Obj47 *, 88)->f49cd50(d, c);
         s88->f4b0520(d, c);

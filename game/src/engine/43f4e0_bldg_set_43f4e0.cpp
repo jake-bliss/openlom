@@ -18,7 +18,7 @@ struct Self : V {
     int bldg_set_43f4e0(int a, int b);
 };
 int Self::bldg_set_43f4e0(int a, int b)
-{LOM_UNSHIFTED("src/eng/44f440_city_tu_44f440.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as A:__ZN4Self15bldg_set_43f4e0Eii:t");
+{LOM_UNSHIFTED("src/eng/44f440_net_handle_set_city_building_data.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as A:__ZN4Self15bldg_set_43f4e0Eii:t");
     switch (a) {
     case 0:
         lom_cst(8, &(PF(this, int, 176)),  (b));

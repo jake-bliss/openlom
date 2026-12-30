@@ -1,5 +1,7 @@
 #include "lom_system.h"
 #include "mods_list.h"
+#include "mods_refuse.h"
+#include "lom_mods.h"
 #include "mods_sha256.h"
 #include <SDL3/SDL.h>
 #include <monocypher-ed25519.h>
@@ -7,13 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { PATH_N = 1024, SIGNATURE_LINE = 10 + 128 };
-
-static int refuse(char *why, size_t n, const char *what)
-{
-    snprintf(why, n, "%s", what);
-    return 0;
-}
+enum { SIGNATURE_LINE = 10 + 128 };
 
 static int hex_bytes(const char *s, uint8_t *out, size_t n)
 {
@@ -95,14 +91,14 @@ int lom_list_read(const char *text, size_t len, const uint8_t key[32], lom_list 
     static const char bad[] = "The mod list is not one openlom can trust";
     uint8_t signature[64];
     memset(out, 0, sizeof *out);
-    if (len > LOM_LIST_BYTES || len < SIGNATURE_LINE + 1 || text[len - 1] != '\n') return refuse(why, n, bad);
+    if (len > LOM_LIST_BYTES || len < SIGNATURE_LINE + 1 || text[len - 1] != '\n') return lom_refuse(why, n, bad);
     size_t body = len - 1 - SIGNATURE_LINE;
     if (strncmp(text + body, "signature ", 10) || !hex_bytes(text + body + 10, signature, 64) || (body && text[body - 1] != '\n') ||
         crypto_ed25519_check(signature, key, (const uint8_t *)text, body))
-        return refuse(why, n, bad);
+        return lom_refuse(why, n, bad);
 
     char *copy = malloc(body + 1);
-    if (!copy) return refuse(why, n, "Not enough memory");
+    if (!copy) return lom_refuse(why, n, "Not enough memory");
     memcpy(copy, text, body);
     copy[body] = 0;
     lom_list_entry *e = NULL;
@@ -129,20 +125,20 @@ int lom_list_read(const char *text, size_t len, const uint8_t key[32], lom_list 
     free(copy);
     if (!ok || e || !out->serial) {
         memset(out, 0, sizeof *out);
-        return refuse(why, n, "The mod list cannot be read. A newer openlom may be needed");
+        return lom_refuse(why, n, "The mod list cannot be read. A newer openlom may be needed");
     }
     return 1;
 }
 
 int lom_list_fresh(const char *mods, const lom_list *list, char *why, size_t n)
 {
-    char path[PATH_N], text[32];
-    if (snprintf(path, sizeof path, "%s/.list-serial", mods) >= (int)sizeof path) return refuse(why, n, "The mods folder path is too long");
+    char path[LOM_PATH_N], text[32];
+    if (snprintf(path, sizeof path, "%s/.list-serial", mods) >= (int)sizeof path) return lom_refuse(why, n, "The mods folder path is too long");
     size_t len = 0;
     char *old = SDL_LoadFile(path, &len);
     uint64_t seen = old ? SDL_strtoull(old, NULL, 10) : 0;
     SDL_free(old);
-    if (list->serial < seen) return refuse(why, n, "The mod list is older than one seen before");
+    if (list->serial < seen) return lom_refuse(why, n, "The mod list is older than one seen before");
     int size = snprintf(text, sizeof text, "%llu\n", (unsigned long long)list->serial);
     if (list->serial > seen && SDL_CreateDirectory(mods)) SDL_SaveFile(path, text, (size_t)size);
     return 1;
@@ -166,7 +162,7 @@ void lom_list_installed(const char *mods, const char *id, char *version, size_t 
     static const char *const places[] = {".update-", ""};
     version[0] = 0;
     for (int i = 0; i < 2 && !version[0]; i++) {
-        char path[PATH_N];
+        char path[LOM_PATH_N];
         size_t len = 0;
         if (snprintf(path, sizeof path, "%s/%s%s/mod.ini", mods, places[i], id) >= (int)sizeof path) return;
         char *text = SDL_LoadFile(path, &len);
@@ -182,7 +178,7 @@ void lom_list_installed(const char *mods, const char *id, char *version, size_t 
 
 struct lom_get {
     SDL_Process *process;
-    char to[PATH_N];
+    char to[LOM_PATH_N];
     uint64_t limit;
 };
 
@@ -194,7 +190,7 @@ static uint64_t size_of(const char *path)
 
 static const char *curl_path(void)
 {
-    static char path[PATH_N];
+    static char path[LOM_PATH_N];
     return lom_curl_path(path, sizeof path) ? path : NULL;
 }
 
@@ -204,7 +200,7 @@ lom_get *lom_get_start(const char *url, const char *to, uint64_t limit, char *wh
     lom_get *g = calloc(1, sizeof *g);
     const char *curl = curl_path();
     if (!g || !curl || !lom_list_url_ok(url) || snprintf(g->to, sizeof g->to, "%s", to) >= (int)sizeof g->to) {
-        refuse(why, n, "Cannot download that");
+        lom_refuse(why, n, "Cannot download that");
         free(g);
         return NULL;
     }
@@ -225,7 +221,7 @@ lom_get *lom_get_start(const char *url, const char *to, uint64_t limit, char *wh
     SDL_DestroyProperties(props);
     if (!g->process) {
         SDL_Log("mods: cannot start curl: %s", SDL_GetError());
-        refuse(why, n, no_curl);
+        lom_refuse(why, n, no_curl);
         free(g);
         return NULL;
     }
@@ -239,7 +235,7 @@ int lom_get_poll(lom_get *g, uint64_t *have, char *why, size_t n)
     if (*have > g->limit) {
         lom_get_end(g);
         SDL_RemovePath(g->to);
-        refuse(why, n, "The download is larger than the list says");
+        lom_refuse(why, n, "The download is larger than the list says");
         return -1;
     }
     if (!g->process) return -1;
@@ -249,7 +245,7 @@ int lom_get_poll(lom_get *g, uint64_t *have, char *why, size_t n)
     g->process = NULL;
     if (!code) return 1;
     SDL_Log("mods: curl ended with %d", code);
-    refuse(why, n, code == 6 || code == 7 || code == 28 ? "Could not reach it. Check your internet connection"
+    lom_refuse(why, n, code == 6 || code == 7 || code == 28 ? "Could not reach it. Check your internet connection"
                    : "The download failed. Press Install to go on");
     return -1;
 }
@@ -268,7 +264,7 @@ void lom_get_end(lom_get *g)
 
 int lom_list_part(const char *mods, const lom_list_entry *e, char *out, size_t n)
 {
-    char folder[PATH_N];
+    char folder[LOM_PATH_N];
     if (snprintf(folder, sizeof folder, "%s/.download", mods) >= (int)sizeof folder || !SDL_CreateDirectory(folder)) return 0;
     return snprintf(out, n, "%s/%s-%02x%02x%02x%02x.part", folder, e->id, e->sha256[0], e->sha256[1], e->sha256[2], e->sha256[3]) < (int)n;
 }
@@ -295,14 +291,14 @@ static int matches(const char *path, const uint8_t sha[32], uint64_t size)
 
 int lom_list_install(const char *mods, const lom_list_entry *e, const char *part, int in_use, char *why, size_t n)
 {
-    char file[PATH_N];
+    char file[LOM_PATH_N];
     why[0] = 0;
     if (!matches(part, e->sha256, e->size)) {
         SDL_RemovePath(part);
-        return refuse(why, n, "The download was damaged. Press Install to try again");
+        return lom_refuse(why, n, "The download was damaged. Press Install to try again");
     }
     if (snprintf(file, sizeof file, "%s.lompack", part) >= (int)sizeof file || !SDL_RenamePath(part, file))
-        return refuse(why, n, "Cannot keep the download. Is the folder read only?");
+        return lom_refuse(why, n, "Cannot keep the download. Is the folder read only?");
     int did = lom_mods_add_listed(mods, file, e->id, e->version, in_use, why, n);
     /* A refusal keeps the download, so that putting the cause right does not cost it again. */
     if (did) SDL_RemovePath(file);

@@ -19,6 +19,6 @@ void __cdecl op_setplayername(GameScript *vm)
     if (s != 0) {
         EngPlayer *p;
         if (fetch_player(vm, &p))
-            ((B4c03b0 *)g_5aa12c)->f4c03b0(*(int *)((char *)p + (5872)), s);
+            ((B4c03b0 *)g_5aa12c)->player_send_set_name(*(int *)((char *)p + (5872)), s);
     }
 }

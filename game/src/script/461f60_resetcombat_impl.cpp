@@ -1,7 +1,7 @@
 extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,12,16,20,24,28,32};
-static const int lom_cs0[] = {0,4,8,12,16,20,24};
+#include "../../include/lom/maps/offmap7.h"
+
 #include "../../include/lom/game/script/ops_w4c2.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
@@ -95,14 +95,14 @@ void W4c2Cb::f461f60()
             int b = ((W4c2Vt *)(t + (2568)))->a15();
             if (a == b) {
                 int sum;
-                do { int k = 0; sum = 0; if (PF(e, int, 152) > 0) { int *p = (int *)(e + (400)); do { int a = PF(e, int, 80); int r; if ((p[(12)] & 8) == 0) { r = *p; } else { p[(12)] &= ~8; char *u = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_cv0, lom_cs0, 7, 0 - lom_ix(lom_slot_in(8))))))->f521e00(); if (!u) { *p = 1; r = 1; } else if ((char)PF(u, int, 344) == 6 && !(PF(u, int, 344) & 0x100)) { r = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_cv0, lom_cs0, 7, 0 - lom_ix(lom_slot_in(8))))))->f522080(u, a, k); } else { *p = 1; r = 1; } } p += (30); sum += r; k++; } while (k < PF(e, int, 152)); } } while (0);
+                do { int k = 0; sum = 0; if (PF(e, int, 152) > 0) { int *p = (int *)(e + (400)); do { int a = PF(e, int, 80); int r; if ((p[(12)] & 8) == 0) { r = *p; } else { p[(12)] &= ~8; char *u = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_offmap7_v, lom_offmap7_s, 7, 0 - lom_ix(lom_slot_in(8))))))->f521e00(); if (!u) { *p = 1; r = 1; } else if ((char)PF(u, int, 344) == 6 && !(PF(u, int, 344) & 0x100)) { r = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_offmap7_v, lom_offmap7_s, 7, 0 - lom_ix(lom_slot_in(8))))))->f522080(u, a, k); } else { *p = 1; r = 1; } } p += (30); sum += r; k++; } while (k < PF(e, int, 152)); } } while (0);
                 W4C2_FLD(t, 29300) += sum;
                 int r = ((W4c2En *)e)->f421960();
                 W4C2_FLD(t, 29308) += r;
                 do { int c = *(int *)(t + (2720)); if (c < 0xf) { int j = 0; if (c > 0) { int *q = (int *)(t + (3008)); do { if (*q == PF(e, int, 440)) break; j++; q += (30); } while (j < c); } if (c <= j) { int *s = (int *)(e + (384)); int *d = (int *)((t + (2952)) + ((lom_ix(c * 0x4c) - 0) / 76 * 120 + 0)); lom_urow_copy(d, s, 1); (*(int *)(t + (2720)))++; } } } while (0);
             } else {
                 int sum;
-                do { int k = 0; sum = 0; if (PF(e, int, 152) > 0) { int *p = (int *)(e + (400)); do { int a = PF(e, int, 80); int r; if ((p[(12)] & 8) == 0) { r = *p; } else { p[(12)] &= ~8; char *u = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_cv0, lom_cs0, 7, 0 - lom_ix(lom_slot_in(8))))))->f521e00(); if (!u) { *p = 1; r = 1; } else if ((char)PF(u, int, 344) == 6 && !(PF(u, int, 344) & 0x100)) { r = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_cv0, lom_cs0, 7, 0 - lom_ix(lom_slot_in(8))))))->f522080(u, a, k); } else { *p = 1; r = 1; } } p += (30); sum += r; k++; } while (k < PF(e, int, 152)); } } while (0);
+                do { int k = 0; sum = 0; if (PF(e, int, 152) > 0) { int *p = (int *)(e + (400)); do { int a = PF(e, int, 80); int r; if ((p[(12)] & 8) == 0) { r = *p; } else { p[(12)] &= ~8; char *u = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_offmap7_v, lom_offmap7_s, 7, 0 - lom_ix(lom_slot_in(8))))))->f521e00(); if (!u) { *p = 1; r = 1; } else if ((char)PF(u, int, 344) == 6 && !(PF(u, int, 344) & 0x100)) { r = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_offmap7_v, lom_offmap7_s, 7, 0 - lom_ix(lom_slot_in(8))))))->f522080(u, a, k); } else { *p = 1; r = 1; } } p += (30); sum += r; k++; } while (k < PF(e, int, 152)); } } while (0);
                 W4C2_FLD(t, 29304) += sum;
                 int r = ((W4c2En *)e)->f421960();
                 W4C2_FLD(t, 29312) += r;
@@ -114,7 +114,7 @@ void W4c2Cb::f461f60()
             int b = ((W4c2Vt *)(t + (2568)))->a15();
             if (a == b) {
                 int sum;
-                do { int k = 0; sum = 0; if (PF(e, int, 152) > 0) { int *p = (int *)(e + (400)); do { int a = PF(e, int, 80); int r; if ((p[(12)] & 8) == 0) { r = *p; } else { p[(12)] &= ~8; char *u = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_cv0, lom_cs0, 7, 0 - lom_ix(lom_slot_in(8))))))->f521e00(); if (!u) { *p = 1; r = 1; } else if ((char)PF(u, int, 344) == 6 && !(PF(u, int, 344) & 0x100)) { r = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_cv0, lom_cs0, 7, 0 - lom_ix(lom_slot_in(8))))))->f522080(u, a, k); } else { *p = 1; r = 1; } } p += (30); sum += r; k++; } while (k < PF(e, int, 152)); } } while (0);
+                do { int k = 0; sum = 0; if (PF(e, int, 152) > 0) { int *p = (int *)(e + (400)); do { int a = PF(e, int, 80); int r; if ((p[(12)] & 8) == 0) { r = *p; } else { p[(12)] &= ~8; char *u = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_offmap7_v, lom_offmap7_s, 7, 0 - lom_ix(lom_slot_in(8))))))->f521e00(); if (!u) { *p = 1; r = 1; } else if ((char)PF(u, int, 344) == 6 && !(PF(u, int, 344) & 0x100)) { r = ((W4c2Un *)((char *)(p) - (0 - lom_cm(lom_offmap7_v, lom_offmap7_s, 7, 0 - lom_ix(lom_slot_in(8))))))->f522080(u, a, k); } else { *p = 1; r = 1; } } p += (30); sum += r; k++; } while (k < PF(e, int, 152)); } } while (0);
                 W4C2_FLD(t, 29300) += sum;
                 int r = ((W4c2En *)e)->f421960();
                 W4C2_FLD(t, 29308) += r;
@@ -153,17 +153,17 @@ void W4c2Cb::f461f60()
     ((W4c2Mp *)(t + (29616)))->f4a9ad0();
     ((W4c2Li *)(t + (29656)))->f460440();
     ((W4c2Ac *)&g_584ae8)->f51a860(W4C2_FLD(t, 32148), W4C2_FLD(t, 32152));
-    ((W4c2Aq *)&g_579458)->f45a0e0(W4C2_G(LOM_P2I(&g_5ae9c4)), W4C2_G(LOM_P2I(&g_5ae9c8)));
+    ((W4c2Aq *)&g_579458)->f45a0e0(W4C2_G(LOM_P2I(&g_5ae9c4)), W4C2_G(LOM_P2I(&map_height)));
     ((W4c2Li *)(t + (29656)))->f4f76b0();
     W4C2_FLD(t, 32220) = 0;
-    if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) != W4C2_FLD(t, 2712) &&
-        W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) != W4C2_FLD(t, 5128))
+    if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&local_player_record_index)) * 0x400) != W4C2_FLD(t, 2712) &&
+        W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&local_player_record_index)) * 0x400) != W4C2_FLD(t, 5128))
         ((W4c2Vt *)&g_5876d0)->a10(W4C2_G(LOM_P2I(&g_5a7990)) / 2, W4C2_G(LOM_P2I(&g_5a7994)) / 2, 0x140, 0xc0);
-    if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) == W4C2_FLD(t, 2712)) {
+    if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&local_player_record_index)) * 0x400) == W4C2_FLD(t, 2712)) {
         int v = ((W4c2Mp *)&g_5ae958)->f406a80(W4C2_FLD(t, 2712), -1);
         ((W4c2Ac *)&g_5876d0)->f51ab30(v % W4C2_G(LOM_P2I(&g_5ae9c4)), v / W4C2_G(LOM_P2I(&g_5ae9c4)), 0x140, 0xc0);
     }
-    if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&g_5a7d8c)) * 0x400) == W4C2_FLD(t, 5128)) {
+    if (W4C2_G(LOM_P2I(&g_5a7d90) + W4C2_G(LOM_P2I(&local_player_record_index)) * 0x400) == W4C2_FLD(t, 5128)) {
         int v = ((W4c2Mp *)&g_5ae958)->f406a80(W4C2_FLD(t, 5128), -1);
         ((W4c2Ac *)&g_5876d0)->f51ab30(v % W4C2_G(LOM_P2I(&g_5ae9c4)), v / W4C2_G(LOM_P2I(&g_5ae9c4)), 0x140, 0xc0);
     }

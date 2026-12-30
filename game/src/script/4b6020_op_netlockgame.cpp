@@ -3,6 +3,6 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_netlockgame(GameScript *vm)
 {
-    if (g_5d1e84)
-        g_5d1e84->lock_game();
+    if (network_session)
+        network_session->lock_game();
 }

@@ -43,13 +43,13 @@ struct E1Fb {
     int id0; int  id1; int  i2; int  i3;
     char p10[0x28 - 0x10];
     E1Ev ev[2][7];
-    void f4311a0() __asm__("__ZN9G2aBarter7f4311a0Ev");
+    void barter_apply_unit_transfers() __asm__("__ZN9G2aBarter27barter_apply_unit_transfersEv");
     void f4317f0(E1Pl *d, E1Pl *s, int v) __asm__("__ZN12D3This4317f023barter_pick_army_4317f0ElPci");
     int trade_apply();
 };
-extern E1Pl g_5af194[16];
+extern E1Pl player_table[16];
 extern E1Cb g_5aa12c;
-#define E1PL(k) (((k) < 0 || (k) >= 16) ? (E1Pl *)0 : &g_5af194[k])
+#define E1PL(k) (((k) < 0 || (k) >= 16) ? (E1Pl *)0 : &player_table[k])
 #define E1UN(p, k) (((k) < 0 || (k) >= 16) ? (E1Un *)0 : &(p)->u[k])
 #define E1CASE(CFC, UF, ENUM) \
     case ENUM: \
@@ -69,7 +69,7 @@ extern E1Cb g_5aa12c;
         break;
 int E1Fb::trade_apply()
 {LOM_UNSHIFTED("src/eng/431310_trade_apply_431310.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as T:E1City@src/eng/431310_trade_apply_431310.cpp");
-    f4311a0();
+    barter_apply_unit_transfers();
     int pass = 0;
     do {
         E1Pl *X;
@@ -118,25 +118,25 @@ int E1Fb::trade_apply()
             case 8:
                 r = g_5aa12c.find_2(e->w, 3);
                 if (*(Entity **)((char *)r + (136)) != 0)
-                    (*(Entity **)((char *)r + (136)))->f4245a0();
+                    (*(Entity **)((char *)r + (136)))->army_exit_site();
 #ifdef __LP64__
                 ((E1City *)r)->f68 = X->f15a8;
 #else
                 *(int *)((char *)r + 0x68) = X->f15a8;
 #endif
-                ((Entity *)r)->city_tu_44ea50(X->f15a8);
+                ((Entity *)r)->city_annexes_set_owner(X->f15a8);
                 break;
             case 9:
                 r = g_5aa12c.find_2(e->w, 2);
                 if (*(Entity **)((char *)r + (144)) != 0)
-                    (*(Entity **)((char *)r + (144)))->f4245a0();
+                    (*(Entity **)((char *)r + (144)))->army_exit_site();
                 lom_cst(8, &(*(int *)((char *)r + (152))),  (X->f15a8));
-                ((Entity *)r)->bldg_setowner_446580(X->f15a8);
+                ((Entity *)r)->building_annexes_set_owner(X->f15a8);
                 break;
             case 11:
                 r = g_5aa12c.find_2(e->w, 1);
                 if (*(Entity **)((char *)r + (176)) != 0)
-                    (*(Entity **)((char *)r + (176)))->f4245a0();
+                    (*(Entity **)((char *)r + (176)))->army_exit_site();
                 *(int *)((char *)r + (184)) = X->f15a8;
                 break;
             }

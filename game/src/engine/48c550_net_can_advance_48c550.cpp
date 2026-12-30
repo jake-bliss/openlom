@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/net_ui.h"
 extern int g_5aeef4, g_5aeef8, g_5af12c;
-struct G5ResS { int f48a400() __asm__("__ZN6G5GsAW15net_role_48a400Ev"); };
-struct G5Lst { int *f4fbed0(int *cur) __asm__("__ZN5G10Ls15lst_find_4fbed0EP5G10Fe"); };
+struct G5ResS { int f48a400() __asm__("__ZN6G5GsAW13net_game_roleEv"); };
+struct G5Lst { int *f4fbed0(int *cur) __asm__("__ZN5G10Ls22entity_table_next_armyEP5G10Fe"); };
 int net_can_advance_48c550(void)
 {
     int r = ((G5ResS *)&g_res)->f48a400();

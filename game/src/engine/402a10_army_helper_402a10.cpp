@@ -8,13 +8,13 @@ struct ArmyH : ArmyA {
 #ifdef __LP64__
 #include "../../include/lom/lp64.h"
 #include "lom_enhanced.h"
-extern char g_5aee6c[];
+extern char spell_table[];
 struct LomSpellTable {
     int *f4efe80(int) __asm__("__ZN1T12cls4_get_recEi");
 };
 static int lom_location_spell(int id)
 {
-    int *rec = ((LomSpellTable *)&g_5aee6c)->f4efe80(id);
+    int *rec = ((LomSpellTable *)&spell_table)->f4efe80(id);
     return rec && rec[6] == 0;
 }
 #endif
@@ -39,10 +39,10 @@ void ArmyH::army_helper_402a10(Entity *a)
     if (e != 0 && ((ArmyUnit *)a)->army_flag29_clear_506110(e)) {
 #endif
         void *p = ((ArmyOrder *)this)->path;
-        if (((ArmyUnit *)a)->army_tu_41cdf0(p)) {
+        if (((ArmyUnit *)a)->army_can_cast_spell(p)) {
             ((ArmyUnit *)p)->order_apply_4f20e0();
             return;
         }
     }
-    ((ArmyUnit *)this)->army_init_4010d0(a);
+    ((ArmyUnit *)this)->army_reset_order_to_idle(a);
 }

@@ -1,6 +1,6 @@
 #pragma once
 
 struct G7Tr3b {
-    void f4b02c0(int) __asm__("__ZN6G7Tr3b7f4b02c0Ej");
-    void f4b0310(int) __asm__("__ZN6G7Tr3b7f4b0310Ei");
+    void mount_sprites_set_action(int) __asm__("__ZN6G7Tr3b24mount_sprites_set_actionEj");
+    void mount_sprites_set_facing(int) __asm__("__ZN6G7Tr3b24mount_sprites_set_facingEi");
 };

@@ -2,8 +2,8 @@
 #include "../../include/lom/game/core/pools.h"
 #ifdef __LP64__
 struct L52e500Cb {
-    static void f4050e0(void *a, void *b) __asm__("__Z18army_cmd_15_4050e0P6EntityS0_");
-    static void f404f90(void *a, void *b) __asm__("__Z22army_cmd_attack_404f90P6EntityS0_");
+    static void f4050e0(void *a, void *b) __asm__("__Z20army_command_berserkP6EntityS0_");
+    static void f404f90(void *a, void *b) __asm__("__Z19army_command_attackP6EntityS0_");
 };
 #endif
 void G12Z6::f52e500(G12Un48 *a)

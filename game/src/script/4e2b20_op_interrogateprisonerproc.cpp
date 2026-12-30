@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_interrogateprisonerproc(GameScript *vm)
 {
-    g_5a7cbc = vm->pop_inline();
+    script_interrogate_prisoner_proc = vm->pop_inline();
 }

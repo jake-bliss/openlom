@@ -19,6 +19,7 @@ typedef struct {
 } lom_mod;
 
 int lom_mod_id_ok(const char *id);
+const char *lom_mod_version_problem(const char *min_openlom);
 void lom_mod_parse(const char *text, size_t len, const char *folder, lom_mod *out);
 int lom_mods_resolve(lom_mod *mods, int count, int *apply);
 

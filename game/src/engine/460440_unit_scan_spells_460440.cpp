@@ -18,11 +18,11 @@ void __fastcall unit_scan_spells(EntityTable *t)
                 u = g_5cd2f4 + ((lom_ix(k * 1000) - 0) / 1000 * 1104 + 0);
             if (u) {
                 if (PF(u, int, 768) >= 0)
-                    g_585408.f478b80(PF(u, int, 768));
+                    g_585408.sound_load_static(PF(u, int, 768));
                 if (PF(u, int, 772) >= 0)
-                    g_585408.f478b80(PF(u, int, 772));
+                    g_585408.sound_load_static(PF(u, int, 772));
                 if (PF(u, int, 776) >= 0)
-                    g_585408.f478b80(PF(u, int, 776));
+                    g_585408.sound_load_static(PF(u, int, 776));
             }
         }
     }

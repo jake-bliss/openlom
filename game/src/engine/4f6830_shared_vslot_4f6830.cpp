@@ -26,7 +26,7 @@ int Holder6::vslot6(int)
         s(f24);
         lom_cst(8, &(f20),  (-1));
         f34 |= 2;
-    } else if (f2c->f49d8f0() > 1) {
+    } else if (f2c->imp_player_frame_count() > 1) {
         f34 |= 2;
     }
     return (f34 | 2) != 0;

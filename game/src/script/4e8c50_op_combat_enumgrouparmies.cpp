@@ -40,14 +40,14 @@ void __cdecl op_combat_enumgrouparmies(GameScript *vm)
     }
     if (!fetch_unit(g, &u))
         return;
-    int cap = ((B4e7300 *)u)->f4e7300();
+    int cap = ((B4e7300 *)u)->army_layout_unit_groups();
     if (grp < 0 || grp > cap)
         return;
     int base = grp * 5;
-    int hi = g_5ae98c;
+    int hi = map_entity_high_index;
     int i = g_5ae998;
     for (; i <= hi; i++) {
-        char *o = ((W4c5T4f6000 *)g_5ae974)->f4f6000(i);
+        char *o = ((W4c5T4f6000 *)map_entity_table)->f4f6000(i);
         if (o != 0 && W4C5F(o, 8) == 0 && W4C5F(u, 144) == W4C5F(o, 144) && (~W4C5F(o, 96) & 0x100) != 0 &&
             ((B407d50 *)o)->f407d50() == 0 && ((E7Army *)o)->f420620() == 0 && base < base + 5) {
             q = (int *)(g_584690 + base);

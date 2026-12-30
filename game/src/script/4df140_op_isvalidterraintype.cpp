@@ -10,8 +10,8 @@ void __cdecl op_isvalidterraintype(GameScript *vm)
     }
     int r;
     if (x >= 0 && x < g_5aea44 && g_5aea50 != 0) {
-        if (*(int *)g_5aea30 == 0)
-            ((B5091c0 *)g_5aea30)->f5091c0();
+        if (*(int *)terrain_types == 0)
+            ((B5091c0 *)terrain_types)->f5091c0();
         r = g_5aea50[x] >= 1;
     } else
         r = 0;

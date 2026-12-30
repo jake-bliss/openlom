@@ -49,7 +49,7 @@ void __cdecl op_playimp(GameScript *vm)
             return;
         }
     }
-    lom_iptr *p = (lom_iptr *)((B492850 *)g_5a7b50)->f492850(f.id);
+    lom_iptr *p = (lom_iptr *)((B492850 *)imp_table)->graphic_get_imp(f.id);
     if (p == 0) {
         g->set_error_message(g_55c828);
         return;
@@ -68,7 +68,7 @@ void __cdecl op_playimp(GameScript *vm)
     for (int i = 0; i < LOM_SLOT(vm); i++) {
         o->f4f34c0();
         o->v6(f.a, f.b);
-        ((W4c3B4753D0 *)&g_dialog_reg)->f4753d0();
+        ((W4c3B4753D0 *)&g_dialog_reg)->display_present_back_buffer();
         Sleep(f.ms);
     }
     o->v0(1);

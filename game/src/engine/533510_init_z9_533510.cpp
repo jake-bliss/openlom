@@ -3,5 +3,5 @@
 extern G12Z9 g_5d3830;
 void init_z9()
 {
-    g_5d3830.f531a60();
+    g_5d3830.map_pathfinder_ctor();
 }

@@ -5,16 +5,16 @@ static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/c_g8bs.h"
 struct E2Sw0 {
-    int f50b800(void *fp) __asm__("__ZN6G11Q8w17sext_write_50b800EPv");
+    int f50b800(void *fp) __asm__("__ZN6G11Q8w18history_event_saveEPv");
 };
 struct E2Sw1 {
-    void f50a360(void *fp) __asm__("__ZN5G11Hd19holder_write_50a360EPv");
+    void f50a360(void *fp) __asm__("__ZN5G11Hd11treaty_saveEPv");
 };
 struct E2Sw2 {
-    void f462ff0(void *fp) __asm__("__ZN8G3CIntWr15save_int_462ff0EPv");
+    void f462ff0(void *fp) __asm__("__ZN8G3CIntWr20save_write_int_fieldEPv");
 };
 struct E2Sw3 {
-    void f51c6c0(void *fp) __asm__("__ZN4D2Sr11save_51c6c0EPv");
+    void f51c6c0(void *fp) __asm__("__ZN4D2Sr16ai_save_strategyEPv");
 };
 struct E2Sw5 {
     char p[0xce8];
@@ -52,7 +52,7 @@ int E2Sw5::tn_save(int *cnt)
         f539660(&a_d10[((lom_cm(lom_cv0, lom_cs0, 203, 3344 + lom_ix(j) * 4) - 3412) / 4)], 4, 1, fp);
     }
     f539660((char *)this + (120), 4, 1, fp);
-    ((G8Bs *)((char *)this + (104)))->f4bf0a0(fp);
+    ((G8Bs *)((char *)this + (104)))->bitset_write(fp);
     f539660((char *)this + (128), 0x1f, 1, fp);
     f539660((char *)this + (5920), 4, 1, fp);
     f539660((char *)this + (164), 0xc80, 1, fp);

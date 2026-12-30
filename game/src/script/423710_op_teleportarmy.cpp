@@ -10,5 +10,5 @@ void __cdecl op_teleportarmy(GameScript *vm)
     }
     EngUnit *u;
     if (fetch_unit(vm, &u))
-        ((B4237d0 *)u)->f4237d0(a);
+        ((B4237d0 *)u)->army_teleport(a);
 }

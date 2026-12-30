@@ -3,7 +3,7 @@
 #ifdef __LP64__
 struct G6Pl;
 struct G6Sw {
-    void f49d510(G6Pl *, int, int, int, int);
+    void imp_player_blit(G6Pl *, int, int, int, int);
 };
 extern "C" void lom_log(int, const char *, ...);
 extern "C" char *getenv(const char *);
@@ -30,7 +30,7 @@ int Holder6::vslot4(lom_iptr a, int b, int c)
     if (f2c == 0)
         return 0;
 #ifdef __LP64__
-    ((G6Sw *)f2c)->f49d510((G6Pl *)a, b, c, -1, 1);
+    ((G6Sw *)f2c)->imp_player_blit((G6Pl *)a, b, c, -1, 1);
 #else
     f2c->m(a, b, c, -1, 1);
 #endif

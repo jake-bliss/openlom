@@ -29,11 +29,11 @@ void __cdecl op_font(GameScript *vm)
     v = ((W2c2VM *)g)->pop_raise_inline();
     if ((char)v.tag != 0) {
         if (script_value_decode(&v, &d, (int *)&fc, (float *)&fx)) {
-            r = ((W4c5B493110 *)g_5a7b50)->f493110(d, c, b, LOM_SLOT(vm));
+            r = ((W4c5B493110 *)imp_table)->graphic_new_font_from_page(d, c, b, LOM_SLOT(vm));
         } else if ((~-(unsigned)((char)v.tag != 8) & v.u) == 0) {
-            g->set_error_message(g_55d8b8);
+            g->set_error_message(msg_invalid_parameters);
         } else {
-            r = ((W4c5B493200 *)g_5a7b50)->f493200(v.s, c, b, LOM_SLOT(vm));
+            r = ((W4c5B493200 *)imp_table)->graphic_new_font(v.s, c, b, LOM_SLOT(vm));
         }
         do { int _n = (g)->sp; if (_n != 0) { _n--; (g)->sp = _n; lom_cst(8, &((g)->stack[_n].tag),  ((1))); lom_sv_put((g)->stack[_n], (r)); } else { (g)->throw_error(3); } } while (0);
     }
@@ -65,11 +65,11 @@ void __cdecl op_font(GameScript *vm)
     v = ((W2c2VM *)g)->pop_raise_inline();
     if ((char)v.tag != 0) {
         if (script_value_decode(&v, &d, (int *)&fc, (float *)&fx)) {
-            r = ((W4c5B493110 *)g_5a7b50)->f493110(d, c, b, (int)vm);
+            r = ((W4c5B493110 *)imp_table)->graphic_new_font_from_page(d, c, b, (int)vm);
         } else if ((~-(unsigned)((char)v.tag != 8) & v.u) == 0) {
-            g->set_error_message(g_55d8b8);
+            g->set_error_message(msg_invalid_parameters);
         } else {
-            r = ((W4c5B493200 *)g_5a7b50)->f493200(v.i, c, b, (int)vm);
+            r = ((W4c5B493200 *)imp_table)->graphic_new_font(v.i, c, b, (int)vm);
         }
         VM_PUSH_FIELDS(g, 1, r);
     }

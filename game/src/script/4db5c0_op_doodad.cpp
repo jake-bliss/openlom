@@ -37,7 +37,7 @@ void __cdecl op_doodad(GameScript *vm)
         VM_PUSH_LOCALVAL(g, 1, -1);
         return;
     }
-    id = ((B491ef0 *)&g_reg_5a7b50)->f491ef0(d, LOM_SLOT(vm), c, b, a);
+    id = ((B491ef0 *)&g_reg_5a7b50)->graphic_new_doodad(d, LOM_SLOT(vm), c, b, a);
     if (id < 0)
         g->set_error_message(g_5727b4);
     g->push(1, LOM_SVN(id));

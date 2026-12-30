@@ -2,14 +2,14 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_order.h"
 struct Q {
-    int is_ranged() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
-    int reach() __asm__("__ZN6ArmySl16army_slot_420600Ev");
+    int is_ranged() __asm__("__ZN6ArmySl27army_current_unit_is_rangedEv");
+    int reach() __asm__("__ZN6ArmySl23army_current_unit_rangeEv");
     int pick(int) __asm__("__ZN5ArmyH18army_helper_401020EPc");
     int p420620() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
     int p458170() __asm__("__Z16gate_state_not_7v");
-    int friendly(int) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
-    void turn(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
-    void state(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    int friendly(int) __asm__("__ZN5G11Ia25army_is_visible_to_playerEi");
+    void turn(int) __asm__("__ZN5ArmyH16army_turn_towardEi");
+    void state(int) __asm__("__ZN5Ent4114army_set_stateEi");
     Entity *seek(Entity *, int, int) __asm__("__lom_abi_908e08bde7");
     int fight(Entity *, Entity *, int) __asm__("__lom_abi_cd91729c9a");
     int p408a60(Entity *, Entity *) __asm__("__ZN5ArmyH21army_try_shoot_408a60EP6EntityS1_");

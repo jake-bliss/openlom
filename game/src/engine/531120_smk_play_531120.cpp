@@ -18,7 +18,7 @@ struct D2Mg {
     int py;
 };
 struct D2Ra4 : ResMgr {
-    char *f4fe670(char *name) __asm__("__ZN5G10Pu11path_4fe670EPc");
+    char *f4fe670(char *name) __asm__("__ZN5G10Pu21file_find_local_or_cdEPc");
 };
 #ifdef __LP64__
 #define SmkOpenRet D2Sm *
@@ -52,7 +52,7 @@ struct D2Sp {
     void f531930() __asm__("__ZN4D2Sq7smk_palEv");
     int smk_play(char *name, int mode);
 };
-extern D2Sp g_5867c0;
+extern D2Sp smk_player;
 int D2Sp::smk_play(char *name, int mode)
 {
     D2Mg m;
@@ -60,7 +60,7 @@ int D2Sp::smk_play(char *name, int mode)
     if (f4 != 0)
         f531030();
     if (f224 == 0)
-        ((D2Ra4 *)&g_584ae8)->f4750b0(4, 0x280, 0x1e0, 0x10);
+        ((D2Ra4 *)&g_584ae8)->display_create_offscreen_surface(4, 0x280, 0x1e0, 0x10);
     char *path = ((D2Ra4 *)&g_584ae8)->f4fe670(name);
     h = (D2Sm *)h54d370(path, 0xfe000, -1);
     if (h == 0)
@@ -81,20 +81,20 @@ int D2Sp::smk_play(char *name, int mode)
     if (mode == 1) {
         while (f4 != 0) {
             int i;
-            g_5867c0.f530f00();
-            i = h54d354(g_5867c0.h);
+            smk_player.f530f00();
+            i = h54d354(smk_player.h);
             while (i != 0)
-                i = h54d354(g_5867c0.h);
-            if (g_5867c0.h->cur == g_5867c0.h->frames - 1)
-                g_5867c0.f531030();
+                i = h54d354(smk_player.h);
+            if (smk_player.h->cur == smk_player.h->frames - 1)
+                smk_player.f531030();
             h54d284(&m, 0, 0x100, 0x108, 1);
             if (m.message == 0x100)
-                g_5867c0.f531030();
+                smk_player.f531030();
             h54d284(&m, 0, 0x200, 0x209, 1);
             if (m.message == 0x202)
-                g_5867c0.f531030();
+                smk_player.f531030();
             if (m.message == 0x205)
-                g_5867c0.f531030();
+                smk_player.f531030();
         }
     }
     return 1;

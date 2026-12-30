@@ -15,7 +15,7 @@ extern char g_57399c[];
             (a).tag = 0; \
         } \
     } while (0)
-struct B50a570 { LOM_VPI f50a570(int, int) __asm__("__ZN5G11Hd18holder_find_50a570Eii"); };
+struct B50a570 { LOM_VPI f50a570(int, int) __asm__("__ZN5G11Hd19treaty_find_promiseEii"); };
 struct W50fQ : GameScript {
     void f40adb0(ScriptValue *out) __asm__("__lom_abi_bc09d13cdd");
 };

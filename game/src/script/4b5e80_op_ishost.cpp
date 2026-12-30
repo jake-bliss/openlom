@@ -3,6 +3,6 @@
 void __cdecl op_ishost(GameScript *vm)
 {
     int r;
-    if (g_5d1e84) { int h = g_5d1e84->f390; r = h == g_5d1e84->f4b7dd0(); } else r = 1;
+    if (network_session) { int h = network_session->f390; r = h == network_session->net_local_computer_id(); } else r = 1;
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

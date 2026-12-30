@@ -23,7 +23,7 @@ void __cdecl op_setartifactdata(GameScript *vm)
             int id = LOM_SLOT(vm);
             if (!fetch_unit2(g, &f.u, &f.idx))
                 return;
-            char *art = ((B428840 *)((char *)f.u + ((lom_ix(f.idx * 0x4c) - 0) / 76 * 120 + 0) + (384)))->f428840(id);
+            char *art = ((B428840 *)((char *)f.u + ((lom_ix(f.idx * 0x4c) - 0) / 76 * 120 + 0) + (384)))->art_list_find_by_key(id);
             if (art != 0) {
                 if (g->sp == 0) {
                     g->throw_error(3);

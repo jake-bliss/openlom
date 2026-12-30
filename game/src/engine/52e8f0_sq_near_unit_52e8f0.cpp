@@ -19,7 +19,7 @@ int D2Zm::sq_near_unit(int x, int y, int flag)
         for (i = 0, p = &f18[0]; i < 0x1e; i++, p += 3) {
             G12Un48 *u = ((G12Cb *)&g_5aa12c)->f485080(*p, 0x2f);
             if (u != 0 && u->f48 == f00 && u->f48 == t->f48 && u->f28 != t->f28) {
-                ((Map *)&g_5ae958)->fn_4a6180(x, y);
+                ((Map *)&g_5ae958)->map_loc_at_screen(x, y);
                 if (((Map *)&g_5ae958)->euclid(u->f1c, t->f1c) <= g_54e9fc) {
                     if (flag != 0)
                         ((D2Cb8 *)&g_5aa12c)->f429110(u->f28, t->f28);

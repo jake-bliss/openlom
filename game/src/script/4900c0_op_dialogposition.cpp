@@ -25,7 +25,7 @@ void __cdecl op_dialogposition(GameScript *vm)
             vm->set_error_message(g_55c39c);
             return;
         }
-        if (((W4c3B490290 *)o)->f490290(b, a) == 0)
+        if (((W4c3B490290 *)o)->dialog_set_position(b, a) == 0)
             vm->set_error_message(g_55c440);
     }
     return;

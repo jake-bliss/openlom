@@ -3,36 +3,36 @@
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
 #include "../../include/lom/direct.h"
 #include "../../include/lom/types/c_d4cscall.h"
-extern const char g_55d670[];
+extern const char ai_plan_attack_msg_tick_cancelled[];
 extern int g_5cca50;
 void __cdecl f4bb020(void *, int *);
 struct E2Mg {
-    int f47bf30() __asm__("__ZN5G4CL17f47bf30Ev");
-    int f47bf70() __asm__("__ZN5G4CL27f47bf70Ev");
-    void f47be80(void *p) __asm__("__ZN5G4CLQ7f47be80EPv");
+    int path_job_has_request() __asm__("__ZN5G4CL120path_job_has_requestEv");
+    int path_job_has_result() __asm__("__ZN5G4CL219path_job_has_resultEv");
+    void path_job_submit_request(void *p) __asm__("__ZN5G4CLQ23path_job_submit_requestEPv");
 };
 extern E2Mg g_5cc9e8;
-extern EntityTable g_5ae974;
+extern EntityTable map_entity_table;
 struct E2Cv {
-    unsigned f4c5e60(int i) __asm__("__ZN4G9Tm7f4c5e60Ei");
-    void *f4c5ec0(unsigned i) __asm__("__ZN4G9Tm7f4c5ec0Ei");
+    unsigned region_map_id_at_cell(int i) __asm__("__ZN4G9Tm21region_map_id_at_cellEi");
+    void *region_map_get_region(unsigned i) __asm__("__ZN4G9Tm21region_map_get_regionEi");
 #ifdef __LP64__
                     
 #endif
 };
 struct __attribute__((aligned(8))) E2Ow {
     char p[0xb8];
-    E2Cv *f4c6fb0() __asm__("__ZN4G9Ob7f4c6fb0Ev");
+    E2Cv *region_map_get() __asm__("__ZN4G9Ob14region_map_getEv");
     char lom_gap_0[68]; int fb8;
     int f51d580(int *e) __asm__("__ZN4D2Dk16chk_diplo_51d580EP5D2Dun");
     void f51d200(unsigned *out, int n) __asm__("__ZN4D2Ec14ev_call_51d200EP4D2Svi");
     void f51cd20(int v) __asm__("__ZN3D2Q16slot_sums_51cd20Ei");
-    void f51c6b0() __asm__("__ZN4G11C13inc_6c_51c6b0Ev");
+    void f51c6b0() __asm__("__ZN4G11C16ai_advance_phaseEv");
 };
 struct E2Vq {
     void f4d05e0(unsigned tag, int *p) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
-extern E2Vq *g_5a7b78;
+extern E2Vq *game_script_vm;
 struct E2Pr {
     int *a, *b;
 };
@@ -64,7 +64,7 @@ void E2Cs::cs_tick()
     LeaveCriticalSection(this);
     if (s0 == 3) {
         int t = ++ticks;
-        if (t > 100 && g_5cc9e8.f47bf30() == 0 && g_5cc9e8.f47bf70() == 0 && g_5cca50 == 0) {
+        if (t > 100 && g_5cc9e8.path_job_has_request() == 0 && g_5cc9e8.path_job_has_result() == 0 && g_5cca50 == 0) {
             EnterCriticalSection(this);
             int was = 0;
             if (st == 3) {
@@ -73,7 +73,7 @@ void E2Cs::cs_tick()
             }
             LeaveCriticalSection(this);
             if (was) {
-                OutputDebugStringA(g_55d670);
+                OutputDebugStringA(ai_plan_attack_msg_tick_cancelled);
                 return;
             }
         }
@@ -114,14 +114,14 @@ void E2Cs::cs_tick()
         E2Pr pr;
         int *ent;
         if (st == 1) {
-            ent = (int *)g_5ae974.find_4fbe60((int *)g_state.find(id, 3), 3);
+            ent = (int *)map_entity_table.entity_table_next_of_class((int *)g_state.find(id, 3), 3);
             if (ent != 0) {
                 do {
                     if (own->f51d580(ent) == 0) {
                         id = lom_cld(8, &(*(int *)((char *)ent + (80))));
                         break;
                     }
-                    ent = g_5ae974.find_4fbe60(ent, 3);
+                    ent = map_entity_table.entity_table_next_of_class(ent, 3);
                 } while (ent != 0);
             }
             st = ent != 0 ? 2 : 5;
@@ -149,7 +149,7 @@ void E2Cs::cs_tick()
                 EnterCriticalSection(this);
                 st = 3;
                 ticks = 0;
-                g_5cc9e8.f47be80(&job);
+                g_5cc9e8.path_job_submit_request(&job);
                 LeaveCriticalSection(this);
                 return;
             }
@@ -159,15 +159,15 @@ void E2Cs::cs_tick()
             if (p == 0) {
                 own->fb8 = -1;
             } else {
-                E2Cv *cv = own->f4c6fb0();
-                int *c = (int *)cv->f4c5ec0(cv->f4c5e60(*(int *)((char *)p + (56))));
+                E2Cv *cv = own->region_map_get();
+                int *c = (int *)cv->region_map_get_region(cv->region_map_id_at_cell(*(int *)((char *)p + (56))));
                 if (c == 0)
                     own->fb8 = -1;
                 else
                     own->fb8 = c[(7)];
             }
             own->f51d200((unsigned *)&pr, 4);
-            g_5a7b78->f4d05e0((unsigned)pr.a, pr.b);
+            game_script_vm->f4d05e0((unsigned)pr.a, pr.b);
             if (own->fb8 >= 0)
                 own->f51cd20(own->fb8);
             st = 6;

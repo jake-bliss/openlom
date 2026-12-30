@@ -12,17 +12,17 @@ void __cdecl op_getdoodadinfo(GameScript *vm)
         g->raise_error(0xe);
         return;
     }
-    int *o = (int *)((B492760 *)g_5a7b50)->f492760(LOM_SLOT(vm));
+    int *o = (int *)((B492760 *)imp_table)->graphic_get_doodad(LOM_SLOT(vm));
     if (LOM_SLOT(vm) < 0) {
         g->set_error_message(g_5727d8);
         return;
     }
-    cnt = *(int *)g_5a7b50;
+    cnt = *(int *)imp_table;
     r = 0;
     i = LOM_SLOT(vm);
     if (lom_cld(8, o) != 0 && (i = 0, 0 < cnt)) {
         do {
-            r = (long)((B491ec0 *)g_5a7b50)->f491ec0(i);
+            r = (long)((B491ec0 *)imp_table)->graphic_get_page(i);
             if (r == lom_cld(8, o))
                 break;
             i++;

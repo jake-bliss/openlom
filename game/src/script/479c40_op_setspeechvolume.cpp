@@ -15,5 +15,5 @@ void __cdecl op_setspeechvolume(GameScript *vm)
     int a = (100 - id) * 25;
     if (a > 0)
         a = -a;
-    ((B479c30 *)&g_585408)->f479c30(a);
+    ((B479c30 *)&g_585408)->sound_set_speech_volume(a);
 }

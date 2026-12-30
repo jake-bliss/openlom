@@ -12,10 +12,10 @@ int J1Xe430560::f430560()
         return 0;
     if (tag & 0x100)
         return 0;
-    J1Vq *v = (J1Vq *)g_5a7b78;
+    J1Vq *v = (J1Vq *)game_script_vm;
     int mark = v->fa78;
     v->f4d05e0(tag, LOM_SVP(LOM_I2P(void *, f24)));
-    v = (J1Vq *)g_5a7b78;
+    v = (J1Vq *)game_script_vm;
     unsigned t;
     if (v->sp < v->lim) {
         int i = v->sp + 1;
@@ -48,10 +48,10 @@ int J1Xe430560::f430560()
         v->f404ab0(0xe);
         ok = 0;
     }
-    if (mark == ((J1Vq *)g_5a7b78)->fa78 && ok)
+    if (mark == ((J1Vq *)game_script_vm)->fa78 && ok)
         return res != f28;
     ((J1Sn5047e0 *)&g_584ae8)->f5047e0((lom_iptr)g_555f38, (lom_iptr)g_555f64, 0);
-    v = (J1Vq *)g_5a7b78;
+    v = (J1Vq *)game_script_vm;
     if (v->sp != 0) {
         int i = v->sp - 1;
         v->sp = i;
@@ -63,7 +63,7 @@ int J1Xe430560::f430560()
         v->err = 0;
         v->aux = 0;
     }
-    v = (J1Vq *)g_5a7b78;
+    v = (J1Vq *)game_script_vm;
     if (v->sp < v->lim) {
         int i = v->sp + 1;
         v->sp = i;

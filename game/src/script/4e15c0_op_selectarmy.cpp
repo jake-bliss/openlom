@@ -41,7 +41,7 @@ void __cdecl op_selectarmy(GameScript *vm)
         int r = -1;
         if (a != 0) {
             r = lom_cld(8, &(a[(20)]));
-            ((B52b640 *)(g_slotbase + g_5a7d8c * 0x400))->f52b640(r);
+            ((B52b640 *)(g_slotbase + local_player_record_index * 0x400))->f52b640(r);
         }
         int n = vm->sp;
         if (n != 0) {

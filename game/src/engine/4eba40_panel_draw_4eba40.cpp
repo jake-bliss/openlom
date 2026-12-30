@@ -1,10 +1,10 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
+#include "../../include/lom/maps/offmap19_2.h"
+
 #include "../../include/lom/game/files/file_windows.h"
 extern int g_5a7ac8, g_5a7acc;
 struct E3Dst {
-    void f496340(void *, int, int, int) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void f496340(void *, int, int, int) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
     void f495f90(void *, int, int, int, int) __asm__("__ZN4D1Tc9tile_colsEP4D1R5iiii");
     void f4960f0(void *, int, int, int, int) __asm__("__ZN4D1Tw15tile_rows_shiftEP4D1R5iiii");
 };
@@ -46,7 +46,7 @@ void E3Pn::panel_draw_4eba40(E3Dst *d, int px, int py)
     if (fd4 & 1) {
         for (i = 0; i < n + 1; i++) {
             int c = pos[i];
-            int t = (int)((double)dim[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 20) / 4)] * sc + 0.5);
+            int t = (int)((double)dim[((lom_cm(lom_offmap19_2_v, lom_offmap19_2_s, 19, 20 + lom_ix(i) * 4) - 20) / 4)] * sc + 0.5);
             int o = base[i] + t / 2 + c;
             int e;
             if (i == 0) {
@@ -81,7 +81,7 @@ void E3Pn::panel_draw_4eba40(E3Dst *d, int px, int py)
     } else {
         for (i = 0; i < n + 1; i++) {
             int c = pos[i];
-            int t = (int)((double)dim[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(i) * 4) - 20) / 4)] * sc + 0.5);
+            int t = (int)((double)dim[((lom_cm(lom_offmap19_2_v, lom_offmap19_2_s, 19, 20 + lom_ix(i) * 4) - 20) / 4)] * sc + 0.5);
             int o = base[i] + t / 2 + c;
             int e;
             if (i == 0) {

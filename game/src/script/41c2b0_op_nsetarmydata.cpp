@@ -26,7 +26,7 @@ void __cdecl op_nsetarmydata(GameScript *vm)
     }
     Entity *e = g_state.lookup_army(id, 0x2f);
     if (e == 0) {
-        vm->set_error_message(g_555960);
+        vm->set_error_message(msg_no_army);
         return;
     }
     ((OgGS *)&g_state)->f41c490(id, field, v);

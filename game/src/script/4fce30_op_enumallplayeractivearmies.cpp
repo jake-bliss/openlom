@@ -26,11 +26,11 @@ void __cdecl op_enumallplayeractivearmies(GameScript *vm)
     if (script_value_decode(&w, LOM_SLOT_ADDR(vm), &jx, &jf)) {
         w = g->pop();
         if (script_value_decode(&w, &owner, &jx, &jf)) {
-            int *e = ((W4c5T4fbed0 *)g_5ae974)->f4fbed0(0);
+            int *e = ((W4c5T4fbed0 *)map_entity_table)->f4fbed0(0);
             for (;;) {
                 if (e == 0)
                     return;
-                int *next = ((W4c5T4fbed0 *)g_5ae974)->f4fbed0(LOM_PARG(e));
+                int *next = ((W4c5T4fbed0 *)map_entity_table)->f4fbed0(LOM_PARG(e));
                 Entity *c = (Entity *)e;
                 if ((unsigned)LOM_LINKIDX(c->get_link()) != (unsigned)owner) {
                     e = next;

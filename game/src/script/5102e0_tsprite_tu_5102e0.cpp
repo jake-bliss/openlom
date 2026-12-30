@@ -6,7 +6,7 @@ struct LfPair {
     int a, b;
 };
 struct LfB : BldgC {
-    int f43e820(int **out, int a, int b, int c) __asm__("__ZN4Self14bldg_tu_43e820EPP3Reciii");
+    int f43e820(int **out, int a, int b, int c) __asm__("__ZN4Self27building_check_upgrade_costEPP3Reciii");
     LfPair *f43e680(LfPair *r, int a) __asm__("__ZN5BldgH13bldg_site_posEPii");
 };
 struct LfMp : Map {
@@ -28,7 +28,7 @@ int LfTS::tsprite_tu_5102e0(int a1, int a2, int plp, int a4, int a5)
         int lk = LOM_LINKINT(get_link());
         int pl = plp;
         if (pl == lk || pl < 0) {
-            int k = g_5ae974.f452a50(x);
+            int k = map_entity_table.f452a50(x);
             if (k != -1) {
                 Entity *c = g_state.find(k, 3);
                 if (c && (LOM_LINKIDX(c->get_link()) == pl || pl < 0)) {

@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T452c2016city_dtor_452c20Ej")
+#define LOM_BIND_0 __asm__("__ZN7T452c2016city_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4City6vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4City6vslot3EPi")
@@ -21,8 +21,8 @@
 #include "../../include/lom/lp64.h"
 extern char g_rec_5af194[];
 #ifdef __LP64__
-extern char g_5af194[];
-#define PLAYER_BASE ((char *)&g_5af194)
+extern char player_table[];
+#define PLAYER_BASE ((char *)&player_table)
 #else
 #define PLAYER_BASE g_rec_5af194
 #endif
@@ -38,8 +38,8 @@ int City::vslot5(int a, int b, int c)
     S12Sub2 *w = PF(this, S12Sub2 *, 88);
     if (w == 0)
         return 0;
-    int idx = f4c6fc0()->f54[this->location].b;
-    if (idx > f4c6fc0()->f4c) {
+    int idx = map_get()->f54[this->location].b;
+    if (idx > map_get()->f4c) {
         r = 0;
         lom_cst(8, &(PF(this, int, 40)),  (1000));
     } else {
@@ -54,7 +54,7 @@ int City::vslot5(int a, int b, int c)
     w->f49cd80(a, b, PF(this, int, 112), 1, r);
     lom_cst(8, &(PF(this, int, 40)),  (a));
     lom_cst(8, &(PF(this, int, 48)),  (b));
-    if (g_rec_5a8078[g_5a7d8c].state == 6 && (PF(this, unsigned char, 96) & 2) == 0) {
+    if (g_rec_5a8078[local_player_record_index].state == 6 && (PF(this, unsigned char, 96) & 2) == 0) {
         Entity *e = this->city_army;
         if (e == 0 || (e->flags & 0x20) == 0)
             return 1;
@@ -66,12 +66,12 @@ int City::vslot5(int a, int b, int c)
         else
             p = 0;
         if (p && PF(p, S12Sub2 *, 80)) {
-            int n = PF(p, S12Sub2 *, 80)->f49d8f0();
+            int n = PF(p, S12Sub2 *, 80)->imp_player_frame_count();
             if (n > 0) {
                 int t = (this->id + g_5af134) % n;
-                PF(p, S12Sub2 *, 80)->f49da80((PF(this, unsigned char, 96) & 2) ? 0 : 1);
+                PF(p, S12Sub2 *, 80)->imp_player_set_sequence((PF(this, unsigned char, 96) & 2) ? 0 : 1);
                 lom_cst(8, &((*(S12Sub2 * *)((char *)(p) + (80)))->f0c),  (t - 1));
-                PF(p, S12Sub2 *, 80)->f49d9a0();
+                PF(p, S12Sub2 *, 80)->imp_player_step_frame();
                 PF(p, S12Sub2 *, 80)->f49cd80(PF(p, int, 5904) + a, PF(p, int, 5908) + b, -1, 0, 2);
             }
         }

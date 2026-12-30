@@ -1,2 +1,2 @@
 #pragma once
-struct B4e7300 { int f4e7300() __asm__("__ZN4G9Pg7f4e7300Ev"); };
+struct B4e7300 { int army_layout_unit_groups() __asm__("__ZN4G9Pg23army_layout_unit_groupsEv"); };

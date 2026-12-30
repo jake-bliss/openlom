@@ -279,7 +279,7 @@ extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -289,17 +289,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -346,7 +346,7 @@ int __cdecl f504f00(int, int);
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -365,7 +365,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
@@ -407,36 +407,36 @@ extern int g_583654, g_58364c, g_583650, g_58365c, g_5789b8, g_58362c;
 #include "../records/G6Pay.h"
 #define G6D(n) virtual int __stdcall d##n();
 #include "../records/G6Dds.h"
-int __cdecl f4756f0(int, const char *) __asm__("__Z7f4756f0i");
+int __cdecl ddraw_check_result(int, const char *) __asm__("__Z18ddraw_check_resulti");
 #include "../records/G6Rm.h"
 
 struct G6Pl {
     lom_iptr a0; int w; char lom_gap_0[4]; int  h; char lom_gap_1[4]; int  pitch; lom_iptr x10; int flags;
     G6Dds *z18;
     char *z1c;
-    void f494610();
-    int f494630(G6Pl *src, int *rect);
-    void f496880(void *q, int a, int b, int c, int d) __asm__("__ZN5D4Pl620pl_blit_shade_496880EP4D4Spiihh");
-    void f496340(void *q, int a, int b, int c) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void surface_clear_fields();
+    int surface_set_sub_rect(G6Pl *src, int *rect);
+    void f496880(void *q, int a, int b, int c, int d) __asm__("__ZN5D4Pl625surface_blit_keyed_shadowEP4D4Spiihh");
+    void f496340(void *q, int a, int b, int c) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
     void f495640(void *q, int a, int b, int c, int d, int e, int f) __asm__("__ZN4D4Ds18map_outline_495640EP4D4Mpiisiii");
-    int f4952c0(int a, int b, int c);
-    void f495590();
-    void f495080();
-    int f495170(G6Dds *s, lom_iptr tag);
+    int surface_allocate(int a, int b, int c);
+    void surface_free();
+    void surface_unlock();
+    int surface_lock(G6Dds *s, lom_iptr tag);
     void f495370(lom_iptr a);
     G6Pl(G6Dds *s);
     G6Pl(int w, int h);
     G6Pl(G6Dds *s, G6O2 *o, G6O3 *c);
-    G6Pl() { g_583648 += 0x20; f494610(); }
-    ~G6Pl() { g_583648 -= 0x20; f495590(); }
+    G6Pl() { surface_memory_bytes += 0x20; surface_clear_fields(); }
+    ~G6Pl() { surface_memory_bytes -= 0x20; surface_free(); }
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *q) { eng_dbg_free(q, eng_dbg_file, 0x3eb, 0); }
 };
 struct G6Pl2 {
     lom_iptr a0;
     char b[0x1c]; LOM_PAD(20);
-    void f494610() __asm__("__ZN4G6Pl7f494610Ev");
-    void f495370(lom_iptr a) __asm__("__ZN4D4Pl18pl_load_pal_495370EPKc");
+    void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    void f495370(lom_iptr a) __asm__("__ZN4D4Pl20surface_load_pictureEPKc");
     G6Pl2(lom_iptr x);
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *q) { eng_dbg_free(q, eng_dbg_file, 0x3eb, 0); }
@@ -471,23 +471,23 @@ struct G6Imp {
     ~G6Imp() __asm__("__lom_thisret___Z19render_thunk_491670Pv");
     static void *operator new[](__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3fa, 0); }
     static void operator delete[](void *q) { if (q) eng_dbg_free(q, eng_dbg_file, 0x3f6, 0); }
-    void f491680();
-    int f491910(G5Rect *r, int x, int y);
+    void graphic_slot_release();
+    int graphic_bounds(G5Rect *r, int x, int y);
     unsigned f493520();
     void f4935a0(int a);
-    int f4935c0(G6Pl *pl, int x, int y, int a, int b);
+    int graphic_draw(G6Pl *pl, int x, int y, int a, int b);
 };
 #include "../records/G6Pay2.h"
 #include "../records/G6Sc.h"
-struct G6Res { lom_iptr f4b9e00(int id) __asm__("__ZN5G8Arr7f4b9e00Ei"); };
+struct G6Res { lom_iptr sprite_ref_palette_get(int id) __asm__("__ZN5G8Arr22sprite_ref_palette_getEi"); };
 extern G6Res g_5cd34c;
 
 #include "../records/G6ImpArr.h"
-extern G6ImpArr g_5a7b50;
+extern G6ImpArr imp_table;
 #include "../records/G6C3.h"
 struct G6Adv {
     int *f49cc80(int *buf) __asm__("__ZN4G6Sw7f49cc80EPi");
-    void f49d510(G6Pl *o, int x, int y, int a, int b) __asm__("__ZN4G6Sw7f49d510EP4G6Pliiii");
+    void imp_player_blit(G6Pl *o, int x, int y, int a, int b) __asm__("__ZN4G6Sw15imp_player_blitEP4G6Pliiii");
     void f49d880() __asm__("__Z19render_thunk_49d880v");
 };
 extern "C" void *__cdecl memmove(void *, const void *, unsigned) __asm__("_lom_crt_memmove");
@@ -499,7 +499,7 @@ extern unsigned char g_583630;
 #include "../records/G6Tx.h"
 int __stdcall f47f420(char *, int, int, int);
 #include "../records/G6Ui.h"
-extern G6Ui *g_5a7b78;
+extern G6Ui *game_script_vm;
 
 #include "../records/G6Nd.h"
 #include "../records/G6Cr.h"
@@ -512,13 +512,13 @@ extern G6Pm g_5ae958;
 #include "../records/G6Sl.h"
 #include "../records/G6Sa.h"
 extern G6Sa g_5aebd0;
-extern int g_5ae9c4, g_5ae9c8;
+extern int g_5ae9c4, map_height;
 #include "../records/G6Gx.h"
 extern G6Gx g_5aa12c;
 void __cdecl f45a360(int *, int *, char) __asm__("__Z15dir_rotate_pairPiS_c");
 #include "../records/G6Sh.h"
 
-extern G6Pe g_5af194[16];
+extern G6Pe player_table[16];
 #include "../records/G6Xx.h"
 #include "../records/G6Hk.h"
 extern "C" __declspec(dllimport) int __stdcall g_54d284(void *, int, int, int, int);
@@ -546,16 +546,16 @@ struct G6Gs {
     char p698[0x6d0 - 0x698];
     unsigned short *cache;
     int cap; int  used;
-    unsigned short *f49b2a0(unsigned char *rgb, void *u);
-    int f49b180(int idx, int a, int b, int c);
-    int f4750b0(int idx, int a, int b, int c) __asm__("__ZN6G4CGfx7f4750b0Eiiii");
+    unsigned short *gfx_find_or_add_palette(unsigned char *rgb, void *u);
+    int gfx_fit_surface(int idx, int a, int b, int c);
+    int display_create_offscreen_surface(int idx, int a, int b, int c) __asm__("__ZN6G4CGfx32display_create_offscreen_surfaceEiiii");
 };
 extern int g_58371c;
-extern unsigned g_5853ec, g_5853f0, g_5853f4, g_5853f8, g_5853fc, g_585400;
+extern unsigned pixel_red_shift, g_5853f0, pixel_green_shift, g_5853f8, pixel_blue_shift, g_585400;
 #include "../records/G6Dsc.h"
-extern G6Dd *g_585168;
+extern G6Dd *dd_object;
 extern G6Dsc g_583660;
-extern int g_583720, g_58372c;
+extern int imp_surface_desc_ready, g_58372c;
 extern G6Dds *g_585178;
 extern int g_583724, g_583728;
 
@@ -568,5 +568,5 @@ struct G6Sk {
     ~G6Sk() __asm__("__lom_thisret___ZN4G8Hr17pool_thunk_4b9b20Ev");
 };
 
-void __cdecl f4f46f0(G6Hd *h, G6Fr *f, void *dst, int a, int b) __asm__("__Z18surf_decode_4f46f0P4D4OwP4D4RcPhS3_i");
+void __cdecl f4f46f0(G6Hd *h, G6Fr *f, void *dst, int a, int b) __asm__("__Z16imp_decode_frameP4D4OwP4D4RcPhS3_i");
 #include "../records/G6Sw.h"

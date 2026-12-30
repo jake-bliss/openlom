@@ -3,5 +3,5 @@
 #include "../../include/lom/types/sound_manager.h"
 void G7Nb::f4b4200()
 {
-    ((SoundManager *)&g_585408)->f4b3620(((G7Music *)this)->stream[0].name, 0);
+    ((SoundManager *)&g_585408)->snd_play_file_on_slot(((G7Music *)this)->stream[0].name, 0);
 }

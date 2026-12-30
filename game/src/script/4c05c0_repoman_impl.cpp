@@ -11,10 +11,10 @@ void W4c4Rp::repoBody()
         flag = 1;
     if (flag)
         return;
-    W4c4Un *e = (W4c4Un *)((W4c4Lst *)g_5ae974)->f4fbed0(0);
+    W4c4Un *e = (W4c4Un *)((W4c4Lst *)map_entity_table)->f4fbed0(0);
     while (e) {
-        W4c4Un *nx = (W4c4Un *)((W4c4Lst *)g_5ae974)->f4fbed0(LOM_PARG(e));
-        if (LOM_LINKIDX(e->get_link()) == l15a8 && !e->f4c1cf0()) {
+        W4c4Un *nx = (W4c4Un *)((W4c4Lst *)map_entity_table)->f4fbed0(LOM_PARG(e));
+        if (LOM_LINKIDX(e->get_link()) == l15a8 && !e->army_is_prisoner()) {
             int mask = 0;
             W4c4Sl *s = (W4c4Sl *)((char *)e + (384));
 #ifdef __LP64__
@@ -22,7 +22,7 @@ void W4c4Rp::repoBody()
 #else
             for (int i = 0; i < W4C4F(e, 0x4c); i++, s = (W4c4Sl *)((char *)s + 0x4c)) {
 #endif
-                if (!s->f525f10()) {
+                if (!s->unit_is_leader()) {
                     int o[5];
                     if (s->f522350(W4C4F(e, 80), i, o)) {
                         if ((o[0] < 0 && d10 < 0) || (o[2] < 0 && d18 < 0) ||

@@ -41,7 +41,7 @@ void __cdecl op_geteditboxdata(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    EbTx *o = (EbTx *)((W4c5B493360 *)g_5a7b50)->f493360(LOM_SLOT(vm));
+    EbTx *o = (EbTx *)((W4c5B493360 *)imp_table)->graphic_get_edit_box(LOM_SLOT(vm));
     if (o == 0) {
         g->set_error_message(g_5728dc);
         return;
@@ -51,12 +51,12 @@ void __cdecl op_geteditboxdata(GameScript *vm)
     EB_PUSH(g, 1, o->y);
     EB_PUSH(g, 8, o->text);
     EB_PUSH(g, 1, o->n10);
-    int cnt = *(int *)g_5a7b50;
+    int cnt = *(int *)imp_table;
     lom_iptr r = 0;
     int i = LOM_SLOT(vm);
     if (o->font != 0 && (i = 0, 0 < cnt)) {
         do {
-            r = ((L492 *)g_5a7b50)->f492de0(i);
+            r = ((L492 *)imp_table)->f492de0(i);
             if (r == (lom_iptr)o->font)
                 break;
             i++;
@@ -80,7 +80,7 @@ void __cdecl op_geteditboxdata(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    int *o = ((W4c5B493360 *)g_5a7b50)->f493360(LOM_SLOT(vm));
+    int *o = ((W4c5B493360 *)imp_table)->graphic_get_edit_box(LOM_SLOT(vm));
     if (o == 0) {
         g->set_error_message(g_5728dc);
         return;
@@ -90,12 +90,12 @@ void __cdecl op_geteditboxdata(GameScript *vm)
     W4C5_PUSH_RAISE_LV(g, 1, o[1]);
     W4C5_PUSH_RAISE_LV(g, 8, o[2]);
     W4C5_PUSH_RAISE_LV(g, 1, o[4]);
-    int cnt = *(int *)g_5a7b50;
+    int cnt = *(int *)imp_table;
     int r = 0;
     int i = LOM_SLOT(vm);
     if (o[5] != 0 && (i = 0, 0 < cnt)) {
         do {
-            r = ((L492 *)g_5a7b50)->f492de0(i);
+            r = ((L492 *)imp_table)->f492de0(i);
             if (r == o[5])
                 break;
             i++;

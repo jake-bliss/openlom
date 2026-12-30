@@ -5,7 +5,7 @@
 struct OgBp {
 };
 void __cdecl canupgradebuilding_q(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/442ec0_op_canupgradebuilding.cpp: view parted flow: V:__Z20canupgradebuilding_qP10GameScript:c:57945@src/vm/442ec0_op_canupgradebuilding.cpp + 0x0 as T:B13@src/eng/43e910_bldg_tu_43e910.cpp"); LOM_UNSHIFTED("src/vm/442ec0_op_canupgradebuilding.cpp: view parted flow: V:__Z20canupgradebuilding_qP10GameScript:d:57981@src/vm/442ec0_op_canupgradebuilding.cpp + 0x0 as T:T44ede0@src/eng/44ede0_city_tu_44ede0.cpp");
+{LOM_UNSHIFTED("src/vm/442ec0_op_canupgradebuilding.cpp: view parted flow: V:__Z20canupgradebuilding_qP10GameScript:c:57945@src/vm/442ec0_op_canupgradebuilding.cpp + 0x0 as T:B13@src/eng/43e910_building_enum_possible.cpp"); LOM_UNSHIFTED("src/vm/442ec0_op_canupgradebuilding.cpp: view parted flow: V:__Z20canupgradebuilding_qP10GameScript:d:57981@src/vm/442ec0_op_canupgradebuilding.cpp + 0x0 as T:T44ede0@src/eng/44ede0_city_check_building_cost.cpp");
     lom_iptr t = 0;
     int x;
     {
@@ -21,7 +21,7 @@ void __cdecl canupgradebuilding_q(GameScript *vm)
         ok = c->bldg_tu_43e820_4(&t, OG_FLD(c, 176), OG_FLD(c, 184) + 1, l);
     } else if (d != 0) {
         Entity *l = d->get_link();
-        ok = d->city_tu_44ede0(&t, 0, (*(int *)((char *)(void *)((lom_iptr)(d) | 0) + (304))) + 1, l);
+        ok = d->city_check_building_cost(&t, 0, (*(int *)((char *)(void *)((lom_iptr)(d) | 0) + (304))) + 1, l);
     } else {
         vm->set_error_message(g_556710);
         ok = 0;

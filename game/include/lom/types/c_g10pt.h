@@ -1,6 +1,6 @@
 #pragma once
 
 struct G10Pt {
-    char *path_4fe5b0(char *tail) __asm__("__ZN5G10Pt11path_4fe5b0EPKc");
-    void *open_4fe6e0(const char *name) __asm__("__ZN5G10Op11open_4fe6e0EPc");
+    char *file_build_cd_path(char *tail) __asm__("__ZN5G10Pt18file_build_cd_pathEPKc");
+    void *file_open_local_or_cd(const char *name) __asm__("__ZN5G10Op21file_open_local_or_cdEPc");
 };

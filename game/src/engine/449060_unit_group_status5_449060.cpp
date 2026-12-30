@@ -20,7 +20,7 @@ int __stdcall unit_group_status5_449060(lom_iptr b)
                 e = LOM_P2I(g_5cd2ec.d) + ( ( lom_ix ( id * 1000) - 0 ) / 1000 * 1104 + 0 ) ;
             if (e != 0 && *LOM_I2P(int *, e + ( 56 )) == 0) {
                 out = 0;
-                m->f527e90(0x2e, &out);
+                m->unit_get_attr_total(0x2e, &out);
                 if (m->fc >= out)
                     b++;
                 n++;

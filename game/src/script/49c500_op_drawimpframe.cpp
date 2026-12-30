@@ -42,7 +42,7 @@ void __cdecl op_drawimpframe(GameScript *vm)
     if (script_value_decode(&f.v, &f.a5, (int *)&f.f2, &f.f1)) {
         f.v6 = g->pop();
         if (script_value_decode(&f.v6, LOM_SLOT_ADDR(vm), (int *)&f.f1, &f.f2)) {
-            lom_iptr *p = (lom_iptr *)((B492850 *)g_5a7b50)->f492850(LOM_SLOT(vm));
+            lom_iptr *p = (lom_iptr *)((B492850 *)imp_table)->graphic_get_imp(LOM_SLOT(vm));
             if (p == 0) {
                 g->set_error_message(g_55c8a0);
                 return;
@@ -50,7 +50,7 @@ void __cdecl op_drawimpframe(GameScript *vm)
             W4c3Imp *o = new W4c3Imp(*p, 0);
             o->f4f31f0(*p, f.a5, f.a4, f.a3);
             o->v6(f.a2, f.a1);
-            ((W4c3B4753D0 *)&g_dialog_reg)->f4753d0();
+            ((W4c3B4753D0 *)&g_dialog_reg)->display_present_back_buffer();
             return;
         }
     }

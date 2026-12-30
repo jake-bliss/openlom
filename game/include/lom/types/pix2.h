@@ -16,7 +16,7 @@ struct Pix2 {
     unsigned short m91a;
     unsigned short m91c;
     unsigned short m91e;
-    int f474ee0(int, int, int);
+    int rgb_to_pixel16(int, int, int);
 };
 
 struct RecB : G12Bt {
@@ -149,9 +149,9 @@ struct Slider {
     int fx;
     int fy;
     void f4eb680(int, int);
-    void f4eb860(int *);
-    void f4eb910();
-    int f4ec2b0(int, int, int);
+    void ui_slider_bar_set_segment_widths(int *);
+    void ui_slider_bar_compute_edges();
+    int ui_slider_bar_mouse(int, int, int);
 };
 
 struct Slots {
@@ -163,21 +163,21 @@ struct Slots {
     unsigned char pad4bb4[92];
     int w4c10;
     void f4b4570();
-    void f4b6be0(int, int);
+    void net_assign_leader(int, int);
     void f4b6fc0(int);
-    void f4b7a20();
+    void net_resync_player_setup();
     int f4b8020(int *, int);
-    int f4b8fa0(int, int *);
-    void f4b9420(int, int);
+    int net_get_computer_guid(int, int *);
+    void net_post_set_controller_packet(int, int);
 };
 
 struct Sn512 {
-    int f4755e0();
-    void f4756c0(int);
+    int display_lock_render_buffer();
+    void display_unlock_render_buffer(int);
 };
 
 struct Snd {
     unsigned char pad000[5044];
     void *i13b4;
-    int f4783d0();
+    int sound_manager_init_directsound();
 };

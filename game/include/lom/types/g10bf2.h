@@ -17,7 +17,7 @@ struct G10Fq2 {
     char dir[260];   
 
     void f504f60();
-    void f504fb0(int a1, int a2);
+    void save_trim_temp_log(int a1, int a2);
     void f5050d0();
     char * f505110(int a1, int a2);
 };
@@ -139,7 +139,7 @@ struct G11Pk2 {
     void f4896c0();
     void f48a080(int a1);
     void f4a19c0(int a1, int a2, int a3);
-    void f4b2310();
+    void net_send_options_packet();
     int f50b9a0();
     int f50b9d0();
 };

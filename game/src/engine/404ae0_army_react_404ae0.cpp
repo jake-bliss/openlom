@@ -5,7 +5,7 @@
 int __cdecl f504f00(int, int);
 struct Qh {
     int f525fc0() __asm__("__ZN5G12Sl7f525fc0Ev");
-    void f522000(int *, int *) __asm__("__ZN5G11Sq10sum_522000EPiS0_");
+    void f522000(int *, int *) __asm__("__ZN5G11Sq27unit_get_hit_points_and_maxEPiS0_");
 };
 struct Qm : G9Ct {
 };
@@ -89,12 +89,12 @@ void ArmyH::army_react_404ae0(Entity *t, Entity *u)
     }
     PF(u, unsigned char, 232) = b;
     int cand = g_state.map.neighbours[x + loc * 8];
-    if (((Qm *)&g_state.map)->f4edc30(cand, PF(u, int, 168)) == 0) {
+    if (((Qm *)&g_state.map)->map_loc_free_for_terrain_mask(cand, PF(u, int, 168)) == 0) {
         int i = 0;
         do {
             if (i != dir) {
                 cand = g_state.map.neighbours[i + u->location * 8];
-                if (((Qm *)&g_state.map)->f4edc30(cand, PF(u, int, 168)) != 0)
+                if (((Qm *)&g_state.map)->map_loc_free_for_terrain_mask(cand, PF(u, int, 168)) != 0)
                     goto done;
             }
             i++;

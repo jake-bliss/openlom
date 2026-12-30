@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/interface/ui_sound.h"
 #include "../../include/lom/lp64.h"
-extern char g_5af194[];
+extern char player_table[];
 int G4CCom::f47c610(int *p)
 {
     G4CEn *e = f485080(p[0], 0x2f);
@@ -13,7 +13,7 @@ int G4CCom::f47c610(int *p)
     if (i < 0 || i >= 16)
         r = 0;
     else
-        r = LOM_I2P(G4CPl *, ( ( lom_ix ( i * 0x1d84 ) - 0 ) / 7556 * 8384 + 0 ) + LOM_P2I(&g_5af194));
+        r = LOM_I2P(G4CPl *, ( ( lom_ix ( i * 0x1d84 ) - 0 ) / 7556 * 8384 + 0 ) + LOM_P2I(&player_table));
     if (r != 0) {
         if (r->f4bb5a0() != 0) {
             G4CPk b;
@@ -26,7 +26,7 @@ int G4CCom::f47c610(int *p)
             b.d[6] = (LOM_UNSHIFTED("src/eng/47c610_com_47c610.cpp:25: []: object of unknown layout"), p[6]);
             b.d[7] = (LOM_UNSHIFTED("src/eng/47c610_com_47c610.cpp:26: []: object of unknown layout"), p[7]);
             b.d[8] = (LOM_UNSHIFTED("src/eng/47c610_com_47c610.cpp:27: []: object of unknown layout"), p[8]);
-            f47c6e0(b.d, (LOM_UNSHIFTED("src/eng/47c610_com_47c610.cpp:28: []: object of unknown layout"), p[9]));
+            path_request_submit(b.d, (LOM_UNSHIFTED("src/eng/47c610_com_47c610.cpp:28: []: object of unknown layout"), p[9]));
         }
     }
     return 1;

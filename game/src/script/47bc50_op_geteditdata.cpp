@@ -8,6 +8,6 @@ void __cdecl op_geteditdata(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r = ((B47b7b0 *)g_5aa08c)->f47b7b0(x);
+    int r = ((B47b7b0 *)g_5aa08c)->edit_input_get_data(x);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

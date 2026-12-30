@@ -4,7 +4,7 @@
 struct G6SwI : G6Sw {
     int *sw_rect(int *, int, int) __asm__("__ZN4I5Sw7sw_rectEPiii");
 };
-extern int g_5557e0;
+extern int map_view_mode;
 struct T47e1e0 {
     virtual void vp_();
     char p0[0x8];
@@ -23,7 +23,7 @@ struct Cls7 : T47e1e0 {
 };
 int Cls7::vslot3(int *r)
 {
-    if (g_5557e0 != 2 && (flags & 0x32) == 0)
+    if (map_view_mode != 2 && (flags & 0x32) == 0)
         return 0;
     if (s88.cls7_helper_4b0860(r, f0c, f10))
         return 1;

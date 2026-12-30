@@ -2,7 +2,7 @@
 
 struct G4CB6 {
     int a;
-    void f47b560();
+    void edit_input_disable();
 };
 
 struct G4CBufL {

@@ -2,7 +2,7 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 extern int g_58312c;
-extern char g_557900[], g_5578f0[];
+extern char msg_out_of_memory[], g_5578f0[];
 struct G3MEl {
     int d[12];
     G3MEl() __asm__("__ZN5G4CV4C1Ev");
@@ -26,7 +26,7 @@ G3MObj *G3MObj::copy_ctor_46b8b0(int *p)
     int n = p[0x4b2];
     if (n >= 1 && n <= 0x64) {
         arr = new G3MEl[n];
-        if (arr == 0) ((ResMgrB9 &)g_584ae8).f5047d0(g_557900);
+        if (arr == 0) ((ResMgrB9 &)g_584ae8).f5047d0(msg_out_of_memory);
         else {
             f44 = p[(1216)];
             fc = p[0x4b2];

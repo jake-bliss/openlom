@@ -8,7 +8,7 @@ void __cdecl op_setterrainbrush(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int *p = &g_5a7d90[g_5a7d8c].f4;
+    int *p = &g_5a7d90[local_player_record_index].f4;
     *p = x;
-    g_5a7d90[g_5a7d8c].f8 = 0;
+    g_5a7d90[local_player_record_index].f8 = 0;
 }

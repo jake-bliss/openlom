@@ -23,9 +23,9 @@ void __cdecl op_getunitfate(GameScript *vm)
     }
     int r;
     if (b == -13) {
-        r = ((B42f480 *)g_5adc50)->f42f480(0, a, &out);
+        r = ((B42f480 *)g_5adc50)->autocalc_get_unit_fate(0, a, &out);
     } else if (b == -14) {
-        r = ((B42f480 *)g_5adc50)->f42f480(1, a, &out);
+        r = ((B42f480 *)g_5adc50)->autocalc_get_unit_fate(1, a, &out);
     } else {
         vm->set_error_message(g_555f08);
         VM_PUSH_LOCALVAL(vm, 1, 0);

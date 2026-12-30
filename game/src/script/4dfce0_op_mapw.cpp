@@ -3,7 +3,7 @@
 void __cdecl op_mapw(GameScript *vm)
 {
     ScriptValue v;
-    v.i = g_5ae9b4;
+    v.i = map_grid_width;
     v.tag = 1;
     vm_push_valarg(vm, v);
 }

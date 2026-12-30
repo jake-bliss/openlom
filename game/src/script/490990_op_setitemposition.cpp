@@ -27,7 +27,7 @@ void __cdecl op_setitemposition(GameScript *vm)
         }
     }
     if (f4906d0(vm, &u)) {
-        int *o = ((B48d810 *)u)->f48d810(c);
+        int *o = ((B48d810 *)u)->dialog_item_at(c);
         if (o == 0) {
             vm->set_error_message(g_55c468);
             return;

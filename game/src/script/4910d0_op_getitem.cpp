@@ -22,7 +22,7 @@ void __cdecl op_getitem(GameScript *vm)
         g->set_error_message(g_55c384);
         return;
     }
-    int *p = ((W4c3B48D810 *)o)->f48d810(idx);
+    int *p = ((W4c3B48D810 *)o)->dialog_item_at(idx);
     if (p == 0) {
         g->set_error_message(g_55c468);
         return;

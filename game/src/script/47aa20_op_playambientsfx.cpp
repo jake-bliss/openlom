@@ -12,5 +12,5 @@ err:
         vm->throw_error(0xe);
         return;
     }
-    ((B47a8b0 *)&g_585408)->f47a8b0(b, a);
+    ((B47a8b0 *)&g_585408)->sound_play_ambient_effect_random_pan(b, a);
 }

@@ -39,7 +39,7 @@ void G9Lt::f4ea340(int idx, int kind, unsigned type, lom_iptr val)
             n210 = type;
             n214 = val;
             return;
-        case 9: f4e9f30(v);
+        case 9: ui_selection_box_set_mask(v);
         }
     }
 }

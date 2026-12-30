@@ -14,7 +14,7 @@ struct G9Pk;
 struct G9Rb {
     int a; int  b; int  c; char lom_gap_0[4]; int  d;
     int *p; int  *q;
-    void f4c4bb0();
+    void ring_queue_free();
 };
 
 struct G9Cq {
@@ -25,12 +25,12 @@ struct G9Cq {
     void f4c4e40();
     void f4c4e60();
     int f4c4eb0(int n);
-    void f4c4f20(char *p, int n);
-    void f4c4fa0(char *p, int n);
-    int f4c5020(char *p, int n);
-    int f4c50a0(char *p, int *n);
+    void net_byte_queue_write_raw(char *p, int n);
+    void net_byte_queue_read_raw(char *p, int n);
+    int net_byte_queue_put_msg(char *p, int n);
+    int net_byte_queue_get_msg(char *p, int *n);
     int f4c5140();
-    void f4c5170();
+    void net_byte_queue_reset();
 };
 
 struct __attribute__((aligned(8))) G9P2 {
@@ -43,12 +43,12 @@ struct __attribute__((aligned(8))) G9Ty { void *a; unsigned fl; };
 
 struct G9Fl {
     unsigned fl;
-    G9Fl *f4c8f80();
-    void f4c8f90();
-    int f4c8fa0(void *fp);
-    int f4c8fc0(void *fp);
-    int f4c8fe0(int i, int on);
-    int f4c9030(int i, unsigned *out);
+    G9Fl *scenario_flags_ctor();
+    void scenario_flags_reset();
+    int scenario_flags_read(void *fp);
+    int scenario_flags_write(void *fp);
+    int scenario_flags_set(int i, int on);
+    int scenario_flags_get(int i, unsigned *out);
     unsigned f4c9070(unsigned i);
 };
 
@@ -57,11 +57,11 @@ struct G9Dlg {
     void f4c97c0();
     void f4c97d0();
     int f4c9810();
-    int f4c9830(void *inst, void *parent);
-    void f4c9900();
-    void f4c9930();
-    void f4c9970();
-    int f4c9990(const char *path);
+    int script_window_open(void *inst, void *parent);
+    void script_window_destroy();
+    void script_window_hide();
+    void script_window_clear_list();
+    int script_window_save_list(const char *path);
 };
 
 struct G9It {
@@ -109,7 +109,7 @@ struct G9Lq {
     char lom_gap_1[4]; int cnt;
     char lom_gap_2[4]; char p14[0x24 - 0x14];
     char lom_gap_3[16]; int first;
-    int f4eeb00(void *fp);
+    int map_write_scenario_sprites(void *fp);
 };
 
 struct __attribute__((aligned(8))) G9Pk { int w[15]; char lom_gap_0[60]; };
@@ -134,7 +134,7 @@ struct G9Nl {
     G9Nl *f4ef2c0();
     void f4ef2d0();
     void f4ef2e0();
-    int f4ef4f0(G9Pk *src, int a, int b);
+    int spell_queue_add_request(G9Pk *src, int a, int b);
     int f4ef5b0(G9Pk *src);
 };
 

@@ -15,6 +15,6 @@ void __cdecl op_addtobarter(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r = ((B435670 *)g_584cd4)->f435670(b, a);
+    int r = ((B435670 *)g_584cd4)->barter_add_item(b, a);
     VM_PUSH_LOCALVAL(vm, 1, r ? -1 : 0);
 }

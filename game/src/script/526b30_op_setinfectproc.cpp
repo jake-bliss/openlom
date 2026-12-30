@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_setinfectproc(GameScript *vm)
 {
-    g_5d3810 = vm->pop_inline();
+    infect_proc = vm->pop_inline();
 }

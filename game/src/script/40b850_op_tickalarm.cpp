@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,20,24,28,72,76};
-static const int lom_cs0[] = {0,4,8,12,16,20};
+#include "../../include/lom/maps/offmap6.h"
+
 #include "../../include/lom/game/script/ops_w4c1.h"
 struct __attribute__((aligned(8))) W4c1Tko : W4c1Tk {
     char lom_gap_0[4]; int z48;
@@ -59,7 +59,7 @@ void __cdecl op_tickalarm(GameScript *vm)
                     g->set_error_message(g_555744);
                     return;
                 }
-                if (!script_value_decode(&t, &o.args[((lom_cm(lom_cv0, lom_cs0, 6, 24 + lom_ix(o.n) * 4) - 32) / 4)], &fx, &scr)) {
+                if (!script_value_decode(&t, &o.args[((lom_cm(lom_offmap6_v, lom_offmap6_s, 6, 24 + lom_ix(o.n) * 4) - 32) / 4)], &fx, &scr)) {
                     g->set_error_message(g_555738);
                     return;
                 }
@@ -71,7 +71,7 @@ void __cdecl op_tickalarm(GameScript *vm)
         o.payload = t.i;
     }
     {
-        unsigned r = ((W4c1C40b460 *)g_5aee78)->f40b460(&o, -1);
+        unsigned r = ((W4c1C40b460 *)g_5aee78)->tick_alarm_list_insert(&o, -1);
         if (g->sp != 0) {
             int n = g->sp - 1;
             g->sp = n;

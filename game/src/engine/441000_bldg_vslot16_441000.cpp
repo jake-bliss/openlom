@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN4Self16bldg_dtor_448590Ej")
+#define LOM_BIND_0 __asm__("__ZN4Self20building_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN7Holder66vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN7Holder66vslot3EPi")
@@ -51,9 +51,9 @@ struct BV : Entity {
 struct BldgC : BV {
     virtual int vslot16(int *p);
 };
-extern int g_578f58;
+extern int building_delta_proc;
 extern int g_578f5c;
-extern VM *g_5a7b78;
+extern VM *game_script_vm;
 int __cdecl f4026a0(Val *, int *, int *, int *) __asm__("__Z19script_value_decodePK11ScriptValuePiS2_Pf");
 #define POP(vm, var) \
     do { \
@@ -78,10 +78,10 @@ int BldgC::vslot16(int *p)
     int one = 1;
     int *pp = p;
     f4fd4b0(pp);
-    if ((g_578f58 & 0xff) == 6) {
-    if (g_578f58 & 0x100)
+    if ((building_delta_proc & 0xff) == 6) {
+    if (building_delta_proc & 0x100)
         return 0;
-    vm = g_5a7b78;
+    vm = game_script_vm;
     if (vm->sp) {
         int n = --vm->sp;
         int *st = PF(vm, int *, 160);
@@ -89,36 +89,36 @@ int BldgC::vslot16(int *p)
         lom_cst(8, &(st[(((lom_ix(n * 2 + 1) * 4 - 4) / 8 * 16 + 8) / 4)]),  (lom_cld(8, &(id))));
     } else {
         vm->error_code = 3;
-        vm->script_report_4d4550();
+        vm->script_report_current_error();
         vm->error_code = 0;
         vm->error_aux = 0;
     }
     {
-        int z = g_578f58;
-        g_5a7b78->exec_value_sv_2(z, LOM_SVSTORED(g_578f5c));
+        int z = building_delta_proc;
+        game_script_vm->exec_value_sv_2(z, LOM_SVSTORED(g_578f5c));
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     do { if (vm->sp < vm->stack_limit) { int n = ++vm->sp; int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
     if (!f4026a0((Val *)LOM_SVWIDE(f.u), &f.s24, &f.s1c, &f.s20)) {
         vm->raise_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     do { if (vm->sp < vm->stack_limit) { int n = ++vm->sp; int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
     if (!f4026a0((Val *)LOM_SVWIDE(f.u), &f.s20, &f.s18, &f.s24)) {
         vm->raise_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     do { if (vm->sp < vm->stack_limit) { int n = ++vm->sp; int *st = PF(vm, int *, 160); f.u.t = lom_cld(8, &(st[(((lom_ix(n * 2 - 2) * 4 - -8) / 8 * 16 + -16) / 4)])); f.u.v = lom_cld(8, &(st[(((lom_ix(n * 2 - 1) * 4 - -4) / 8 * 16 + -8) / 4)])); } else { vm->raise_error(6); f.u.t = 0; } } while (0);
     if (!f4026a0((Val *)LOM_SVWIDE(f.u), &f.s20, &f.s14, &f.s24)) {
         vm->raise_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     LOM_SVPOP8(vm, &f.u);
     if (f4026a0((Val *)LOM_SVWIDE(f.u), &f.s20, &f.s10, &f.s24)) {
-        vm = g_5a7b78;
+        vm = game_script_vm;
         LOM_SVPOP8(vm, &f.u);
         if (f4026a0((Val *)LOM_SVWIDE(f.u), &f.s20, (int *)&p, &f.s24)) {
             pp[0] = *(int *)&p;
@@ -135,7 +135,7 @@ int BldgC::vslot16(int *p)
         }
     }
     vm->error_code = 0xe;
-    vm->script_report_4d4550();
+    vm->script_report_current_error();
     vm->error_code = 0;
     vm->error_aux = 0;
     }

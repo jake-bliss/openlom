@@ -21,7 +21,7 @@ void __cdecl op_enumimphotspots(GameScript *vm)
         return;
     if (!g->pop_int(&f.id))
         return;
-    int *p = (int *)((B492850 *)g_5a7b50)->f492850(f.id);
+    int *p = (int *)((B492850 *)imp_table)->graphic_get_imp(f.id);
     if (p == 0) {
         g->set_error_message(g_55c898);
         return;

@@ -1,5 +1,5 @@
 struct G7Gs : GameState {
-    void f49fb50(GameScript *vm, unsigned tag, lom_svpay payload);
-    int f4a1a30();
-    int f4a1ad0(char *pkt);
+    void script_enum_real_players(GameScript *vm, unsigned tag, lom_svpay payload);
+    int combat_spells_used_send();
+    int combat_spells_used_apply_packet(char *pkt);
 };

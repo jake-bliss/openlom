@@ -59,7 +59,7 @@ void __cdecl op_addextramilitaryunitnow(GameScript *vm)
         if (r != 0) {
             if (f.e > 0)
                 LOM_ROWW(r[LOM_SLOT(vm) * 0x13 + 0x35], r, LOM_SLOT(vm), 0x10) = f.e << 8;
-            ((W4c3B52B560 *)g_5cd18c)->f52b560(LOM_ROWW(r[(LOM_SLOT(vm) + 3) * 0x13], r, LOM_SLOT(vm), 0x20));
+            ((W4c3B52B560 *)g_5cd18c)->polymorph_table_remove(LOM_ROWW(r[(LOM_SLOT(vm) + 3) * 0x13], r, LOM_SLOT(vm), 0x20));
             LOM_ROWW(r[(LOM_SLOT(vm) + 3) * 0x13], r, LOM_SLOT(vm), 0x20) = lom_cld ( 8 , & ( *(int *)(f.ow + ( 440 ) ) ));
         }
         do { int _n = (g)->sp; if (_n != 0) { _n--; (g)->sp = _n; lom_cst(8, &((g)->stack[_n].tag),  ((1))); lom_sv_put((g)->stack[_n], (f.p1)); } else { (g)->throw_error(3); } } while (0);

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 struct G2dCmd {
 #ifdef __LP64__
-    char *f505110(int, int) __asm__("__ZN4E4Fn15savename_505110Eii");
+    char *f505110(int, int) __asm__("__ZN4E4Fn19save_temp_file_pathEii");
 #else
     int f505110(int, int);
 #endif

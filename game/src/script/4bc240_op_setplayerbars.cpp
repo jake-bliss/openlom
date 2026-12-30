@@ -32,9 +32,9 @@ void __cdecl op_setplayerbars(GameScript *vm)
             g->set_error_message(g_55d7f4);
             return;
         }
-        ((W4c4B4927c0 *)g_5a7b50)->f4927c0(a);
-        ((W4c4B4927c0 *)g_5a7b50)->f4927c0(LOM_SLOT(vm));
-        ((W4c4B4bc950 *)p)->f4bc950(a, LOM_SLOT(vm));
+        ((W4c4B4927c0 *)imp_table)->graphic_get_bargraph(a);
+        ((W4c4B4927c0 *)imp_table)->graphic_get_bargraph(LOM_SLOT(vm));
+        ((W4c4B4bc950 *)p)->player_set_bar_imps(a, LOM_SLOT(vm));
         return;
     }
 err:

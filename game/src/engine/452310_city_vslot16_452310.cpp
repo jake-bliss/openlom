@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T452c2016city_dtor_452c20Ej")
+#define LOM_BIND_0 __asm__("__ZN7T452c2016city_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4City6vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4City6vslot3EPi")
@@ -41,7 +41,7 @@ struct Sub {
 };
 extern BldgUnit g_583440;
 extern int g_583468, g_58345c, g_58348c;
-int __cdecl h453190(void *, int *) __asm__("__Z19city_mod_sum_453190P7G2dCityP5G2dV5");
+int __cdecl h453190(void *, int *) __asm__("__Z12city_mod_sumP7G2dCityP5G2dV5");
 struct Self : Entity {
     void m4fd4b0(int *) __asm__("__ZN7Holder67vslot16EPi");
 };

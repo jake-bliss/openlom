@@ -5,6 +5,6 @@
 void __cdecl op_setscenarionameproc(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_584408.tag = v.tag;
-    LOM_SVW(g_584408, LOM_SVV(v));
+    scenario_name_proc.tag = v.tag;
+    LOM_SVW(scenario_name_proc, LOM_SVV(v));
 }

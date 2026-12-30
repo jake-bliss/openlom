@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/lp64.h"
-extern GameScript *g_5a7b78;
-extern char g_5d209c;
-extern int g_5a7bcc, g_5a7bd0;
+extern GameScript *game_script_vm;
+extern char military_selection_mode;
+extern int select_army_proc, select_army_proc_payload;
 extern "C" void *memset(void *, int, unsigned);
 struct D4En {
     virtual void v0();
@@ -27,8 +27,8 @@ struct D4En {
     int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
 };
 struct D4Pl {
-    void f52bc40() __asm__("__ZN5G12Bt7f52bc40Ev");
-    int f52dda0(D4En *e) __asm__("__ZN5G12Z77f52dda0EP7G12Un48");
+    void selection_clear() __asm__("__ZN5G12Bt15selection_clearEv");
+    int sel_add_army(D4En *e) __asm__("__ZN5G12Z712sel_add_armyEP7G12Un48");
     Entity *f52be20() __asm__("__ZN4D2Bq7bt_pickEv");
     void f52de40() __asm__("__ZN4D2Fz9slot_fillEv");
     void f52dfa0(int *idx, int n) __asm__("__ZN4D5Pk17pick_units_52dfa0EPii");
@@ -47,24 +47,24 @@ int D4Ls::list_run_4fc070(D4Pl *pl, lom_iptr arg)
     char z[30];
     memset(z, 0, 30);
     int idx[30];
-    pl->f52bc40();
-    if (g_5d209c == 2 || g_5d209c == 0) {
+    pl->selection_clear();
+    if (military_selection_mode == 2 || military_selection_mode == 0) {
         for (int i = lo; i <= hi; i++) {
             D4En *e = arr[i];
-            if (e != 0 && e->f4 == 0 && e->f407d50() == 0 && e->v3(arg) != 0 && e->v15() == g_5a7d90[g_5a7d8c].f0) {
-                if (pl->f52dda0(e) == 0)
+            if (e != 0 && e->f4 == 0 && e->f407d50() == 0 && e->v3(arg) != 0 && e->v15() == g_5a7d90[local_player_record_index].f0) {
+                if (pl->sel_add_army(e) == 0)
                     return 0;
-                int own = g_5a7d90[g_5a7d8c].f0;
+                int own = g_5a7d90[local_player_record_index].f0;
                 if (((Entity *)(void *)e)->owner == own) {
                     Entity *u = pl->f52be20();
                     if (u != 0 && u->army_flag_bit11_407d80() == 0 && u->f4c1cf0_2() == 0)
-                        u->army_tu_41ed80(0x17);
+                        u->army_play_speech(0x17);
                 }
             }
         }
-        if (g_5d209c == 0)
+        if (military_selection_mode == 0)
             pl->f52de40();
-    } else if (g_5d209c == 1) {
+    } else if (military_selection_mode == 1) {
         int n = 0;
         int *o = idx;
         for (int i = lo; i <= hi; i++) {
@@ -72,11 +72,11 @@ int D4Ls::list_run_4fc070(D4Pl *pl, lom_iptr arg)
             if (e != 0 && e->f4 == 0 && e->f407d50() == 0 && e->v3(arg) != 0) {
                 *o++ = i;
                 n++;
-                int own = g_5a7d90[g_5a7d8c].f0;
+                int own = g_5a7d90[local_player_record_index].f0;
                 if (((Entity *)(void *)e)->owner == own) {
                     Entity *u = pl->f52be20();
                     if (u != 0 && u->army_flag_bit11_407d80() == 0 && u->f4c1cf0_2() == 0)
-                        u->army_tu_41ed80(0x17);
+                        u->army_play_speech(0x17);
                 }
                 if (n >= 30)
                     break;
@@ -85,6 +85,6 @@ int D4Ls::list_run_4fc070(D4Pl *pl, lom_iptr arg)
         if (n > 0)
             pl->f52dfa0(idx, n);
     }
-    g_5a7b78->exec_value(g_5a7bcc, LOM_GPAY(g_5a7bd0));
+    game_script_vm->exec_value(select_army_proc, LOM_GPAY(select_army_proc_payload));
     return 1;
 }

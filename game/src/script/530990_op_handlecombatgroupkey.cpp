@@ -8,5 +8,5 @@ void __cdecl op_handlecombatgroupkey(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B5305b0 *)((char *)&g_5a7d90 + (g_5a7d8c << 10)))->f5305b0(a);
+    ((B5305b0 *)((char *)&g_5a7d90 + (local_player_record_index << 10)))->f5305b0(a);
 }

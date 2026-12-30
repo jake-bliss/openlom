@@ -1,9 +1,9 @@
 struct G12Bt {
     unsigned char pad000[1024];
     void f52b640(int);
-    void f52d290(int);
-    void f52d320(int);
-    void f52d390(int);
+    void sel_select_city(int);
+    void sel_select_building(int);
+    void sel_select_terrain_sprite(int);
 };
 struct __attribute__((aligned(8))) G2cGuid {
     int field000;
@@ -21,7 +21,7 @@ struct G5ImpO {
     unsigned fl;                 
     int field010;
     int field014;
-    void f495900(int);
+    void button_set_pressed(int);
 };
 struct G5ImpP {
     int field000[4];

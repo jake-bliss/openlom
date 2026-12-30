@@ -43,8 +43,8 @@ struct NodeC {
     int cnt;
     int f48;
     int f4c;
-    void f40eb70(GameScript *vm, EntR *a, int k);
-    int f40eec0(Entity **out, int *idx);
+    void champion_brain_run(GameScript *vm, EntR *a, int k);
+    int champion_brain_locate_owner(Entity **out, int *idx);
     NodeC();
     NodeC(const NodeC &o);
     ~NodeC();
@@ -61,7 +61,7 @@ struct __attribute__((aligned(8))) NodeT {
 struct __attribute__((aligned(8))) Obj40 {
     ~Obj40(); virtual void scalar_dtor_slot(unsigned);
     char b[60];
-    void f49c9d0(void *item);
+    void imp_player_set_imp(void *item);
     Obj40(void *item);
     static void *operator new(__SIZE_TYPE__ n);
     Obj40();

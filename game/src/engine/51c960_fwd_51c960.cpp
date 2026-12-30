@@ -8,5 +8,5 @@ struct __attribute__((aligned(8))) G11S {
 };
 int G11S::fwd_51c960(int a)
 {
-    return r.get_slot_51c9b0(a);
+    return r.diplomacy_get_relationship(a);
 }

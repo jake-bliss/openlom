@@ -12,7 +12,7 @@ typedef int G1CP;
 struct R {
     int dummy;
 };
-R *__cdecl h427b80(int) __asm__("__Z19art_type_def_427b80i");
+R *__cdecl h427b80(int) __asm__("__Z12art_type_defi");
 struct Self {
     void army_helper_428630(int a, int b);
 };
@@ -23,7 +23,7 @@ void Self::army_helper_428630(int a, int b)
         nx = n->next;
         if (n->f10 & 0x1f) {
             R *q = h427b80(n->id);
-            n->f428190(a, b, G1C(q, G1CU, 0x4c), G1C(q, G1CP, 0x50));
+            n->art_node_run_script(a, b, G1C(q, G1CU, 0x4c), G1C(q, G1CP, 0x50));
         }
     }
 }

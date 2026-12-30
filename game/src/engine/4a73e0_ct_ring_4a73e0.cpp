@@ -3,7 +3,7 @@
 struct E2Rg : Map {
     int ct_ring(int p, unsigned m, int ref);
 };
-#define E2TB (&g_5aef04)
+#define E2TB (&region_map)
 #define E2PRED(R, S) \
     if ((m & 0x100000) != 0) \
         R = 1; \
@@ -11,13 +11,13 @@ struct E2Rg : Map {
         R = 1; \
     else if ((m & 0x40000) != 0) { \
         if (E2TB->ready == 0) \
-            E2TB->f4c6660(); \
+            E2TB->region_map_label_connectivity(); \
         if ((S) < 0 || ref < 0 || (S) >= E2TB->n || ref >= E2TB->n) \
             R = 0; \
         else \
             R = (unsigned)(E2TB->arr[S].b == E2TB->arr[ref].b); \
     } else if ((m & 0x80000) != 0) \
-        R = E2TB->f4acea0((S), ref); \
+        R = E2TB->map_same_region((S), ref); \
     else \
         R = 0;
 #define E2PRED2(R, S) \
@@ -27,14 +27,14 @@ struct E2Rg : Map {
         R = 1; \
     else if ((m & 0x40000) != 0) { \
         if (E2TB->ready == 0) \
-            E2TB->f4c6660(); \
+            E2TB->region_map_label_connectivity(); \
         if ((S) < 0 || ref < 0 || (S) >= E2TB->n || ref >= E2TB->n) \
             R = 0; \
         else \
             R = (unsigned)(E2TB->arr[S].b == E2TB->arr[ref].b); \
     } else if ((m & 0x80000) != 0) { \
         if (E2TB->ready == 0) \
-            E2TB->f4c6660(); \
+            E2TB->region_map_label_connectivity(); \
         if ((S) < 0 || ref < 0 || (S) >= E2TB->n || ref >= E2TB->n) \
             R = 0; \
         else \

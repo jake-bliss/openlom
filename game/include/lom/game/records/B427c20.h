@@ -1,2 +1,2 @@
 #pragma once
-struct B427c20 { int f427c20(int a) __asm__("__ZN9G1CArtTab7f427c20Ei"); };
+struct B427c20 { int art_type_table_alloc(int a) __asm__("__ZN9G1CArtTab20art_type_table_allocEi"); };

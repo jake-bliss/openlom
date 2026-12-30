@@ -4,7 +4,7 @@
 struct __attribute__((aligned(8))) D3Slot4317f0 {
     char b[0x4c];
     int f525e80() __asm__("__ZN5G12Sl7f525e80Ev");
-    int f42c680() __asm__("__ZN10G1DS42c68021art_count_free_42c680Ev");
+    int f42c680() __asm__("__ZN10G1DS42c68024art_list_count_unwieldedEv");
 char lom_gap_0[44]; };
 struct __attribute__((aligned(8))) D3Army4317f0 {
     char p00[0x1c];
@@ -38,14 +38,14 @@ struct D3Obj4317f0 {
     char lom_gap_0[24]; int f1c;
 };
 struct D3List4317f0 {
-    D3Army4317f0 *f4fbed0(D3Army4317f0 *a) __asm__("__ZN5G10Ls15lst_find_4fbed0EP5G10Fe");
+    D3Army4317f0 *f4fbed0(D3Army4317f0 *a) __asm__("__ZN5G10Ls22entity_table_next_armyEP5G10Fe");
 };
 struct D3Ui4317f0 {
-    lom_iptr f4298a0(int id, int *a, int *b) __asm__("__ZN7G1DTab224art_find_in_table_4298a0EiPiS0_");
+    lom_iptr f4298a0(int id, int *a, int *b) __asm__("__ZN7G1DTab219world_find_artifactEiPiS0_");
     D3Obj4317f0 *f485080(int id, int k) __asm__("__ZN9GameState11lookup_armyEii");
-    void f429150(int a, int b, int c, int d, int e) __asm__("__ZN5G1DGs24army_transfer_art_429150Eiiiii");
+    void f429150(int a, int b, int c, int d, int e) __asm__("__ZN5G1DGs22army_transfer_artifactEiiiii");
 };
-extern D3List4317f0 g_5ae974;
+extern D3List4317f0 map_entity_table;
 extern Map g_5ae958;
 extern D3Ui4317f0 g_5aa12c;
 struct D3This4317f0 {
@@ -64,7 +64,7 @@ int D3This4317f0::barter_pick_army_4317f0(lom_iptr unused, char *obj, int id)
         bool bVar1 = false, bVar9 = false;
         int bestd = 9999, d20 = 9999, d1c = 9999;
         int bslot = 0, bi;
-        for (D3Army4317f0 *a = g_5ae974.f4fbed0(0); a; a = g_5ae974.f4fbed0(a)) {
+        for (D3Army4317f0 *a = map_entity_table.f4fbed0(0); a; a = map_entity_table.f4fbed0(a)) {
             if (a->owner != *(int *)(obj + (5872)))
                 continue;
             int d;

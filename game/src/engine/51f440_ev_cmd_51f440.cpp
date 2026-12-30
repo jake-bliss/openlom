@@ -3,8 +3,8 @@
 #include "../../include/lom/game/battle/combat_time_nodes.h"
 #include "../../include/lom/lp64.h"
 extern char g_5aeea0[];
-extern int g_5d2ed0;
-extern int g_5d2ed4;
+extern int ai_event_type;
+extern int event_army;
 struct __attribute__((aligned(8))) D2Fp {
     char p00[0x28];
     char lom_gap_0[40]; int f28;
@@ -20,12 +20,12 @@ struct __attribute__((aligned(8))) D2Fe {
 void D2Fe::ev_cmd_51f440(D2Fp *p)
 {
     D2Sv r;
-    g_5d2ed4 = lom_cld(8, &(p->f28));
-    g_5d2ed0 = 0x15;
+    event_army = lom_cld(8, &(p->f28));
+    ai_event_type = 0x15;
     int a = p->f550;
     if (f51d200(&r, 0xb) != 0) {
         int x = f64;
-        D2Vm *v = g_5a7b78;
+        D2Vm *v = game_script_vm;
         D2Sv pv;
         pv.tag = 1;
         pv.i = x;
@@ -40,7 +40,7 @@ void D2Fe::ev_cmd_51f440(D2Fp *p)
             v->err = 0;
             v->aux = 0;
         }
-        g_5a7b78->f4d09a0(r.tag, LOM_SVSTORED(r.i), -1);
+        game_script_vm->f4d09a0(r.tag, LOM_SVSTORED(r.i), -1);
     }
-    ((G1BListC *)&g_5aeea0)->f40c9c0(a);
+    ((G1BListC *)&g_5aeea0)->event_alarm_list_cancel(a);
 }

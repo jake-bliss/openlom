@@ -4,10 +4,10 @@
 struct G3KSub {
     LOM_VPI f529180() __asm__("__ZN5G12Sl7f529180Ev");
     LOM_VPI f5291c0() __asm__("__ZN5G12Sl7f5291c0Ev");
-    int f521e30() __asm__("__ZN5G11Id10bit_521e30Ev");
+    int f521e30() __asm__("__ZN5G11Id16unit_type_is_airEv");
     int f521eb0() __asm__("__ZN5G11Id10bit_521eb0Ev");
     LOM_VPI f5291a0() __asm__("__ZN5G12Sl7f5291a0Ev");
-    int *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    int *f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
 };
 struct __attribute__((aligned(8))) G3KUnit {
     char p[0xc4];

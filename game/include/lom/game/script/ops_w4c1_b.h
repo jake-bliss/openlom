@@ -13,7 +13,7 @@ extern char g_55577c[];
 #include "../records/W4c1Cb_2.h"
 #include "../records/W4c1C40efd0.h"
 #include "../records/W4c1C4219e0.h"
-extern char g_5a7b50[];
+extern char imp_table[];
 extern char g_555d14[];
 extern char g_555cf8[];
 #include "../records/W4c1C427d10.h"

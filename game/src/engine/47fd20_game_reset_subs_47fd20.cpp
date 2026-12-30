@@ -5,7 +5,7 @@ extern char g_5781d0[];
 extern char g_5a9e04[];
 struct G5Rs {
     void f4372e0() __asm__("__ZN6G2BNet7f4372e0Ev");
-    void f47c4b0() __asm__("__ZN5G4CL27f47c4b0Ev");
+    void path_job_queues_drain() __asm__("__ZN5G4CL221path_job_queues_drainEv");
     void f4a4b00(int a) __asm__("__ZN3Map11free_arraysEi");
     void f4117f0(int a) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
     void f411760() __asm__("__ZN5ArmyH14army_tu_411760Ev");
@@ -22,7 +22,7 @@ void G5Gm::game_reset_subs_47fd20()
 {
     G5Gm *g = this; char *p = (char *)this;
     g->m22db0.f4372e0();
-    g->m228bc.f47c4b0();
+    g->m228bc.path_job_queues_drain();
     g->m482c.f4a4b00(1);
     g->m660.f4117f0(0);
     g->mc3c.f4117f0(0);

@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 struct Q {
-    int a() __asm__("__ZN3G8N7f4b7dd0Ev");
+    int a() __asm__("__ZN3G8N21net_local_computer_idEv");
 };
-extern Q *g_5d1e84;
+extern Q *network_session;
 struct ArmyH : Entity {
     int army_tu_41b670();
 };
@@ -13,8 +13,8 @@ int ArmyH::army_tu_41b670()
     if (p) {
         int v = PF(p, int, 5924);
         int r;
-        if (g_5d1e84)
-            r = g_5d1e84->a();
+        if (network_session)
+            r = network_session->a();
         else
             r = 1;
         if (v == r)

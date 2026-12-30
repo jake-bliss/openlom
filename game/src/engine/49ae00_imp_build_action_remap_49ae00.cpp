@@ -15,7 +15,7 @@ struct E2Ed {
 #else
     int p0, n, flags;
 #endif
-    int f49dd80(const char *s) __asm__("__ZN4G6Ls7f49dd80EPKc");
+    int name_list_find(const char *s) __asm__("__ZN4G6Ls14name_list_findEPKc");
 };
 struct E2Fl {
 #ifdef __LP64__
@@ -104,7 +104,7 @@ void E2Im::imp_build_action_remap(const char *name, E2Ed *q)
                         int val;
                         char nm[0xc8];
                         if (us != 0 && f53ae00(us + 1, "%s %d", nm, &val) == 2) {
-                            int k = q->f49dd80(nm);
+                            int k = q->name_list_find(nm);
                             if (k != -1)
                                 tab[k] = val;
                         }

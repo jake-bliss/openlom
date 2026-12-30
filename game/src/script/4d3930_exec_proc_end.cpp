@@ -7,7 +7,7 @@ extern "C" size_t lom_crt_fwrite(const void *, size_t, size_t, FILE *);
 #include <stdio.h>
 void GameScript::exec_proc_end(unsigned tag, lom_svpay payload)
 {
-    ScriptArray *ap;
+    ScriptArray *ap = 0;
     int idx = sp;
     int lim = stack_limit;
     int j = idx;

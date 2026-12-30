@@ -17,7 +17,7 @@ struct E4Geo {
 };
 
 struct E4Pal {
-    int f5119b0();
+    int pal_build_default_light_table();
 };
 
 struct E4Rc {

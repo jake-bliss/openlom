@@ -3,6 +3,6 @@
 #include "../../include/lom/game/net/message_buffer.h"
 G2BQ::G2BQ()
 {
-    a.f438180(300);
-    b.f438180(900);
+    a.ai_cand_list_alloc(300);
+    b.ai_cand_list_alloc(900);
 }

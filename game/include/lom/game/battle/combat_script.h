@@ -13,11 +13,11 @@ struct G3DVm {
     char lom_gap_1[20]; int err;
     char lom_gap_2[4]; char p94[0xa4 - 0x94];
     char lom_gap_3[16]; int aux;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d09a0(unsigned, lom_svpay, int) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
     void f4d05e0(unsigned, lom_svpay) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
-extern G3DVm *g_5a7b78;
+extern G3DVm *game_script_vm;
 inline void g3d_push1(G3DVm *vm, int x)
 { LOM_VIEW_battle_combat_script_22
     G3DSv v;

@@ -8,5 +8,5 @@ void __cdecl op_modifymood(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4b3cb0 *)&g_585408)->f4b3cb0(id);
+    ((B4b3cb0 *)&g_585408)->snd_set_mood_level(id);
 }

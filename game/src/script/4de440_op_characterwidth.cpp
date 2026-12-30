@@ -26,6 +26,6 @@ void __cdecl op_characterwidth(GameScript *vm)
             return;
         }
     }
-    if (!((B493300 *)g_5a7b50)->f493300(a, c, b))
+    if (!((B493300 *)imp_table)->f493300(a, c, b))
         vm->set_error_message(g_5728bc);
 }

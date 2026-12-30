@@ -276,7 +276,7 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -286,17 +286,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -338,9 +338,9 @@ int __cdecl f504f00(int, int);
 struct D2Cam {
     int f51a850() __asm__("__ZN4G11A16get_22ef0_51a850Ev");
     int f51b9b0() __asm__("__ZN6G11Any10any_51b9b0Ev");
-    void f504ce0(int a, int b) __asm__("__ZN4E4Sc19view_refresh_504ce0Eii");
+    void f504ce0(int a, int b) __asm__("__ZN4E4Sc12view_refreshEii");
 };
-extern signed char g_5a79e4;
+extern signed char ui_edge_scroll_dir;
 extern int g_5a79c8;
 extern int g_5a79cc;
 extern int g_5a79d0;
@@ -367,11 +367,11 @@ struct D2Vm {
     char lom_gap_3[12]; int err;
     char lom_gap_4[4]; char p94[0xa4 - 0x94];
     char lom_gap_5[16]; int aux;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned tag, int *p) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f4d09a0(unsigned a, lom_svpay b, int c) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
 };
-extern D2Vm *g_5a7b78;
+extern D2Vm *game_script_vm;
 int __cdecl f5394a0(float);
 struct D2Gr {
     char pad[0x1ac - 4];
@@ -383,12 +383,12 @@ struct D2Gr {
     char pad3[0x202c0 - 0x202b8];
     int gw;
     int gh;
-    void f519980() __asm__("__ZN5G11Fg16free_grid_519980Ev");
-    int f519a10();
-    void f51b020(int *mn, int *mx);
+    void f519980() __asm__("__ZN5G11Fg25map_view_free_vertex_gridEv");
+    int map_view_alloc_vertex_grid();
+    void map_view_get_light_level_range(int *mn, int *mx);
     int f51b2d0(D2Vtx *a, D2Vtx *b, D2Vtx *c) __asm__("__lom_abi_5caeae35dc");
     char f51b4e0(int x, int z);
-    void f51b5d0(struct D2Vm *vm, unsigned tag, int *p);
+    void map_view_enum_bad_faces(struct D2Vm *vm, unsigned tag, int *p);
     virtual int vs0();
     virtual int vs1();
     virtual int vs2();
@@ -416,13 +416,13 @@ struct D2Rg {
     char p78[0xb8 - 0x78];
     int fb8;
     int fbc;
-    D2Tm *f4c6fb0() __asm__("__ZN4G9Ob7f4c6fb0Ev");
-    void f51b8b0();
+    D2Tm *region_map_get() __asm__("__ZN4G9Ob14region_map_getEv");
+    void ai_resize_region_data();
 };
 struct __attribute__((aligned(8))) D2Pump {
     char p00[0x6c];
     char lom_gap_0[60]; int mode;
-    void f51c540() __asm__("__ZN4G11N10sel_51c540Ev"); void f51bc40() __asm__("__ZN4G11N11post_51bc40Ev"); void f51bcc0() __asm__("__ZN4G11N11post_51bcc0Ev"); void f51bc80() __asm__("__ZN4G11N11post_51bc80Ev"); void f51c0e0() __asm__("__Z24static_init_thunk_51c0e0Pv"); void f51c0f0() __asm__("__ZN4G11J19add_e0_thunk_51c0f0Ev"); void f51c5d0() __asm__("__ZN4G11N11post_51c5d0Ev");
+    void f51c540() __asm__("__ZN4G11N10sel_51c540Ev"); void f51bc40() __asm__("__ZN4G11N11post_51bc40Ev"); void f51bcc0() __asm__("__ZN4G11N11post_51bcc0Ev"); void f51bc80() __asm__("__ZN4G11N11post_51bc80Ev"); void f51c0e0() __asm__("__Z22ai_advance_phase_thunkPv"); void f51c0f0() __asm__("__ZN4G11J19add_e0_thunk_51c0f0Ev"); void f51c5d0() __asm__("__ZN4G11N11post_51c5d0Ev");
     void f51c480() __asm__("__ZN4G11N11post_51c480Ev"); void f51c1e0() __asm__("__ZN5G11N211post_51c1e0Ev"); void f51c220() __asm__("__ZN4G11N11post_51c220Ev"); void f51c260() __asm__("__ZN4G11N11post_51c260Ev"); void f51c2a0() __asm__("__ZN4G11N11post_51c2a0Ev"); void f51c2e0() __asm__("__ZN4G11N11post_51c2e0Ev"); void f51c320() __asm__("__ZN4D2Ev7f51c320Ev");
     void f51c440() __asm__("__ZN4G11N11post_51c440Ev"); void f51c610() __asm__("__ZN4G11N11post_51c610Ev"); void f51c650() __asm__("__ZN4G11N11post_51c650Ev");
     void f51bab0(int a);
@@ -433,6 +433,6 @@ struct __attribute__((aligned(8))) D2Ev {
     char lom_gap_0[68]; int fb8;
     int fbc;
     void f51d200(D2Sv *out, int k) __asm__("__ZN4D2Ec14ev_call_51d200EP4D2Svi");
-    void f51c6b0() __asm__("__ZN4G11C13inc_6c_51c6b0Ev");
+    void f51c6b0() __asm__("__ZN4G11C16ai_advance_phaseEv");
     void f51c320();
 };

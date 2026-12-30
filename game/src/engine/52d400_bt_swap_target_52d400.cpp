@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/pools.h"
-extern unsigned g_5a7c6c;
-extern int *g_5a7c70;
+extern unsigned script_attack_proc;
+extern int *script_attack_proc_value;
 struct D2Q : G12Z7 {
     int bt_swap_target(int other);
 };
@@ -13,7 +13,7 @@ int D2Q::bt_swap_target(int other)
     lom_uptr c = ((G12Cb *)&g_5aa12c)->f482ac0(other, 0);
     if (c == 0)
         return 0;
-    a = f52d140();
+    a = sel_get_current_army_id();
     if (a == -1 || a == other)
         return 0;
     c = ((G12Cb *)&g_5aa12c)->f482ac0(a, 0);
@@ -21,7 +21,7 @@ int D2Q::bt_swap_target(int other)
         return 0;
     if (((G12Un48 *)c)->f420620() != 0)
         return 0;
-    v = (GameScript *)g_5a7b78;
+    v = (GameScript *)game_script_vm;
     pv.tag = 1;
     pv.i = a;
     if (v->sp != 0) {
@@ -31,11 +31,11 @@ int D2Q::bt_swap_target(int other)
         st[n] = pv;
     } else {
         v->error_code = 3;
-        v->script_report_4d4550();
+        v->script_report_current_error();
         v->error_code = 0;
         v->error_aux = 0;
     }
-    v = (GameScript *)g_5a7b78;
+    v = (GameScript *)game_script_vm;
     pv.tag = 1;
     pv.i = other;
     if (v->sp != 0) {
@@ -45,10 +45,10 @@ int D2Q::bt_swap_target(int other)
         st[n] = pv;
     } else {
         v->error_code = 3;
-        v->script_report_4d4550();
+        v->script_report_current_error();
         v->error_code = 0;
         v->error_aux = 0;
     }
-    ((G12Vm *)g_5a7b78)->f4d05e0(g_5a7c6c, g_5a7c70);
+    ((G12Vm *)game_script_vm)->f4d05e0(script_attack_proc, script_attack_proc_value);
     return 1;
 }

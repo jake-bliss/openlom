@@ -6,7 +6,7 @@ extern double g_54db70;
 extern float g_54db78;
 extern int g_5ae9c4;
 extern int g_5ae96c;
-extern I3Rec *g_5ae9ac;
+extern I3Rec *map_cells;
 extern I3Cs g_5aa12c;
 extern I3Gr g_5ae958;
 struct __attribute__((aligned(8))) I3Mv {
@@ -45,7 +45,7 @@ void I3Mv::cls9_tu_4adce0()
         idx = f4c;
         v18 = 0;
         v1c = 0;
-        v20 = g_5ae9ac[idx].b;
+        v20 = map_cells[idx].b;
     }
     int ic = idx % g_5ae9c4;
     int ir = idx / g_5ae9c4;

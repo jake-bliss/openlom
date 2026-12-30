@@ -28,5 +28,5 @@ void __cdecl op_enumfiles(GameScript *vm)
         s3 = c.s;
     }
     if (s2 && s3)
-        ((B530ae0 *)g_5d3820)->f530ae0(s3, s2, p.tag, LOM_SVV(p), vm);
+        ((B530ae0 *)enum_files_list)->f530ae0(s3, s2, p.tag, LOM_SVV(p), vm);
 }

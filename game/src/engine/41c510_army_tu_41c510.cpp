@@ -3,11 +3,11 @@
 struct Msg {
     int id, f4, f8, fc;
 };
-extern char *g_5a7b78;
+extern char *game_script_vm;
 #ifndef __LP64__
 Entity *__stdcall find482ac0(int, int);
 #endif
-void __cdecl h41d5f0(Entity *, int, char *) __asm__("__Z14army_tu_41d5f0P6EntityiPc");
+void __cdecl h41d5f0(Entity *, int, char *) __asm__("__Z20script_set_army_dataP6EntityiPc");
 int __stdcall army_tu_41c510(Msg *m)
 {
 #ifdef __LP64__
@@ -18,7 +18,7 @@ int __stdcall army_tu_41c510(Msg *m)
     if (!e)
         return 0;
     int x = m->f8, y = m->fc;
-    char *gs = g_5a7b78;
+    char *gs = game_script_vm;
     if (((GameScript *)gs)->sp) {
         int n = --((GameScript *)gs)->sp;
         int *st = ((int *)((GameScript *)gs)->stack);
@@ -30,6 +30,6 @@ int __stdcall army_tu_41c510(Msg *m)
         ((GameScript *)gs)->error_code = 0;
         ((GameScript *)gs)->error_aux = 0;
     }
-    h41d5f0(e, m->f4, g_5a7b78);
+    h41d5f0(e, m->f4, game_script_vm);
     return 1;
 }

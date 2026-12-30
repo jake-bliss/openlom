@@ -37,9 +37,9 @@ int G5Gs11::net_chk_pair(int *p)
         if (t != ':')
             goto done;
         v = *(int *)(xa + (5924));
-        if (g_5d1e84 == 0)
+        if (network_session == 0)
             goto one;
-        w = g_5d1e84->f4b7dd0();
+        w = network_session->net_local_computer_id();
         goto cmp;
     case 1:
         v = *(int *)(xb + (5924));
@@ -48,11 +48,11 @@ int G5Gs11::net_chk_pair(int *p)
         v = *(int *)(xa + (5924));
         break;
     case 3:
-        if (g_5d1e84 == 0) {
+        if (network_session == 0) {
             f = 1;
         } else {
-            v = g_5d1e84->f390;
-            w = g_5d1e84->f4b7dd0();
+            v = network_session->f390;
+            w = network_session->net_local_computer_id();
             f = v == w;
         }
         if (!f)
@@ -60,11 +60,11 @@ int G5Gs11::net_chk_pair(int *p)
     default:
         goto done;
     }
-    if (g_5d1e84 == 0) {
+    if (network_session == 0) {
 one:
         w = 1;
     } else {
-        w = g_5d1e84->f4b7dd0();
+        w = network_session->net_local_computer_id();
     }
 cmp:
     if (v != w)

@@ -17,5 +17,5 @@ void G2dK3v::scalar_dtor_slot(unsigned lom_fl) { lom_sdtor_G2dK3v(this, lom_fl);
 G2dK3v::~G2dK3v()
 {
     for (int i = 0; i < 6; i++)
-        g_5d2f50.f526e00(head[i]);
+        g_5d2f50.unit_effect_list_free_chain(head[i]);
 }

@@ -4,8 +4,8 @@
 #include "../../include/lom/lp64.h"
 extern "C" void *memcpy(void *, const void *, unsigned) __asm__("_lom_crt_memcpy");
 #pragma intrinsic(memcpy)
-extern int g_5787c0;
-extern int g_5a7bf4, g_5a7bf8;
+extern int army_memory_bytes;
+extern int army_changed_proc, g_5a7bf8;
 struct __attribute__((aligned(8))) G1CSlotM {
     int w[19];
     G1CSlotM() __asm__("__lom_thisret___ZN5G12St7f526e40Ev");
@@ -26,11 +26,11 @@ struct G1CArmyCp : Holder6 {
     char p58c[0x5dc - 0x58c];
     G1CArmyCp(G1CArmyCp *src) : c0(0)
     {
-        g_5787c0 += 0x5dc;
+        army_memory_bytes += 0x5dc;
         f419d00(src);
     }
     ~G1CArmyCp() __asm__("__ZN5ArmyCD1Ev");
-    void f419d00(G1CArmyCp *src) __asm__("__ZN6ArmyCp16army_copy_419d00EPKS_");
+    void f419d00(G1CArmyCp *src) __asm__("__ZN6ArmyCp18army_copy_snapshotEPKS_");
     void f4117f0(int z) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
     int f422fa0(int a, int b);
     int army_move_into_group_423320(int a, int b);
@@ -67,7 +67,7 @@ int G1CArmyCp::army_move_into_group_423320(int a, int b)
     *(Slot4c *)&slots[j] = *(Slot4c *)&tmp.slots[a];
     tmp.f4117f0(0);
     vslot11();
-    if (f48 == g_rec_5a7d90[g_5a7d8c].first && (PF(this, unsigned char, 96) & 0x20) != 0)
-        g_vm_5a7b78->exec_checked(g_5a7bf4, LOM_GPAY(g_5a7bf8), 0);
+    if (f48 == g_rec_5a7d90[local_player_record_index].first && (PF(this, unsigned char, 96) & 0x20) != 0)
+        g_vm_5a7b78->exec_checked(army_changed_proc, LOM_GPAY(g_5a7bf8), 0);
     return 1;
 }

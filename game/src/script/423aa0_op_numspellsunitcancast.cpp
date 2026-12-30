@@ -6,7 +6,7 @@ void __cdecl op_numspellsunitcancast(GameScript *vm)
     lom_iptr u;
     int idx;
     if (fetch_unit2(vm, (EngUnit **)&u, &idx)) {
-        int r = ((B4235e0 *)u)->f4235e0(idx);
+        int r = ((B4235e0 *)u)->army_unit_count_castable_spells(idx);
         VM_PUSH_LOCALVAL(vm, 1, r);
     }
 }

@@ -34,7 +34,7 @@ int ArmyC::vslot3(int *r)
         return 1;
     if (((ArmyUnit *)((char *)this + ( 2224 )))->cls7_helper_4b0860(r, this->pos_x, this->pos_y) != 0)
         return 1;
-    if (((ArmyUnit *)((char *)this + ( 2248 )))->army_helper_42da60(r, this->pos_x, this->pos_y) != 0)
+    if (((ArmyUnit *)((char *)this + ( 2248 )))->fx_set_intersects_rect(r, this->pos_x, this->pos_y) != 0)
         return 1;
     if (PF(this, G6SwI *, 2320) != 0) {
         int b[4];

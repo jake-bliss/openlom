@@ -44,9 +44,9 @@ struct G5MapMv {
     int f4a51c0(int a1, int a2);
     int f4b1260(void *a1, int a2, int a3);
     char f4b13a0(int a1);
-    void f4b13f0();
-    void f4b1460();
-    int f4b1490(void *a1, int *a2);
+    void map_path_init();
+    void map_path_free();
+    int army_compute_path(void *a1, int *a2);
     int f4b17d0(EntR *a1, int a2, int a3, int a4);
-    int f4b18c0(void *a1, int a2, int a3, int *a4, int *a5);
+    int map_path_make_straight_moves(void *a1, int a2, int a3, int *a4, int *a5);
 char lom_gap_8[388]; };

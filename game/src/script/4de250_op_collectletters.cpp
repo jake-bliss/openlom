@@ -42,7 +42,7 @@ void __cdecl op_collectletters(GameScript *vm)
                 return;
             }
         }
-        if (!((B4932d0 *)g_5a7b50)->f4932d0(a, b, c, s))
+        if (!((B4932d0 *)imp_table)->graphic_font_collect_letters(a, b, c, s))
             vm->set_error_message(g_5728a4);
     }
 }
@@ -88,7 +88,7 @@ void __cdecl op_collectletters(GameScript *vm)
                 return;
             }
         }
-        if (!((B4932d0 *)g_5a7b50)->f4932d0(a, b, c, s))
+        if (!((B4932d0 *)imp_table)->graphic_font_collect_letters(a, b, c, s))
             vm->set_error_message(g_5728a4);
     }
 }

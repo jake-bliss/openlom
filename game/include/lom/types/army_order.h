@@ -2,7 +2,7 @@
 
 struct __attribute__((aligned(8))) ArmyOrder {
     int kind; char lom_gap_0[4]; int target; char lom_gap_1[4]; int dest; char lom_gap_2[4]; int f0c;
-    char lom_gap_3[28];
+    char lom_gap_3[4]; unsigned char field_10; char pad_n33[23];
     char path[1];
 };
 

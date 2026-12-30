@@ -81,5 +81,5 @@ void G9Ib::f4eb680(int dx, int dy)
         tot = r.c - (LOM_I2P(G9Ii *, f30))->w * n;
     }
     f70 = (double)tot / (double)fcc;
-    f4eb910();
+    ui_slider_bar_compute_edges();
 }

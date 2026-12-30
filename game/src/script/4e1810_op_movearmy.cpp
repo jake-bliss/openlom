@@ -25,5 +25,5 @@ err:
         g->set_error_message(g_5729d0);
         return;
     }
-    ((B4806b0 *)g_5aa12c)->f4806b0(c, -1, LOM_SLOT(vm), a, 1);
+    ((B4806b0 *)g_5aa12c)->send_move_army_packet(c, -1, LOM_SLOT(vm), a, 1);
 }

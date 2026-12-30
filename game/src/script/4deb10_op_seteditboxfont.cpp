@@ -17,7 +17,7 @@ void __cdecl op_seteditboxfont(GameScript *vm)
             return;
         }
     }
-    W4b3Edit *e = W4B3_CTLS->f493360(id);
+    W4b3Edit *e = W4B3_CTLS->graphic_get_edit_box(id);
     if (e == 0) {
         vm->set_error_message(g_572904);
         return;

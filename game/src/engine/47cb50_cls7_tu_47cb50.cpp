@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/battle/army_orders_classes.h"
 extern int g_583410;
-extern "C" void lom_sdtor_Cls7(void *, unsigned) __asm__("__ZN7T47e99016cls7_dtor_47e990Ej");
+extern "C" void lom_sdtor_Cls7(void *, unsigned) __asm__("__ZN7T47e99020follower_scalar_dtorEj");
 void Cls7::scalar_dtor_slot(unsigned lom_fl) { lom_sdtor_Cls7(this, lom_fl); }
 Cls7::~Cls7()
 {

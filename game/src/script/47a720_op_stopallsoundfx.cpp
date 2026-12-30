@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_stopallsoundfx(GameScript *vm)
 {
-    ((W2Snd *)&g_585408)->f478a20();
+    ((W2Snd *)&g_585408)->sound_stop_all_channels();
 }

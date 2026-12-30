@@ -8,7 +8,7 @@ void __cdecl op_getvirtualresources(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r;
+    int r = 0;
     if (k == 2)
         r = g_586a48;
     if (k == 3)

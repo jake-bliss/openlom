@@ -8,6 +8,6 @@ void __cdecl op_playercancelbartersession(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B432430 *)g_584cd4)->f432430(id))
+    if (!((B432430 *)g_584cd4)->barter_session_cancel(id))
         vm->set_error_message(g_555ff0);
 }

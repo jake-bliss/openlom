@@ -11,7 +11,7 @@ void __cdecl op_terrainspritebartervalue(GameScript *vm)
     }
     OhdTsp3 *t = (OhdTsp3 *)g_state.find(x, 1);
     if (!t) {
-        vm->set_error_message(g_573af4);
+        vm->set_error_message(msg_no_terrain_sprite);
         VM_PUSH_LOCALVAL(vm, 1, 1);
         return;
     }

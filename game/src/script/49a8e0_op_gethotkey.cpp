@@ -7,7 +7,7 @@ struct W4b2Hot {
     ~W4b2Hot() __asm__("__lom_thisret___Z7op_noopP10GameScript");
     void f49a500() __asm__("__ZN4G6HkC1Ev");
 };
-struct W4b2_49a410 { int f49a410(W4b2Hot *h, int key) __asm__("__ZN5G6Tab7f49a410EP4G6Hki"); };
+struct W4b2_49a410 { int hotkey_table_get(W4b2Hot *h, int key) __asm__("__ZN5G6Tab16hotkey_table_getEP4G6Hki"); };
 void __cdecl op_gethotkey(GameScript *vm)
 {
     W4b2Hot h;
@@ -34,7 +34,7 @@ void __cdecl op_gethotkey(GameScript *vm)
     }
     if (mod == 0)
         key += 1000;
-    int ok = ((W4b2_49a410 *)g_584cc4)->f49a410(&h, key);
+    int ok = ((W4b2_49a410 *)hotkey_table)->hotkey_table_get(&h, key);
     if (ok != 0) {
         W4B2_PUSHV(vm, h.val);
     } else {

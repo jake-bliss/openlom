@@ -11,7 +11,7 @@ struct __attribute__((aligned(8))) G3GTask {
     char lom_gap_1[4]; int f8;
     char p0c[0x24 - 0xc];
     char lom_gap_2[8]; unsigned f24;
-    G3GObj *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    G3GObj *f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
     int f522080(G3GObj *, int, int) __asm__("__ZN4D2Pq13ev_pop_522080EP4D2Poii");
     int go(int a, int b);
 };

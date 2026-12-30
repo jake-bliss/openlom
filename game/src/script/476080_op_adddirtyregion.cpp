@@ -25,7 +25,7 @@ void __cdecl op_adddirtyregion(GameScript *vm)
     r.b = f.c;
     r.c = f.b;
     r.d = f.a;
-    ((B476010 *)g_5a79f0)->f476010(r);
+    ((B476010 *)g_5a79f0)->dirty_region_add_rect(r);
     return;
 err:
     g->throw_error(0xe);

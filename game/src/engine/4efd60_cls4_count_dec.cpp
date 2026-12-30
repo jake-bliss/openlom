@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-extern int g_584938;
+extern int spell_def_alloc_bytes;
 void cls4_count_dec()
 {
-    g_584938 -= 0xac;
+    spell_def_alloc_bytes -= 0xac;
 }

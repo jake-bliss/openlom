@@ -33,7 +33,7 @@ struct G8TnD : G8Bz {
     G8Ss s;
     G8Xx x;
     G8TnD();
-    int f508090() __asm__("__ZN5G11Gr16init_grid_508090Ev");
+    int f508090() __asm__("__ZN5G11Gr28player_init_stolen_resourcesEv");
 };
 #define F(o) (*(int *)((char *)this + (o)))
 G8TnD::G8TnD()

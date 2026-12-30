@@ -22,6 +22,6 @@ void __cdecl op_combatformation(GameScript *vm)
             return;
         }
     }
-    int r = ((B498cb0_d2 *)g_5ae958)->f498cb0(T.arr, T.n);
+    int r = ((B498cb0_d2 *)g_5ae958)->formation_add(T.arr, T.n);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

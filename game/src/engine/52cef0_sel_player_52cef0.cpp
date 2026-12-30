@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 struct D2Cu {
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
 };
 struct D2Gn {
     char p00[0x232a4];
@@ -40,7 +40,7 @@ out1:
     if (cu == 0)
         want = 1;
     else
-        want = cu->f4b7dd0();
+        want = cu->net_local_computer_id();
     if (ref == want && (*(unsigned char *)(rec + (5920)) & 2) == 0) {
         if (force == 0 && i == cur)
             return 1;
@@ -51,7 +51,7 @@ out1:
         if (cu == 0)
             ref = 1;
         else
-            ref = cu->f4b7dd0();
+            ref = cu->net_local_computer_id();
         j++;
         if (-1 < j && j < 0x10) {
             q = (unsigned char *)this + ((lom_ix(j * 0x1d84) - 0) / 7556 * 8384 + 0) + (193096);

@@ -13,13 +13,13 @@ struct G3NC {
 struct __attribute__((aligned(8))) G3NN {
     char p[0x390];
     char lom_gap_0[16]; int f390;
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
 };
 extern G3NC g_5aa12c;
-extern G3NN *g_5d1e84;
+extern G3NN *network_session;
 extern int g_5577c8;
 extern int g_5af134;
-extern unsigned g_583560;
+extern unsigned net_tick;
 extern int g_5ae8c4;
 struct __attribute__((aligned(8))) G3NTick {
     int f0;
@@ -40,7 +40,7 @@ void G3NTick::net_tick_462e50(int)
     if (f0 != 0) {
         g_5577c8 = f4;
         G3DSv v = cur;
-        if ((char)v.tag == 6 && (v.tag & 0x100) == 0) g_5a7b78->f4d09a0(v.tag, LOM_SVSTORED(v.i), 0);
+        if ((char)v.tag == 6 && (v.tag & 0x100) == 0) game_script_vm->f4d09a0(v.tag, LOM_SVSTORED(v.i), 0);
         fc = -1;
         f0 = 0;
         return;
@@ -53,23 +53,23 @@ void G3NTick::net_tick_462e50(int)
                 G3DSv v = e->v;
                 if ((char)v.tag == 6 && (v.tag & 0x100) == 0) {
                     g_5577c8 = f4;
-                    g_5a7b78->f4d09a0(e->v.tag, LOM_SVSTORED(e->v.i), 0);
+                    game_script_vm->f4d09a0(e->v.tag, LOM_SVSTORED(e->v.i), 0);
                 }
             }
         }
         G3DSv w = cur2;
         if ((char)w.tag == 6 && (w.tag & 0x100) == 0) {
             g_5577c8 = f4;
-            g_5a7b78->f4d09a0(cur2.tag, LOM_SVSTORED(cur2.i), 0);
+            game_script_vm->f4d09a0(cur2.tag, LOM_SVSTORED(cur2.i), 0);
         }
         int ok;
-        if (g_5d1e84 == 0) ok = 1;
+        if (network_session == 0) ok = 1;
         else {
-            int x = g_5d1e84->f390;
-            int y = g_5d1e84->f4b7dd0();
+            int x = network_session->f390;
+            int y = network_session->net_local_computer_id();
             ok = x == y;
         }
-        if (ok && g_5aa12c.f481b40() && g_583560 > 0x9c4) {
+        if (ok && g_5aa12c.f481b40() && net_tick > 0x9c4) {
             if (g_5ae8c4 >= 0) {
                 g_5aa12c.f488540();
                 fc = g_5af134;

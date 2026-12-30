@@ -8,7 +8,7 @@ extern "C" double __cdecl atan2(double, double);
 extern "C" double __cdecl floor(double);
 #pragma intrinsic(sqrt, atan2)
 extern const double g_54dba8;
-extern const float g_54db7c;
+extern const float const_half;
 extern int g_5867b0;
 extern int g_5867a8;
 extern int g_586774;
@@ -132,7 +132,7 @@ done:
         vy = (y2 - EF(float, 316)) / d;
         float z;
         if ((EF(unsigned char, 180) & 4) == 0)
-            z = ((z2 - h0) - g * g_54db7c * d * d) / d;
+            z = ((z2 - h0) - g * const_half * d * d) / d;
         else
             z = (z2 - h0) / d;
         vz = z;

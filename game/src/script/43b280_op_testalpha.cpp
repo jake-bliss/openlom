@@ -2,7 +2,7 @@
 #include "../../include/lom/game/script/ops_w4c1.h"
 #include "../../include/lom/direct.h"
 #include "../../include/lom/lp64.h"
-extern W4c1Dev *g_58516c;
+extern W4c1Dev *win_primary_surface;
 void __cdecl op_testalpha(GameScript *vm)
 {
     LOM_SLOT_DECL(vm)
@@ -51,7 +51,7 @@ void __cdecl op_testalpha(GameScript *vm)
             return;
         }
     }
-    int *doodad = (int *)((B492760 *)g_5a7b50)->f492760(e);
+    int *doodad = (int *)((B492760 *)imp_table)->graphic_get_doodad(e);
     int i = 0;
     if (doodad == 0) {
         i = g->error_code;
@@ -62,7 +62,7 @@ void __cdecl op_testalpha(GameScript *vm)
             return;
         }
     } else {
-        int *alpha = (int *)((B492760 *)g_5a7b50)->f492760(d);
+        int *alpha = (int *)((B492760 *)imp_table)->graphic_get_doodad(d);
         if (alpha == 0) {
             i = g->error_code;
             g->error_code = 0;
@@ -72,7 +72,7 @@ void __cdecl op_testalpha(GameScript *vm)
                 return;
             }
         } else {
-            char *s = ((W4c1C4754c0 *)&g_584ae8)->f4754c0();
+            char *s = ((W4c1C4754c0 *)&g_584ae8)->display_lock_back_buffer();
             if (s != 0) {
                 unsigned long t0 = GetTickCount();
                 if (0 < LOM_SLOT(vm)) {
@@ -83,8 +83,8 @@ void __cdecl op_testalpha(GameScript *vm)
                 }
                 unsigned long t1 = GetTickCount();
                 g->push(1, LOM_SVN((int)(t1 - t0)));
-                ((W4c1C4755a0 *)&g_584ae8)->f4755a0(s);
-                W4c1Dev *dev = g_58516c;
+                ((W4c1C4755a0 *)&g_584ae8)->display_unlock_back_buffer(s);
+                W4c1Dev *dev = win_primary_surface;
                 dev->vt->f1c(dev, 0, 0, w4c1_g585170, 0, 0);
                 return;
             }

@@ -4,8 +4,8 @@ void __cdecl op_getcurrentterraspell(GameScript *vm)
 {
     void *o;
     int idx;
-    if (((W4a1B530200 *)&g_584ae8)->f530200(&o, &idx)) {
-        int r = ((W4a1Spell *)o)->f424d80(idx);
+    if (((W4a1B530200 *)&g_584ae8)->sel_get_army_and_unit(&o, &idx)) {
+        int r = ((W4a1Spell *)o)->army_unit_current_terra_spell(idx);
         VM_PUSH_LOCALVAL(vm, 1, r);
     } else {
         VM_PUSH_LOCALVAL(vm, 1, -1);

@@ -17,13 +17,13 @@ void __cdecl op_isdonegetintoformation(GameScript *vm)
     }
     EngPlayerRec *p = (x >= 0 && x < 16) ? &g_players[x] : 0;
     if (p == 0) {
-        vm->set_error_message(g_55c710);
+        vm->set_error_message(msg_no_player);
         return;
     }
     char *q = (char *)p + (5928);
     if (q == 0)
         return;
-    if (((B498720_d2 *)q)->f498720(T.y) != 0) {
+    if (((B498720_d2 *)q)->lst_group_formation_done(T.y) != 0) {
         VM_PUSH_LOCALVAL(vm, 1, -1);
     } else {
         VM_PUSH_LOCALVAL(vm, 1, 0);

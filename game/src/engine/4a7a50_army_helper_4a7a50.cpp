@@ -5,7 +5,7 @@
         int l_ = (L); \
         if (locs[l_].head == 0 && (mask & loc_flags(l_))) { \
             int d = dist_sq(from, l_); \
-            if (d < best && !f4edbb0(l_) && !(locs[l_].flags & 0x200)) { \
+            if (d < best && !map_loc_occupied_by_army(l_) && !(locs[l_].flags & 0x200)) { \
                 best = d; \
                 found = l_; \
                 hit = 1; \
@@ -17,7 +17,7 @@ int MapB9::near_free(int from, unsigned mask)
     int i;
     int best = 99999;
     int found = -1;
-    if ((mask & loc_flags(from)) && !f4edbb0(from) && locs[from].head == 0 && !(locs[from].flags & 0x200))
+    if ((mask & loc_flags(from)) && !map_loc_occupied_by_army(from) && locs[from].head == 0 && !(locs[from].flags & 0x200))
         return from;
     int hit = 0;
     int x = from % lw;

@@ -5,6 +5,6 @@ void __cdecl op_getambientvolume(GameScript *vm)
 {
     ScriptValue v;
     v.tag = 1;
-    v.i = 100 - abs(g_58677c) / 25;
+    v.i = 100 - abs(ambient_volume_setting) / 25;
     vm_push_valarg(vm, v);
 }

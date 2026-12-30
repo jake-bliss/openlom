@@ -15,7 +15,7 @@ struct G11Sm : G9TmCall {
 int G11Sm::same_521c70(int x, int y)
 {
     if (!w1b8)
-        f4c6660();
+        region_map_label_connectivity();
     if (x >= 0 && y >= 0 && x < n && y < n)
         return t[x].b == t[y].b;
     return 0;

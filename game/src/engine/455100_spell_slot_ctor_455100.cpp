@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 static const int lom_cn0[] = {0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,136,144};
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76};
+#include "../../include/lom/maps/offmap20.h"
+
 struct __attribute__((aligned(8))) G2rSl {
     int a[10];
     int b[6];
@@ -36,10 +36,10 @@ G2rSl::G2rSl()
     f58 = 3.49f;
     f4d = 7;
     for (int i = 0; i < 5; i++) {
-        lom_cst(lom_cnw(lom_cn0, 19, (char *)&(a[((lom_cm(lom_cv0, lom_cs0, 20, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(a) + 0), &(a[((lom_cm(lom_cv0, lom_cs0, 20, 0 + lom_ix(i) * 4) - 0) / 4)]),  (-1));
+        lom_cst(lom_cnw(lom_cn0, 19, (char *)&(a[((lom_cm(lom_offmap20_v, lom_offmap20_s, 20, 0 + lom_ix(i) * 4) - 0) / 4)]) - (char *)(a) + 0), &(a[((lom_cm(lom_offmap20_v, lom_offmap20_s, 20, 0 + lom_ix(i) * 4) - 0) / 4)]),  (-1));
         if (i < 3) {
-            lom_cst(lom_cnw(lom_cn0, 19, (char *)&(b[((lom_cm(lom_cv0, lom_cs0, 20, 20 + lom_ix(i) * 4) - 40) / 4)]) - (char *)(b) + 40), &(b[((lom_cm(lom_cv0, lom_cs0, 20, 20 + lom_ix(i) * 4) - 40) / 4)]),  (-1));
-            lom_cst(lom_cnw(lom_cn0, 19, (char *)&(c[((lom_cm(lom_cv0, lom_cs0, 20, 32 + lom_ix(i) * 4) - 64) / 4)]) - (char *)(c) + 64), &(c[((lom_cm(lom_cv0, lom_cs0, 20, 32 + lom_ix(i) * 4) - 64) / 4)]),  (-1));
+            lom_cst(lom_cnw(lom_cn0, 19, (char *)&(b[((lom_cm(lom_offmap20_v, lom_offmap20_s, 20, 20 + lom_ix(i) * 4) - 40) / 4)]) - (char *)(b) + 40), &(b[((lom_cm(lom_offmap20_v, lom_offmap20_s, 20, 20 + lom_ix(i) * 4) - 40) / 4)]),  (-1));
+            lom_cst(lom_cnw(lom_cn0, 19, (char *)&(c[((lom_cm(lom_offmap20_v, lom_offmap20_s, 20, 32 + lom_ix(i) * 4) - 64) / 4)]) - (char *)(c) + 64), &(c[((lom_cm(lom_offmap20_v, lom_offmap20_s, 20, 32 + lom_ix(i) * 4) - 64) / 4)]),  (-1));
         }
     }
 }

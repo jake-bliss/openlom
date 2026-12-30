@@ -7,7 +7,7 @@ struct CmPr {
 };
 int G8Cm::f4bf800(int *out, int k)
 {
-    G8Vm *vm = *(G8Vm **)&g_5a7b78;
+    G8Vm *vm = *(G8Vm **)&game_script_vm;
     G8Pr e;
     e.a = 1;
     e.b = k;
@@ -22,8 +22,8 @@ int G8Cm::f4bf800(int *out, int k)
         *(int *)((char *)vm + (248)) = 0;
         *(int *)((char *)vm + (288)) = 0;
     }
-    (*(G8Vm **)&g_5a7b78)->f4d05e0(a0, LOM_SVSTORED(a4));
-    vm = *(G8Vm **)&g_5a7b78;
+    (*(G8Vm **)&game_script_vm)->f4d05e0(a0, LOM_SVSTORED(a4));
+    vm = *(G8Vm **)&game_script_vm;
     G8Pr r;
     if (vm->cnt < vm->f58) {
         int c = vm->cnt + 1;

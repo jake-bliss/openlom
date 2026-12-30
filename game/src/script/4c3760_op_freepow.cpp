@@ -6,8 +6,8 @@ void __cdecl op_freepow(GameScript *vm)
     EngUnit *b;
     if (fetch_unit(vm, &a)) {
         if (fetch_unit(vm, &b)) {
-            if (((W4a1B4c1cf0 *)b)->f4c1cf0())
-                ((W4a1B4c1320 *)g_5aa12c)->f4c1320(b->real_id, -1, a->real_id, 2);
+            if (((W4a1B4c1cf0 *)b)->army_is_prisoner())
+                ((W4a1B4c1320 *)g_5aa12c)->army_send_free_prisoners(b->real_id, -1, a->real_id, 2);
         }
     }
 }

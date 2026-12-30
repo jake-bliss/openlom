@@ -2,7 +2,7 @@
 #include "../../include/lom/game/script/machine.h"
 void __cdecl op_setcenteronmovement(GameScript *vm)
 {
-    Rec400 *r = &g_5a8080[g_5a7d8c];
+    Rec400 *r = &g_5a8080[local_player_record_index];
     ScriptValue v = vm->pop_inline();
     switch (v.tag & 0xff) {
     case 1: r->f0 = v.i; break;
@@ -10,5 +10,5 @@ void __cdecl op_setcenteronmovement(GameScript *vm)
     case 4: r->f0 = (int)v.f; break;
     default: vm->throw_error(0xe);
     }
-    g_5aa254 = g_5a8080[g_5a7d8c].f0;
+    g_5aa254 = g_5a8080[local_player_record_index].f0;
 }

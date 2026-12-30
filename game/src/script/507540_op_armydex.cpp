@@ -6,6 +6,6 @@ void __cdecl op_armydex(GameScript *vm)
     if (!fetch_unit(vm, &u))
         return;
     int out;
-    ((B527e90 *)((char *)u + (384)))->f527e90(3, &out);
+    ((B527e90 *)((char *)u + (384)))->unit_get_attr_total(3, &out);
     VM_PUSH_LOCALVAL(vm, 1, out);
 }

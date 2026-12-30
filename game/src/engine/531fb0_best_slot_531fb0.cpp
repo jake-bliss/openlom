@@ -2,8 +2,8 @@
 #include "../../include/lom/game/video/events_video.h"
 struct __attribute__((aligned(8))) D2Bs {
     char p00[0x4c];
-    int f415470() __asm__("__ZN5ArmyH14army_tu_415470Ev");
-    int f527e90(int k, int *o) __asm__("__ZN5G12Sl7f527e90ElPi");
+    int f415470() __asm__("__ZN5ArmyH17unit_slot_is_boatEv");
+    int unit_get_attr_total(int k, int *o) __asm__("__ZN5G12Sl19unit_get_attr_totalElPi");
 char lom_gap_0[44]; };
 struct D2Bo : Map {
     unsigned best_slot(unsigned loc, char *o);
@@ -28,6 +28,6 @@ unsigned D2Bo::best_slot(unsigned loc, char *o)
             p++;
         } while (i < *(int *)(o + (152)));
     }
-    ((D2Bs *)(o + (384)) + idx)->f527e90(id + 0x6c, &res);
+    ((D2Bs *)(o + (384)) + idx)->unit_get_attr_total(id + 0x6c, &res);
     return res & ((res <= 0) - 1);
 }

@@ -4,9 +4,12 @@
 #include <stdlib.h>
 #include <signal.h>
 #include <wchar.h>
+#include <cpuid.h>
 #include <dlfcn.h>
 #include <execinfo.h>
+#include <SDL3/SDL_log.h>
 #include <SDL3/SDL_stdinc.h>
+#include <SDL3/SDL_timer.h>
 
 int dladdr(const void *addr, Dl_info *info)
 {
@@ -218,10 +221,61 @@ static void open_log(void)
     wcscat(dir, L"\\lomse");
     CreateDirectoryW(dir, 0);
     wcscat(dir, L"\\lomse.log");
-    if (_wfreopen(dir, L"w", stderr))
+    FILE *f = _wfopen(dir, L"w");
+    if (f)
+        fclose(f);
+    /* A windowed program's freopen does not land on descriptors 1 and 2, which raw writes use. */
+    if (_wfreopen(dir, L"a", stderr)) {
         setvbuf(stderr, 0, _IONBF, 0);
-    if (_wfreopen(dir, L"a", stdout))
+        _dup2(_fileno(stderr), 2);
+    }
+    if (_wfreopen(dir, L"a", stdout)) {
         setvbuf(stdout, 0, _IONBF, 0);
+        _dup2(_fileno(stdout), 1);
+    }
+}
+
+/* SDL's own output goes to the debugger and a Win32 handle, neither of which is the stream above. */
+static void SDLCALL log_line(void *unused, int category, SDL_LogPriority priority, const char *message)
+{
+    static char home[1024];
+    static int homelen = -1;
+    if (homelen < 0) {
+        wchar_t w[512];
+        DWORD n = GetEnvironmentVariableW(L"USERPROFILE", w, 512);
+        homelen = n && n < 512 ? WideCharToMultiByte(CP_UTF8, 0, w, (int)n, home, sizeof home - 1, 0, 0) : 0;
+    }
+    char text[2048];
+    size_t o = 0;
+    for (const char *p = message; *p && o + 1 < sizeof text;) {
+        int i = 0;
+        while (i < homelen && p[i] && ((p[i] | 32) == (home[i] | 32) || ((p[i] == '/' || p[i] == '\\') && (home[i] == '/' || home[i] == '\\'))))
+            i++;
+        if (homelen > 3 && i == homelen) {
+            text[o++] = '~';
+            p += homelen;
+        } else
+            text[o++] = *p++;
+    }
+    text[o] = 0;
+    Uint64 ms = SDL_GetTicks();
+    fprintf(stderr, "%u.%03u %s\n", (unsigned)(ms / 1000), (unsigned)(ms % 1000), text);
+    fflush(stderr);
+}
+
+void lom_log_system(const char *version)
+{
+    OSVERSIONINFOW v = {sizeof v};
+    HMODULE nt = GetModuleHandleW(L"ntdll.dll");
+    LONG(WINAPI * get)(OSVERSIONINFOW *) = nt ? (LONG(WINAPI *)(OSVERSIONINFOW *))(void *)GetProcAddress(nt, "RtlGetVersion") : 0;
+    const char *(*wine)(void) = nt ? (const char *(*)(void))(void *)GetProcAddress(nt, "wine_get_version") : 0;
+    if (get)
+        get(&v);
+    unsigned cpu[13] = {0};
+    for (unsigned i = 0; i < 3; i++)
+        __get_cpuid(0x80000002u + i, &cpu[i * 4], &cpu[i * 4 + 1], &cpu[i * 4 + 2], &cpu[i * 4 + 3]);
+    SDL_Log("openlom %s, Windows %lu.%lu.%lu %ls%s%s, cpu %s", version, v.dwMajorVersion, v.dwMinorVersion, v.dwBuildNumber,
+            v.szCSDVersion, wine ? ", Wine " : "", wine ? wine() : "", (const char *)cpu);
 }
 
 /* SDL3.dll allocates from msvcrt and the game from ucrt; priority 101 runs this before anything that can allocate through SDL. */
@@ -235,6 +289,7 @@ __attribute__((constructor)) static void lom_install_crash_handler(void)
     ULONG reserve = 1 << 16;
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
     open_log();
+    SDL_SetLogOutputFunction(log_line, 0);
     SetThreadStackGuarantee(&reserve);
     SetUnhandledExceptionFilter(on_exception);
     signal(SIGABRT, on_abort);

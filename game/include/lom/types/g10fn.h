@@ -1,8 +1,8 @@
 #pragma once
 
 struct G10Fn : G5Win2 {
-    int f48fc00(int);
-    void f490370(int);
+    int dialog_contains_child(int);
+    void dialog_set_focus_item(int);
 };
 
 struct G10Lh {
@@ -30,28 +30,28 @@ struct G10Ps {
 };
 
 struct G10Rw {
-    G10Rc * f48ec90(G10Rc *);
-    void f48f020(void *);
-    void f48f370(unsigned long, int);
+    G10Rc * dialog_bounds(G10Rc *);
+    void dialog_paint(void *);
+    void dialog_redraw_items(unsigned long, int);
 };
 
 struct G10Sl2 {
     int field000[22];
     Surf field058;
     int field078[2];
-    void f48d5b0(int);
-    void f48d620();
-    int f48d730();
-    void f48d740();
-    int f48d760(int, int, int, int, lom_iptr, int, lom_iptr, int, lom_iptr, int, lom_iptr);
-    int f48d840();
-    int f48d8b0(int, int, int, int, int, lom_iptr, int, lom_iptr, int, lom_iptr);
-    int f48d970(int, int, int, int, lom_iptr, int, lom_iptr, int, lom_iptr);
-    int f48dab0(int, int, int, lom_iptr);
+    void dialog_allocate_items(int);
+    void dialog_clear_items();
+    int dialog_has_items();
+    void dialog_destroy_items();
+    int dialog_set_info(int, int, int, int, lom_iptr, int, lom_iptr, int, lom_iptr, int, lom_iptr);
+    int dialog_add_blank_item();
+    int dialog_set_item(int, int, int, int, int, lom_iptr, int, lom_iptr, int, lom_iptr);
+    int dialog_add_item(int, int, int, int, lom_iptr, int, lom_iptr, int, lom_iptr);
+    int dialog_find_widget_at(int, int, int, lom_iptr);
 };
 
 struct G10Sm {
-    void f474ad0();
+    void cursor_show_system();
 };
 
 struct __attribute__((aligned(8))) G10Wc {

@@ -7,8 +7,8 @@ void __cdecl op_unitexpense(GameScript *vm)
     int idx;
     int r[5];
     int a = 0, b = 0, c = 0;
-    if (fetch_unit2(g, &un, &idx) && !((W4b3Unit *)un)->f4c1cf0()
-        && !((W4b3Unit *)un)->slots[idx].f525f10()
+    if (fetch_unit2(g, &un, &idx) && !((W4b3Unit *)un)->army_is_prisoner()
+        && !((W4b3Unit *)un)->slots[idx].unit_is_leader()
         && ((W4b3Unit *)un)->slots[idx].f522350(((W4b3Unit *)un)->f28, idx, r)) {
         a = r[3] >> 8;
         b = r[0] >> 8;

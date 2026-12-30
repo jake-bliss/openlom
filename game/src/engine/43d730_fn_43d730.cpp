@@ -43,12 +43,12 @@ struct Bv {
     char lom_gap_4[4]; char p5c[0x84 - 0x5c];
     char lom_gap_5[40]; int v84;
     char lom_gap_6[4]; int v88;
-    Rec *f43be20() __asm__("__ZN4Self14bldg_tu_43be20Ev");
+    Rec *f43be20() __asm__("__ZN4Self17building_get_infoEv");
     void f446e90() __asm__("__ZN4Self17bldg_get44_446e90Ev");
     void go();
 };
-extern GameScript *g_5a7b78;
-extern Pl g_5af194[];
+extern GameScript *game_script_vm;
+extern Pl player_table[];
 extern char g_msg_5565e0[];
 extern unsigned g_579070;
 extern int g_579074;
@@ -65,14 +65,14 @@ void Bv::go()
     if (r == 0)
         OutputDebugStringA(g_msg_5565e0);
     else {
-        g_5a7b78->exec_value(r->tag, LOM_SVSTORED(r->payload));
+        game_script_vm->exec_value(r->tag, LOM_SVSTORED(r->payload));
         f446e90();
     }
     idx = owner();
     if (idx < 0 || idx >= 16)
         pl = 0;
     else
-        pl = &g_5af194[idx];
+        pl = &player_table[idx];
     if (pl != 0) {
         if (stats(st) != 0)
             pl->f4bfd40(st);
@@ -80,9 +80,9 @@ void Bv::go()
     if (o48 != 0) {
         o48->f41b6d0();
         if (v58 == 14 && v84 >= 0 && (char)g_579070 != 0) {
-            LOM_PUSH_FIELDS(g_5a7b78, (1), v28);
-            g_5a7b78->exec_value(g_579070, LOM_GPAY(g_579074));
-            GameScript *vm = g_5a7b78;
+            LOM_PUSH_FIELDS(game_script_vm, (1), v28);
+            game_script_vm->exec_value(g_579070, LOM_GPAY(g_579074));
+            GameScript *vm = game_script_vm;
             LOM_POP_RAW(vm, ptag, t.pval);
             switch (ptag & 0xff) {
             case 1:

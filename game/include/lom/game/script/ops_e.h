@@ -2,8 +2,8 @@
 #include "../core/script_values.h"
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #include "../../types/script.h"
 
 typedef void (__cdecl *ScriptOp)(GameScript *vm);
@@ -284,9 +284,9 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
-extern ScriptValue g_5844c0;
+extern ScriptValue negative_resources_proc;
 extern ScriptValue g_584ae8;
 extern ScriptValue g_5869e8;
 extern ScriptValue g_5a7b8c;
@@ -294,63 +294,63 @@ extern ScriptValue g_5a7b94;
 extern ScriptValue g_5a7b9c;
 extern ScriptValue g_5a7ba4;
 extern ScriptValue g_5a7bac;
-extern ScriptValue g_5a7bc4;
-extern ScriptValue g_5a7bcc;
-extern ScriptValue g_5a7be4;
-extern ScriptValue g_5a7bec;
-extern ScriptValue g_5a7bf4;
-extern ScriptValue g_5a7bfc;
-extern ScriptValue g_5a7c3c;
+extern ScriptValue script_user_procs;
+extern ScriptValue select_army_proc;
+extern ScriptValue new_location_proc;
+extern ScriptValue script_select_city_proc;
+extern ScriptValue army_changed_proc;
+extern ScriptValue script_select_village_proc;
+extern ScriptValue barter_proc;
 extern ScriptValue g_5a7c44;
 extern ScriptValue g_5a7c5c;
 extern ScriptValue g_5a7c64;
-extern ScriptValue g_5a7c6c;
-extern ScriptValue g_5a7c7c;
+extern ScriptValue script_attack_proc;
+extern ScriptValue scrolling_percent_nonthief_proc;
 extern ScriptValue g_5a7c84;
 extern ScriptValue g_5a7c8c;
 extern ScriptValue g_5a7c94;
 extern ScriptValue g_5a7c9c;
-extern ScriptValue g_5a7ca4;
-extern ScriptValue g_5a7cac;
-extern ScriptValue g_5a7cb4;
-extern ScriptValue g_5a7cbc;
-extern ScriptValue g_5a7cc4;
-extern ScriptValue g_5a7ccc;
+extern ScriptValue combat_percent_thief_detecting_proc;
+extern ScriptValue script_knockout_prisoner_proc;
+extern ScriptValue script_execute_prisoner_proc;
+extern ScriptValue script_interrogate_prisoner_proc;
+extern ScriptValue script_torture_prisoner_proc;
+extern ScriptValue script_free_prisoner_proc;
 extern ScriptValue g_5a7cd4;
-extern ScriptValue g_5a7cdc;
-extern ScriptValue g_5a7ce4;
-extern ScriptValue g_5a7cec;
-extern ScriptValue g_5a7cf4;
-extern ScriptValue g_5a7d04;
-extern ScriptValue g_5a7d0c;
+extern ScriptValue army_thief_resolve_proc;
+extern ScriptValue thief_notification_proc;
+extern ScriptValue knockout_prisoner_callback;
+extern ScriptValue reset_unit_modifiers_proc;
+extern ScriptValue army_free_prisoner_pol_effect_proc;
+extern ScriptValue political_attitude_change_proc;
 extern ScriptValue g_5a7d14;
-extern ScriptValue g_5a7d1c;
+extern ScriptValue custom_play_proc;
 extern ScriptValue g_5a7d2c;
 extern ScriptValue g_5a7d34;
 extern ScriptValue g_5a7d44;
 extern ScriptValue g_5a7d4c;
 extern ScriptValue g_5a7d54;
 extern ScriptValue g_5a7d5c;
-extern ScriptValue g_5a7d64;
+extern ScriptValue finish_combat_proc;
 extern ScriptValue g_5a7d6c;
-extern ScriptValue g_5a7d74;
-extern ScriptValue g_5a7d7c;
-extern ScriptValue g_5a7d84;
-extern int g_55d648;
+extern ScriptValue start_magic_proc;
+extern ScriptValue combat_mouse_track_proc;
+extern ScriptValue generic_event_proc;
+extern int path_indicator_imp;
 extern int g_55d6ec;
-extern int g_5d2094;
-extern int g_5d2098;
+extern int debug_step_blit_flags;
+extern int dirty_rect_test_flags;
 extern int g_5d20b4;
-extern int g_5d20b8;
+extern int ui_sort_dirty_rects;
 extern int g_5d20bc;
-extern short g_5cd1c0;
+extern short combat_proc_id;
 extern int g_5cd1ec;
 extern unsigned short *g_5851b8;
 extern int g_5851bc;
 extern int g_584af0;
-extern int g_584600;
-extern int g_5a7b50;
-extern int g_5cc9d4;
+extern int gs_checksum_enabled;
+extern int imp_table;
+extern int current_player;
 extern int g_5cced8;
 
 extern ScriptValue g_584488;

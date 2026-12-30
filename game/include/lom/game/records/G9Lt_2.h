@@ -14,6 +14,6 @@ struct G9Lt {
     int n22c;
     int n230;
     int n234;
-    int f4ea300();
-    int f4ea320();
+    int ui_selection_box_width();
+    int ui_selection_box_height();
 };

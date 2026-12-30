@@ -15,6 +15,6 @@ void __cdecl op_maxmissiletypes(GameScript *vm)
         vm->set_error_message(g_55ccb8);
         return;
     }
-    if (!g_5cd2f8.f4af3e0(x))
+    if (!spell_missile_type_table.f4af3e0(x))
         vm->set_error_message(g_55cca0);
 }

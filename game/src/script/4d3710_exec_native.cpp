@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 extern "C" int lom_clicks_fired(void);
+#ifdef _WIN32
+extern "C" void *lom_op_fn;
+#endif
 extern "C" int lom_vmt_on(void);
 extern "C" void lom_vmt_pre(void *, const void *, int, int);
 extern "C" void lom_vmt_post(const void *, int);
@@ -67,7 +70,14 @@ void GameScript::exec_native(unsigned tag, lom_svpay payload)
     if (lom_vt)
         lom_vmt_pre((void *)LOM_SVA(void (__cdecl *)(GameScript *), payload), &stack[sp], stack_limit - sp, saved);
 #endif
+#ifdef _WIN32
+    void *lom_prev = lom_op_fn;
+    lom_op_fn = (void *)LOM_SVA(void (__cdecl *)(GameScript *), payload);
+#endif
     LOM_SVA(void (__cdecl *)(GameScript *), payload)(this);
+#ifdef _WIN32
+    lom_op_fn = lom_prev;
+#endif
 #ifdef __LP64__
     if (lom_vt)
         lom_vmt_post(&stack[sp], stack_limit - sp);

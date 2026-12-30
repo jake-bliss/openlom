@@ -9,18 +9,18 @@
 #else
 #define LockH int
 #endif
-extern int g_555870;
+extern int army_combat_display_options;
 extern int g_5af134;
 extern int g_55d6ec;
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern Rec1k g_rec_5a8078[];
 struct __attribute__((aligned(8))) Sb416 {
     char p[0xc];
     char lom_gap_0[12]; int cur;
-    void f49da80(int) __asm__("__ZN4G6Sw7f49da80Ei");
-    int f49d8f0() __asm__("__ZN4G6Sw7f49d8f0Ev");
-    void f49d9a0() __asm__("__ZN4G6Sw7f49d9a0Ev");
-    void f49dcc0(int) __asm__("__ZN4G6Sw7f49dcc0Ei");
+    void imp_player_set_sequence(int) __asm__("__ZN4G6Sw23imp_player_set_sequenceEi");
+    int imp_player_frame_count() __asm__("__ZN4G6Sw22imp_player_frame_countEv");
+    void imp_player_step_frame() __asm__("__ZN4G6Sw21imp_player_step_frameEv");
+    void imp_player_set_heading(int) __asm__("__ZN4G6Sw22imp_player_set_headingEi");
     void f49cd80(int, int, int, int, int) __asm__("__ZN4E2Ip15imp_draw_49cd80Ejjiii");
 };
 struct Pl416 {
@@ -37,13 +37,13 @@ struct Ob416 : G6Imp {
 struct __attribute__((aligned(8))) Sk416 {
     char p[0x4c];
     Ob416 *f428a90() __asm__("__ZN5Ar42818army_helper_428a90Ev");
-    int f521e30() __asm__("__ZN5G11Id10bit_521e30Ev");
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
-    int f525f20() __asm__("__ZN5G12Sl7f525f20Ev");
+    int f521e30() __asm__("__ZN5G11Id16unit_type_is_airEv");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
+    int unit_is_heir() __asm__("__ZN5G12Sl12unit_is_heirEv");
 char lom_gap_0[44]; };
 struct Sn416 {
-    LockH f4754c0() __asm__("__ZN6G4CGfx7f4754c0Ev");
-    void f4755a0(LockH) __asm__("__ZN6G4CGfx7f4755a0EPi");
+    LockH display_lock_back_buffer() __asm__("__ZN6G4CGfx24display_lock_back_bufferEv");
+    void display_unlock_back_buffer(LockH) __asm__("__ZN6G4CGfx26display_unlock_back_bufferEPi");
     void f500650(Rect4) __asm__("__lom_abi_9092bb7100");
 };
 struct Ar416 {
@@ -65,9 +65,9 @@ void Ar416::army_tu_4166d0(int dx, int dy)
 {
     Pl416 *pl = (owner >= 0 && owner < 16) ? (Pl416 *)&g_state.players[owner] : 0;
     if (pl == 0) return;
-    if (g_rec_5a8078[g_5a7d8c].state == 8) return;
-    if (f420580() != 0 && (g_555870 & 0xf00) == 0) {
-        if ((g_555870 & 0x100) == 0) return;
+    if (g_rec_5a8078[local_player_record_index].state == 8) return;
+    if (f420580() != 0 && (army_combat_display_options & 0xf00) == 0) {
+        if ((army_combat_display_options & 0x100) == 0) return;
         if ((f30 & 0x20) == 0) return;
     }
     unsigned k;
@@ -88,12 +88,12 @@ void Ar416::army_tu_4166d0(int dx, int dy)
     int px, py;
     if (ob != 0) {
         if (ob->kind == 0xe) {
-            ob->sub->f49da80(k);
-            int n = ob->sub->f49d8f0();
+            ob->sub->imp_player_set_sequence(k);
+            int n = ob->sub->imp_player_frame_count();
             int m = n > 0 ? (f28 + g_5af134) % n : 0;
             lom_cst(8, &(ob->sub->cur),  (m - 1));
-            ob->sub->f49d9a0();
-            ob->sub->f49dcc0(f44);
+            ob->sub->imp_player_step_frame();
+            ob->sub->imp_player_set_heading(f44);
         }
         if (f2c != 0 && f2c->f49cb20(&a, (int *)&k, 8, -1)) {
             px = a;
@@ -102,27 +102,27 @@ void Ar416::army_tu_4166d0(int dx, int dy)
             px = pl->px;
             py = pl->py;
         }
-        LockH h = ((Sn416 &)g_584ae8).f4754c0();
+        LockH h = ((Sn416 &)g_584ae8).display_lock_back_buffer();
         if (h == 0) return;
         py += dy;
         px += dx;
         Rect4 r;
-        int ok = ob->f491910(&r, px, py);
-        ob->f4935c0(h, px, py, -1, 1);
-        ((Sn416 &)g_584ae8).f4755a0(h);
+        int ok = ob->graphic_bounds(&r, px, py);
+        ob->graphic_draw(h, px, py, -1, 1);
+        ((Sn416 &)g_584ae8).display_unlock_back_buffer(h);
         if (ok == 0) return;
         ((Sn416 &)g_584ae8).f500650(r);
         return;
     }
     Sb416 *s = pl->sub;
     if (s == 0) return;
-    if (s->f49d8f0() <= 0) return;
-    int n = s->f49d8f0();
+    if (s->imp_player_frame_count() <= 0) return;
+    int n = s->imp_player_frame_count();
     int m = (f28 + g_5af134) % n;
-    s->f49da80(k);
+    s->imp_player_set_sequence(k);
     lom_cst(8, &(s->cur),  (m - 1));
-    s->f49d9a0();
-    s->f49dcc0(f44);
+    s->imp_player_step_frame();
+    s->imp_player_set_heading(f44);
     if (f2c != 0 && f2c->f49cb20(&a, &b, 8, -1)) {
         px = a;
         py = b;
@@ -130,7 +130,7 @@ void Ar416::army_tu_4166d0(int dx, int dy)
         px = pl->px;
         py = pl->py;
     }
-    if (slots[cur].f525f10() == 0 && slots[cur].f525f20() == 0) {
+    if (slots[cur].unit_is_leader() == 0 && slots[cur].unit_is_heir() == 0) {
         s->f49cd80(px + dx, py + dy, -1, 0, 2);
         return;
     }

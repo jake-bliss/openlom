@@ -20,7 +20,7 @@ void __cdecl op_enumadjacentlocations(GameScript *vm)
                 g->set_error_message(g_55da94);
                 return;
             }
-            W4b3Region2 *r = (W4b3Region2 *)((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->f4c5ec0((vm_slot));
+            W4b3Region2 *r = (W4b3Region2 *)((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->region_map_get_region((vm_slot));
             r->f4c6fd0(x, p.tag, LOM_SVV(p), g);
             return;
         }

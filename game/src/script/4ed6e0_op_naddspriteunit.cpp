@@ -23,5 +23,5 @@ err:
         g->throw_error(0xe);
         return;
     }
-    ((B4ed0d0 *)g_5aa12c)->f4ed0d0(d, c, b, LOM_SLOT(vm));
+    ((B4ed0d0 *)g_5aa12c)->net_send_add_sprite_unit(d, c, b, LOM_SLOT(vm));
 }

@@ -4,10 +4,10 @@
 struct Q {
     int a() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
     int b() __asm__("__Z16gate_state_not_7v");
-    void c(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void c(int) __asm__("__ZN5Ent4114army_set_stateEi");
     int g(Entity *, Entity *, int) __asm__("__lom_abi_cd91729c9a");
 };
-Entity *__stdcall helper402150(Entity *, int) __asm__("__Z18army_helper_402150P6Entityi");
+Entity *__stdcall helper402150(Entity *, int) __asm__("__Z24army_find_adjacent_enemyP6Entityi");
 struct ArmyH : ArmyA {
     int army_helper_4022c0(Entity *a);
 };

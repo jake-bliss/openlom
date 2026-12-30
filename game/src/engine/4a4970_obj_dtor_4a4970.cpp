@@ -6,7 +6,7 @@ G7Mp::~G7Mp()
 {
     g_5838a4 -= 0x308;
     f4a4b00(1);
-    f4b1460();
+    map_path_free();
     if (lom_cld(8, &(fa8)) != 0) {
         g_5838a4 -= fb8 * fbc * 8;
         if (lom_cld(8, &(fa8)) != 0)

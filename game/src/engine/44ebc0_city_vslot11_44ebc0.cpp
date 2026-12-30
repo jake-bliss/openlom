@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #define F(T, o) (*(T *)((char *)this + (o)))
 void City::vslot11()
-{LOM_UNSHIFTED("src/eng/44f2a0_city_tu_44f2a0.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as A:__ZN4City7vslot11Ev:t");
+{LOM_UNSHIFTED("src/eng/44f2a0_world_give_building.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as A:__ZN4City7vslot11Ev:t");
     BldgC tmp;
     F(short, 288) = (short)f74;
     F(short, 290) = (short)f80;

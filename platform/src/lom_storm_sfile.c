@@ -1,3 +1,4 @@
+#include <errno.h>
 #include "lom_storm.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,6 +20,7 @@
 #define HASH_EMPTY 0xFFFFFFFFu
 #define HASH_DELETED 0xFFFFFFFEu
 #define MAXBITS 13
+enum { MEMBER_MAX = 256 << 20 };
 
 typedef struct {
     uint32_t name1, name2, block;
@@ -303,12 +305,19 @@ static void archive_free(archive *a)
     free(a);
 }
 
+#ifdef _WIN32
+void lom_log_open_failed(const char *what, const char *path, const char *resolved, int status);
+#endif
+
 static archive *archive_open(const char *path)
 {
     uint8_t h[32];
     archive *a = calloc(1, sizeof *a);
     if (!a) return 0;
     a->fp = fopen(path, "rb");
+#ifdef _WIN32
+    if (!a->fp) lom_log_open_failed("archive", path, NULL, errno);
+#endif
     if (!a->fp || fseek(a->fp, 0, SEEK_END) || (long)(a->fsize = (unsigned long)ftell(a->fp)) < 0 ||
         fseek(a->fp, 0, SEEK_SET) || a->fsize < 32 || fread(h, 1, 32, a->fp) != 32 ||
         memcmp(h, "MPQ\x1a", 4) != 0 || rd16(h + 12) != 0 || rd16(h + 14) > 15) {
@@ -593,8 +602,9 @@ static int file_load(sfile *f)
 {
     if (f->loaded) return f->failed ? -1 : 0;
     f->loaded = 1;
-    f->data = malloc(f->size ? f->size : 1);
+    f->data = f->size <= MEMBER_MAX ? malloc(f->size ? f->size : 1) : 0;
     if (!f->data || member_read(f->a, &f->a->blocks[f->block], f->key_name, f->data)) {
+        fprintf(stderr, "files: a member of %zu bytes in %s cannot be read\n", f->size, f->a->base);
         free(f->data);
         f->data = 0;
         f->failed = 1;
@@ -606,7 +616,7 @@ static int file_load(sfile *f)
 int lom_storm_SFileGetFileSize(int h, int *size_high)
 {
     sfile *f = file_get(h);
-    if (!f) return -1;
+    if (!f || f->size > MEMBER_MAX) return -1;
     if (size_high) *size_high = 0;
     return (int)(uint32_t)f->size;
 }
@@ -676,7 +686,6 @@ struct lom_storm_pack {
     archive *a;
 };
 
-enum { PACK_MEMBER_MAX = 256 << 20 };
 
 lom_storm_pack *lom_storm_pack_open(const char *path)
 {
@@ -709,7 +718,7 @@ uint8_t *lom_storm_pack_read(const lom_storm_pack *pack, const char *member, siz
 {
     char name[1024];
     const block_ent *b = pack_find(pack, member, name, sizeof name);
-    uint8_t *data = b && b->size <= PACK_MEMBER_MAX ? malloc(b->size ? b->size : 1) : 0;
+    uint8_t *data = b && b->size <= MEMBER_MAX ? malloc(b->size ? b->size : 1) : 0;
     if (!data) return 0;
     if (!b->size) {
         if (len) *len = 0;

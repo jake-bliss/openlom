@@ -9,20 +9,20 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #ifdef __LP64__
 #include "../../include/lom/uslot.h"
 #endif
-extern char g_5aa78c[];
-extern char g_5aad68[];
-extern char g_5af194[];
+extern char combat_attacker_army[];
+extern char combat_defender_army[];
+extern char player_table[];
 struct B10bSQ {
-    void f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
-    char *f5291e0() __asm__("__ZN5G12Sl7f5291e0Ev");
-    int f521e30() __asm__("__ZN5G11Id10bit_521e30Ev");
+    void f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
+    char *unit_get_figure_group() __asm__("__ZN5G12Sl21unit_get_figure_groupEv");
+    int f521e30() __asm__("__ZN5G11Id16unit_type_is_airEv");
     int f521e50() __asm__("__ZN5G11Id10bit_521e50Ev");
 };
 struct B10bMapZ {
-    Map *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Map *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 struct B10bLoB {
-    void f4c8bb0(int *a, int *b) __asm__("__ZN4Self18army_helper_4c8bb0EPiS0_");
+    void f4c8bb0(int *a, int *b) __asm__("__ZN4Self29region_map_largest_area_sizesEPiS0_");
 };
 struct B10bView {
     void f51ab30(int x, int y, int a, int b) __asm__("__ZN7E4GBase3v10Eiiii");
@@ -38,17 +38,17 @@ extern "C" double __cdecl sin(double);
 #pragma intrinsic(cos, sin)
 struct B10bDep : ArmyUnit {
     void army_tu_413b30();
-    void f415c20(LOM_VPI, int) __asm__("__ZN5ArmyV14army_tu_415c20EP2PTi");
-    Map *map() { return ((B10bMapZ *)this)->f4c6fc0(); }
+    void f415c20(LOM_VPI, int) __asm__("__ZN5ArmyV15army_sort_slotsEP2PTi");
+    Map *map() { return ((B10bMapZ *)this)->map_get(); }
 };
 void B10bDep::army_tu_413b30()
 {
     volatile int n = 0;
     lom_iptr pl = LOM_LINKINT(get_link());
-    char *P = (pl >= 0 && pl < 16) ? (char *)&g_5af194 + ((lom_ix(pl * 7556) - 0) / 7556 * 8384 + 0) : 0;
+    char *P = (pl >= 0 && pl < 16) ? (char *)&player_table + ((lom_ix(pl * 7556) - 0) / 7556 * 8384 + 0) : 0;
     if (P != 0 && (PF(P, char, 5920) & 2)) {
         f415c20(0, -1);
-        ArmyA *ga = (ArmyA *)&g_5aa78c;
+        ArmyA *ga = (ArmyA *)&combat_attacker_army;
         if (owner == LOM_LINKIDX(ga->get_link()) && unit_count > 0) {
             int i = 0;
             do {
@@ -56,7 +56,7 @@ void B10bDep::army_tu_413b30()
                 i++;
             } while (i < unit_count);
         }
-        ArmyA *gb = (ArmyA *)&g_5aad68;
+        ArmyA *gb = (ArmyA *)&combat_defender_army;
         if (owner == LOM_LINKIDX(gb->get_link()) && unit_count > 0) {
             int j = 0;
             do {
@@ -67,7 +67,7 @@ void B10bDep::army_tu_413b30()
     }
     int m;
     for (m = 0; m < unit_count; m++) {
-        char *s = ((B10bSQ *)&slots[m])->f5291e0();
+        char *s = ((B10bSQ *)&slots[m])->unit_get_figure_group();
         int k = 1;
         if (s)
             k = PF(s, int, 136);
@@ -80,20 +80,20 @@ void B10bDep::army_tu_413b30()
     volatile double rad = g_5af140;
     rad = r;
     int fw, fh;
-    ((B10bLoB *)&g_5aef04)->f4c8bb0(&fw, &fh);
+    ((B10bLoB *)&region_map)->f4c8bb0(&fw, &fh);
     int ox, oy;
     ((ArmyUnit *)this)->army_dims_4141f0_2(&ox, &oy);
     int created = 0;
     int marks = 0;
-    if (((ArmyUnit *)this)->army_tu_4154a0() > 0)
+    if (((ArmyUnit *)this)->army_count_boats() > 0)
         marks = 1;
     g_579458.army_zero64();
-    ((ArmyUnit *)this)->f4e7300();
+    ((ArmyUnit *)this)->army_layout_unit_groups();
     int si;
     for (si = 0; si < unit_count; si++) {
         Slot4c *sl = &slots[si];
         ((B10bSQ *)sl)->f521e00();
-        char *s = ((B10bSQ *)sl)->f5291e0();
+        char *s = ((B10bSQ *)sl)->unit_get_figure_group();
         int cnt = s ? PF(s, int, 136) : 1;
         int j;
         char *q = s + (88);
@@ -180,11 +180,11 @@ void B10bDep::army_tu_413b30()
                 lom_cst(8, &(*px),  (ox));
                 lom_cst(8, &(*py),  (oy));
                 int u, v;
-                ((ArmyUnit *)this)->f4e7400(si, &v, &u, 0);
+                ((ArmyUnit *)this)->army_unit_index_to_group_position(si, &v, &u, 0);
                 g_579458.army_helper_45a260(si, v, u, PF(e, int, 136), px, py);
                 int loc;
                 if (((B10bSQ *)&e->slots[0])->f521e30())
-                    loc = ((ArmyUnit *)e)->army_tu_413180(map()->loc_index(*px, *py));
+                    loc = ((ArmyUnit *)e)->army_nearest_free_loc(map()->loc_index(*px, *py));
                 else {
                     int w = ((B10bSQ *)&e->slots[0])->f521e50();
                     int r2 = (w ? fw : fh) - 2;
@@ -192,7 +192,7 @@ void B10bDep::army_tu_413b30()
                 }
                 lom_cst(8, &(e->location),  (loc));
                 map()->insert_obj(e, loc);
-                if (si == 0 && owner == g_5a7d90[g_5a7d8c].f0) {
+                if (si == 0 && owner == g_5a7d90[local_player_record_index].f0) {
                     int dy = (int)(sin(ang) * g_54d418);
                     int dx = (int)(cos(ang) * g_54d420);
                     g_5876d0.f51ab30(ox, oy, 0x140 - dx, 0xc0 - dy);

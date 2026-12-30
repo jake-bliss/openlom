@@ -8,7 +8,7 @@ void __cdecl op_getremapdata(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    int *r = ((B4928e0 *)g_5a7b50)->f4928e0(id);
+    int *r = ((B4928e0 *)imp_table)->graphic_get_remap(id);
     if (r == 0) {
         vm->set_error_message(g_55c598);
         return;

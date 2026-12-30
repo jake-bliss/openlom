@@ -1,4 +1,4 @@
 #pragma once
 struct W2Dl {
-    int f48d840() __asm__("__ZN4G5Ui7f48d840Ev");
+    int dialog_add_blank_item() __asm__("__ZN4G5Ui21dialog_add_blank_itemEv");
 };

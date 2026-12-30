@@ -19,7 +19,7 @@ void __cdecl op_longmovetosprite(GameScript *vm)
     }
     EngUnit *u;
     if (!fetch_unit(vm, &u)) return;
-    Entity *e = ((OhdTab *)&g_5ae974)->f4f6000(id);
+    Entity *e = ((OhdTab *)&map_entity_table)->f4f6000(id);
     if (!e) {
         vm->set_error_message(g_573e94);
         return;

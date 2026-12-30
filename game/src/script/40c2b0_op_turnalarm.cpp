@@ -78,7 +78,7 @@ void __cdecl op_turnalarm(GameScript *vm)
         o.payload = t.i;
     }
     {
-        unsigned r = ((W4c1C40bec0 *)g_5aee8c)->f40bec0(&o, -1);
+        unsigned r = ((W4c1C40bec0 *)g_5aee8c)->turn_alarm_list_insert(&o, -1);
         if (g->sp != 0) {
             int n = g->sp - 1;
             g->sp = n;

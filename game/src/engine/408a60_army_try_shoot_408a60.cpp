@@ -1,13 +1,13 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern int g_555150;
 extern Rec1k g_rec_5a7d90[];
 struct ArmyL : ArmyA {
     int is_current()
     {
-        Rec1k *r = &g_rec_5a7d90[g_5a7d8c];
+        Rec1k *r = &g_rec_5a7d90[local_player_record_index];
         return owner == r->state;
     }
 };
@@ -15,7 +15,7 @@ struct Fx {
     int f532820(int, int, int, int, int) __asm__("__lom_abi_cc8a00dc36");
 };
 struct Qe {
-    Fx *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Fx *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 struct Msg {
     int id, f4, f8, fc, f10, f14, f18, f1c, f20;
@@ -26,12 +26,12 @@ struct ArmyH : ArmyUnit {
 };
 int ArmyH::army_try_shoot_408a60(Entity *a, Entity *t)
 {
-    if (((Qe *)a)->f4c6fc0()->f532820(a->location, PF(a, int, 2356), t->location, PF(t, int, 2356), 0x3f000000) != 0)
+    if (((Qe *)a)->map_get()->f532820(a->location, PF(a, int, 2356), t->location, PF(t, int, 2356), 0x3f000000) != 0)
         return 1;
     int s;
     lom_cst(8, &(a->flags),  (a->flags & 0xfffffffb | 2));
     PF(a, int, 2216) = g_555150;
-    if ((s = g_rec_5a7d90[g_5a7d8c].state) == a->owner || g_state.f47c9e0_call(a->owner) != 0) {
+    if ((s = g_rec_5a7d90[local_player_record_index].state) == a->owner || g_state.f47c9e0_call(a->owner) != 0) {
         Msg m;
         m.id = lom_cld(8, &(a->id));
         m.f4 = -1;

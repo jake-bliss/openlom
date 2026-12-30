@@ -1,14 +1,14 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/turn_sync.h"
 #include "../../include/lom/lp64.h"
-extern char g_5844c0[];
+extern char negative_resources_proc[];
 extern char g_5844c4[];
 void G8Tn::f4bb460()
 {
     if (G2C(int, 3392) < 0 || G2C(int, 3400) < 0 || G2C(int, 3404) < 0) {
         int u = G2C(int, 5872);
         G2C(int, 124) = G2C(int, 124) + 1;
-        G8Vm *vm = *(G8Vm **)&g_5a7b78;
+        G8Vm *vm = *(G8Vm **)&game_script_vm;
         G8Pr e;
         e.a = 1;
         e.b = u;
@@ -20,7 +20,7 @@ void G8Tn::f4bb460()
         } else {
             vm->f404ab0(3);
         }
-        vm = *(G8Vm **)&g_5a7b78;
+        vm = *(G8Vm **)&game_script_vm;
         G8Pr e2;
         e2.a = 1;
         e2.b = G2C(int, 124);
@@ -32,8 +32,8 @@ void G8Tn::f4bb460()
         } else {
             vm->f404ab0(3);
         }
-        vm = *(G8Vm **)&g_5a7b78;
-        vm->f4d05e0(*(int *)&g_5844c0, LOM_GPAY(*(int *)&g_5844c4));
+        vm = *(G8Vm **)&game_script_vm;
+        vm->f4d05e0(*(int *)&negative_resources_proc, LOM_GPAY(*(int *)&g_5844c4));
         if (G2C(int, 3392) < 0)
             G2C(int, 3392) = 0;
         if (G2C(int, 3400) < 0)

@@ -7,7 +7,7 @@ struct Node {
     char lom_gap_2[4]; char p0c[0x40 - 0xc];
     char lom_gap_3[52]; Node *next;
     void f40dfb0() __asm__("__ZN12G1CSel40dfb09tu_40dfb0Ev");
-    void f40dd00(void *p) __asm__("__ZN5ArmyH18army_helper_40dd00EP1Q");
+    void f40dd00(void *p) __asm__("__ZN5ArmyH24discover_alarm_node_fireEP1Q");
 };
 struct Eo {
     virtual void s0();
@@ -62,7 +62,7 @@ void Self::go(void *param, int id)
         Eo *t = (Eo *)g_state.map.table.get(cur->id);
         if (t != 0) {
             cur->f40dfb0();
-            if ((bit & cur->mask) != 0 && ((Map *)&g_state.map)->f4abe50(t->location, ent->owner) != 0) {
+            if ((bit & cur->mask) != 0 && ((Map *)&g_state.map)->map_loc_is_explored(t->location, ent->owner) != 0) {
                 int lim = ent->v14();
                 if ((int)(((Map *)&g_state.map)->euclid(t->location, ent->location) - g_54d3a0) <= lim) {
                     cur->f40dd00(param);

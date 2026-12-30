@@ -3,23 +3,23 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/c_g12sl.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 extern int g_5a7d5c, g_5a7d60;
 int __cdecl f504f00(int, int);
 struct Q {
-    int f506010(int) __asm__("__ZN5G11Ar21army_slot_stat_506010Ei");
-    int f522870() __asm__("__ZN5G11Sc11sumc_522870Ev");
+    int f506010(int) __asm__("__ZN5G11Ar16army_thief_levelEi");
+    int f522870() __asm__("__ZN5G11Sc16army_total_levelEv");
 };
 int __stdcall army_helper_403390(Entity *a, Entity *b)
 {
     if (g_5a7d5c != 0) {
-        GameScript *vm = g_5a7b78;
+        GameScript *vm = game_script_vm;
         VM_PUSH_LOCALVAL(vm, 1, a->id);
-        vm = g_5a7b78;
+        vm = game_script_vm;
         VM_PUSH_LOCALVAL(vm, 1, b->id);
-        g_5a7b78->exec_checked(g_5a7d5c, LOM_GPAY(g_5a7d60), -1);
+        game_script_vm->exec_checked(g_5a7d5c, LOM_GPAY(g_5a7d60), -1);
         int res = 0;
-        vm = g_5a7b78;
+        vm = game_script_vm;
         ScriptValue v = vm->pop_inline();
         switch (v.tag & 0xff) {
         case 4:
@@ -53,8 +53,8 @@ int __stdcall army_helper_403390(Entity *a, Entity *b)
             i += (s - r) * 2;
     }
     int o1, o2;
-    ((G12Sl *)((char *)a + (384)))->f527e90(3, &o1);
-    ((G12Sl *)((char *)b + (384)))->f527e90(3, &o2);
+    ((G12Sl *)((char *)a + (384)))->unit_get_attr_total(3, &o1);
+    ((G12Sl *)((char *)b + (384)))->unit_get_attr_total(3, &o2);
     int x = i + (o1 - o2) - 4;
     if (x < 0)
         x = 0;

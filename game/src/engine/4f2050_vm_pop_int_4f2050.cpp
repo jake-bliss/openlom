@@ -14,7 +14,7 @@ struct D1Sv {
 };
 #endif
 struct D1Vm : GameScript {
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     D1_RET vm_pop_int();
 };
 D1_RET D1Vm::vm_pop_int()

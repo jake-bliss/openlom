@@ -1,7 +1,7 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,260,264,268,272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,332,336,340,344,348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,420,424,428,432,436,440,444,448,452,456,460,464,468,472,476,480,484,488,492,496,500,504,508,512,516,520,524,528,532,536,540,544,548,552,556,560,564,568,572,576,580,584,588,592,596,600,604,608,612,616,620,624,628,632,636,640,644,648,652,656,660,664,668,672,676,680,684,688,692,696,700,704,708,712,716,720,724,728,732,736,740,744,748,752,756,760,764,768,772,776,780,784,788,792,796,800,804,808,812,816,820,824,844};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,260,264,268,272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,332,336,340,344,348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,420,424,428,432,436,440,444,448,452,456,460,464,468,472,476,480,484,488,492,496,500,504,508,512,516,520,524,528,532,536,540,544,548,552,556,560,564,568,572,576,580,584,588,592,596,600,604,608,612,616,620,624,628,632,636,640,644,648,652,656,660,664,668,672,676,680,684,688,692,696,700,704,708};
+#include "../../include/lom/maps/offmap178.h"
+
 extern char eng_dbg_file[];
 void __stdcall eng_dbg_free(void *p, const char *file, int line, int z) __asm__("_lom_storm_SMemFree");
 void *__stdcall eng_dbg_alloc(int, const char *, int, int) __asm__("_lom_storm_SMemAlloc");
@@ -70,7 +70,7 @@ struct ArmyC : Holder6 {
     Obj6 *p598;
     char p59c[0x5dc - 0x59c];
     ArmyC();
-    int read(void *fp) __asm__("__ZN5ArmyR14army_tu_4122a0EPv");
+    int read(void *fp) __asm__("__ZN5ArmyR9army_readEPv");
     ~ArmyC(); virtual void scalar_dtor_slot(unsigned);
 char lom_gap_4[8]; };
 struct __attribute__((aligned(8))) Slot44 {
@@ -100,7 +100,7 @@ struct City : Holder6 {
 };
 extern int g_5aa12c;
 int __cdecl eng_fread(void *p, int size, int n, void *fp) __asm__("_lom_crt_fread");
-int __cdecl f452e20(void *p, void *f) __asm__("__Z14misc_tu_452e20PvS_");
+int __cdecl f452e20(void *p, void *f) __asm__("__Z18city_mod_list_readPvS_");
 #ifdef __LP64__
 static int *city_image_out;
 static void city_image(void *city, int *img)
@@ -117,7 +117,7 @@ int City::read(void *fp)
 #ifdef __LP64__
     if (city_image_out) {
         for (long o = 0x48; o < 0x48 + 0x2fc; o += 4)
-            city_image_out[((LOM_UNSHIFTED("src/eng/4516a0_city_tu_4516a0.cpp:116: +: object of unknown layout"), o - 0x48)) / 4] = (LOM_UNSHIFTED("src/eng/4516a0_city_tu_4516a0.cpp:116: rd: integer of unknown width: some slots here are pointers"), *(int *)((char *)this + (lom_cm(lom_cv0, lom_cs0, 178, 0 + lom_ix(o)) - 0)));
+            city_image_out[((LOM_UNSHIFTED("src/eng/4516a0_city_tu_4516a0.cpp:116: +: object of unknown layout"), o - 0x48)) / 4] = (LOM_UNSHIFTED("src/eng/4516a0_city_tu_4516a0.cpp:116: rd: integer of unknown width: some slots here are pointers"), *(int *)((char *)this + (lom_cm(lom_offmap178_v, lom_offmap178_s, 178, 0 + lom_ix(o)) - 0)));
         return 1;
     }
 #endif
@@ -134,8 +134,8 @@ int City::read(void *fp)
         int len = n < 0x2fc ? n : 0x2fc;
         eng_fread(img, len, 1, fp);
         for (int i = 0; i < len / 4; i++) {
-            char *lo = (char *)this + (144) + (lom_cm(lom_cv0, lom_cs0, 178, 72 + lom_ix(i * 4)) - 144);
-            char *hi = (char *)this + (148) + (lom_cm(lom_cv0, lom_cs0, 178, 76 + lom_ix(i * 4)) - 148);
+            char *lo = (char *)this + (144) + (lom_cm(lom_offmap178_v, lom_offmap178_s, 178, 72 + lom_ix(i * 4)) - 144);
+            char *hi = (char *)this + (148) + (lom_cm(lom_offmap178_v, lom_offmap178_s, 178, 76 + lom_ix(i * 4)) - 148);
             long v = img[i];
             __builtin_memcpy(lo, &v, hi - lo == 8 ? 8 : 4);
         }

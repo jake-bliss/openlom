@@ -14,8 +14,8 @@ void __cdecl op_setpagepalette(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    unsigned *src = ((B491ec0 *)g_5a7b50)->f491ec0(a);
-    unsigned *dst = ((B491ec0 *)g_5a7b50)->f491ec0(b);
+    unsigned *src = ((B491ec0 *)imp_table)->graphic_get_page(a);
+    unsigned *dst = ((B491ec0 *)imp_table)->graphic_get_page(b);
     if (src == 0) {
         vm->set_error_message(g_572660);
         return;

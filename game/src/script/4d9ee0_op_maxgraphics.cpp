@@ -8,6 +8,6 @@ void __cdecl op_maxgraphics(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B491b60 *)g_5a7b50)->f491b60(id))
+    if (!((B491b60 *)imp_table)->graphic_table_allocate(id))
         vm->set_error_message(g_572684);
 }

@@ -10,6 +10,6 @@ struct BarterSlots {
     int a8;
     int a9;
     int rest[21];
-    int f4321b0();
+    int barter_is_active();
     void clear();
 };

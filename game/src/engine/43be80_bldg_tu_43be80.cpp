@@ -11,11 +11,11 @@ struct It43 {
     int f49b450(lom_iptr a, int b) __asm__("__ZN4E2Sn7sn_loadEPhPi");
 };
 struct Pool43 {
-    It43 *f492850(int id) __asm__("__ZN8G6ImpArr7f492850Ei");
-    int f4923e0(lom_iptr a, L0c *l) __asm__("__ZN8G6ImpArr7f4923e0Ell");
+    It43 *graphic_get_imp(int id) __asm__("__ZN8G6ImpArr15graphic_get_impEi");
+    int graphic_new_imp(lom_iptr a, L0c *l) __asm__("__ZN8G6ImpArr15graphic_new_impEll");
 };
-extern Pool43 g_5a7b50;
-extern int g_5aa780;
+extern Pool43 imp_table;
+extern int sprite_zoom_mode;
 struct __attribute__((aligned(8))) B43be80 : G1CFree40d760 {
     char p00[0x28];
     char lom_gap_0[36]; int id;
@@ -27,26 +27,26 @@ struct __attribute__((aligned(8))) B43be80 : G1CFree40d760 {
 int B43be80::bldg_tu_43be80()
 {
     if (h < 0) {
-        lom_uptr v = f43bfa0(g_5aa780);
+        lom_uptr v = f43bfa0(sprite_zoom_mode);
         if (v == 0)
             return -1;
         L0c l;
         l.f49dd20(LOM_I2P(const char *, ( ( lom_ix ( id * 40 ) - 0 ) / 40 * 48 + 0 ) + LOM_P2I(&g_556170)));
-        h = g_5a7b50.f4923e0(v, &l);
-        stamp = g_5aa780;
+        h = imp_table.graphic_new_imp(v, &l);
+        stamp = sprite_zoom_mode;
         return h;
     }
-    int g = g_5aa780;
+    int g = sprite_zoom_mode;
     if (stamp != g) {
         lom_uptr b = f43bfa0(g);
         if (b == 0)
             return -1;
-        It43 *p = g_5a7b50.f492850(h);
+        It43 *p = imp_table.graphic_get_imp(h);
         if (p == 0)
             return -1;
         if (p->f49b450(b, 0) == 0)
             return -1;
-        stamp = g_5aa780;
+        stamp = sprite_zoom_mode;
         ((ResMgr *)&g_584ae8)->state_reset_4f6670(p);
     }
     return h;

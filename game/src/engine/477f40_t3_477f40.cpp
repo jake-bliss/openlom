@@ -3,5 +3,5 @@
 void G4CT3::f477f40()
 {
     g_5832e8 -= 0xc;
-    f477f50();
+    sound_queue_free_entries();
 }

@@ -12,5 +12,5 @@ err:
         vm->throw_error(0xe);
         return;
     }
-    ((B47ac30 *)(g_585b94 + ((lom_ix(b * 0xd0) - 0) / 208 * 224 + 0)))->f47ac30(a);
+    ((B47ac30 *)(g_585b94 + ((lom_ix(b * 0xd0) - 0) / 208 * 224 + 0)))->ambient_list_add(a);
 }

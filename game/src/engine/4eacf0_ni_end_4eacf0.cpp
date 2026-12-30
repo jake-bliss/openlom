@@ -3,6 +3,6 @@
 void G9Ni::f4eacf0()
 {
     if (i4 != 0)
-        f4eb080();
+        net_sigs_unload();
     g_58471c = 0;
 }

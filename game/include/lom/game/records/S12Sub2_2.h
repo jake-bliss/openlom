@@ -13,14 +13,14 @@ struct S12Sub2 {
     unsigned char a2c;
     unsigned char pad2d[3];
     unsigned char sk[16];
-    void f49dcc0(int);
+    void imp_player_set_heading(int);
     void f49cb20(int *, int *, int, int);
-    void f49da80(int);
-    int f49d8f0();
-    void f49d9a0();
+    void imp_player_set_sequence(int);
+    int imp_player_frame_count();
+    void imp_player_step_frame();
     unsigned f49cd80(unsigned x, unsigned y, int a, int b, int c);
     void f49cd50(int a, int b);
-    void f49c830();
+    void imp_player_reset();
     S12Sub2();
     S12Sub2(void *h);
     static void *operator new(__SIZE_TYPE__ n);
@@ -138,7 +138,7 @@ struct __attribute__((aligned(8))) S12Tsp {
     int f458170();
     int f5071c0(int p);
     int f407900();
-    Map *f4c6fc0();
+    Map *map_get();
     int f506110(G11Af *a);
     int f420580();
     void f417800(void * );
@@ -198,7 +198,7 @@ struct __attribute__((aligned(8))) S12Tsp {
     void f4f5960();
     int f4f5b90(int a);
     int f507200();
-    int f506460(S12Tsp *o, int x);
+    int army_roll_stealth_detect(S12Tsp *o, int x);
     int f50f790();
     int f51bd60(int target, int *out, int cap);
     int show(int sh);

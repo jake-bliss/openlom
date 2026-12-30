@@ -4,7 +4,7 @@ void __cdecl op_executeprisoners(GameScript *vm)
 {
     EngUnit *u;
     if (fetch_unit(vm, &u)) {
-        if (((W4a2U *)u)->f4c1c50())
-            ((W4a2U *)u)->f4c2520();
+        if (((W4a2U *)u)->army_has_prisoners())
+            ((W4a2U *)u)->army_execute_prisoners();
     }
 }

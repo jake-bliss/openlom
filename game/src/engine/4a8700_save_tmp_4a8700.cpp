@@ -25,9 +25,9 @@ void __stdcall g7_4a8700(short id)
         }
     }
     G7Sf *e = (G7Sf *)g_state.find((int)id, 1);
-    g_5cd1c0 = e->f54;
+    combat_proc_id = e->f54;
     char *name = g_5cd358.f4b9570(0x44, e->f54);
-    void *fp = f539610(name, g_556168);
+    void *fp = f539610(name, str_mode_wb);
     int i = 0;
     if (fp != 0) {
         w = 0;
@@ -50,7 +50,7 @@ void __stdcall g7_4a8700(short id)
                 if (r->e8 == 0 && (r->fl4 & 1) == 0) {
                     f53a790(np);
                 } else {
-                    fp = f539610(np, g_556168);
+                    fp = f539610(np, str_mode_wb);
                     if (fp == 0)
                         return;
                     w = r->e8 != 0;
@@ -71,7 +71,7 @@ void __stdcall g7_4a8700(short id)
                 if (*LOM_I2P(int *, ri + 8) == 0 && (*LOM_I2P(unsigned char *, ri + 4) & 1) == 0) {
                     f53a790(np);
                 } else {
-                    fp = f539610(np, g_556168);
+                    fp = f539610(np, str_mode_wb);
                     if (fp == 0)
                         return;
                     w = *(int *)((char *)e->a50 + off + 8) != 0;

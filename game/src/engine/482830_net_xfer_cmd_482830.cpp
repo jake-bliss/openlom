@@ -3,7 +3,7 @@
 extern char g_5cd358[];
 struct G5XferB {
     char *f4b9570(int a, int b) __asm__("__lom_abi_18f62d0dd8");
-    int f4b7410(int a, int b, int c) __asm__("__ZN6J2Xfer7f4b7410Eiii");
+    int net_send_file_compressed(int a, int b, int c) __asm__("__ZN6J2Xfer24net_send_file_compressedEiii");
 };
 struct G5GsB : GameState {
     int net_xfer_cmd_482830(int *p);
@@ -15,9 +15,9 @@ int G5GsB::net_xfer_cmd_482830(int *p)
     char *name = ((G5XferB *)&g_5cd358)->f4b9570(0x47, -1);
     ((G5PktInit *)&m)->f48cc40();
     f482af0(name);
-    if (((G5XferB *)&g_5cd358)->f4b7410(0x47, *p, -1) == 0) {
-        if (g_5d1e84 != 0)
-            g_5d1e84->f5047d0("DoXfer failed\r\n");
+    if (((G5XferB *)&g_5cd358)->net_send_file_compressed(0x47, *p, -1) == 0) {
+        if (network_session != 0)
+            network_session->f5047d0("DoXfer failed\r\n");
         return 0;
     }
     int v = *p;

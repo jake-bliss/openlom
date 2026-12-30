@@ -7,8 +7,8 @@ struct G10Rl {
     char p5[7];
     char lom_gap_0[8]; int ic;
     void obj_rel_4f5900(int a);
-    int f4f5940() __asm__("__ZN5G10Dc10dec_4f5940Ev");
-    void f4f5800() __asm__("__ZN5G10Fr15obj_free_4f5800Ev");
+    int f4f5940() __asm__("__ZN5G10Dc18imp_handle_dec_refEv");
+    void f4f5800() __asm__("__ZN5G10Fr15imp_record_freeEv");
 };
 void G10Rl::obj_rel_4f5900(int a)
 {

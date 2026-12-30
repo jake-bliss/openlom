@@ -5,9 +5,9 @@ struct __attribute__((aligned(8))) G11M {
     char lom_gap_0[60]; int n;
     char pad2[0x70];
 #ifdef __LP64__
-    void f4baa70() __asm__("__ZN4G8Cs7f4baa70Ev");
+    void ai_plan_attack_reset() __asm__("__ZN4G8Cs20ai_plan_attack_resetEv");
 #else
-    int f4baa70();
+    int ai_plan_attack_reset();
 #endif
     int clear6c_51bc00();
 };
@@ -15,9 +15,9 @@ int G11M::clear6c_51bc00()
 {
     n = 0;
 #ifdef __LP64__
-    ((G11M *)((char *)this + (296)))->f4baa70();
+    ((G11M *)((char *)this + (296)))->ai_plan_attack_reset();
     return 0;
 #else
-    return SUB_E0->f4baa70();
+    return SUB_E0->ai_plan_attack_reset();
 #endif
 }

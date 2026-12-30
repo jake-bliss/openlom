@@ -66,9 +66,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -435,7 +435,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -461,11 +461,11 @@ struct LoB {
     int n;
     char lom_gap_0[4]; char p10[0x1b8 - 0x10];
     char lom_gap_1[24]; int ready;
-    void f4c6660();
+    void region_map_label_connectivity();
     int eqb(int x, int y) {  LOM_VIEW_net_turn_sync_1423 short v = arr[x].b; return v == arr[y].b; }
     int eqc(int x, int y) {  LOM_VIEW_net_turn_sync_1424 short v = arr[x].c; return v == arr[y].c; }
 };
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 { LOM_VIEW_net_turn_sync_1429
@@ -475,17 +475,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -503,19 +503,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -541,9 +541,9 @@ struct Elem10 {
 };
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -561,7 +561,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -580,8 +580,8 @@ struct SpEl {
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 #pragma pack(push, 1)
 #include "../../types/g5pkt.h"
@@ -591,7 +591,7 @@ extern int g_5d2d04;
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -610,7 +610,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
@@ -658,35 +658,35 @@ extern int g_583654, g_58364c, g_583650, g_58365c, g_5789b8, g_58362c;
 #include "../records/G6Pay.h"
 #define G6D(n) virtual int __stdcall d##n();
 #include "../records/G6Dds.h"
-int __cdecl f4756f0(int, const char *);
+int __cdecl ddraw_check_result(int, const char *);
 #include "../records/G6Rm.h"
 
 struct G6Pl {
     lom_iptr a0; int w; char lom_gap_0[4]; int  h; char lom_gap_1[4]; int  pitch; lom_iptr x10; int flags;
     G6Dds *z18;
     char *z1c;
-    void f494610();
-    int f494630(G6Pl *src, int *rect);
+    void surface_clear_fields();
+    int surface_set_sub_rect(G6Pl *src, int *rect);
     void f496880(void *q, int a, int b, int c, int d);
     void f496340(void *q, int a, int b, int c);
     void f495640(void *q, int a, int b, int c, int d, int e, int f);
-    int f4952c0(int a, int b, int c);
-    void f495590();
-    void f495080();
-    int f495170(G6Dds *s, lom_iptr tag);
+    int surface_allocate(int a, int b, int c);
+    void surface_free();
+    void surface_unlock();
+    int surface_lock(G6Dds *s, lom_iptr tag);
     void f495370(lom_iptr a);
     G6Pl(G6Dds *s);
     G6Pl(int w, int h);
     G6Pl(G6Dds *s, G6O2 *o, G6O3 *c);
-    G6Pl() {  LOM_VIEW_net_turn_sync_1933 g_583648 += 0x20; f494610(); }
-    ~G6Pl() {  LOM_VIEW_net_turn_sync_1934 g_583648 -= 0x20; f495590(); }
+    G6Pl() {  LOM_VIEW_net_turn_sync_1933 surface_memory_bytes += 0x20; surface_clear_fields(); }
+    ~G6Pl() {  LOM_VIEW_net_turn_sync_1934 surface_memory_bytes -= 0x20; surface_free(); }
     static void *operator new(__SIZE_TYPE__ n) { LOM_VIEW_net_turn_sync_1935 return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *q) {  LOM_VIEW_net_turn_sync_1936 eng_dbg_free(q, eng_dbg_file, 0x3eb, 0); }
 };
 struct G6Pl2 {
     lom_iptr a0;
     char b[0x1c]; LOM_PAD(20);
-    void f494610();
+    void surface_clear_fields();
     void f495370(lom_iptr a);
     G6Pl2(lom_iptr x);
     static void *operator new(__SIZE_TYPE__ n) { LOM_VIEW_net_turn_sync_1944 return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
@@ -704,8 +704,8 @@ extern int g_58341c, g_584728;
 struct G6Pl4 {
     G6Pl *a;
     int b, c, d, e;
-    int f495a40();
-    void f495a90();
+    int doodad_is_valid();
+    void doodad_clamp_rect();
     G6Pl4(G6Pl *a_, int b_, int c_, int d_, int e_) {  LOM_VIEW_net_turn_sync_1970 g_58364c += 0x14; a = a_; b = b_; c = c_; d = d_; e = e_; }
     ~G6Pl4() {  LOM_VIEW_net_turn_sync_1971 g_58364c -= 0x14; }
     static void *operator new(__SIZE_TYPE__ n) { LOM_VIEW_net_turn_sync_1972 return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
@@ -759,7 +759,7 @@ struct G6Pl3 : G6PlB {
     lom_iptr a; lom_iptr b; lom_iptr c; int d; lom_iptr e;
     int f;
     void f4958e0();
-    void f495900(int on);
+    void button_set_pressed(int on);
     G6Pl3(lom_iptr a_, lom_iptr b_, int c_, lom_iptr e_) {  LOM_VIEW_net_turn_sync_2040 g_583654 += 0x18; a = a_; b = b_; c = c_; e = e_; d = 0; f4958e0(); }
 };
 #include "../records/G6Pl5.h"
@@ -775,11 +775,11 @@ struct G6Imp {
     ~G6Imp();
     static void *operator new[](__SIZE_TYPE__ n) { LOM_VIEW_net_turn_sync_2065 return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3fa, 0); }
     static void operator delete[](void *q) {  LOM_VIEW_net_turn_sync_2066 if (q) eng_dbg_free(q, eng_dbg_file, 0x3f6, 0); }
-    void f491680();
-    int f491910(G5Rect *r, int x, int y);
+    void graphic_slot_release();
+    int graphic_bounds(G5Rect *r, int x, int y);
     unsigned f493520();
     void f4935a0(int a);
-    int f4935c0(G6Pl *pl, int x, int y, int a, int b);
+    int graphic_draw(G6Pl *pl, int x, int y, int a, int b);
 };
 #include "../records/G6Pay2.h"
 #include "../records/G6Sc.h"
@@ -787,7 +787,7 @@ struct G6Imp {
 extern G6Res g_5cd34c;
 
 #include "../records/G6ImpArr.h"
-extern G6ImpArr g_5a7b50;
+extern G6ImpArr imp_table;
 #include "../records/G6C3.h"
 #include "../records/G6Adv_2.h"
 extern "C" void *__cdecl memmove(void *, const void *, unsigned);
@@ -799,7 +799,7 @@ extern unsigned char g_583630;
 #include "../records/G6Tx.h"
 int __stdcall f47f420(char *, int, int, int);
 #include "../records/G6Ui.h"
-extern G6Ui *g_5a7b78;
+extern G6Ui *game_script_vm;
 
 struct G6Nd {
     struct G6It *it;
@@ -822,20 +822,20 @@ struct __attribute__((aligned(8))) G6Sl {
     int n;
     G6Sl();
     ~G6Sl();
-    int f498b10(G6Ev *out, int i);
-    void f498b40(G6Ev *src, int cnt);
+    int formation_get_point(G6Ev *out, int i);
+    void formation_set_points(G6Ev *src, int cnt);
     static void *operator new(__SIZE_TYPE__ n) { LOM_VIEW_net_turn_sync_2286 return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *q) {  LOM_VIEW_net_turn_sync_2287 eng_dbg_free(q, eng_dbg_file, 0x3eb, 0); }
 };
 #include "../records/G6Sa.h"
 extern G6Sa g_5aebd0;
-extern int g_5ae9c4, g_5ae9c8;
+extern int g_5ae9c4, map_height;
 #include "../records/G6Gx.h"
 extern G6Gx g_5aa12c;
 void __cdecl f45a360(int *, int *, char);
 #include "../records/G6Sh.h"
 
-extern G6Pe g_5af194[16];
+extern G6Pe player_table[16];
 #include "../records/G6Xx.h"
 struct G6Hk {
     int k; char lom_gap_0[4]; int  a; lom_iptr b;
@@ -868,11 +868,11 @@ extern int g_5aec3c;
 
 #include "../records/G6Gs.h"
 extern int g_58371c;
-extern unsigned g_5853ec, g_5853f0, g_5853f4, g_5853f8, g_5853fc, g_585400;
+extern unsigned pixel_red_shift, g_5853f0, pixel_green_shift, g_5853f8, pixel_blue_shift, g_585400;
 #include "../records/G6Dsc.h"
-extern G6Dd *g_585168;
+extern G6Dd *dd_object;
 extern G6Dsc g_583660;
-extern int g_583720, g_58372c;
+extern int imp_surface_desc_ready, g_58372c;
 extern G6Dds *g_585178;
 extern int g_583724, g_583728;
 
@@ -892,9 +892,9 @@ int __stdcall f53385e(void *p, const char *file, int line, int z);
 #include "../records/G8Qa.h"
 #include "../records/G8Cn.h"
 
-int __cdecl f4a2380(const char *name, char *buf) __asm__("__Z9g7_4a2380PKcl");
+int __cdecl f4a2380(const char *name, char *buf) __asm__("__Z20gfx_load_lbm_palettePKcl");
 void *__stdcall eng_dbg_alloc(int, const char *, int, int);
-extern int g_5cc9d4;
+extern int current_player;
 #include "../records/G8Q5.h"
 #include "../records/G8Q6.h"
 
@@ -924,7 +924,7 @@ int __cdecl f53a090(char *buf, const char *fmt, ...);
 #include "../records/G8Gst.h"
 #include "../records/G8Bt.h"
 
-void __stdcall f4bebc0(int a, int b, int c, int d);
+void __stdcall player_send_set_data(int a, int b, int c, int d);
 extern "C" int f539660(const void *, int, int, void *);
 extern "C" int f5397f0(void *, int, int, void *);
 #include "../records/G8Tb.h"
@@ -932,10 +932,10 @@ extern "C" int f5397f0(void *, int, int, void *);
 
 #include "../records/G8Sl.h"
 #include "../records/G8Rv.h"
-void __stdcall f4c03b0(int a, const char *s);
-int __stdcall f4c1320(int a, int b, int c, char d);
-int __stdcall f4c19b0(int a, int b);
-int __stdcall f4c1b40(int a, int b);
+void __stdcall player_send_set_name(int a, const char *s);
+int __stdcall army_send_free_prisoners(int a, int b, int c, char d);
+int __stdcall army_send_stealth_mode(int a, int b);
+int __stdcall army_send_prisoner_and_escort(int a, int b);
 #pragma pack(push, 1)
 #include "../../types/g8pn.h"
 #pragma pack(pop)
@@ -947,17 +947,17 @@ struct G8Ar {
     int cap;
     int cnt;
     int *data;
-    void f4c3c90();
-    void f4c3c80();
-    void f4c3db0(int *s);
-    int f4c3ce0(int n) __asm__("__ZN4G8Ax15ax_alloc_4c3ce0Ei");
-    int f4c3ea0(int v);
-    int *f4c3ed0(int i);
-    int f4c3ef0(int i, char c);
-    int f4c3f20(int i);
-    int f4c3fa0(void *fp);
-    int f4c4010(void *fp);
-    void f4c4060(int a0, lom_svpay a1, G8Vm *vm);
+    void quest_list_free();
+    void quest_list_dtor_thunk();
+    void quest_list_push(int *s);
+    int f4c3ce0(int n) __asm__("__ZN4G8Ax16quest_list_allocEi");
+    int quest_list_find(int v);
+    int *quest_list_at(int i);
+    int quest_list_set_status(int i, char c);
+    int quest_list_remove(int i);
+    int quest_list_read(void *fp);
+    int quest_list_write(void *fp);
+    void quest_list_enum(int a0, lom_svpay a1, G8Vm *vm);
 };
 #include "../records/G8Bm.h"
 #include "../records/G8Th.h"

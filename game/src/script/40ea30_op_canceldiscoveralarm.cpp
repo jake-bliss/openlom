@@ -8,6 +8,6 @@ void __cdecl op_canceldiscoveralarm(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B40e120 *)g_5aeec0)->f40e120(id))
+    if (!((B40e120 *)g_5aeec0)->discover_alarm_list_cancel(id))
         vm->set_error_message(g_555754);
 }

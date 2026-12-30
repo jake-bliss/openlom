@@ -19,18 +19,18 @@ struct BldgUnit : Entity {
     int f90; char pad_124[4];
     Entity *&army44() { return city_army; }
     lom_iptr &attached48() { return *(lom_iptr *)&owner; }
-    int f440e90() __asm__("__ZN4Self14bldg_tu_440e90Ev");
-    void set_owner_446580(int) __asm__("__ZN4Self20bldg_setowner_446580Ei");
-    int bldg_findcity3_43de80_2(int) __asm__("__ZN4Self21bldg_findcity3_43de80Ei");
-    int bldg_findcity2_43dde0(int) __asm__("__ZN4Self21bldg_findcity2_43dde0Ei");
-    int bldg_findcity_43dd80() __asm__("__ZN4Self20bldg_findcity_43dd80Ev");
-    void bldg_rm_43dd50() __asm__("__ZN4Self14bldg_rm_43dd50Ev");
-    int bldg_tu_43e820_2(char **, int, int, int) __asm__("__ZN4Self14bldg_tu_43e820EPP3Reciii");
+    int f440e90() __asm__("__ZN4Self21building_barter_valueEv");
+    void set_owner_446580(int) __asm__("__ZN4Self26building_annexes_set_ownerEi");
+    int bldg_findcity3_43de80_2(int) __asm__("__ZN4Self31building_find_child_of_type_altEi");
+    int building_find_child_of_type(int) __asm__("__ZN4Self27building_find_child_of_typeEi");
+    int building_find_child() __asm__("__ZN4Self19building_find_childEv");
+    void building_destroy_with_annexes() __asm__("__ZN4Self29building_destroy_with_annexesEv");
+    int bldg_tu_43e820_2(char **, int, int, int) __asm__("__ZN4Self27building_check_upgrade_costEPP3Reciii");
     int *bldg_site_pos(int *, int) __asm__("__ZN5BldgH13bldg_site_posEPii");
     void bldg_tu_43bac0(int *) __asm__("__ZN4Self14bldg_tu_43bac0EP5Blk44");
-    int bldg_tu_43e820_3(int **, int, int, int) __asm__("__ZN4Self14bldg_tu_43e820EPP3Reciii");
-    int f44ee90(void *, int, int) __asm__("__ZN5CityQ7f44ee90Elii");
-    int bldg_tu_43eff0(int, int, int, int, int) __asm__("__ZN2BX14bldg_tu_43eff0Eiiiii");
+    int bldg_tu_43e820_3(int **, int, int, int) __asm__("__ZN4Self27building_check_upgrade_costEPP3Reciii");
+    int city_set_building_level(void *, int, int) __asm__("__ZN5CityQ23city_set_building_levelElii");
+    int building_construct_or_upgrade(int, int, int, int, int) __asm__("__ZN2BX29building_construct_or_upgradeEiiiii");
     int tsprite_tu_5102e0(int, int, int, int, int) __asm__("__ZN4LfTS17tsprite_tu_5102e0Eiiiii");
     void bldg_tu_43bac0_2(void *) __asm__("__ZN4Self14bldg_tu_43bac0EP5Blk44");
     int vslot16_call_2(int *) __asm__("__ZN5BldgC7vslot16EPi");

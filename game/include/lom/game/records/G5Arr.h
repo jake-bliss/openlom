@@ -2,7 +2,7 @@ struct G5Arr {
     int cap;
     int cnt;
     G5E12 *p;
-    void f49a220();
-    int f486b80(int n);
-    int f486c50(int v);
+    void hotkey_table_free();
+    int help_panels_allocate(int n);
+    int help_panels_add(int v);
 };

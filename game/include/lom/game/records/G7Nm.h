@@ -1,3 +1,3 @@
 struct G7Nm {
-    void f4b3620(const char *s, int a);
+    void snd_play_file_on_slot(const char *s, int a);
 };

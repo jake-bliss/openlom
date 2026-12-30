@@ -3,7 +3,7 @@
 void __cdecl op_geteventtype(GameScript *vm)
 {
     ScriptValue v;
-    v.i = g_5d2ed0;
+    v.i = ai_event_type;
     v.tag = 1;
     vm_push_valarg(vm, v);
 }

@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T4b020016cls9_dtor_4b0200Ej")
+#define LOM_BIND_0 __asm__("__ZN7T4b020019missile_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN7Holder66vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4Cls96vslot3EPi")
@@ -20,7 +20,7 @@
 #include "../../include/lom/game/units/unit_classes.h"
 #ifdef __LP64__
 struct __attribute__((aligned(8))) Self {
-    void cls9_tu_4ada10(void *);
+    void missile_read_fields(void *);
 char lom_gap_0[8]; };
 #endif
 struct T4adb40 : Entity {
@@ -32,7 +32,7 @@ struct Cls9 : T4adb40 {
 int Cls9::vslot9(void *a)
 {LOM_UNSHIFTED("src/eng/4adb40_cls9_read_4adb40.cpp: view parted base: T:T4adb40@src/eng/4adb40_cls9_read_4adb40.cpp + 0x0 as T:Entity@src/eng/4adb40_cls9_read_4adb40.cpp");
 #ifdef __LP64__
-    ((Self *)this)->cls9_tu_4ada10(a);
+    ((Self *)this)->missile_read_fields(a);
 #else
     m((int)a);
 #endif

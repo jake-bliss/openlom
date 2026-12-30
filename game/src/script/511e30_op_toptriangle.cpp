@@ -62,12 +62,12 @@ void __cdecl op_toptriangle(GameScript *vm)
         if (err != 0) return;
     }
     {
-        int *o = (int *)((W4c6Ob *)g_5a7b50)->f492760(lac);
+        int *o = (int *)((W4c6Ob *)imp_table)->graphic_get_doodad(lac);
         if (o == 0) {
             g->set_error_message(g_573b54);
             return;
         }
-        lb4 = ((W4c6Ps *)&g_584ae8)->f4754c0();
+        lb4 = ((W4c6Ps *)&g_584ae8)->display_lock_back_buffer();
         if (lb4 != 0) {
             L.bm.f495db0(o, 0, 0);
             lb0 = GetTickCount();
@@ -118,8 +118,8 @@ void __cdecl op_toptriangle(GameScript *vm)
                 g->sp = n;
                 g->stack[n] = pv;
             }
-            ((W4c6Ps2 *)&g_584ae8)->f4755a0(lb4);
-            ((W4c6Ps2 *)&g_584ae8)->f4753d0();
+            ((W4c6Ps2 *)&g_584ae8)->display_unlock_back_buffer(lb4);
+            ((W4c6Ps2 *)&g_584ae8)->display_present_back_buffer();
         }
         return;
     }

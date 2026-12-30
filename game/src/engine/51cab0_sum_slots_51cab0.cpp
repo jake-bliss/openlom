@@ -11,9 +11,9 @@ void D2Sl::sum_slots_51cab0(G9Ob *o, unsigned mask, int *a, int *b, int *c)
     *b = 0;
     *c = 0;
     for (i = 0; i < 16; i++) {
-        if (mask & get_slot_51c9b0(i)) {
+        if (mask & diplomacy_get_relationship(i)) {
             int x, y, z;
-            o->f4c71c0(i, &x, &y, &z);
+            o->map_region_get_strengths(i, &x, &y, &z);
             *a += x;
             *b += y;
             *c += z;

@@ -18,7 +18,7 @@ void __cdecl op_isplayerstealingmyresource(GameScript *vm)
         goto report;
     }
     {
-        char *rec = ((vm_slot) >= 0 && (vm_slot) < 16) ? g_5af194 + ((lom_ix((vm_slot) * 7556) - 0) / 7556 * 8384 + 0) : 0;
+        char *rec = ((vm_slot) >= 0 && (vm_slot) < 16) ? player_table + ((lom_ix((vm_slot) * 7556) - 0) / 7556 * 8384 + 0) : 0;
         int r = 0;
         if (rec != 0)
             r = ((B508190 *)rec)->f508190(a) != 0 ? -1 : 0;

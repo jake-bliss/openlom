@@ -5,6 +5,6 @@
 void __cdecl op_setgameselectcallback(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_5843f8.tag = v.tag;
-    LOM_SVW(g_5843f8, LOM_SVV(v));
+    net_game_select_callback.tag = v.tag;
+    LOM_SVW(net_game_select_callback, LOM_SVV(v));
 }

@@ -24,5 +24,5 @@ ok:
         ((B405130 *)g_5aa12c)->f405130(o1, o2);
         return;
     }
-    vm->set_error_message(g_5577cc);
+    vm->set_error_message(msg_army_not_found);
 }

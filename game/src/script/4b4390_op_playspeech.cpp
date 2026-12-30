@@ -16,7 +16,7 @@ void __cdecl op_playspeech(GameScript *vm)
         s = a.s;
     }
     if (s == 0)
-        vm->set_error_message(g_55cfb0);
+        vm->set_error_message(msg_no_filename);
     else
-        ((B4b3620 *)&g_585408)->f4b3620(s, 1);
+        ((B4b3620 *)&g_585408)->snd_play_file_on_slot(s, 1);
 }

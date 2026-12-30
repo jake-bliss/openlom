@@ -3,13 +3,13 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/script_push.h"
-extern char g_5a7b78[];
+extern char game_script_vm[];
 extern char g_5a7c4c[];
 extern char g_5a7c50[];
-extern char g_5a7cec[];
+extern char knockout_prisoner_callback[];
 extern char g_5a7cf0[];
 extern char g_5aa12c[];
-extern char g_5aa78c[];
+extern char combat_attacker_army[];
 extern char g_5ab920[];
 extern char g_5ab948[];
 extern char g_5ab94c[];
@@ -66,10 +66,10 @@ struct E2Ug {
     void f4117f0(int a) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
     void f411760() __asm__("__ZN5ArmyH14army_tu_411760Ev");
     int f416a30() __asm__("__ZN5ArmyH14army_tu_416a30Ev");
-    void f4245a0() __asm__("__ZN8G1CArmyC7f4245a0Ev");
+    void army_exit_site() __asm__("__ZN8G1CArmyC14army_exit_siteEv");
     void f4176d0(int a) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
-    void f483be0(int *p) __asm__("__ZN5G5GsG24map_remove_entity_483be0EP4G5VE");
-    void f419d00(int *p) __asm__("__ZN6ArmyCp16army_copy_419d00EPKS_");
+    void f483be0(int *p) __asm__("__ZN5G5GsG17map_delete_entityEP4G5VE");
+    void f419d00(int *p) __asm__("__ZN6ArmyCp18army_copy_snapshotEPKS_");
 };
 struct E2Cs {
     int *f482ac0(int id, int z) __asm__("__ZN9GameState4findEii");
@@ -166,24 +166,24 @@ int E2Cl::cm_load_unit(int *q)
     *(int *)&g_5ab948 = -7;
     ((E2Ug *)p)->f4117f0(0);
     if ((p[(24)] & 0x1c00000) != 0)
-        ((E2Ug *)p)->f4245a0();
+        ((E2Ug *)p)->army_exit_site();
     ((E2Ug *)p)->f4176d0(0);
     ((E2Ug *)&g_5aa12c)->f483be0(p);
     int *e = f485080(k, 0x2f);
     if (e != 0) {
-        ((E2Ug *)&g_5aa78c)->f419d00(e);
+        ((E2Ug *)&combat_attacker_army)->f419d00(e);
         if ((LOM_UNSHIFTED("src/eng/4c1ed0_cm_load_unit_4c1ed0.cpp:187: []: object of unknown layout"), q[1]) == 0x25) {
             int v = e[(20)];
-            { E2Uv *vm = *(E2Uv **)&g_5a7b78; if (lom_script_push_int(vm, 1, (v))) {} else { vm->f404ab0(3); } }
+            { E2Uv *vm = *(E2Uv **)&game_script_vm; if (lom_script_push_int(vm, 1, (v))) {} else { vm->f404ab0(3); } }
             int v2 = q[0];
-            { E2Uv *vm = *(E2Uv **)&g_5a7b78; if (lom_script_push_int(vm, 1, (v2))) {} else { vm->f404ab0(3); } }
-            (*(E2Uv **)&g_5a7b78)->f4d05e0(*(int *)&g_5a7cec, LOM_GPAY(*(int *)&g_5a7cf0));
+            { E2Uv *vm = *(E2Uv **)&game_script_vm; if (lom_script_push_int(vm, 1, (v2))) {} else { vm->f404ab0(3); } }
+            (*(E2Uv **)&game_script_vm)->f4d05e0(*(int *)&knockout_prisoner_callback, LOM_GPAY(*(int *)&g_5a7cf0));
         }
     }
     if (r != 0 && w >= 0 && w <= 7) {
         int v3 = w;
-        { E2Uv *vm = *(E2Uv **)&g_5a7b78; if (lom_script_push_int(vm, 1, (v3))) {} else { vm->f404ab0(3); } }
-        (*(E2Uv **)&g_5a7b78)->f4d05e0(*(int *)&g_5a7c4c, LOM_GPAY(*(int *)&g_5a7c50));
+        { E2Uv *vm = *(E2Uv **)&game_script_vm; if (lom_script_push_int(vm, 1, (v3))) {} else { vm->f404ab0(3); } }
+        (*(E2Uv **)&game_script_vm)->f4d05e0(*(int *)&g_5a7c4c, LOM_GPAY(*(int *)&g_5a7c50));
     }
     return 1;
 }

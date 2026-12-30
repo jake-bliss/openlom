@@ -19,11 +19,11 @@ void __cdecl op_playvideoshutdown(GameScript *vm)
         name = s.s;
     }
     if (name == 0) {
-        vm->set_error_message(g_55cfb0);
+        vm->set_error_message(msg_no_filename);
         return;
     }
     v = ((W3a4VM *)vm)->pop_raise_inline();
-    if (!script_value_decode(&v, &g_5869e0, &b, &f))
+    if (!script_value_decode(&v, &video_pos_y, &b, &f))
         goto bad;
     v = ((W3a4VM *)vm)->pop_raise_inline();
     if (!script_value_decode(&v, &g_5869dc, &b, &f)) {
@@ -39,8 +39,8 @@ void __cdecl op_playvideoshutdown(GameScript *vm)
     *(volatile int *)&xx;
     *(volatile int *)&xx;
 
-    if (!((B531120 *)g_5867c0)->f531120(name, xx))
-        vm->set_error_message(g_5743ec);
+    if (!((B531120 *)smk_player)->f531120(name, xx))
+        vm->set_error_message(msg_playvideo_failed);
     return;
 bad:
     vm->throw_error(0xe);

@@ -12,11 +12,11 @@ struct Self {
 void Self::army_helper_42d800(int a)
 {
     if ((*(G6Sw * *)&((ImpSet *)this)->o[0]))
-        (*(G6Sw * *)&((ImpSet *)this)->o[0])->army_pick_49db80(a);
+        (*(G6Sw * *)&((ImpSet *)this)->o[0])->imp_player_set_frame(a);
     if ((*(G6Sw * *)&((ImpSet *)this)->o[1]))
-        (*(G6Sw * *)&((ImpSet *)this)->o[1])->army_pick_49db80(a);
+        (*(G6Sw * *)&((ImpSet *)this)->o[1])->imp_player_set_frame(a);
     if ((*(G6Sw * *)&((ImpSet *)this)->o[2]))
-        (*(G6Sw * *)&((ImpSet *)this)->o[2])->army_pick_49db80(a);
+        (*(G6Sw * *)&((ImpSet *)this)->o[2])->imp_player_set_frame(a);
     if ((*(G6Sw * *)&((ImpSet *)this)->o[3]))
-        (*(G6Sw * *)&((ImpSet *)this)->o[1])->army_pick_49db80(a);
+        (*(G6Sw * *)&((ImpSet *)this)->o[1])->imp_player_set_frame(a);
 }

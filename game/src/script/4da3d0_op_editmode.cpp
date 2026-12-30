@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_editmode(GameScript *vm)
 {
-    ((W2Res *)&g_res)->f47b4b0(1);
+    ((W2Res *)&g_res)->edit_mode_set(1);
 }

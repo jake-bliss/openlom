@@ -53,6 +53,6 @@ struct TileDefs {
 
     int lookup(int a1);   
     void * f509280(int a1, void * a2);
-    void * f509420(int a1);
+    void * tileset_self_match(int a1);
     int f509570(void *a1);
 };

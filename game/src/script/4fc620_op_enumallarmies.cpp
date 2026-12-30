@@ -16,9 +16,9 @@ void __cdecl op_enumallarmies(GameScript *vm)
         tg = 0;
     }
     if ((unsigned char)tg) {
-        W4a2E *e = ((W4a2B4fbed0 *)g_5ae974)->f4fbed0(0);
+        W4a2E *e = ((W4a2B4fbed0 *)map_entity_table)->f4fbed0(0);
         while (e != 0) {
-            W4a2E *n = ((W4a2B4fbed0 *)g_5ae974)->f4fbed0(e);
+            W4a2E *n = ((W4a2B4fbed0 *)map_entity_table)->f4fbed0(e);
             int r = e->f28;
             VM_PUSH_LOCALVAL(vm, 1, r);
             vm->exec_value(tg, pv);

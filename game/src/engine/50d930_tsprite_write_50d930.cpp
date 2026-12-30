@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T51139019tsprite_dtor_511390Ej")
+#define LOM_BIND_0 __asm__("__ZN7T51139028tsprite_scalar_deleting_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN7Holder66vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN7Holder66vslot3EPi")

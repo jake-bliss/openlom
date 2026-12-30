@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_order.h"
 struct Q {
-    int m(int, int *) __asm__("__ZN5G12Sl7f527e90ElPi");
+    int m(int, int *) __asm__("__ZN5G12Sl19unit_get_attr_totalElPi");
     void e(Entity *) __asm__("__ZN5ArmyH18army_helper_401730EP6Entity");
 };
 struct ArmyH : ArmyA {

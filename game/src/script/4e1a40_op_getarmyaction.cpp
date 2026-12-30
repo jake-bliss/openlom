@@ -9,7 +9,7 @@
         goto L_push; \
     }
 void __cdecl op_getarmyaction(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/4e1a40_op_getarmyaction.cpp: view parted flow: V:__Z16op_getarmyactionP10GameScript:e:73998@src/vm/4e1a40_op_getarmyaction.cpp + 0x0 as T:B13@src/eng/43e910_bldg_tu_43e910.cpp");
+{LOM_UNSHIFTED("src/vm/4e1a40_op_getarmyaction.cpp: view parted flow: V:__Z16op_getarmyactionP10GameScript:e:73998@src/vm/4e1a40_op_getarmyaction.cpp + 0x0 as T:B13@src/eng/43e910_building_enum_possible.cpp");
     EngUnit *u;
     struct { int extra; int t; } L;
     int flag = 0, act;
@@ -20,7 +20,7 @@ void __cdecl op_getarmyaction(GameScript *vm)
         act = 2;
         if (((W4c5U420970 *)u)->f420970() != 0)
             flag = 1;
-        L.extra = ((W4c5U420970 *)u)->f426a10();
+        L.extra = ((W4c5U420970 *)u)->army_turns_to_destination();
     } else if ((W4C5F(u, 96) & 0x1c00000) != 0) {
         char *e = ((B482ac0 *)g_5aa12c)->f482ac0(W4C5F(u, 80), 2);
         ((W4c5S521e00 *)((char *)u + (384)))->f521e00();

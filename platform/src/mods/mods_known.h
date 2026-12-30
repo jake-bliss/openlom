@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 enum { LOM_FILES_ORIGINAL, LOM_FILES_MOD, LOM_FILES_CHANGED };
-enum { LOM_KNOWN_PATH = 1024 };
+enum { LOM_KNOWN_PATH = LOM_PATH_N };
 
 typedef struct {
     int kind, exact;
@@ -24,6 +24,8 @@ typedef struct {
 
 /* Only reads the folder. */
 void lom_known_look(const char *game, lom_files_kind *out);
+/* The name of a mod that is known from a game folder's files, or NULL. */
+const char *lom_known_name(const char *id);
 /* Looks at the folder before the mods are read, so they can be refused. */
 void lom_known_settle(const char *game, const char *player_mods);
 /* Why a mod must stay off over these game files, or NULL. */
@@ -45,6 +47,11 @@ void lom_known_others(void (*list)(lom_known_visit visit, void *ud));
    start. */
 int lom_known_use_found(char *why, size_t n);
 int lom_known_stop_using(void);
+/* The same copy for the next start only; the player's own choice is not changed. */
+int lom_known_borrow_found(char *why, size_t n);
+/* Whether this run reads a borrowed copy, and passing that on to a restart that is still the same match. */
+int lom_known_borrowed(void);
+void lom_known_keep_borrowed(void);
 /* Whether the folder's files stand in the way of getting this mod, with two lines saying why. */
 int lom_known_blocks(const char *id, const char **one, const char **two);
 /* One line about what a folder's files hold, empty for original files. */

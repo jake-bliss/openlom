@@ -3,8 +3,8 @@
 #include "../../include/lom/types/army_unit.h"
 
 struct G1AQ {
-    void f4193e0(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
-    void f41efa0(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void f4193e0(int) __asm__("__ZN5ArmyH16army_turn_towardEi");
+    void f41efa0(int) __asm__("__ZN5Ent4114army_set_stateEi");
 };
 int __stdcall army_attack_gate_4019f0(Entity *a, Entity *b, int dir)
 {

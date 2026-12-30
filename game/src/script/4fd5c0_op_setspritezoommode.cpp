@@ -8,6 +8,6 @@ void __cdecl op_setspritezoommode(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B4fd540 *)g_5ae974)->f4fd540(id))
+    if (!((B4fd540 *)map_entity_table)->f4fd540(id))
         vm->set_error_message(g_573398);
 }

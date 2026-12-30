@@ -4,7 +4,7 @@ void __cdecl op_getcitycombatscale(GameScript *vm)
 {
     struct { int a; int b; int c; } buf;
     if (!((B505a50 *)&g_584ae8)->f505a50((int *)&buf)) {
-        vm->set_error_message(g_5729c8);
+        vm->set_error_message(msg_failed);
         VM_PUSH_LOCALVAL(vm, 1, 0);
     } else {
         buf.c = buf.a;

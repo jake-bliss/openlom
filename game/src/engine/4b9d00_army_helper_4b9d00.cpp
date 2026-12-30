@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/c_G8Hr.h"
 struct L4b9d00 {
-    short *m(int) __asm__("__ZN5G8Arr7f4b9e00Ei");
+    short *m(int) __asm__("__ZN5G8Arr22sprite_ref_palette_getEi");
 };
 extern L4b9d00 g_5cd34c;
 struct T4b9d00 : G8Hr_c {

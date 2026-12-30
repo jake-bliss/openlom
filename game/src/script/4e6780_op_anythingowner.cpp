@@ -11,7 +11,7 @@ void __cdecl op_anythingowner(GameScript *vm)
     }
     Entity *e = g_state.map.table.get(id);
     if (e == 0) {
-        vm->set_error_message(g_572584);
+        vm->set_error_message(msg_no_sprite);
         VM_PUSH_VALUE(vm, 1, -1);
         return;
     }

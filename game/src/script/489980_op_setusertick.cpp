@@ -4,6 +4,6 @@
 void __cdecl op_setusertick(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    if (!vmc_dec_int(&v, &g_583560))
+    if (!vmc_dec_int(&v, &net_tick))
         vm->throw_error(0xe);
 }

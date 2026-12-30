@@ -8,7 +8,7 @@ void __cdecl op_poolobjecttype(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    int *p = ((B491c20 *)g_5a7b50)->f491c20(id);
+    int *p = ((B491c20 *)imp_table)->graphic_slot_at(id);
     if (p == 0) {
         VM_PUSH_LOCALVAL(vm, 1, -1);
     } else {

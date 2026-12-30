@@ -5,6 +5,6 @@ struct G2aUi436bb0 : G9Pg {
 };
 int G2aUi436bb0::ui_reset_then_set_436bb0(int a)
 {
-    f4e7300();
+    army_layout_unit_groups();
     return f4e7250(a);
 }

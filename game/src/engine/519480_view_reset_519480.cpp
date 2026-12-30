@@ -33,6 +33,6 @@ int E4Vw::f519480(int mode)
         f202c8 = 0;
         return 1;
     }
-    f5192d0(g_5a79e4);
+    f5192d0(ui_edge_scroll_dir);
     return 1;
 }

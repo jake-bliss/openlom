@@ -15,8 +15,8 @@ short *G9Ob::f4c70f0(int key, unsigned mask)
         top:
             if (key == n->b) {
                 short s = n->a;
-                f4c6fc0();
-                G9Ct *c = (G9Ct *)f4c6fc0();
+                map_get();
+                G9Ct *c = (G9Ct *)map_get();
                 unsigned r = c->f4a4c50(s);
                 if (mask & r)
                     return (short *)n;

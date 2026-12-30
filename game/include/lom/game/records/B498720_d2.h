@@ -1,2 +1,2 @@
 #pragma once
-struct B498720_d2 { int f498720(int a) __asm__("__ZN5G6Lst7f498720Ei"); };
+struct B498720_d2 { int lst_group_formation_done(int a) __asm__("__ZN5G6Lst24lst_group_formation_doneEi"); };

@@ -59,7 +59,7 @@ void __cdecl op_unitsnapshot(GameScript *vm)
         g->set_error_message(g_555d14);
         return;
     }
-    lom_iptr r = ((B492760 *)g_5a7b50)->f492760(e);
+    lom_iptr r = ((B492760 *)imp_table)->graphic_get_doodad(e);
     if (r == 0) {
         g->set_error_message(g_555cf8);
         return;

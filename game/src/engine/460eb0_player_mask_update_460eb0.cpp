@@ -6,7 +6,7 @@ struct __attribute__((aligned(8))) G3HEn {
     char lom_gap_0[52]; unsigned char f34;
 };
 struct G3HEL {
-    G3HEn *f4fbe60(G3HEn *cur, int z) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei");
+    G3HEn *f4fbe60(G3HEn *cur, int z) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei");
 };
 struct G3HUS {
     void f4d05e0(unsigned a, int *b) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");

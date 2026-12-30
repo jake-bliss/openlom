@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_combat_get_percent_thiefindetectingmode(GameScript *vm)
 {
-    g_5a7ca4 = vm->pop_inline();
+    combat_percent_thief_detecting_proc = vm->pop_inline();
 }

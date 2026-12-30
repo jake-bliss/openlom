@@ -4,14 +4,14 @@
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(atan2)
 extern const float g_54db78;
-extern const float g_54db7c;
-extern const double g_54db80;
+extern const float const_half;
+extern const double double_half_missile;
 extern const float g_54db8c;
-extern const double g_54db90;
+extern const double const_neg_degrees_per_radian;
 extern Map g_5ae958;
-extern float g_5ae938;
-extern float g_5ae93c;
-extern float g_5ae940;
+extern float map_gate_height;
+extern float map_walk_height;
+extern float wall_height;
 struct M9Proj {
     float x, y, z;
     float sx, sy;
@@ -31,7 +31,7 @@ inline int Cls9::land(int ix, int iy, unsigned *fwp)
         if (g_5ae958.map_adjacent(loc1c, nl) == 0) {
             float e = g_5ae958.cells[loc1c].elev;
             if ((mode & 4) == 0) {
-                if (g_5ae958.los_check_532820(loc1c, 0, nl, 0, cz - e) == 0)
+                if (g_5ae958.map_check_line_of_sight(loc1c, 0, nl, 0, cz - e) == 0)
                     return 1;
             }
         }
@@ -41,13 +41,13 @@ inline int Cls9::land(int ix, int iy, unsigned *fwp)
     g_5ae958.get_flagword_2(fwp, loc1c);
     unsigned fw = *fwp;
     if (fw & 0x400000)
-        h = h + g_5ae938;
+        h = h + map_gate_height;
     else if (fw & 0x38000)
-        h = h + g_5ae940;
+        h = h + wall_height;
     else if (fw & 0x200000)
-        h = h + g_5ae93c;
+        h = h + map_walk_height;
     else if (fw & 0x800000)
-        h = h - g_5ae93c * g_54db8c;
+        h = h - map_walk_height * g_54db8c;
     if (h < cz)
         return 0;
     return 1;
@@ -72,13 +72,13 @@ void Cls9::vslot7()
     } else {
         float f = (float)t;
         float tt = f * f;
-        cx = ax * tt * g_54db7c + vx * f + px;
-        cy = ay * tt * g_54db7c + vy * f + py;
+        cx = ax * tt * const_half + vx * f + px;
+        cy = ay * tt * const_half + vy * f + py;
     }
     if (mode & 4) {
         volatile float v;
         int n = steps;
-        if (n <= 0 || (v = (h1 - h0) / n) < g_54db80)
+        if (n <= 0 || (v = (h1 - h0) / n) < double_half_missile)
             v = 0.5f;
         float lim = radius + radius;
         float d = g_5ae958.cells[loc1c].elev + v - pz;
@@ -98,7 +98,7 @@ void Cls9::vslot7()
         cz = pz;
     } else {
         float f = (float)t;
-        cz = az * f * f * g_54db7c + vz * t + pz;
+        cz = az * f * f * const_half + vz * t + pz;
     }
     int ix = (int)((g_5ae958.cw >> 1) + cx);
     int iy = (int)((g_5ae958.ch >> 1) + cy);
@@ -127,7 +127,7 @@ void Cls9::vslot7()
         b.z = (vz - az * f * g_54db8c) * f + pz;
     }
     g_5876d0.f469ae0(&b);
-    int r = -90 - (int)(atan2(a.sy - b.sy, a.sx - b.sx) * g_54db90);
+    int r = -90 - (int)(atan2(a.sy - b.sy, a.sx - b.sx) * const_neg_degrees_per_radian);
     if (r < 0)
         r += 360;
     if (spr)
@@ -135,11 +135,11 @@ void Cls9::vslot7()
     if (oe8)
         ((G6Sw *)oe8)->f49dc60(r, 360);
     if (oe4) {
-        a.z = get_map()->cls9_helper_4a64d0(a.x, a.y);
-        b.z = get_map()->cls9_helper_4a64d0(b.x, b.y);
+        a.z = get_map()->map_height_at(a.x, a.y);
+        b.z = get_map()->map_height_at(b.x, b.y);
         g_5876d0.f469ae0(&a);
         g_5876d0.f469ae0(&b);
-        int r2 = -90 - (int)(atan2(a.sy - b.sy, a.sx - b.sx) * g_54db90);
+        int r2 = -90 - (int)(atan2(a.sy - b.sy, a.sx - b.sx) * const_neg_degrees_per_radian);
         if (r2 < 0)
             r2 += 360;
         ((G6Sw *)oe4)->f49dc60(r2, 360);

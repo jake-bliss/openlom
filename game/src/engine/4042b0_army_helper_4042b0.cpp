@@ -22,7 +22,7 @@ int ArmyH::army_helper_4042b0(Entity *a)
         lom_cst(8, &(((ArmyOrder *)this)->dest),  (-1));
         return 1;
     }
-    ((ArmyUnit *)this)->army_helper_403c30(a);
+    ((ArmyUnit *)this)->army_end_order_and_hold_here(a);
     lom_cst(8, &(((ArmyOrder *)this)->f0c),  (-1));
     return 1;
 }

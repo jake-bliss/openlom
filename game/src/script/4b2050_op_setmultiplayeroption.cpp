@@ -12,5 +12,5 @@ err:
         vm->throw_error(0xe);
         return;
     }
-    ((B4b1c20 *)g_5aa64c)->f4b1c20((char)b, (char)a, 1);
+    ((B4b1c20 *)net_multiplayer_options)->net_option_set_value((char)b, (char)a, 1);
 }

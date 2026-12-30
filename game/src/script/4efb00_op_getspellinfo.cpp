@@ -3,7 +3,7 @@
 void __cdecl op_getspellinfo(GameScript *vm)
 {
     Cls4 obj((const Arg4 *)((char *)&g_584ae8 + (368)));
-    *(int *)((char *)&obj + (128)) = (int)g_5ae974;
+    *(int *)((char *)&obj + (128)) = (int)map_entity_table;
     struct Fr {
         ScriptValue v;
         float f1; float  f2;

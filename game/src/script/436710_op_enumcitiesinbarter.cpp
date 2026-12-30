@@ -12,5 +12,5 @@ void __cdecl op_enumcitiesinbarter(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B435c70 *)g_584cd4)->f435c70(vm, id, p.tag, LOM_SVV(p));
+    ((B435c70 *)g_584cd4)->barter_enum_cities(vm, id, p.tag, LOM_SVV(p));
 }

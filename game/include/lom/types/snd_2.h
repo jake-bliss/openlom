@@ -217,15 +217,15 @@ struct UiObj_4 {
 };
 
 struct UiObj_5 {
-    int f4b80a0(char *, int);
+    int net_set_local_computer_name(char *, int);
 };
 
 struct UiObj_6 {
-    char * f492820(int);
+    char * graphic_get_selection_box(int);
 };
 
 struct UiObj_7 {
-    void f4c1320(int, int, int, int);
+    void army_send_free_prisoners(int, int, int, int);
 };
 
 struct UiObj_8 {

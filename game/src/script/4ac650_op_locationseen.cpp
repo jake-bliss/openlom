@@ -25,6 +25,6 @@ void __cdecl op_locationseen(GameScript *vm)
         VM_PUSH_LOCALVAL(vm, 1, -1);
         return;
     }
-    int r = ((B4abdc0 *)g_5ae958)->f4abdc0(b, a);
+    int r = ((B4abdc0 *)g_5ae958)->map_loc_in_player_sight(b, a);
     VM_PUSH_LOCALVAL(vm, 1, r ? -1 : 0);
 }

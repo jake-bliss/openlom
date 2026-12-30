@@ -36,15 +36,15 @@ int T49dae0::core_set_frame_49dae0(S49dae0 *src)
     G6Sw *from = (G6Sw *)src;
     G6Mp *m = (G6Mp *)s->sk.src;
     if (m != 0 && m->o != 0) {
-        int k = s->f49d8f0();
+        int k = s->imp_player_frame_count();
         s->a4 = from->a4;
         s->ac = from->ac;
         s->a8 = from->a8;
         if (s->ac >= 0 && s->ac < k) {
             int r = s->f49dcf0(s->a10, s->a14);
-            s->a24 = LOM_P2I(m->f49adb0(s->a4));
-            s->a20 = LOM_P2I(m->f49acf0(s->a4, r, &s->a28));
-            s->a1c = (G6Fr *)m->f49abe0(s->a4, r, s->ac, &s->a28);
+            s->a24 = LOM_P2I(m->imp_seq_get_record(s->a4));
+            s->a20 = LOM_P2I(m->imp_seq_get_direction(s->a4, r, &s->a28));
+            s->a1c = (G6Fr *)m->imp_seq_get_frame(s->a4, r, s->ac, &s->a28);
             return 1;
         }
     }

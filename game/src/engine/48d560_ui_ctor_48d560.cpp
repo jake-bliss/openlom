@@ -8,8 +8,8 @@ static_assert(__builtin_offsetof(G5Ui, m) == sizeof(lom_win), "G5Ui m");
 #endif
 G5Ui::G5Ui()
 {
-    g_583648 = g_583648 + 0x20;
-    m.f494610();
+    surface_memory_bytes = surface_memory_bytes + 0x20;
+    m.surface_clear_fields();
     lom_cst(8, &((((lom_win *)(this))->f0c[0].f0)),  (0));
     lom_cst(8, &((((lom_win *)(this))->f0c[1].f0)),  (0));
     lom_cst(8, &((((lom_win *)(this))->f0c[2].f0)),  (0));

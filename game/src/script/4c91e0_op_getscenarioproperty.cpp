@@ -8,7 +8,7 @@ void __cdecl op_getscenarioproperty(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    if (!W4B3_SCEN->f4c9030(id, &val)) {
+    if (!W4B3_SCEN->scenario_flags_get(id, &val)) {
         val = 0;
         vm->set_error_message(g_55dac4);
     }

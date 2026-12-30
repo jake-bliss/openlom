@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T51139019tsprite_dtor_511390Ej")
+#define LOM_BIND_0 __asm__("__ZN7T51139028tsprite_scalar_deleting_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN7Holder66vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN7Holder66vslot3EPi")
@@ -19,7 +19,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/units/unit_classes.h"
 #include "../../include/lom/lp64.h"
-extern VmQ *g_5a7b78;
+extern VmQ *game_script_vm;
 struct Sp60 : Entity {
     int f4fd4b0(int *out) __asm__("__ZN7Holder67vslot16EPi");
 };
@@ -34,38 +34,38 @@ int Cls50::vslot16(int *out)
     float fl;
     int *dst = out;
     f4fd4b0(out);
-    if ((char)g_5d2d00 != 6 || (g_5d2d00 & 0x100))
+    if ((char)map_terrain_sprite_delta_proc != 6 || (map_terrain_sprite_delta_proc & 0x100))
         return 0;
     {
-        VmQ *vm = g_5a7b78;
+        VmQ *vm = game_script_vm;
         VM_PUSH_LOCALVAL(vm, 1, ((Entity *)this)->id);
     }
-    g_5a7b78->f4d05e0(g_5d2d00, LOM_GPAY(g_5d2d04));
-    VmQ *vm = g_5a7b78;
+    game_script_vm->f4d05e0(map_terrain_sprite_delta_proc, LOM_GPAY(tsprite_delta_proc_data));
+    VmQ *vm = game_script_vm;
     ScriptValue v = vm_pop_raise(vm);
     if (script_value_decode(&v, &fx, &c5, &fl) == 0) {
         vm->raise_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     v = vm_pop_raise(vm);
     if (script_value_decode(&v, &fx, &c4, &fl) == 0) {
         vm->raise_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     v = vm_pop_raise(vm);
     if (script_value_decode(&v, &fx, &c3, &fl) == 0) {
         vm->raise_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     v = vm->pop();
     if (script_value_decode(&v, &fx, &c2, &fl) == 0) {
         vm->throw_error(0xe);
         return 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     v = vm->pop();
     if (script_value_decode(&v, &fx, (int *)&out, &fl) == 0) {
         vm->throw_error(0xe);

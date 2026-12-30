@@ -56,11 +56,11 @@ struct Surf {
     void m438950(void *, int, int);   
     void m43aaa0(void *, int, int, unsigned char);   
     void f47fd20();
-    void f494610();
-    void f494630(Surf *, void *);
+    void surface_clear_fields();
+    void surface_set_sub_rect(Surf *, void *);
     Surf * f4950c0(lom_iptr);
     Surf * f4950f0(lom_iptr, int);
-    void f495590();
+    void surface_free();
     void f495db0(void *, int, int);
     void f495f90(void *, int, int, int, int);
     void f4960f0(void *, int, int, int, int);
@@ -72,7 +72,7 @@ struct E1Pl : Surf {
 };
 
 struct E1Rg {
-    void f476980(Blit *);
+    void display_blit_dirty_rects(Blit *);
 };
 
 struct E2Dg {

@@ -3,8 +3,8 @@
  
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #include "../../types/script.h"
 
 typedef void (__cdecl *ScriptOp)(GameScript *vm);
@@ -285,48 +285,48 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern int g_573428;
 extern int g_573be0;
 extern ScriptValue g_579350;
 extern ScriptValue g_579360;
-extern ScriptValue g_584730;
+extern ScriptValue terrain_sprite_brain_proc;
 extern ScriptValue g_584c98;
 extern ScriptValue g_5a799c;
 extern ScriptValue g_5a79a4;
 extern ScriptValue g_5a7d24;
 extern ScriptValue g_5aa120;
-extern int g_5ccab0;
-extern int g_5ccab4;
+extern int current_combat_terrain_sprite_type;
+extern int combat_terrain_sprite_proc_id;
 extern int g_5cd2c0;
 extern int g_5cd2f0;
-extern ScriptValue g_5d2cb0;
+extern ScriptValue army_stealth_ticks_proc;
 extern ScriptValue g_5d2cc8;
 extern ScriptValue g_5d2cd0;
 extern ScriptValue g_5d2cf0;
-extern ScriptValue g_5d2cf8;
-extern ScriptValue g_5d2d00;
-extern ScriptValue g_5d2d08;
-extern ScriptValue g_5d2d40;
-extern ScriptValue g_5d2d48;
-extern ScriptValue g_5d2d50;
-extern ScriptValue g_5d2d58;
-extern int g_5d2ed0;
-extern int g_5d2ed4;
-extern int g_5d2ed8;
-extern int g_5d2edc;
-extern int g_5d2ee0;
+extern ScriptValue terrain_sprite_mapfile_proc;
+extern ScriptValue map_terrain_sprite_delta_proc;
+extern ScriptValue terrain_sprite_setup_proc;
+extern ScriptValue terrain_sprite_owner_change_proc;
+extern ScriptValue terrain_sprite_barter_value_proc;
+extern ScriptValue dungeon_army_instantiate_proc;
+extern ScriptValue terrain_sprite_tileset_proc;
+extern int ai_event_type;
+extern int event_army;
+extern int event_army2;
+extern int event_city;
+extern int event_building;
 extern int g_5d2ee8;
 extern int g_5d2eec;
 extern int g_5d2ef0;
 extern int g_5d2ef4;
 extern int g_5d2ef8;
-extern ScriptValue g_5d2f30;
-extern ScriptValue g_5d2f38;
-extern ScriptValue g_5d2f40;
-extern ScriptValue g_5d2f48;
-extern ScriptValue g_5d3810;
+extern ScriptValue unit_cost_proc;
+extern ScriptValue unit_barter_value_proc;
+extern ScriptValue unit_maintenance_proc;
+extern ScriptValue unit_level_range_proc;
+extern ScriptValue infect_proc;
 extern int g_5cd2c0;
 extern int g_5878c4;
 extern int g_5878ac;
@@ -337,14 +337,14 @@ extern int g_5d2efc;
 extern int g_5d2f00;
 extern int g_584d64;
 extern int g_5a79e0;
-extern signed char g_5d209c;
-extern char g_5d1f90[];
+extern signed char military_selection_mode;
+extern char temp_path[];
 extern void *g_584d54;
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void *, int);
-extern int g_584c1c[];
+extern int spell_cast_data[];
 extern int g_584610[];
 extern int g_584690[];
-extern char g_573464[];
+extern char str_backslash[];
 extern int g_573428;
 extern int g_5aa11c;
 
@@ -395,7 +395,7 @@ struct LockDDVT {
     int (__stdcall *f80)(LockDDS *, int);
 };
 struct LockDDS { LockDDVT *vt; };
-extern LockDDS *g_585170;
+extern LockDDS *win_back_surface;
 extern char g_585238[];
-extern int g_58525c;
+extern int ui_locked_surface_pixels;
 extern char g_5743d4[];

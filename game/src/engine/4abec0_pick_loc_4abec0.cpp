@@ -16,14 +16,14 @@ int G7Map::f4abec0(int pl, int tgt, unsigned fl)
                 int t = fl & 0x40000;
                 if (t && (fl & 0x80000)) ok = 1;
                 else if (t) {
-                    if (g_5aef04.ready == 0)
-                        g_5aef04.f4c6660();
-                    if (i >= 0 && tgt >= 0 && i < g_5aef04.n && tgt < g_5aef04.n)
-                        ok = g_5aef04.eqb(i, tgt);
+                    if (region_map.ready == 0)
+                        region_map.region_map_label_connectivity();
+                    if (i >= 0 && tgt >= 0 && i < region_map.n && tgt < region_map.n)
+                        ok = region_map.eqb(i, tgt);
                     else
                         ok = 0;
                 } else if (fl & 0x80000)
-                    ok = ((G7Tb *)&g_5aef04)->f4acea0(i, tgt);
+                    ok = ((G7Tb *)&region_map)->map_same_region(i, tgt);
                 else
                     ok = 0;
             }
@@ -45,7 +45,7 @@ int G7Map::f4abec0(int pl, int tgt, unsigned fl)
                             sc += w * 0x100;
                             if (sc > best)
                                 break;
-                            if (f4abdc0(i, p) != 0)
+                            if (map_loc_in_player_sight(i, p) != 0)
                                 sc += w;
                         }
                     }

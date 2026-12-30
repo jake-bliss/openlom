@@ -19,7 +19,7 @@ int __stdcall unit_group_status2_449790(lom_iptr param)
                 e = LOM_P2I(g_5cd2ec.d) + ( ( lom_ix ( id * 1000) - 0 ) / 1000 * 1104 + 0 ) ;
             if (e != 0) {
                 int out = 0;
-                m->f527e90(0x2e, &out);
+                m->unit_get_attr_total(0x2e, &out);
                 if (m->fc >= out)
                     k++;
             }
@@ -50,7 +50,7 @@ int __stdcall unit_group_status2_449790(int param)
                 else
                     e = LOM_P2I(g_5cd2ec.d) + id * 1000;
                 if (e != 0) {
-                    m->f527e90(0x2e, &param);
+                    m->unit_get_attr_total(0x2e, &param);
                     if (m->fc >= param)
                         k++;
                 }

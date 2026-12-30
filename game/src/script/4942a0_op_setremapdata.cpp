@@ -23,16 +23,16 @@ void __cdecl op_setremapdata(GameScript *vm)
             goto bad;
     }
     {
-        int *o = ((W4c3B4928E0 *)g_5a7b50)->f4928e0(d);
+        int *o = ((W4c3B4928E0 *)imp_table)->graphic_get_remap(d);
         if (o == 0) {
             g->set_error_message(g_55c5c4);
             return;
         }
-        if (((W4c3B491C20 *)g_5a7b50)->f491c20(LOM_SLOT(vm)) == 0) {
+        if (((W4c3B491C20 *)imp_table)->graphic_slot_at(LOM_SLOT(vm)) == 0) {
             g->set_error_message(g_55c5b0);
             return;
         }
-        if (((W4c3B4B9E00 *)g_5cd34c)->f4b9e00(a) == 0) {
+        if (((W4c3B4B9E00 *)g_5cd34c)->sprite_ref_palette_get(a) == 0) {
             g->set_error_message(g_55c5a4);
             return;
         }

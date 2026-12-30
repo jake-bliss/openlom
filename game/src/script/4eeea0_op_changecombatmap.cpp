@@ -1,7 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w4b4.h"
 #include "../../include/lom/lp64.h"
-#ifdef __LP64__
 static inline char *ccm_str(GameScript *vm, ScriptValue v)
 {
     if ((char)v.tag != 8) {
@@ -10,9 +9,6 @@ static inline char *ccm_str(GameScript *vm, ScriptValue v)
     }
     return LOM_SVS(char *, v);
 }
-#else
-#define ccm_str w4b4_str
-#endif
 void __cdecl op_changecombatmap(GameScript *vm)
 {
     char *map;

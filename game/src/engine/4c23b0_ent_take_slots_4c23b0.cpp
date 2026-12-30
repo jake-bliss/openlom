@@ -17,7 +17,7 @@ void G8Ent::f4c23b0(char *p)
                 *lom_uref(row, 0x14) = 0;
                 n++;
             } else {
-                ((G8Rv *)row)->f526ea0();
+                ((G8Rv *)row)->unit_slot_release();
             }
             i++;
             row = lom_urow_step(row, 1);
@@ -33,7 +33,7 @@ void G8Ent::f4c23b0(char *p)
                 q[-2] = 0;
                 n++;
             } else {
-                ((G8Rv *)(q - 7))->f526ea0();
+                ((G8Rv *)(q - 7))->unit_slot_release();
             }
             i++;
             q += 0x13;

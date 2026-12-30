@@ -2,9 +2,9 @@
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/types/script_value.h"
 #include "../../include/lom/types/script.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 extern int g_5aeef4;
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern int g_5a7d90[];
 extern unsigned g_579078;
 extern int g_57907c;
@@ -30,7 +30,7 @@ extern unsigned g_5a7c34;
 extern int g_5a7c38;
 inline void pr(int x)
 {
-    GameScript *vm = g_5a7b78;
+    GameScript *vm = game_script_vm;
     ScriptValue v;
     v.tag = 1;
     v.i = x;
@@ -45,7 +45,7 @@ inline void pr(int x)
 }
 inline void pt(int x)
 {
-    GameScript *vm = g_5a7b78;
+    GameScript *vm = game_script_vm;
     ScriptValue v;
     v.tag = 1;
     v.i = x;
@@ -56,18 +56,18 @@ inline void pt(int x)
         s[n] = v;
     } else {
         vm->error_code = 3;
-        vm->script_report_4d4550();
+        vm->script_report_current_error();
         vm->error_code = 0;
         vm->error_aux = 0;
     }
 }
 inline void ex(unsigned tag, lom_svpay payload, int n)
 {
-    g_5a7b78->exec_checked(tag, payload, n);
+    game_script_vm->exec_checked(tag, payload, n);
 }
 inline int cur_side()
 {
-    return g_5a7d90[g_5a7d8c << 8];
+    return g_5a7d90[local_player_record_index << 8];
 }
 struct E7 {
     virtual void v0();
@@ -97,12 +97,12 @@ struct E7 {
     char lom_gap_7[12]; E7 *f58;
     char p5c[LOM_SZ(0x548 - 0x5c, 2020)];
     int f548;
-    int f4c1cf0() __asm__("__ZN5G8Ent7f4c1cf0Ev");
-    int f506100() __asm__("__ZN5G11Af18army_flag29_506100Ev");
-    int f5071c0(int o) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
+    int army_is_prisoner() __asm__("__ZN5G8Ent16army_is_prisonerEv");
+    int f506100() __asm__("__ZN5G11Af25army_is_moving_stealthilyEv");
+    int f5071c0(int o) __asm__("__ZN5G11Ia25army_is_visible_to_playerEi");
     int f50c7f0() __asm__("__ZN1T17tsprite_all_readyEv");
     void f4ecd20(E7 *e, int id) __asm__("__lom_abi_781d473f86");
-    int f4225a0(E7 *t, int k) __asm__("__ZN2Ar22army_enter_site_4225a0EPS_i");
+    int f4225a0(E7 *t, int k) __asm__("__ZN2Ar15army_enter_siteEPS_i");
     void f4176d0(int a) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
     int f451bc0() __asm__("__ZN4City11city_get_6cEv");
     void f451bd0() __asm__("__ZN4City13city_clear_6cEv");
@@ -117,7 +117,7 @@ struct A7 {
     int f4a8300(int id, int k) __asm__("__ZN3Map20loc_find_id_of_classEii");
 };
 struct L7 {
-    E7 *f4fbe60(E7 *prev, int kind) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei");
+    E7 *f4fbe60(E7 *prev, int kind) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei");
 };
 struct __attribute__((aligned(8))) G7 {
     char p00[0x84];
@@ -129,7 +129,7 @@ struct __attribute__((aligned(8))) G7 {
     char lom_gap_4[12]; L7 l4848;
     char p4849[0x228a8 - 0x4849];
     char lom_gap_5[13768]; int cur;
-    int f484e10() __asm__("__ZN5G5GsZ21get_phase_flag_484e10Ev");
+    int f484e10() __asm__("__ZN5G5GsZ14game_pause_getEv");
     E7 *f482ac0(int id, int k) __asm__("__ZN9GameState4findEii");
     P7 *pl(int o)
     {
@@ -174,11 +174,11 @@ void G7::army_tu_417930()
     }
     e->flags &= ~0x40000;
     g_5aeef4 = 1;
-    if (e->f4c1cf0())
+    if (e->army_is_prisoner())
         return;
     t = f482ac0(a482c.f4a8300(e->f548, 0), 0);
     if (t) {
-        if (t->f4c1cf0() || t->f48 == e->f48) {
+        if (t->army_is_prisoner() || t->f48 == e->f48) {
             if (!(e->flags & 0x20000))
                 return;
             goto tail_e;

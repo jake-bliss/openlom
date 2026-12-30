@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_setarmystealthticksproc(GameScript *vm)
 {
-    g_5d2cb0 = vm->pop_inline();
+    army_stealth_ticks_proc = vm->pop_inline();
 }

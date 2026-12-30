@@ -7,13 +7,13 @@ struct __attribute__((aligned(8))) Rec8 {
     int a;
     char lom_gap_0[4]; unsigned flags;
 };
-extern int g_5aa7d4;
+extern int combat_attacker_player;
 struct ArmyH : ArmyA {
     int army_helper_4073f0(Entity *a, int skip);
 };
 int ArmyH::army_helper_4073f0(Entity *a, int skip)
 {
-    int mask = (a->owner != g_5aa7d4) ? 0x800 : 0x400;
+    int mask = (a->owner != combat_attacker_player) ? 0x800 : 0x400;
     int bd = 999999;
     int best = -1;
     for (int i = 0; i < PF(this, int, 192); i++) {

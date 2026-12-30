@@ -40,7 +40,7 @@ struct Map_2 {
     char pmap_tail[1852];   
 
     void f4a90b0(int a1);
-    int f4a91d0(int a1, int a2, int a3, int a4);
+    int map_zero_visibility(int a1, int a2, int a3, int a4);
     void f4a9220(int a1, int a2, int a3, int a4);
 };
 
@@ -82,7 +82,7 @@ struct Map_3 {
     unsigned char tiledefs[40];   
     char pmap_tail[1852];   
 
-    int f4a52e0(void *a1, int a2);
+    int map_read_cells(void *a1, int a2);
     void f4a90b0(int a1);
     int f4a9ca0(int a1);
 };
@@ -103,7 +103,7 @@ struct NodeA {
 
     void f40b0e0(void *a1);
     int f40b180(int *a1);
-    int f40b2b0(int *a1);
+    int tick_alarm_node_read(int *a1);
     void * operator_new(unsigned a1);
     void operator_delete(void *a1);
     void go(GameScript *a1);
@@ -120,8 +120,8 @@ struct NodeB {
     int idx;   
 
     void f40bb40(void *a1);
-    int f40bbe0(int *a1);
-    int f40bd10(int *a1);
+    int turn_alarm_node_write(int *a1);
+    int turn_alarm_node_read(int *a1);
     void * operator_new(unsigned a1);
     void operator_delete(void *a1);
     void go(GameScript *a1);

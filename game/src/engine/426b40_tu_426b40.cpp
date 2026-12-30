@@ -21,12 +21,12 @@ int G1CArmyC::f426b40(char *rec)
             goto found;
     }
     {
-        Entity *e = g_5ae974.f4fbed0(0);
+        Entity *e = map_entity_table.f4fbed0(0);
         if (e != 0) {
             do {
                 if (PF(e, int, 2208) == id && e->owner == this->owner && (PF(e, int, 96) & 0x8000) != 0)
                     break;
-                e = g_5ae974.f4fbed0(LOM_PARG(e));
+                e = map_entity_table.f4fbed0(LOM_PARG(e));
             } while (e != 0);
             if (e != 0) {
                 PF(rec, int, 4) = lom_cld ( 8 , & ( e->id) ) ;
@@ -45,10 +45,10 @@ found:
     int n = 0;
     if (c < 0)
         return 0;
-    int r = g_5aeefc.f427880(&c, 0);
+    int r = path_step_pool.path_pool_next_step(&c, 0);
     int v = g_state.map.neighbours[r + p->location * 8];
     while (r != 8 && c >= 0) {
-        r = g_5aeefc.f427880(&c, 0);
+        r = path_step_pool.path_pool_next_step(&c, 0);
         n++;
         v = g_state.map.neighbours[r + v * 8];
     }
@@ -56,10 +56,10 @@ found:
         return 0;
     PF(rec, int, 0xc) = n;
     c = ( lom_cld ( 8 , & PF(p, int, 2184 ) ));
-    g_5aeefc.f427880(&c, 0);
+    path_step_pool.path_pool_next_step(&c, 0);
     while (n > 0) {
         n--;
-        rec[0x24 + n] = (char)((g_5aeefc.f427880(&c, 0) - 4) & 7);
+        rec[0x24 + n] = (char)((path_step_pool.path_pool_next_step(&c, 0) - 4) & 7);
     }
     return 1;
 }

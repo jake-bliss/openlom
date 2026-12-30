@@ -38,9 +38,9 @@ void __cdecl op_identifypage(GameScript *vm)
             g->raise_error(0xe);
             return;
         }
-        int *pg = (int *)((B491ec0 *)g_5a7b50)->f491ec0(id);
+        int *pg = (int *)((B491ec0 *)imp_table)->graphic_get_page(id);
         if (pg == 0) {
-            int **pp = (int **)((L492 *)g_5a7b50)->f492de0(id);
+            int **pp = (int **)((L492 *)imp_table)->f492de0(id);
             if (pp != 0) pg = *pp;
             if (pg == 0) {
                 g->set_error_message(g_572750);

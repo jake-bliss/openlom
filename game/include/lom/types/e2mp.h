@@ -5,7 +5,7 @@ struct E2Mp {
 };
 
 struct E2Ub {
-    int * f48ee40();
+    int * dialog_background_image();
 };
 
 struct E2WnA {
@@ -17,7 +17,7 @@ struct E2WnC {
 };
 
 struct E2WnD {
-    void f4ea0a0(int, int, int);
+    void ui_selection_box_mouse(int, int, int);
 };
 
 struct E3Dl {
@@ -42,10 +42,10 @@ struct E3Dl {
     int f202c4;
     unsigned char pad202c8[4];
     void f519980();
-    void f519a10();
-    void f51b020(int *, int *);
+    void map_view_alloc_vertex_grid();
+    void map_view_get_light_level_range(int *, int *);
     int f51b4e0(int, int);
-    void f51b5d0(GameScript *, int, int *);
+    void map_view_enum_bad_faces(GameScript *, int, int *);
 };
 
 struct __attribute__((aligned(8))) E3Pl {
@@ -54,11 +54,11 @@ struct __attribute__((aligned(8))) E3Pl {
 char lom_gap_0[8]; };
 
 struct E3S1 {
-    void f4c4b10(int, int);
+    void ring_queue_init(int, int);
 };
 
 struct E3S2 {
-    int f524100(int);
+    int unit_type_table_alloc(int);
 };
 
 struct E3S5 {
@@ -101,7 +101,7 @@ struct E4Kx {
     char s4c0[32];
     char s4e0[260];
     int w5e4;
-    void f4b28b0(int);
+    void ui_create_ingame_message_box(int);
     void f4b2d60();
     void f4b2df0();
 };
@@ -119,8 +119,8 @@ struct Fnt {
     unsigned char field010[7168];
     unsigned char pad1c10[4];
     void f47eb90(int, int, int);
-    int f47edc0(int, int, char *);
-    int f47ee90(char *, int);
+    int font_collect_letters(int, int, char *);
+    int font_line_break_length(char *, int);
 };
 
 struct Font {
@@ -128,7 +128,7 @@ struct Font {
     int field004;
     int off;
     int fc;
-    int f47ef30(char *, int);
+    int font_text_width(char *, int);
     void f47f0a0(Surf *, unsigned char *, int, int, int, int, int);
 };
 

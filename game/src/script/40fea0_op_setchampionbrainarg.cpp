@@ -27,7 +27,7 @@ void __cdecl op_setchampionbrainarg(GameScript *vm)
         return;
     }
     int id = LOM_SLOT(vm);
-    lom_iptr o = LOM_P2I(((B40f4e0 *)g_5aeed0)->f40f4e0(id));
+    lom_iptr o = LOM_P2I(((B40f4e0 *)g_5aeed0)->champion_brain_list_find(id));
     if (o == 0) {
         g->set_error_message(g_5557ac);
         VM_PUSH_LOCALVAL(g, 1, 0);

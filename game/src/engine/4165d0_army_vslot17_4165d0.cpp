@@ -47,7 +47,7 @@ void ArmyC::vslot17(Dc *dc)
             int yy = this->pos_y;
             int zz = PF(this, int, 2328);
             Rect4 *r = PF(this, Sub2 *, 2320)->sw_rect(&tmp, this->pos_x, zz + yy);
-            dc->f476010(*r);
+            dc->dirty_region_add_rect(*r);
         }
         int x = 0;
         int y = 0;

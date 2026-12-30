@@ -1,6 +1,6 @@
 #include "mods_shop.h"
 #include "mods_known.h"
-#include "lom_version.h"
+#include "mods.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -13,11 +13,11 @@ static const char LIST_KEY[] = "411d31bd019bc014b9c3d33463dccba06160b8c2a0ec212c
 _Static_assert(sizeof LIST_KEY == 65, "set LIST_KEY in mods_shop.c to the mod list's public key");
 #endif
 
-enum { PATH_N = 1024, MARGIN = 64 << 20 };
+enum { MARGIN = 64 << 20 };
 enum { IDLE, LISTING, GETTING, BUILDING };
 
 static lom_shop g_shop;
-static char g_mods[PATH_N], g_part[PATH_N];
+static char g_mods[LOM_PATH_N], g_part[LOM_PATH_N];
 static lom_get *g_get;
 static int g_phase, g_pick;
 
@@ -84,7 +84,7 @@ void lom_shop_open(const char *mods)
     static const char offline[] = "Could not reach the mod list.";
     const char *url;
     uint8_t key[32];
-    char why[96], folder[PATH_N];
+    char why[96], folder[LOM_PATH_N];
     stop("", "");
     memset(&g_shop, 0, sizeof g_shop);
     snprintf(g_mods, sizeof g_mods, "%s", mods);
@@ -124,7 +124,7 @@ void lom_shop_install(int i)
 {
     if (g_phase != IDLE || i < 0 || i >= g_shop.list.count) return;
     const lom_list_entry *e = &g_shop.list.mods[i];
-    char mine[64], why[96];
+    char why[96];
     SDL_PathInfo info;
     const char *one, *two;
     if (lom_known_blocks(e->id, &one, &two)) {
@@ -132,8 +132,7 @@ void lom_shop_install(int i)
         return;
     }
     if (g_shop.state[i] == LOM_SHOP_HAVE) return;
-    snprintf(mine, sizeof mine, "%d.%d.%d.%d", LOM_VERSION_MAJOR, LOM_VERSION_MINOR, LOM_VERSION_PATCH, LOM_VERSION_TEST);
-    if (e->min_openlom[0] && lom_list_newer(e->min_openlom, mine)) {
+    if (e->min_openlom[0] && lom_mod_version_problem(e->min_openlom)) {
         stop("This mod needs a newer openlom", "");
         return;
     }

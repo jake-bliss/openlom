@@ -5,7 +5,7 @@ void __cdecl op_armyresponsecode(GameScript *vm)
     EngUnit *u;
     if (fetch_unit(vm, &u)) {
         int t;
-        int *p = (int *)((W2U *)u)->f4102e0(&t);
+        int *p = (int *)((W2U *)u)->army_find_champion_with_brain(&t);
         if (p == 0) {
             VM_PUSH_LOCALVAL(vm, 1, -1);
         } else {

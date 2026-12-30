@@ -17,7 +17,7 @@ struct G1AGs0 {
 };
 
 struct G1AGs1 {
-    void f47c6e0(void *m, int flags);
+    void path_request_submit(void *m, int flags);
 };
 
 struct G1AGs2 {
@@ -89,12 +89,12 @@ char lom_gap_0[828]; };
 
 struct __attribute__((aligned(8))) G1BSlot {
     unsigned char pad0[76];
-    unsigned f52b1d0();
+    unsigned unit_can_cast_breath();
 char lom_gap_0[44]; };
 
 struct G1BSlot_2 {
     unsigned char pad0[76];
-    unsigned f52b1f0();
+    unsigned unit_can_spit_web();
 };
 
 struct G1BT2 {

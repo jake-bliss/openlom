@@ -19,7 +19,7 @@ void __cdecl op_getimpmemory(GameScript *vm)
         goto report;
     }
     {
-        int *o = (int *)((B492850 *)g_5a7b50)->f492850(id);
+        int *o = (int *)((B492850 *)imp_table)->graphic_get_imp(id);
         if (o == 0) {
             vm->set_error_message(g_57278c);
             VM_PUSH_LOCALVAL(vm, 1, 0);

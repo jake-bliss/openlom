@@ -15,7 +15,7 @@ void __cdecl op_fontallocatedpage(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    char *o = (char *)((L492 *)g_5a7b50)->f492de0(x);
+    char *o = (char *)((L492 *)imp_table)->f492de0(x);
     if (o == 0) {
         vm->set_error_message(g_572718);
         VM_PUSH_LOCALVAL(vm, 1, 0);
@@ -32,7 +32,7 @@ void __cdecl op_fontallocatedpage(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    char *o = (char *)((B492de0 *)g_5a7b50)->f492de0(x);
+    char *o = (char *)((B492de0 *)imp_table)->f492de0(x);
     if (o == 0) {
         vm->set_error_message(g_572718);
         VM_PUSH_LOCALVAL(vm, 1, 0);

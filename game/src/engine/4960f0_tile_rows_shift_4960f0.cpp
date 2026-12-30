@@ -15,7 +15,7 @@ struct __attribute__((aligned(8))) D1R5 {
     ~D1R5() { g_58364c -= 0x14; }
 };
 struct D1Tw {
-    void f496340(D1R5 *r, int x, int y, int z) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void f496340(D1R5 *r, int x, int y, int z) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
     void tile_rows_shift(D1R5 *r, int x, int y, int n, int sh);
 };
 void D1Tw::tile_rows_shift(D1R5 *r, int x, int y, int n, int sh)

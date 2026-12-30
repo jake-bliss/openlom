@@ -9,7 +9,7 @@ void __cdecl op_setmilitaryselectionmode(GameScript *vm)
         return;
     }
     if (m >= 0 && m < 3) {
-        g_5d209c = (signed char)m;
+        military_selection_mode = (signed char)m;
         return;
     }
     vm->set_error_message(g_5743d4);

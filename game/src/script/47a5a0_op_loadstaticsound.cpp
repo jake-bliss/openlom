@@ -8,5 +8,5 @@ void __cdecl op_loadstaticsound(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B478b80 *)&g_585408)->f478b80(id);
+    ((B478b80 *)&g_585408)->sound_load_static(id);
 }

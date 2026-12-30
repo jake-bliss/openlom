@@ -66,7 +66,7 @@ lom_smk *lom_smk_open_memory(const uint8_t *data, size_t size, int *status)
     i->width = (uint32_t)w;
     i->height = (uint32_t)h;
     i->frame_count = (uint32_t)fc;
-    i->usec_per_frame = (uint32_t)usf;
+    i->usec_per_frame = usf >= UINT32_MAX ? UINT32_MAX : usf > 0 ? (uint32_t)usf : 0;
     for (unsigned k = 0; k < LOM_SMK_HEADER_WORDS; k++) i->header[k] = rd32(data + k * 4);
     i->audio_tracks = tm;
     for (unsigned t = 0; t < LOM_SMK_TRACKS; t++) {
@@ -98,6 +98,9 @@ lom_smk *lom_smk_open(const char *path, int *status)
     uint8_t *buf = lom_file_map_copy(f, &n);
     lom_file_close(f);
     if (!buf) {
+#ifdef _WIN32
+        lom_log(LOM_LOG_WARN, "movie could not be read: %s (%zu bytes)", path, n);
+#endif
         open_status(status, LOM_E_IO);
         return NULL;
     }

@@ -13,9 +13,9 @@ void __cdecl op_enumcities(GameScript *vm)
         v.tag = 0;
     }
     if (W2d1ClrErr(vm) == 0) {
-        W4a2E *e = ((W4a2B4fbe60 *)g_5ae974)->f4fbe60(0, 3);
+        W4a2E *e = ((W4a2B4fbe60 *)map_entity_table)->f4fbe60(0, 3);
         while (e != 0) {
-            W4a2E *n = ((W4a2B4fbe60 *)g_5ae974)->f4fbe60(e, 3);
+            W4a2E *n = ((W4a2B4fbe60 *)map_entity_table)->f4fbe60(e, 3);
             int r = e->f28;
             VM_PUSH_LOCALVAL(vm, 1, r);
             vm->exec_value(v.tag, LOM_SVV(v));

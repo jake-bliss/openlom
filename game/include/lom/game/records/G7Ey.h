@@ -13,7 +13,7 @@ struct G7Ey {
     char lom_gap_9[780]; int f544;
     void f41dc10(int a) __asm__("__ZN4Self14army_tu_41dc10Ei");
     void f41dbd0(int a, int b, int c) __asm__("__ZN4Self14army_tu_41dbd0Eiii");
-    void f41efa0(unsigned a) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
-    void f4193e0(int a) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
+    void f41efa0(unsigned a) __asm__("__ZN5Ent4114army_set_stateEi");
+    void f4193e0(int a) __asm__("__ZN5ArmyH16army_turn_towardEi");
     void f424080() __asm__("__ZN1S1fEv$f068ad9f");
 };

@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T47e99016cls7_dtor_47e990Ej")
+#define LOM_BIND_0 __asm__("__ZN7T47e99020follower_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4Cls76vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN4Cls76vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4Cls76vslot3EPi")
@@ -30,16 +30,16 @@ struct Part {
     void d(int, int, int, int) __asm__("__ZN7T4b05b018army_helper_4b05b0Eiiii");
     void c(Spr *, int, int, int) __asm__("__ZN4Self18army_helper_42d910EP1Oiii");
 };
-extern int g_5557e0;
+extern int map_view_mode;
 struct Self : Entity {
-    void m4f68b0(int, int, int, void *) __asm__("__ZN4Self9fn_4f68b0EjjiP2Pr");
+    void m4f68b0(int, int, int, void *) __asm__("__ZN4Self11entity_drawEjjiP2Pr");
 };
 struct Cls7 : Self {
     virtual int vslot5(int x, int y, int z);
 };
 int Cls7::vslot5(int x, int y, int z)
 {
-    if (g_5557e0 != 2 && (PF(this, unsigned char, 96) & 0x32) == 0)
+    if (map_view_mode != 2 && (PF(this, unsigned char, 96) & 0x32) == 0)
         return 0;
     ArmyUnit *u = g_state.find_unit(figure().f44, 0);
     if (u == 0)

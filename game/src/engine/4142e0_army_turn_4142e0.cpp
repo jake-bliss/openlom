@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-extern int g_5aa7d4;
+extern int combat_attacker_player;
 extern int g_5aa7d0;
 struct ArmyT : ArmyA {
     void army_turn_4142e0(int *a, int *b);
@@ -8,7 +8,7 @@ struct ArmyT : ArmyA {
 void ArmyT::army_turn_4142e0(int *a, int *b)
 {
     int w, h, k;
-    if (owner == g_5aa7d4) {
+    if (owner == combat_attacker_player) {
         k = ( lom_cld ( 8 , & EF(int, 136 ) ));
         if (k == 0 || k == 7) {
             lom_cst(8, &((*(int *)((char *)this + (136)))),  (0));

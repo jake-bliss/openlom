@@ -4,10 +4,10 @@
 int G9Ni::f4ead10()
 {
     int loc[4];
-    loc[0] = g_572d34[0];
-    loc[1] = g_572d34[1];
-    loc[2] = g_572d34[2];
-    loc[3] = g_572d34[3];
+    loc[0] = ni_ip_template[0];
+    loc[1] = ni_ip_template[1];
+    loc[2] = ni_ip_template[2];
+    loc[3] = ni_ip_template[3];
     int u = 0;
     int a = 0;
     int b = 0;
@@ -36,7 +36,7 @@ int G9Ni::f4ead10()
         h24 = 0;
         h24 = LoadLibraryA("SierraNW.dll");
         if (h24 != 0) {
-            r = f4eaed0();
+            r = net_sigs_load_procs();
             if (r == 0) {
                 FreeLibrary(h24);
                 MessageBoxA(i14, "There was a problem Initializing SierraNW.dll.\nPlease check your installation before continuing.", "Initialization Error", 0x10);

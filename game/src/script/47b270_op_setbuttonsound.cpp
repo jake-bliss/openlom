@@ -13,7 +13,7 @@ void __cdecl op_setbuttonsound(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    char *o = ((B493330 *)g_5a7b50)->f493330(id);
+    char *o = ((B493330 *)imp_table)->graphic_get_button(id);
     if (o != 0)
         *(int *)(o + (40)) = w;
 }

@@ -8,7 +8,7 @@ void __cdecl op_championbrainnotify(GameScript *vm)
         w4b1_raise(vm, 0xe);
         return;
     }
-    W4b1_Notice *r = (W4b1_Notice *)((B40f4e0 *)g_5aeed0)->f40f4e0(id);
+    W4b1_Notice *r = (W4b1_Notice *)((B40f4e0 *)g_5aeed0)->champion_brain_list_find(id);
     W4b1_Notice n;
     if (r == 0) {
         n.id = id;

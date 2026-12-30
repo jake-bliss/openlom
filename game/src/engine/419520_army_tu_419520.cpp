@@ -7,10 +7,10 @@ struct W {
 extern double g_54d428;
 struct Self {
     void army_tu_419520(int a);
-    W *g() __asm__("__ZN4G9Ct7f4c6fc0Ev");
-    int c() __asm__("__ZN5G8Ent7f4c1c50Ev");
-    int d() __asm__("__ZN5G8Ent7f4c1cc0Ev");
-    void e(int) __asm__("__ZN5ArmyH14army_tu_419360Ei");
+    W *g() __asm__("__ZN4G9Ct7map_getEv");
+    int c() __asm__("__ZN5G8Ent18army_has_prisonersEv");
+    int d() __asm__("__ZN5G8Ent26army_prisoners_unconsciousEv");
+    void e(int) __asm__("__ZN5ArmyH19army_spend_movementEi");
 };
 void Self::army_tu_419520(int a)
 {

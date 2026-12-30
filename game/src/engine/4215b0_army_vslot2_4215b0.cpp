@@ -5,7 +5,7 @@ struct Q : T4b05e0 {
 };
 struct Self {
     virtual void vp_();
-    int c() __asm__("__ZN4Self14army_tu_420490Ev");
+    int c() __asm__("__ZN4Self34army_visibility_for_current_playerEv");
     int d(int, int) __asm__("__ZN7Holder66vslot2Eii");
 };
 struct ArmyC : Self {

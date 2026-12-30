@@ -8,5 +8,5 @@ void __cdecl op_startmovingstealthily(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4c19b0 *)g_5aa12c)->f4c19b0(id, 1);
+    ((B4c19b0 *)g_5aa12c)->army_send_stealth_mode(id, 1);
 }

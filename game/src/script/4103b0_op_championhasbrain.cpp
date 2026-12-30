@@ -8,6 +8,6 @@ void __cdecl op_championhasbrain(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r = ((B40f4e0 *)g_5aeed0)->f40f4e0(id) ? -1 : 0;
+    int r = ((B40f4e0 *)g_5aeed0)->champion_brain_list_find(id) ? -1 : 0;
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

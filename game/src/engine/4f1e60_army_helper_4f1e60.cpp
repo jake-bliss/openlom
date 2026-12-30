@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,216,220,224,228,232,236,240,244,272,276,280,292,296,300,304,308,312,316,320,348,352,356,368,372,376,380,384,388,392,396,424,428,432,444,448,452,456,460,464,468,472,500,504,508,520,524,528,532,536,540,544,548,576,580,584,596,600,604,608,612,616,620,624,652,656,660,672,676,680,684,688,692,696,700,728,732,736,748,752,756,760,764,768,772,776,804,808,812,824,828,832,836,840,844,848,852,880,884,888,900,904,908,912,916,920,924,928,956,960,964,976,980,984,988,992,996,1000,1004,1032,1036,1040,1052,1056,1060,1064,1068,1072,1076,1080,1108,1112,1116,1128,1132,1136,1140,1144,1148,1152,1156,1184,1188,1192,1204,1208,1212,1216,1220,1224,1228,1232,1260,1264,1268,1280,1284,1288,1292,1296,1300,1304,1308,1336,1340,1376,1380,1384,1388,1392,1396,1400,1404,1408,1412,1416,1420,1424,1436,1456,1460,1496};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,260,264,268,272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,332,336,340,344,348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,420,424,428,432,436,440,444,448,452,456,460,464,468,472,476,480,484,488,492,496,500,504,508,512,516,520,524,528,532,536,540,544,548,552,556,560,564,568,572,576,580,584,588,592,596,600,604,608,612,616,620,624,628,632,636,640,644,648,652,656,660,664,668,672,676,680,684,688,692,696,700,704,708,712,716,720,724,728,732,736,740,744,748,752,756,760,764,768,772,776,780,784,788,792,796,800,804,808,812,816,820,824,828,832,836,840,844,848,852,856,860,864,868,872,876,880,884,888,892,896,900,904,908,912,916,920};
+#include "../../include/lom/maps/offmap231.h"
+
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
@@ -9,29 +9,29 @@ struct SpT4f1e60 {
     void *f4efe80(int id) __asm__("__ZN1T12cls4_get_recEi");
 };
 struct Rt4f1e60 {
-    void f4a1950(int a, int b) __asm__("__ZN5G7Tab7f4a1950Eii");
+    void combat_spells_used_add(int a, int b) __asm__("__ZN5G7Tab22combat_spells_used_addEii");
 };
 struct Ar4f1e60 : Entity {
-    void f41efa0(int a) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void f41efa0(int a) __asm__("__ZN5Ent4114army_set_stateEi");
     int f420580() __asm__("__ZN6ArmyQL18army_player_420580Ev");
     void f506140() __asm__("__ZN5G11Ai26army_flag29_resolve_506140Ev");
 };
-extern char g_5aee6c[];
+extern char spell_table[];
 extern Rt4f1e60 g_5ccffc;
-extern int g_5aa7d4;
-extern int g_5aadb0;
+extern int combat_attacker_player;
+extern int combat_defender_player;
 extern int g_5577c8;
 extern int g_584ca0;
-extern int g_5a7d74;
+extern int start_magic_proc;
 extern int g_5a7d78;
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct C4f1e60 {
     void f4f1df0() __asm__("__ZN4G10Q20combat_lookup_4f1df0Ev");
     int army_helper_4f1e60();
 };
 int C4f1e60::army_helper_4f1e60()
 {
-    void *o = ((SpT4f1e60 *)g_5aee6c)->f4efe80(EF(int, 0));
+    void *o = ((SpT4f1e60 *)spell_table)->f4efe80(EF(int, 0));
     f4f1df0();
     Ar4f1e60 *s = (Ar4f1e60 *)g_state.lookup_army(EF(int, 72), 0x2f);
     if (s == 0 || o == 0)
@@ -45,10 +45,10 @@ int C4f1e60::army_helper_4f1e60()
     s->f41efa0(PF(o, int, 72));
     if (s->f420580()) {
         int own = s->owner;
-        if (own == g_5aa7d4)
-            g_5ccffc.f4a1950(0, EF(int, 0));
-        else if (own == g_5aadb0)
-            g_5ccffc.f4a1950(1, EF(int, 0));
+        if (own == combat_attacker_player)
+            g_5ccffc.combat_spells_used_add(0, EF(int, 0));
+        else if (own == combat_defender_player)
+            g_5ccffc.combat_spells_used_add(1, EF(int, 0));
         s->f506140();
         Entity *t = g_state.lookup_army(EF(int, 24), 0x2f);
         if (t != 0 && t->owner != s->owner) {
@@ -56,15 +56,15 @@ int C4f1e60::army_helper_4f1e60()
             PF(t, unsigned char, 232) |= 4;
         }
         if (g_5577c8 == s->owner) {
-            GameScript *vm = g_5a7b78;
+            GameScript *vm = game_script_vm;
             VM_PUSH_LOCALVAL(vm, 1, s->id);
-            vm = g_5a7b78;
+            vm = game_script_vm;
             VM_PUSH_LOCALVAL(vm, 1, EF(int, 0));
-            g_5a7b78->exec_checked(g_5a7d74, LOM_GPAY(g_5a7d78), -2);
+            game_script_vm->exec_checked(start_magic_proc, LOM_GPAY(g_5a7d78), -2);
         }
     }
     int own2 = s->owner;
-    if (own2 == g_5a7d90[g_5a7d8c].f0 && (s->flags & 0x20) && g_584ca0 == 0) {
+    if (own2 == g_5a7d90[local_player_record_index].f0 && (s->flags & 0x20) && g_584ca0 == 0) {
         g_res.ui_state(1);
         g_res.ui_state(0);
     }

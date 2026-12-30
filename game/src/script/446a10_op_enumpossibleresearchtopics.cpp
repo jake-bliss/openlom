@@ -2,7 +2,7 @@
 #include "../../include/lom/game/script/ops_w4c2.h"
 #include "../../include/lom/engplayer.h"
 #include "../../include/lom/lp64.h"
-extern char g_5aee6c[];
+extern char spell_table[];
 void __cdecl op_enumpossibleresearchtopics(GameScript *vm)
 {
     EngPlayer *pl_;
@@ -35,7 +35,7 @@ void __cdecl op_enumpossibleresearchtopics(GameScript *vm)
     if (0 < w4c2_g5aee6c) {
         do {
             if (!((W4c2Pl *)((char *)pl_ + (104)))->f4beef0(i)) {
-                char *e = ((W4c2Tb *)&g_5aee6c)->f4efe80(i);
+                char *e = ((W4c2Tb *)&spell_table)->f4efe80(i);
                 int k = W4C2_FLD(e, 32);
                 if (k >= 0 && k < 4 && !(e[0] & 0xc) && (unsigned)W4C2_FLD(e, 16) == (unsigned)id && slot[k] < 0)
                     slot[k] = i;

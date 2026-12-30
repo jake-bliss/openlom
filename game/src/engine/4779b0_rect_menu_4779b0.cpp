@@ -25,10 +25,10 @@ void E1Menu::rect_menu_4779b0(int a, int b, int c, int d, unsigned e)
     PeekMessageA(&msg, 0, 0x202, 0x202, 1);
     PeekMessageA(&msg, 0, 0x100, 0x108, 1);
     G6Pl pl(p684);
-    pl.f495080();
+    pl.surface_unlock();
     for (;;) {
         if (!done || (n & 1)) {
-            pl.f495170(pl.z18, LOM_X10V(pl));
+            pl.surface_lock(pl.z18, LOM_X10V(pl));
             if (!(n & 1))
                 sel = key;
             switch (sel) {
@@ -38,19 +38,19 @@ void E1Menu::rect_menu_4779b0(int a, int b, int c, int d, unsigned e)
                 break;
             }
             case 1:
-                rl[1].f477910(&pl, 0xffff);
+                rl[1].dirty_region_draw_outlines(&pl, 0xffff);
                 break;
             case 2:
-                rl[3].f477910(&pl, 0xffff);
+                rl[3].dirty_region_draw_outlines(&pl, 0xffff);
                 break;
             case 3:
-                rl[2].f477910(&pl, 0xffff);
+                rl[2].dirty_region_draw_outlines(&pl, 0xffff);
                 break;
             case 4:
-                rl[0].f477910(&pl, 0xffff);
+                rl[0].dirty_region_draw_outlines(&pl, 0xffff);
                 break;
             }
-            pl.f495080();
+            pl.surface_unlock();
             n++;
         }
         if (done)

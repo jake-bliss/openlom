@@ -18,7 +18,7 @@ void __cdecl op_locationexplored(GameScript *vm)
         goto report;
     }
     {
-        int r = ((B4abe50 *)g_5ae958)->f4abe50(b, LOM_SLOT(vm));
+        int r = ((B4abe50 *)g_5ae958)->map_loc_is_explored(b, LOM_SLOT(vm));
         do { int _n = (g)->sp; if (_n != 0) { _n--; (g)->sp = _n; lom_cst(8, &((g)->stack[_n].tag),  ((1))); lom_sv_put((g)->stack[_n], (-(r != 0))); } else { (g)->throw_error(3); } } while (0);
         return;
     }

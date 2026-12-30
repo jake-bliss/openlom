@@ -19,5 +19,5 @@ struct G9Ib {
     int f150; int  f154;
     G9Ib(int *src);
     void f4eb680(int dx, int dy);
-    void f4eb910() __asm__("__ZN4G9Lo7f4eb910Ev");
+    void ui_slider_bar_compute_edges() __asm__("__ZN4G9Lo27ui_slider_bar_compute_edgesEv");
 };

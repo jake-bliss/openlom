@@ -4,7 +4,7 @@
 int Map::load_named(lom_iptr id)
 {
 #ifdef __LP64__
-    void *buf = g_res.open_4fe6e0(LOM_I2P(char *, id));
+    void *buf = g_res.file_open_local_or_cd(LOM_I2P(char *, id));
 #else
     void *buf = g_res.get(id);
 #endif

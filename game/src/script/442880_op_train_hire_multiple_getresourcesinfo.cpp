@@ -57,11 +57,11 @@ void __cdecl op_train_hire_multiple_getresourcesinfo(GameScript *vm)
         int t = (*(int *)((char *)(void *)((lom_iptr)(bl) | 0) + (328)));
         u = t & ((t < 0) - 1);
     } else {
-        int t = ((W4c2B4bfdf0 *)pl)->f4bfdf0();
+        int t = ((W4c2B4bfdf0 *)pl)->player_sum_initiates();
         if (t < 0)
             u = 0;
         else
-            u = ((W4c2B4bfdf0 *)pl)->f4bfdf0();
+            u = ((W4c2B4bfdf0 *)pl)->player_sum_initiates();
     }
     int gf = fg;
     if ((int)(u * 0x100) < d * rb[4] + c * ra[4])

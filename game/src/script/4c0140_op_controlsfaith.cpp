@@ -12,6 +12,6 @@ void __cdecl op_controlsfaith(GameScript *vm)
     EngPlayer *p;
     if (!fetch_player(vm, &p))
         return;
-    int r = ((B4c0110 *)p)->f4c0110(id) != 0 ? -1 : 0;
+    int r = ((B4c0110 *)p)->player_controls_faith(id) != 0 ? -1 : 0;
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

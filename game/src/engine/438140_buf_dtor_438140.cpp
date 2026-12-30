@@ -3,5 +3,5 @@
 #include "../../include/lom/game/net/message_buffer.h"
 G2BA::~G2BA()
 {
-    f438150();
+    ai_cand_list_free();
 }

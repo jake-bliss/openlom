@@ -8,6 +8,6 @@ void __cdecl op_maxunittypes(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B524100 *)&g_5cd2ec)->f524100(a))
+    if (!((B524100 *)&g_5cd2ec)->unit_type_table_alloc(a))
         vm->set_error_message(g_574134);
 }

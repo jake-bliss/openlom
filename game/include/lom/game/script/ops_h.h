@@ -58,9 +58,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -108,8 +108,8 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #include "../../types/script.h"
 
 typedef void (__cdecl *ScriptOp)(GameScript *vm);
@@ -389,7 +389,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -410,7 +410,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -420,17 +420,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -448,19 +448,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -480,9 +480,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -500,7 +500,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -512,8 +512,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 struct OhMap : Map {
     void f4a90b0(int a) __asm__("__ZN10MapX4a90b09fn_4a90b0Ei");
@@ -538,15 +538,15 @@ struct OhVM : GameScript {
 struct OhMap2 : Map {
     int f4a6f60(int a, unsigned b) __asm__("__ZN7M4a6f6020map_nearest_free_locEii");
 };
-extern char g_55cc04[];
+extern char msg_invalid_location[];
 struct OhMap3 : Map {
     int f4a6f60(int a, unsigned b) __asm__("__ZN7M4a6f6020map_nearest_free_locEii");
 };
 struct OhMapB : Map {
     void f4a4b00(int a) __asm__("__ZN3Map11free_arraysEi");
 };
-struct OhMissile { int f4af3e0(int a) __asm__("__ZN5Pool914cls9_tu_4af3e0Ei"); };
-extern OhMissile g_5cd2f8;
+struct OhMissile { int f4af3e0(int a) __asm__("__ZN5Pool919missile_types_allocEi"); };
+extern OhMissile spell_missile_type_table;
 extern char g_55ccb8[];
 extern char g_55cca0[];
 struct OhMis {
@@ -561,20 +561,20 @@ struct OhMis {
 struct OhMisTab { int f4af4d0(ScriptValue *v) __asm__("__ZN7RecList12cls9_rec_addEP3Rec"); };
 extern OhMisTab g_5cd2f8t;
 extern char g_55ccd4[];
-struct OhMT { void f4affa0(GameScript *vm, int x) __asm__("__ZN7T4affa014cls9_tu_4affa0Eli"); void f4affc0(GameScript *vm, int x) __asm__("__ZN7T4affc014cls9_tu_4affc0Eli"); };
+struct OhMT { void f4affa0(GameScript *vm, int x) __asm__("__ZN7T4affa022missile_data_field_setEli"); void f4affc0(GameScript *vm, int x) __asm__("__ZN7T4affc022missile_data_field_getEli"); };
 extern OhMT *g_583ac0;
 extern char g_55cd38[];
 extern char g_55d880[];
-extern char g_572584[];
+extern char msg_no_sprite[];
 extern char g_572590[];
 extern "C" __declspec(dllimport) int __stdcall GetDiskFreeSpaceA(const char *, unsigned long *, unsigned long *, unsigned long *, unsigned long *);
 struct OhMapC : Map {
-    void f4a4f20(int a, int b, int c) __asm__("__ZN8Mp4a4f209fn_4a4f20Eiii");
-    int f4a86a0(int a) __asm__("__ZN7T4a86a09fn_4a86a0Ei");
-    int f4a5400(lom_iptr a) __asm__("__ZN7T4a54009fn_4a5400El");
+    void f4a4f20(int a, int b, int c) __asm__("__ZN8Mp4a4f209map_allocEiii");
+    int f4a86a0(int a) __asm__("__ZN7T4a86a014map_load_levelEi");
+    int f4a5400(lom_iptr a) __asm__("__ZN7T4a540013map_save_fileEl");
 };
 extern char g_572964[];
-struct OhEnt : Entity { void f50c5d0() __asm__("__ZN4Self17tsprite_tu_50c5d0Ev"); };
+struct OhEnt : Entity { void f50c5d0() __asm__("__ZN4Self22tsprite_run_setup_procEv"); };
 static inline int oh_clr_err(GameScript *vm)
 {
     int e = vm->error_code;
@@ -582,4 +582,4 @@ static inline int oh_clr_err(GameScript *vm)
     vm->error_aux = 0;
     return e;
 }
-struct OhMapD : Map { void f4a59d0(int a, int b, float c) __asm__("__ZN7M4a59d09fn_4a59d0Eiif"); void f4a5cb0(int a, int b, int c) __asm__("__ZN5Mp4a59fn_4a5cb0Eiii"); void f4a5ed0(int a, int b, int c) __asm__("__ZN10MapX4a5ed09fn_4a5ed0Eiii"); };
+struct OhMapD : Map { void f4a59d0(int a, int b, float c) __asm__("__ZN7M4a59d017map_set_elevationEiif"); void f4a5cb0(int a, int b, int c) __asm__("__ZN5Mp4a515map_set_terrainEiii"); void f4a5ed0(int a, int b, int c) __asm__("__ZN10MapX4a5ed017map_force_textureEiii"); };

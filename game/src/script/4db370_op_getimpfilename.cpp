@@ -12,7 +12,7 @@ void __cdecl op_getimpfilename(GameScript *vm)
         goto report;
     }
     {
-        char *o = ((B492850 *)g_5a7b50)->f492850(id);
+        char *o = ((B492850 *)imp_table)->graphic_get_imp(id);
         if (o == 0) {
             vm->set_error_message(g_57278c);
             VM_PUSH_LOCALVAL(vm, 1, 0);

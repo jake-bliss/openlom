@@ -46,7 +46,7 @@ struct D2Cc {
     unsigned char pad2ec[36];
     unsigned char cur[236];
     unsigned stamp;
-    char *f52d240();
+    char *sel_find_current_army();
     int f52c0c0(int p1, int p2, int p3, int p4, int p5);
     int f52e830(int x, int y, int flag);
     int f52e8f0(int x, int y, int flag);
@@ -143,12 +143,12 @@ struct D5Pl {
     int f15dc;
     unsigned char pad15e0[1956];
     void f4bcb40(BarterSlots *s);
-    void f4bcb90(int v);
-    int f4bcb60(int o);
+    void player_inc_contact_count(int v);
+    int player_get_contact_count(int o);
 };
 
 struct D5Z {
-    unsigned f52d190();
+    unsigned sel_get_current_unit_mask();
 };
 
 struct Def {
@@ -186,7 +186,7 @@ struct E2Cx {
     int a4;
     int f8;
     int ac;
-    int f4348c0(int p, int w);
+    int barter_side_market_value(int p, int w);
     int f435010(int p, int target);
 };
 

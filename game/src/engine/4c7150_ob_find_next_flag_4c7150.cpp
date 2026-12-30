@@ -13,8 +13,8 @@ short *G9Ob::f4c7150(short *np, unsigned mask)
         if (n != 0) {
             while (key == n->b) {
                 int s = n->a;
-                f4c6fc0();
-                if (mask & ((G9Ct *)f4c6fc0())->f4a4c50(s))
+                map_get();
+                if (mask & ((G9Ct *)map_get())->f4a4c50(s))
                     return (short *)n;
                 n = n->next;
                 if (n == 0)

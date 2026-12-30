@@ -276,7 +276,7 @@ extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -286,17 +286,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -343,26 +343,26 @@ extern "C" char *f53b350(char *buf, int n, E4File *fp);
 extern "C" E4File *f53bad0(void);
 extern "C" void f53a790(const char *path);
 extern "C" int f53a140(E4File *fp, int off, int whence);
-extern char g_556168[];
-extern char g_5572ec[];
-extern char g_55ce54[];
+extern char str_mode_wb[];
+extern char str_fopen_rb[];
+extern char str_format_s[];
 #include "../records/E4Rs.h"
 
-extern int __cdecl f4a2380(const char *name, unsigned char *out) __asm__("__Z9g7_4a2380PKcl");
+extern int __cdecl f4a2380(const char *name, unsigned char *out) __asm__("__Z20gfx_load_lbm_palettePKcl");
 extern char g_5aea70[];
-extern int g_5853ec;
+extern int pixel_red_shift;
 extern unsigned char g_5853f0;
-extern int g_5853f4;
+extern int pixel_green_shift;
 extern unsigned char g_5853f8;
-extern int g_5853fc;
+extern int pixel_blue_shift;
 extern unsigned char g_585400;
 
-extern unsigned char g_5a79e4;
+extern unsigned char ui_edge_scroll_dir;
 #include "../records/E4Im.h"
 extern E4Im g_5a9e04;
 #include "../records/E4Rl.h"
 #include "../records/E4Vw.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/E4Pl.h"
 struct E4GBase {
     virtual void v0();
@@ -413,11 +413,11 @@ extern char g_573820[];
 #include "../records/E4Ck.h"
 #include "../records/E4Lm.h"
 #include "../records/E4Rz.h"
-extern E4Lm g_5ae974;
+extern E4Lm map_entity_table;
 #include "../records/E4Cu.h"
 extern int g_5a8078[];
-extern int g_5d20b8;
-extern unsigned char g_5d2094;
+extern int ui_sort_dirty_rects;
+extern unsigned char debug_step_blit_flags;
 #ifdef __LP64__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"

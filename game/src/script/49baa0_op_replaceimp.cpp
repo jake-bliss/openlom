@@ -26,7 +26,7 @@ void __cdecl op_replaceimp(GameScript *vm)
             return;
         }
     }
-    char *imp = ((B492850 *)g_5a7b50)->f492850(id);
+    char *imp = ((B492850 *)imp_table)->graphic_get_imp(id);
     if (imp == 0) {
         vm->set_error_message(g_55c7e8);
         return;

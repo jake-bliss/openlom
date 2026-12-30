@@ -29,9 +29,9 @@ void __cdecl op_playmusicnorepeat(GameScript *vm)
     } else {
         s = 0;
     }
-    if (lom_cld(8, &(g_5867bc))) {
-        ((W4a1B4b32c0 *)g_5863c8)->f4b32c0();
+    if (lom_cld(8, &(snd_directsound))) {
+        ((W4a1B4b32c0 *)music_stream)->snd_stream_close();
         g_5863e4 = 2;
-        ((W4a1B4b32c0 *)g_5863c8)->f4b3580(s, 0);
+        ((W4a1B4b32c0 *)music_stream)->snd_stream_start_file(s, 0);
     }
 }

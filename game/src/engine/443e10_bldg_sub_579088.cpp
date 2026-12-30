@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-extern int g_579088;
+extern int building_info_memory_bytes;
 void __cdecl bldg_sub_579088()
 {
-    g_579088 -= 0x58;
+    building_info_memory_bytes -= 0x58;
 }

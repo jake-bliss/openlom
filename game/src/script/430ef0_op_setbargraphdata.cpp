@@ -16,7 +16,7 @@ void __cdecl op_setbargraphdata(GameScript *vm)
     if (!w4b1_conv(v, &b))
         goto bad;
     {
-        int *r = ((B4927c0 *)g_5a7b50)->f4927c0(b);
+        int *r = ((B4927c0 *)imp_table)->graphic_get_bargraph(b);
         if (r == 0) {
             vm->set_error_message(g_555fc8);
             return;

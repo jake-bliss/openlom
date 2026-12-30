@@ -43,7 +43,7 @@ void __cdecl op_getimphotspot(GameScript *vm)
         if (!script_value_decode(&v, &e, &i, &f)) goto bad;
     }
     {
-        char **o = (char **)((B492850 *)g_5a7b50)->f492850(e);
+        char **o = (char **)((B492850 *)imp_table)->graphic_get_imp(e);
         if (o == 0) {
             vm->set_error_message(g_55c87c);
             { ScriptValue r_; r_.tag = 1; r_.i = 0; vm->push_value(r_); }

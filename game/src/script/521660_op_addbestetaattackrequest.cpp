@@ -44,5 +44,5 @@ void __cdecl op_addbestetaattackrequest(GameScript *vm)
         vm->set_error_message(opsa_msg_573e68);
         return;
     }
-    ((B437310 *)g_5ccedc)->f437310(d, c, b, a);
+    ((B437310 *)g_5ccedc)->ai_add_best_eta_attack_request(d, c, b, a);
 }

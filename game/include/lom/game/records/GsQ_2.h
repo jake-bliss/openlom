@@ -10,7 +10,7 @@ struct GsQ {
     char p_players_end[2080];   
     char lom_gap_3[460]; int selected;   
 
-    int f44ffd0(void *a1);
+    int net_handle_hire_unit(void *a1);
     int f45c460(int a1, int a2);
     int f45c5e0(int a1, int a2, int a3);
     int f480130(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int *a8, int *a9, int a10, int a11);
@@ -85,10 +85,10 @@ struct LocObs {
     char lom_gap_1[24]; int f1b8;   
 
     void f4a90b0(int a1);
-    int f4acea0(int a1, int a2);
+    int map_same_region(int a1, int a2);
     void fn_4c5ef0(int a1, int a2);   
-    void f4c6660();
-    void f4c8cf0();
+    void region_map_label_connectivity();
+    void region_map_clear_cells();
     void f4f76b0();
     int f521c70(int a1, int a2);
     int same(unsigned a1, int a2, int a3);

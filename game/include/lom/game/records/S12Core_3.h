@@ -15,6 +15,6 @@ struct S12Core {
     unsigned char s914;
     unsigned char pad915[3];
     unsigned char s918;
-    void f474e70(int *, int *, int *, unsigned);
+    void pixel16_to_rgb(int *, int *, int *, unsigned);
     void f495b00(void *);
 };

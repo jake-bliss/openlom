@@ -14,7 +14,7 @@ void D1Q::buf_flush_cmds_4387a0(int p)
         for (int side = 0; side < 2; side++) {
             G2BA *q = side ? &b : &a;
             for (int i = 0; i < q->f48; i++) {
-                int *e = q->f438390(i);
+                int *e = q->ai_cand_list_selected_get(i);
                 if (sel < 0 && e[0] >= 0) {
                     sel = e[0];
                     mask = 1 << e[1];
@@ -32,23 +32,23 @@ void D1Q::buf_flush_cmds_4387a0(int p)
             ent->f420b80(last, 0x300040, mask, p, -1, 0);
             continue;
         }
-        int *te = (int *)g_5ae974.f4f6000(p);
+        int *te = (int *)map_entity_table.f4f6000(p);
         if (te == 0)
             return;
-        int k = ent->f4c6fc0()->direction(ent->location, te[(14)]);
+        int k = ent->map_get()->direction(ent->location, te[(14)]);
         if (k < 0)
             k = 0;
         int base = ent->location;
-        int cand = ent->f4c6fc0()->neighbours[k + base * 8];
+        int cand = ent->map_get()->neighbours[k + base * 8];
         last = cand;
-        if (ent->f420890(cand) && !ent->f4c6fc0()->has_entity(cand)) {
+        if (ent->f420890(cand) && !ent->map_get()->has_entity(cand)) {
         } else {
             int i = 0;
             int off = cand << 5;
             int c2;
             do {
-                c2 = *(int *)((char *)ent->f4c6fc0()->neighbours + off);
-                if (ent->f420890(c2) && !ent->f4c6fc0()->has_entity(last))
+                c2 = *(int *)((char *)ent->map_get()->neighbours + off);
+                if (ent->f420890(c2) && !ent->map_get()->has_entity(last))
                     break;
                 i++;
                 off += 4;

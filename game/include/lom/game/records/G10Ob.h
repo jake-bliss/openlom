@@ -1,13 +1,13 @@
 #pragma once
 struct G10Ob {
-    unsigned f4f3660();
+    unsigned imp_sprite_direction_frame();
     void f4f2f70(unsigned a) __asm__("__ZN1S1fEj$397d6869");
-    void f4f2f90(unsigned a, unsigned short b);
-    void f4f2fc0(unsigned short a, int b, unsigned short c);
-    unsigned short f4f2ef0();
+    void imp_sprite_set_frame(unsigned a, unsigned short b);
+    void imp_sprite_set_sequence(unsigned short a, int b, unsigned short c);
+    unsigned short imp_sprite_current_frame_index();
     void f4f2d40() __asm__("__ZN4D1CdD1Ev");
     void f4f3110(unsigned short a);
-    void *f4f2c90(unsigned char fl);
+    void *imp_sprite_delete(unsigned char fl);
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -19,16 +19,16 @@ struct G10Ob {
     void f4f3220(lom_iptr a, unsigned short b, int c) __asm__("__ZN1S1fElti");
     void f4f31f0(lom_iptr a, unsigned short b, int c, unsigned short d);
     void f4f3240(lom_iptr a, unsigned short b);
-    int f4f3260(float a);
-    int f4f32a0(float a);
-    int f4f32d0();
-    int f4f3380();
-    int f4f3420();
+    int imp_sprite_advance_frame(float a);
+    int imp_sprite_retreat_frame(float a);
+    int imp_sprite_tick_by_time();
+    int imp_sprite_play_wrap_forward();
+    int imp_sprite_play_wrap_backward();
     int f4f3550();
-    int f4f3570();
-    int f4f3610();
+    int imp_sprite_play_once();
+    int imp_sprite_play_chain();
     void f4f3640();
     void f4f36d0(int *p);
-    void f4f3710(int x, int y);
+    void imp_sprite_set_box_around_point(int x, int y);
     void f4f36f0(int *p);
 };

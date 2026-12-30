@@ -16,5 +16,5 @@ void __cdecl op_enumrealplayers(GameScript *vm)
         v.tag = 0;
     }
     if ((char)v.tag == 6 && !(v.tag & 0x100))
-        ((B49fb50 *)g_5aa12c)->f49fb50(vm, v.tag, LOM_SVV(v));
+        ((B49fb50 *)g_5aa12c)->script_enum_real_players(vm, v.tag, LOM_SVV(v));
 }

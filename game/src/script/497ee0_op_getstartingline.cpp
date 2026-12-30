@@ -8,7 +8,7 @@ void __cdecl op_getstartingline(GameScript *vm)
             vm->set_error_message(g_55c6f4);
             return;
         }
-        int r = ((W2Ln *)o)->f497dc0();
+        int r = ((W2Ln *)o)->edit_box_start_line();
         VM_PUSH_LOCALVAL(vm, 1, r);
     }
 }

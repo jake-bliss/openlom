@@ -1,4 +1,4 @@
 #pragma once
 struct G7Fs {
-    int f519da0(int a, int b, int *c) __asm__("__ZN4N5Vw7f519da0EiiPi");
+    int map_view_pick_tile_at_point(int a, int b, int *c) __asm__("__ZN4N5Vw27map_view_pick_tile_at_pointEiiPi");
 };

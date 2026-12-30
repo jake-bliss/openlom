@@ -34,9 +34,9 @@ void __cdecl op_drawline(GameScript *vm)
                             g->raise_error(0xe);
                             return;
                         }
-                        W4c4Pg *pg = (W4c4Pg *)((B491ec0 *)g_5a7b50)->f491ec0(LOM_SLOT(vm));
+                        W4c4Pg *pg = (W4c4Pg *)((B491ec0 *)imp_table)->graphic_get_page(LOM_SLOT(vm));
                         if (pg == 0) {
-                            g->set_error_message(g_57260c);
+                            g->set_error_message(msg_no_page);
                             return;
                         }
                         int r = pg->f47efd0(a, b, c);

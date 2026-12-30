@@ -14,12 +14,12 @@ struct __attribute__((aligned(8))) G2rM {
     char r[0x24 - 0x10];
     char lom_gap_2[20]; unsigned char fl;
     char s[0x4c - 0x25];
-    int f52b0e0(int k) __asm__("__ZN5G12Sl7f52b0e0Ei");
-    void f527e90(int k, int *out) __asm__("__ZN5G12Sl7f527e90ElPi");
+    int unit_get_special_effect(int k) __asm__("__ZN5G12Sl23unit_get_special_effectEi");
+    void unit_get_attr_total(int k, int *out) __asm__("__ZN5G12Sl19unit_get_attr_totalElPi");
     LOM_VPI f5291a0() __asm__("__ZN5G12Sl7f5291a0Ev");
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
-    int f525f20() __asm__("__ZN5G12Sl7f525f20Ev");
-    int f5228b0(int a, int b) __asm__("__ZN4D2Rq14sl_eval_5228b0Eii");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
+    int unit_is_heir() __asm__("__ZN5G12Sl12unit_is_heirEv");
+    int f5228b0(int a, int b) __asm__("__ZN4D2Rq14unit_get_levelEii");
 char lom_gap_3[16]; };
 struct __attribute__((aligned(8))) G2rGrp {
     char p[0x28];
@@ -43,10 +43,10 @@ int __stdcall unit_group_status7_449250(G2rGrp *g)
             df = 0;
         else
             df = (G2rDef *)(g_5cd2ec.d + ((lom_ix(id * 1000) - 0) / 1000 * 1104 + 0));
-        if (df != 0 && df->cls == 2 && m->f52b0e0(2) == 0 && (m->fl & 1) == 0) {
-            m->f527e90(0x2e, &out);
+        if (df != 0 && df->cls == 2 && m->unit_get_special_effect(2) == 0 && (m->fl & 1) == 0) {
+            m->unit_get_attr_total(0x2e, &out);
             if (m->f5291a0()) {
-                if (m->f525f10() == 0 && m->f525f20() == 0) {
+                if (m->unit_is_leader() == 0 && m->unit_is_heir() == 0) {
                     if (m->f5228b0(g->f28, i) >= 10) {
                         a++;
                     } else {
@@ -71,7 +71,7 @@ int __stdcall unit_group_status7_449250(G2rGrp *g)
                     h++;
             }
         }
-        if (m->f52b0e0(2) != 0)
+        if (m->unit_get_special_effect(2) != 0)
             c++;
     }
     int t = d + b + e;

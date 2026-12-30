@@ -37,8 +37,8 @@ void __cdecl op_locktest(GameScript *vm)
     unsigned long t0 = GetTickCount();
     for (int i = 0; i < n; i++) {
         if (flag != 0) {
-            LOM_LOCKVT(g_585170)->f64(g_585170, 0, g_585238, 1, 0);
-            LOM_LOCKVT(g_585170)->f80(g_585170, g_58525c);
+            LOM_LOCKVT(win_back_surface)->f64(win_back_surface, 0, g_585238, 1, 0);
+            LOM_LOCKVT(win_back_surface)->f80(win_back_surface, ui_locked_surface_pixels);
         }
     }
     unsigned long t1 = GetTickCount();

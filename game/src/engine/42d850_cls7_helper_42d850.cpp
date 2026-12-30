@@ -24,9 +24,9 @@ void Self::cls7_helper_42d850(P *p, int x, int y)
     {
         Rect4 r;
         (*(R * *)&((ImpSet *)this)->o[0])->a(&r, x, y);
-        p->f476010(r);
+        p->dirty_region_add_rect(r);
     }
 #else
-        p->f476010((*(R * *)&((ImpSet *)this)->o[0])->a(x, y));
+        p->dirty_region_add_rect((*(R * *)&((ImpSet *)this)->o[0])->a(x, y));
 #endif
 }

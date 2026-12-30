@@ -1,9 +1,9 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,1924,1928,1932,1944,1948,1952,1956,2152,2156,2160,2164,2360,2364,2368,2372,2568,2572,2576,2580,2776,2780,2784,2788,2984,2988,2992,2996,3192,3196,3200,3204,3400,3404,3408,3412,3608,3612,3616,3620,3816,3820,3824,3828,4024,4028,4032,4036,4040,4332,4336,4340,4632,5012,5016,5020,5040,5044,5048};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232,236,240,244,248,252,256,260,264,268,272,276,280,284,288,292,296,300,304,308,312,316,320,324,328,332,336,340,344,348,352,356,360,364,368,372,376,380,384,388,392,396,400,404,408,412,416,420,424,428,432,436,440,444,448,452,456,460,464,468,472};
+#include "../../include/lom/maps/offmap119.h"
+
 #include "../../include/lom/game/interface/ui_sound.h"
 #include "../../include/lom/types/sound_manager.h"
-extern void __cdecl g4c_478ec0(const char *ctx, int hr);
+extern void __cdecl sound_log_directsound_error(const char *ctx, int hr);
 struct E1Ds {
     virtual int __stdcall v0();
     virtual int __stdcall v1();
@@ -55,14 +55,14 @@ int SoundManager::f478c00(int id)
                 return -1;
         }
     }
-    char c = f4784f0();
+    char c = sound_find_free_channel();
     if (c == -1)
         return -1;
     idx = c;
-    G4CSn **sp = (G4CSn **)((char *)this + (lom_cm(lom_cv0, lom_cs0, 119, 0 + lom_ix(idx * 4)) - 0));
+    G4CSn **sp = (G4CSn **)((char *)this + (lom_cm(lom_offmap119_v, lom_offmap119_s, 119, 0 + lom_ix(idx * 4)) - 0));
     ent = (int *)this + idx * 7;
     ee = ent + (120);
-    f479050(ee, sp);
+    sound_release_slot(ee, sp);
     loop = 0;
     if (f13ac == 1)
         loop = 1;
@@ -78,10 +78,10 @@ int SoundManager::f478c00(int id)
             hr = ds->dup(src, sp);
             if (hr == (int)0x88780096) {
                 (*dst)->restore();
-                if (f478570(id, (int *)dst) == 0)
+                if (sound_load_wav_buffer(id, (int *)dst) == 0)
                     return -1;
             } else if (hr != 0) {
-                g4c_478ec0("DUPLICATE SOUND BUFFER ERROR 1", hr);
+                sound_log_directsound_error("DUPLICATE SOUND BUFFER ERROR 1", hr);
                 return -1;
             }
             goto done;
@@ -95,10 +95,10 @@ int SoundManager::f478c00(int id)
             hr = ds->dup(src, sp);
             if (hr == (int)0x88780096) {
                 (*dst)->restore();
-                if (f478570(id, (int *)dst) == 0)
+                if (sound_load_wav_buffer(id, (int *)dst) == 0)
                     return -1;
             } else if (hr != 0) {
-                g4c_478ec0("DUPLICATE SOUND BUFFER ERROR 2", hr);
+                sound_log_directsound_error("DUPLICATE SOUND BUFFER ERROR 2", hr);
                 return -1;
             }
             goto done;
@@ -112,10 +112,10 @@ int SoundManager::f478c00(int id)
         hr = ds->dup(src, sp);
         if (hr == (int)0x88780096) {
             (*dst)->restore();
-            if (f478570(id, (int *)dst) == 0)
+            if (sound_load_wav_buffer(id, (int *)dst) == 0)
                 return -1;
         } else if (hr != 0) {
-            g4c_478ec0("DUPLICATE SOUND BUFFER ERROR 3", hr);
+            sound_log_directsound_error("DUPLICATE SOUND BUFFER ERROR 3", hr);
             return -1;
         }
     done:

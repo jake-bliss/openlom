@@ -8,5 +8,5 @@ void __cdecl op_setcursortype(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B472740 *)g_5a9e04)->f472740(id);
+    ((B472740 *)g_5a9e04)->cursor_set_type(id);
 }

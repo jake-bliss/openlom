@@ -8,5 +8,5 @@ void __cdecl op_setstealthseenimage(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    *(lom_iptr *)&g_5787f8 = ((B492760 *)g_5a7b50)->f492760(id);
+    *(lom_iptr *)&stealth_seen_image = ((B492760 *)imp_table)->graphic_get_doodad(id);
 }

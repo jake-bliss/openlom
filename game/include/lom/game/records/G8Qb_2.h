@@ -1,8 +1,8 @@
 struct G8Qb {
     int a;
     char b;
-    G8Qb *f4c3ba0();
-    G8Qb *f4c3bb0(int x, char y);
-    void f4c3bd0(char y);
-    char f4c3be0();
+    G8Qb *quest_state_init();
+    G8Qb *quest_state_set(int x, char y);
+    void quest_state_set_status(char y);
+    char quest_state_get_status();
 };

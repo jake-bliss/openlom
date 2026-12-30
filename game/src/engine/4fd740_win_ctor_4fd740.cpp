@@ -1,10 +1,10 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/files/file_windows.h"
 extern "C" void __stdcall e3_free(void *, const char *, int, int) __asm__("_lom_storm_SMemFree");
-extern int g_583648, g_583650;
+extern int surface_memory_bytes, g_583650;
 struct E3A4a2b80_4a2ba0z { char b[4]; E3A4a2b80_4a2ba0z() __asm__("__ZN4G7SlC1Ev"); ~E3A4a2b80_4a2ba0z() __asm__("__lom_thisret___ZN4G7Sl7f4a2ba0Ev"); };
 struct E3A49a1f0_49a210z { char b[4]; E3A49a1f0_49a210z() __asm__("__ZN5G6TabC1Ev"); ~E3A49a1f0_49a210z() __asm__("__lom_thisret___Z15ui_thunk_49a210Pv"); };
-struct __attribute__((aligned(8))) E3A4780e0_478320z { char b[4]; E3A4780e0_478320z() __asm__("__ZN10D3Mg4780e0C1Ev"); ~E3A4780e0_478320z() __asm__("__ZN7G4CSndDD1Ev"); };
+struct __attribute__((aligned(8))) E3A4780e0_478320z { char b[4]; E3A4780e0_478320z() __asm__("__ZN18sound_manager_ctorC1Ev"); ~E3A4780e0_478320z() __asm__("__ZN7G4CSndDD1Ev"); };
 struct __attribute__((aligned(8))) E3A530ed0_530ef0z { char b[4]; E3A530ed0_530ef0z() __asm__("__lom_thisret___ZN5G12Z87f530ed0Ev"); ~E3A530ed0_530ef0z() __asm__("__lom_thisret___ZN5E4Th216smk_thunk_530ef0Ev"); };
 struct __attribute__((aligned(8))) E3A44c4b0_51bc30z { char b[4]; E3A44c4b0_51bc30z() __asm__("__lom_thisret___ZN11G2dArmyList21army_list_init_44c4b0Ev"); ~E3A44c4b0_51bc30z() __asm__("__lom_thisret___Z7op_noopP10GameScript"); };
 struct __attribute__((aligned(8))) E3Q { char b[0x24]; E3Q() __asm__("__lom_thisret___ZN4G8Ev7f4ba850Ev"); char lom_gap_0[12]; };
@@ -24,19 +24,19 @@ struct __attribute__((aligned(8))) E3A4b9d40_4b9d50z { char b[4]; E3A4b9d40_4b9d
 struct E3A4b4460_4b4560z { char b[4]; E3A4b4460_4b4560z() __asm__("__lom_thisret___Z9g7_4b4460P4G7Sv"); ~E3A4b4460_4b4560z() __asm__("__lom_thisret___ZN4G7Ow7f4b4560Ev"); };
 struct __attribute__((aligned(8))) E3A498380_51bc30z { char b[4]; E3A498380_51bc30z() __asm__("__ZN4G6IcC1Ev"); ~E3A498380_51bc30z() __asm__("__lom_thisret___Z7op_noopP10GameScript"); };
 struct __attribute__((aligned(8))) E3T278 { int x; E3T278() { lom_cst(8, &(x),  (0)); } ~E3T278() __asm__("__lom_thisret___ZN5G9Dlg7f4c97c0Ev"); };
-struct __attribute__((aligned(8))) E3Cl { char b[0x20]; void f494610() __asm__("__ZN4G6Pl7f494610Ev"); void f495590() __asm__("__ZN4G6Pl7f495590Ev"); E3Cl() { g_583648 = g_583648 + 0x20; f494610(); } ~E3Cl() { g_583648 = g_583648 - 0x20; f495590(); }
+struct __attribute__((aligned(8))) E3Cl { char b[0x20]; void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv"); void surface_free() __asm__("__ZN4G6Pl12surface_freeEv"); E3Cl() { surface_memory_bytes = surface_memory_bytes + 0x20; surface_clear_fields(); } ~E3Cl() { surface_memory_bytes = surface_memory_bytes - 0x20; surface_free(); }
 #ifdef __LP64__
                     
 #endif
 char lom_gap_0[32]; };
-struct __attribute__((aligned(8))) E3Pl { char b[8]; void f491ad0() __asm__("__ZN8G6ImpArr7f491ad0Ev"); E3Pl() { f491ad0(); } ~E3Pl() __asm__("__lom_thisret___Z17file_thunk_491af0Pv"); char lom_gap_0[8]; };
+struct __attribute__((aligned(8))) E3Pl { char b[8]; void graphic_table_ctor() __asm__("__ZN8G6ImpArr18graphic_table_ctorEv"); E3Pl() { graphic_table_ctor(); } ~E3Pl() __asm__("__lom_thisret___Z17file_thunk_491af0Pv"); char lom_gap_0[8]; };
 struct E3Ar { int n, c1, c2, c3; char *p; char rest[0x10];
   E3Ar() { p = 0; n = 0; c1 = 0; c2 = 0; c3 = 0; }
   ~E3Ar() { if (p != 0) e3_free(p, eng_dbg_file, 0x3f6, 0); p = 0; n = 0; c1 = 0; c2 = 0; c3 = 0; } };
 struct E3Em { int a, b, c, d; E3Em() { g_583650 = g_583650 + 0x10; d = 0; c = 0; b = 0; a = 0; } ~E3Em() { g_583650 = g_583650 - 0x10; } };
 struct E3El { char b[0x400]; E3El() __asm__("__lom_thisret___ZN5G12Ru7f52b5b0Ev"); ~E3El() __asm__("__lom_thisret___ZN5G10Tm12thunk_4fdc30Ev"); };
 struct E3Dl { E3Dl() __asm__("__ZN4E4TsC1Ev"); ~E3Dl() { f1ac = f1ac - 0x202cc; f519980(); } virtual void scalar_dtor_slot(unsigned lom_fl) { this->~E3Dl(); if (lom_fl & 1) lom_free_this(this); }
-  char p04[0x1ac - 4]; int f1ac; char pb0[0x284 - 0x1b0]; char lom_gap_0[8]; E3Cl inner; void f519980() __asm__("__ZN5G11Fg16free_grid_519980Ev"); };
+  char p04[0x1ac - 4]; int f1ac; char pb0[0x284 - 0x1b0]; char lom_gap_0[8]; E3Cl inner; void f519980() __asm__("__ZN5G11Fg25map_view_free_vertex_gridEv"); };
 struct __attribute__((aligned(8))) E3S8 { int a; char lom_gap_0[4]; int  b; };
 struct E3Wd {
   E3Wd();

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w4c4.h"
 #include "../../include/lom/lp64.h"
-extern void *g_58516c;
+extern void *win_primary_surface;
 void __cdecl op_linetest(GameScript *vm)
 {
     LOM_SLOT_DECL(vm)
@@ -20,7 +20,7 @@ void __cdecl op_linetest(GameScript *vm)
                     g->raise_error(0xe);
                     return;
                 }
-                W4c4Bm bm(g_58516c);
+                W4c4Bm bm(win_primary_surface);
                 bm.f4946d0(a, b, c, LOM_SLOT(vm), 0xffff);
                 return;
             }

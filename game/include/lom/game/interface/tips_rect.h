@@ -8,7 +8,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 #include "../records/E1Dr.h"
 struct __attribute__((aligned(8))) E1RlM {
     char p[0x24];
-    void f477910(void *dr, int a) __asm__("__ZN5G4CRL7f477910EP5G4CDrj");
+    void dirty_region_draw_outlines(void *dr, int a) __asm__("__ZN5G4CRL26dirty_region_draw_outlinesEP5G4CDrj");
 };
 
 extern int g_583650;
@@ -25,7 +25,7 @@ struct E1Rc {
 struct E1RL {
     int n, p4, p8, pc;
     E1Rect *r;
-    void f476f70() __asm__("__ZN4G4CQ7f476f70Ev");
+    void dirty_region_sort() __asm__("__ZN4G4CQ17dirty_region_sortEv");
 };
 struct E1Ui {
     char p0[0x3c];
@@ -46,9 +46,9 @@ struct E1Ui {
     char lom_gap_3[26376]; unsigned char f4d5ac;
     char p4d5ad[0x4d5cc - 0x4d5ad];
     char lom_gap_4[12]; int f4d5cc; int  f4d5d0;
-    E1P2 *f472f90(int *cnt, unsigned a, unsigned b, E1Rc r, int c);
-    E1Rc f473510(unsigned a, unsigned b, char *s, int flag);
-    void f475360() __asm__("__ZN6G4CGfx7f475360Ev");
+    E1P2 *tooltip_compute_position(int *cnt, unsigned a, unsigned b, E1Rc r, int c);
+    E1Rc tooltip_build_surface(unsigned a, unsigned b, char *s, int flag);
+    void display_restore_primary() __asm__("__ZN6G4CGfx23display_restore_primaryEv");
     void f4779b0(E1Rect r, unsigned e) __asm__("__lom_abi_de10afd9c8");
-    void f476980(E1RL *l);
+    void display_blit_dirty_rects(E1RL *l);
 };

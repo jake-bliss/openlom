@@ -1,5 +1,5 @@
 #pragma once
 
 struct G9Sx {
-    void f4d41c0(const char *) __asm__("__ZN4G9Sx7f4d41c0EPc");
+    void script_raise_error_message(const char *) __asm__("__ZN4G9Sx26script_raise_error_messageEPc");
 };

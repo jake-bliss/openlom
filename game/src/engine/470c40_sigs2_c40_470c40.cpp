@@ -2,13 +2,13 @@
 #include "../../include/lom/lom.h"
 #include "j1.h"
 extern char g_557c1c[], g_557f8c[], g_557f98[], g_557f9c[], g_557fa8[];
-extern int __stdcall f470bb0(int, int, int, int, int, int) __asm__("__Z17dp_cb_true_470bb0iiiiiii");
-extern int __stdcall f470bc0(int, int, int, int, int, int) __asm__("__Z20net_cb_create_470bc0iiiiii");
-extern int __stdcall f470be0(int, int, int, int, int, int) __asm__("__Z17dp_cb_true_470be0iiiiiiii");
-extern int __stdcall f470bf0(int, int, int, int, int, int) __asm__("__Z17dp_cb_true_470bf0iiii");
+extern int __stdcall f470bb0(int, int, int, int, int, int) __asm__("__Z19snet_callback_true7iiiiiii");
+extern int __stdcall f470bc0(int, int, int, int, int, int) __asm__("__Z25snet_callback_create_gameiiiiii");
+extern int __stdcall f470be0(int, int, int, int, int, int) __asm__("__Z19snet_callback_true8iiiiiiii");
+extern int __stdcall f470bf0(int, int, int, int, int, int) __asm__("__Z19snet_callback_true4iiii");
 extern int __stdcall f470c00(int, int, int, int, int, int) __asm__("__Z13cb_log_470c00iiii");
-extern int __stdcall f470c20(int, int, int, int, int, int) __asm__("__Z17dp_cb_true_470c20iii");
-extern int __stdcall f470c30(int, int, int, int, int, int) __asm__("__Z18dp_cb_false_470c30iiiii");
+extern int __stdcall f470c20(int, int, int, int, int, int) __asm__("__Z19snet_callback_true3iii");
+extern int __stdcall f470c30(int, int, int, int, int, int) __asm__("__Z20snet_callback_false5iiiii");
 int J1Sigs2::f470c40(int idx)
 {
     int r = 0;
@@ -19,7 +19,7 @@ int J1Sigs2::f470c40(int idx)
     int d[20];
     char buf[0x104];
     memset(a, 0, 0x3c);
-    a[4] = (int)g_55b1b0;
+    a[4] = (int)save_version;
     buf[0] = g_579274[0];
     memset(buf + 1, 0, 0x103);
     a[0] = 0x3c;

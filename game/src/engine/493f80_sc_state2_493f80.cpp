@@ -2,7 +2,7 @@
 #include "../../include/lom/game/graphics/sprite_import.h"
 unsigned G6Sd::f493f80()
 {
-    G6Imp *s = g_5a7b50.f491c20(id);
+    G6Imp *s = imp_table.graphic_slot_at(id);
     if (s == 0)
         return (unsigned)s;
     return s->f493520();

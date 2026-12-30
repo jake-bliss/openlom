@@ -5,5 +5,5 @@ struct G7Slots {
     int a[16];
     int b[16];
     void f4b6bb0(int x, int y);
-    int f4b6be0(int pl, int u);
+    int net_assign_leader(int pl, int u);
 };

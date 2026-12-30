@@ -3,8 +3,8 @@
 #include "../../include/lom/direct.h"
 G4CLQ::~G4CLQ()
 {
-    q1.f4c4bb0();
-    q2.f4c4bb0();
+    q1.ring_queue_free();
+    q2.ring_queue_free();
     b = 0;
     ev = 0;
     if (on != 0) {

@@ -3,7 +3,7 @@ static const int lom_cn0[] = {0,8,16,24,32,40,48,56,64,72,80,88,96,104,112,176,3
 static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,112,116,224,252,256,276};
 static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84};
 struct G11Sb {
-    void f4baa20() __asm__("__ZN4G8Cs7f4baa20Ev");
+    void ai_plan_attack_ctor() __asm__("__ZN4G8Cs19ai_plan_attack_ctorEv");
 };
 struct G11In {
     int a;
@@ -23,7 +23,7 @@ struct G11In {
 };
 G11In *G11In::init_51b790()
 {
-    sub.f4baa20();
+    sub.ai_plan_attack_ctor();
     lom_cst(8, &(a),  (0));
     dbc = 0;
     lom_cst(8, &(d70),  (0));

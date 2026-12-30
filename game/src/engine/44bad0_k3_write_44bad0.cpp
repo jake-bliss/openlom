@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68};
+#include "../../include/lom/maps/offmap18.h"
+
 #include "../../include/lom/game/army/pooled_records.h"
 int G2dK3::f44bad0(void *fp)
 {
@@ -9,7 +9,7 @@ int G2dK3::f44bad0(void *fp)
         return 0;
     for (int i = 0; i < ncols; i++) {
         int c = 0;
-        if (f539660(&cnt[((lom_cm(lom_cv0, lom_cs0, 18, 20 + lom_ix(i) * 4) - 40) / 4)], 4, 1, fp) != 1)
+        if (f539660(&cnt[((lom_cm(lom_offmap18_v, lom_offmap18_s, 18, 20 + lom_ix(i) * 4) - 40) / 4)], 4, 1, fp) != 1)
             return 0;
         G2dNode *p;
         for (p = head[i]; p; p = p->next)
@@ -17,7 +17,7 @@ int G2dK3::f44bad0(void *fp)
         if (f539660(&c, 4, 1, fp) != 1)
             return 0;
         for (p = head[i]; p; p = p->next) {
-            if (!p->f526d10(fp))
+            if (!p->unit_effect_save(fp))
                 return 0;
         }
     }

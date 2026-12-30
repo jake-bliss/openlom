@@ -3,5 +3,5 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_resetselectiondisplayingmode(GameScript *vm)
 {
-    ((DispRec *)((char *)g_5a8084 + (g_5a7d8c << 10)))->reset();
+    ((DispRec *)((char *)g_5a8084 + (local_player_record_index << 10)))->reset();
 }

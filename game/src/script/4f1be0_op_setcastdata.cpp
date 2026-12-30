@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w2c.h"
 #include "../../include/lom/lp64.h"
-struct B4f1b50 { void f4f1b50(GameScript *, int) __asm__("__ZN5G10Fz13cr_pop_4f1b50EPvi"); };
+struct B4f1b50 { void f4f1b50(GameScript *, int) __asm__("__ZN5G10Fz25spell_cast_data_pop_fieldEPvi"); };
 void __cdecl op_setcastdata(GameScript *vm)
 {
     ScriptValue a = vm->pop_inline();
@@ -20,6 +20,6 @@ void __cdecl op_setcastdata(GameScript *vm)
         } else {
             vm->throw_error(3);
         }
-        ((B4f1b50 *)g_584c1c)->f4f1b50(vm, id);
+        ((B4f1b50 *)spell_cast_data)->f4f1b50(vm, id);
     }
 }

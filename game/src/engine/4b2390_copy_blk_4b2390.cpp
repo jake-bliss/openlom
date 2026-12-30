@@ -6,6 +6,6 @@ int G7Cp::f4b2390(G7Blk *src)
 {
     unsigned t = t5cc;
     blk = *src;
-    g_5a7b78->f4d05e0(t, LOM_GPAY(a5d0));
+    game_script_vm->f4d05e0(t, LOM_GPAY(a5d0));
     return 1;
 }

@@ -2,8 +2,8 @@
 #include "../../include/lom/game/script/ops_w4a_p4.h"
 void __cdecl op_attackfacingvalue(GameScript *vm)
 {
-    U *o = g_5787ac;
-    if (g_5787b0 == 0 || o == 0) {
+    U *o = attacking_entity;
+    if (attack_target_entity == 0 || o == 0) {
         ScriptValue v;
         v.tag = 1;
         v.i = 0;
@@ -15,9 +15,9 @@ void __cdecl op_attackfacingvalue(GameScript *vm)
             return;
         }
     } else {
-        int b = *(int *)((char *)g_5787b0 + (56));
+        int b = *(int *)((char *)attack_target_entity + (56));
         int a = o->f1c;
-        W4a4ObjB *t = o->f4c6fc0();
+        W4a4ObjB *t = o->map_get();
         int r = (t->f4a8b50(a, b) - o->f44) & 7;
         if (r > 4)
             r = 8 - r;

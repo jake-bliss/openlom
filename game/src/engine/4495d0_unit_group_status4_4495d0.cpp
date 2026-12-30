@@ -20,10 +20,10 @@ int __stdcall unit_group_status4_4495d0(lom_iptr a)
                 e = LOM_P2I(g_5cd2ec.d) + ( ( lom_ix ( id * 1000) - 0 ) / 1000 * 1104 + 0 ) ;
             if (e != 0 && *LOM_I2P(int *, e + ( 56 )) == 4) {
                 n4++;
-                if (m->f52b0e0(4) == 0)
+                if (m->unit_get_special_effect(4) == 0)
                     a++;
             }
-            m->f527e90(0x2e, &out);
+            m->unit_get_attr_total(0x2e, &out);
             if (m->fc >= out)
                 b++;
             i++;

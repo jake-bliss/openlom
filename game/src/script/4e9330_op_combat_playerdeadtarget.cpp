@@ -19,10 +19,10 @@ void __cdecl op_combat_playerdeadtarget(GameScript *vm)
         return;
     best = -1;
     bestd = 99;
-    int hi = g_5ae98c;
+    int hi = map_entity_high_index;
     int i = g_5ae998;
     for (; i <= hi; i++) {
-        char *o = ((W4c5T4f6000 *)g_5ae974)->f4f6000(i);
+        char *o = ((W4c5T4f6000 *)map_entity_table)->f4f6000(i);
         if (o != 0 && W4C5F(o, 8) == 0 && W4C5F(o, 144) == a && (~W4C5F(o, 96) & 0x100) == 0 && W4C5F(o, 80) != d &&
             W4C5F(o, 80) != c) {
             int r = ((W4c5B4e91a0 *)o)->f4e91a0();

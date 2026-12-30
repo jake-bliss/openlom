@@ -17,6 +17,6 @@ void __cdecl op_regionatlocation(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r = ((B4c5e90 *)&g_5aef04)->f4c5e90(a, x);
+    int r = ((B4c5e90 *)&region_map)->region_map_id_at_xy(a, x);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

@@ -1,15 +1,6 @@
 #include "lom_platform.h"
 #include <string.h>
 
-#define U LOM_E_UNSUPPORTED
-
-
-lom_archive *lom_archive_open(const char *p) { (void)p; return 0; }
-void lom_archive_close(lom_archive *a) { (void)a; }
-lom_afile *lom_archive_file_open(lom_archive *a, const char *n) { (void)a; (void)n; return 0; }
-int64_t lom_archive_file_size(lom_afile *f) { (void)f; return U; }
-int64_t lom_archive_file_read(lom_afile *f, void *b, size_t n) { (void)f; (void)b; (void)n; return U; }
-void lom_archive_file_close(lom_afile *f) { (void)f; }
 
 int lom_net_available(void) { return 0; }
 void lom_debug_text(int x, int y, const char *s) { (void)x; (void)y; (void)s; }

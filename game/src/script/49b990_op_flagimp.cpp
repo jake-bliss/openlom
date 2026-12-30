@@ -31,8 +31,8 @@ void __cdecl op_flagimp(GameScript *vm)
     W4a1Obj12 o;
     o.f49dd20(g_55d6d0);
     if (s != 0) {
-        int id = ((W4a1B5a7b50 *)&g_reg_5a7b50)->f4923e0(s, &o.v);
-        void *p = ((W4a1B5a7b50 *)&g_reg_5a7b50)->f492850(id);
+        int id = ((W4a1B5a7b50 *)&g_reg_5a7b50)->graphic_new_imp(s, &o.v);
+        void *p = ((W4a1B5a7b50 *)&g_reg_5a7b50)->graphic_get_imp(id);
         if (p)
             ((W4a1B49ab90 *)p)->f49ab90(1);
         VM_PUSH_LOCALVAL(vm, 1, id);

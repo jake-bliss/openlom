@@ -1,5 +1,5 @@
 #include "../../include/lom/unit.h"
-extern int g_5577e0;
+extern int camera_preset_matrix;
 extern int g_5577f4;
 extern int g_557820;
 extern int g_557834;
@@ -26,7 +26,7 @@ struct G3DLt {
 };
 void G3DLt::light_set_all_469f00(int v)
 {
-    g_5577e0 = f78 = f64 = f54 = v;
+    camera_preset_matrix = f78 = f64 = f54 = v;
     g_5577f4 = f54;
     g_557820 = f54;
     g_557834 = f54;

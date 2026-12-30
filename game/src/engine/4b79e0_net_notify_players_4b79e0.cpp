@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/turn_sync.h"
 struct G8Pc {
-    void f4bbf20(int v) __asm__("__ZN4G8Tn7f4bbf20Ei");
+    void player_set_controller(int v) __asm__("__ZN4G8Tn21player_set_controllerEi");
 };
 void G8Gs::f4b79e0(int id, int v)
 {
@@ -13,7 +13,7 @@ void G8Gs::f4b79e0(int id, int v)
     int n = 16;
     do {
         if (*(int *)(p + (5924)) == id)
-            ((G8Pc *)p)->f4bbf20(v);
+            ((G8Pc *)p)->player_set_controller(v);
 #ifdef __LP64__
         p += sizeof(Player);
 #else

@@ -9,7 +9,7 @@ void __cdecl op_getregionname(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    char *o = ((W4a3B4c5ec0 *)&g_5aef04)->f4c5ec0(id);
-    char *s = ((W4a3B4c5220 *)o)->f4c5220();
+    char *o = ((W4a3B4c5ec0 *)&region_map)->region_map_get_region(id);
+    char *s = ((W4a3B4c5220 *)o)->map_region_get_name();
     VM_PUSH_LOCALVAL(vm, 8, LOM_SVP(s));
 }

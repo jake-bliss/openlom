@@ -9,7 +9,7 @@ void __cdecl op_getterraintypename(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    lom_iptr r = ((B508f70 *)g_5aea30)->f508f70(id);
+    lom_iptr r = ((B508f70 *)terrain_types)->f508f70(id);
     if (r == 0) {
         vm->set_error_message(g_572950);
         VM_PUSH_LOCALVAL(vm, 8, LOM_SVP(g_579274));

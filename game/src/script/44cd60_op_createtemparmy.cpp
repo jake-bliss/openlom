@@ -14,15 +14,15 @@ void __cdecl op_createtemparmy(GameScript *vm)
         W4b1_Saver *e = (W4b1_Saver *)((B482ac0 *)g_5aa12c)->f482ac0(id, 0);
         if (e == 0)
             return;
-        void *fp = w4b1_fopen(((B505110 *)&g_dialog_reg)->f505110(6, -1), g_556168);
+        void *fp = w4b1_fopen(((B505110 *)&g_dialog_reg)->f505110(6, -1), str_mode_wb);
         if (fp == 0)
             return;
         e->save(fp);
         w4b1_fclose(fp);
-        fp = w4b1_fopen(((B505110 *)&g_dialog_reg)->f505110(6, -1), g_5572ec);
+        fp = w4b1_fopen(((B505110 *)&g_dialog_reg)->f505110(6, -1), str_fopen_rb);
         if (fp == 0)
             return;
-        *(int *)g_5aa12c = g_55b1b0;
+        *(int *)g_5aa12c = save_version;
         W4b1_Army *a = new W4b1_Army;
         a->load(fp);
         w4b1_fclose(fp);

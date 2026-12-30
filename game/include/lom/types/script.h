@@ -7,7 +7,7 @@
 #define LOM_GS_PUSH_VALUE_SYM
 #endif
 #ifndef LOM_GS_SET_ERROR_SYM
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #endif
 #ifndef LOM_GS_RUN_STRING_SYM
 #define LOM_GS_RUN_STRING_SYM
@@ -189,12 +189,12 @@ struct GameScript {
     void impl_print();
     void impl_seterrorproc();
     void impl_geterrorproc();
-    void script_report_4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
-    void f4d41c0(char *) __asm__("__ZN4G9Sx7f4d41c0EPc");
+    void script_report_current_error() __asm__("__ZN4E3Gs27script_report_current_errorEv");
+    void script_raise_error_message(char *) __asm__("__ZN4G9Sx26script_raise_error_messageEPc");
     int exec_value_sv_2(int, lom_svpay) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f4d4a10(unsigned *) __asm__("__ZN4G9Lx7f4d4a10EPj");
-    void error_text(const char *) __asm__("__ZN4G9Sx7f4d41c0EPc");
-    void vm_dispatch_4d57c0(int, lom_iptr) __asm__("__ZN4D4Vm18vm_dispatch_4d57c0E11ScriptValue");
+    void error_text(const char *) __asm__("__ZN4G9Sx26script_raise_error_messageEPc");
+    void script_vm_dispatch_token(int, lom_iptr) __asm__("__ZN4D4Vm24script_vm_dispatch_tokenE11ScriptValue");
     int army_reset_41da00() __asm__("__ZN5ArmyR17army_reset_41da00Ev");
     void exec_value_pair(unsigned, lom_svpay) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };

@@ -25,5 +25,5 @@ void __cdecl op_prisonerandescort(GameScript *vm)
     char *o1 = ((B482ac0 *)g_5aa12c)->f482ac0(a, 0);
     char *o2 = (char *)((B485080 *)g_5aa12c)->f485080(x, 0x2f);
     if (o1 != 0 && o2 != 0)
-        ((B4c1b40 *)g_5aa12c)->f4c1b40(a, x);
+        ((B4c1b40 *)g_5aa12c)->army_send_prisoner_and_escort(a, x);
 }

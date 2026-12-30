@@ -33,7 +33,7 @@ struct D1Zs {
     unsigned adler, reserved;
 };
 #endif
-extern char g_55d368[];
+extern char str_zlib_version[];
 extern "C" int __cdecl f536cb0(D1Zs *, const char *, int);
 extern "C" int __cdecl f536cd0(D1Zs *, int);
 extern "C" int __cdecl f536b50(D1Zs *);
@@ -56,7 +56,7 @@ int __cdecl inflate_chunk(LOM_ADDR out, unsigned *size, void *in, unsigned inlen
     if (n == 0) {
         z.next_out = (void *)out;
         z.avail_out = *size;
-        r = f536cb0(&z, g_55d368, 0x38);
+        r = f536cb0(&z, str_zlib_version, 0x38);
         if (r != 0)
             return r;
         r = f536cd0(&z, 4);
@@ -68,7 +68,7 @@ int __cdecl inflate_chunk(LOM_ADDR out, unsigned *size, void *in, unsigned inlen
     } else {
         z.next_out = (void *)out;
         z.avail_out = *size;
-        r = f536cb0(&z, g_55d368, 0x38);
+        r = f536cb0(&z, str_zlib_version, 0x38);
         if (r != 0)
             return r;
         unsigned t = 0;

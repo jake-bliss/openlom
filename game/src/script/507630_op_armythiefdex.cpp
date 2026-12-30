@@ -8,7 +8,7 @@ void __cdecl op_armythiefdex(GameScript *vm)
         int out;
         for (int i = 0, off = 0; i < W4A4_I(u, 152); i++, off += 0x4c) {
             if (((W4a4B525fc0 *)((char *)u + ((lom_ix(off) - 0) / 76 * 120 + 0) + (384)))->f525fc0() == 2) {
-                ((W4a4B527e90 *)((char *)u + ((lom_ix(off) - 0) / 76 * 120 + 0) + (384)))->f527e90(3, &out);
+                ((W4a4B527e90 *)((char *)u + ((lom_ix(off) - 0) / 76 * 120 + 0) + (384)))->unit_get_attr_total(3, &out);
                 if (out > best)
                     best = out;
             }

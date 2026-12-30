@@ -5,6 +5,6 @@ struct SlotR {
     int x1c;
     int key;
     unsigned char pad24[40];
-    void f526ea0();
-    void f529200(int a, int b);
+    void unit_slot_release();
+    void unit_slot_init(int a, int b);
 };

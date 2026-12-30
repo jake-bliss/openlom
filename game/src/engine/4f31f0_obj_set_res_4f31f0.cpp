@@ -9,7 +9,7 @@ void G10Ob::f4f31f0(lom_iptr a, unsigned short b, int c, unsigned short d)
 #endif
     if (a != 0) {
         G2C(lom_iptr, 64) = a;
-        f4f2fc0(b, c, d);
+        imp_sprite_set_sequence(b, c, d);
         f4f3130();
     }
 }

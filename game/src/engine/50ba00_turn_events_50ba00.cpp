@@ -16,10 +16,10 @@ struct __attribute__((aligned(8))) E4Ne {
     char p00[8];
     int f08; int  f0c; int  f10;
     char p14[0x88 - 0x14];
-    int *f50a570(int k, int s) __asm__("__ZN5G11Hd18holder_find_50a570Eii");
+    int *f50a570(int k, int s) __asm__("__ZN5G11Hd19treaty_find_promiseEii");
 char lom_gap_0[16]; };
 struct E4Sb {
-    void f51fe70(E4Cx *c) __asm__("__ZN4D2Fc14ev_post_51fe70EP5D2Cmd");
+    void f51fe70(E4Cx *c) __asm__("__ZN4D2Fc22ai_dispatch_turn_eventEP5D2Cmd");
 };
 struct __attribute__((aligned(8))) E4Qy {
     char p00[0x15a8];
@@ -29,17 +29,17 @@ struct __attribute__((aligned(8))) E4Qy {
     char p15d9[0x1c64 - 0x15d9];
     char lom_gap_1[412]; E4Sb f1c64;
     char pad[0x1d84 - 0x1c64 - 1];
-    void f4bc9c0(E4Ev *e) __asm__("__ZN5G8TnN18tn_add_node_4bc9c0EP4G8Nd");
+    void f4bc9c0(E4Ev *e) __asm__("__ZN5G8TnN25player_add_historic_eventEP4G8Nd");
     void f4bcb20() __asm__("__ZN4G8Tn7f4bcb20Ev");
-    int f4bb560() __asm__("__ZN4G8Tn7f4bb560Ev");
+    int player_is_local() __asm__("__ZN4G8Tn15player_is_localEv");
 char lom_gap_2[88]; };
 struct __attribute__((aligned(8))) E4Pt {
     char p00[0xd28];
     char lom_gap_0[72]; E4Ne n[16];
 };
 struct E4Tb {
-    unsigned f4c5e60(int v) __asm__("__ZN4G9Tm7f4c5e60Ei");
-    G9ObCall *f4c5ec0(unsigned v) __asm__("__ZN4G9Tm7f4c5ec0Ei");
+    unsigned region_map_id_at_cell(int v) __asm__("__ZN4G9Tm21region_map_id_at_cellEi");
+    G9ObCall *region_map_get_region(unsigned v) __asm__("__ZN4G9Tm21region_map_get_regionEi");
 };
 struct __attribute__((aligned(8))) E4Tn {
     char p0000[0x688];
@@ -148,7 +148,7 @@ void E4Tn::turn_events_50ba00()
             pl[i].f4bcb20();
             wc.c.a1 = lom_cld(8, &(f688));
             wc.c.a2 = lom_cld(8, &(fc64));
-            if ((pl[i].f15d8 & 2) != 0 && pl[i].f4bb560() != 0)
+            if ((pl[i].f15d8 & 2) != 0 && pl[i].player_is_local() != 0)
                 pl[i].f1c64.f51fe70(&wc.c);
         }
         if (f4778 != 0) {
@@ -158,7 +158,7 @@ void E4Tn::turn_events_50ba00()
             wc.c.a10 = lom_cld(8, &(f6a8));
             wc.c.kind = 8;
             for (i = 0; i < 16; i++) {
-                if ((pl[i].f15d8 & 2) != 0 && pl[i].f4bb560() != 0)
+                if ((pl[i].f15d8 & 2) != 0 && pl[i].player_is_local() != 0)
                     pl[i].f1c64.f51fe70(&wc.c);
             }
         }
@@ -169,7 +169,7 @@ void E4Tn::turn_events_50ba00()
             wc.c.a10 = lom_cld(8, &(fc84));
             wc.c.kind = 8;
             for (i = 0; i < 16; i++) {
-                if ((pl[i].f15d8 & 2) != 0 && pl[i].f4bb560() != 0)
+                if ((pl[i].f15d8 & 2) != 0 && pl[i].player_is_local() != 0)
                     pl[i].f1c64.f51fe70(&wc.c);
             }
         }
@@ -182,8 +182,8 @@ void E4Tn::turn_events_50ba00()
                 r = &((E4Pt *)pa)->n[idx];
             if (r != 0) {
                 unsigned m;
-                unsigned h = f4dd8.f4c5e60(fc58);
-                G9ObCall *o = f4dd8.f4c5ec0(h);
+                unsigned h = f4dd8.region_map_id_at_cell(fc58);
+                G9ObCall *o = f4dd8.region_map_get_region(h);
                 if (o == 0)
                     m = 4;
                 else if (o->f4c8660() == pb->f15a8)
@@ -198,7 +198,7 @@ void E4Tn::turn_events_50ba00()
                     pa->f4bc9c0(&we.ea);
                     wc.c.kind = 6;
                     for (i = 0; i < 16; i++) {
-                        if ((pl[i].f15d8 & 2) != 0 && pl[i].f4bb560() != 0)
+                        if ((pl[i].f15d8 & 2) != 0 && pl[i].player_is_local() != 0)
                             pl[i].f1c64.f51fe70(&wc.c);
                     }
                 }

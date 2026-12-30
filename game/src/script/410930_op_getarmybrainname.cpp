@@ -6,7 +6,7 @@ void __cdecl op_getarmybrainname(GameScript *vm)
     EngUnit *u;
     if (fetch_unit(vm, &u)) {
         int t;
-        char *p = ((W2U *)u)->f4102e0(&t);
+        char *p = ((W2U *)u)->army_find_champion_with_brain(&t);
         if (p == 0) {
             vm->set_error_message(g_5557b8);
             VM_PUSH_LOCALVAL(vm, 1, 0);

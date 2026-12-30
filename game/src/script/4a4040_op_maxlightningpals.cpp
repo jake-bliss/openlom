@@ -8,5 +8,5 @@ void __cdecl op_maxlightningpals(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4a2d20 *)g_584ca8)->f4a2d20(id);
+    ((B4a2d20 *)g_584ca8)->lightning_alloc_palettes(id);
 }

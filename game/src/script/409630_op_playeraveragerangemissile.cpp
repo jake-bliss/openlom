@@ -9,10 +9,10 @@ void __cdecl op_playeraveragerangemissile(GameScript *vm)
         return;
     }
     int r;
-    if (g_5aa7d4 == a) {
-        r = ((B409550 *)g_5ae958)->f409550(g_5aa7d4);
-    } else if (g_5aadb0 == a) {
-        r = ((B409550 *)g_5ae958)->f409550(g_5aadb0);
+    if (combat_attacker_player == a) {
+        r = ((B409550 *)g_5ae958)->f409550(combat_attacker_player);
+    } else if (combat_defender_player == a) {
+        r = ((B409550 *)g_5ae958)->f409550(combat_defender_player);
     } else {
         vm->set_error_message(g_555710);
         r = 0;

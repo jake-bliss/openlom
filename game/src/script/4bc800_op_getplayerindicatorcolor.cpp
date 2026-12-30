@@ -7,7 +7,7 @@ void __cdecl op_getplayerindicatorcolor(GameScript *vm)
     GameScript *g = vm;
     unsigned c, b, a;
     if (fetch_player(g, &pl_)) {
-        ((B474e70 *)&g_dialog_reg)->f474e70(&c, &b, &a, *(unsigned short *)((char *)pl_ + (72)));
+        ((B474e70 *)&g_dialog_reg)->pixel16_to_rgb(&c, &b, &a, *(unsigned short *)((char *)pl_ + (72)));
         VM_PUSH_LOCALVAL(g, 1, c);
         VM_PUSH_LOCALVAL(g, 1, b);
         VM_PUSH_LOCALVAL(g, 1, a);

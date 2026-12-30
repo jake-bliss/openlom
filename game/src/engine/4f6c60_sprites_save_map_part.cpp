@@ -42,11 +42,11 @@ struct Spr : Vt {
     Vt *o16;
 };
 #endif
-extern int g_5aa7b4;
-extern int g_5aad90;
+extern int combat_attacker_army_id;
+extern int combat_defender_army_id;
 extern int g_5aad84;
 struct Holder { Vt *vt; };
-extern Holder g_5aad68;
+extern Holder combat_defender_army;
 extern Map g_5ae958;
 int __cdecl h53ac20(void *);
 int __cdecl h53a140(void *, int, int);
@@ -74,10 +74,10 @@ int Self::sprites_save_map_part(void *fp)
         int kind = s->kind;
         int viaLoc = 0;
         if (kind == 0) {
-            if (g_5aa7b4 == i || g_5aad90 == i)
+            if (combat_attacker_army_id == i || combat_defender_army_id == i)
                 viaLoc = 1;
         } else if (kind == 1) {
-            if (g_5aa7b4 == i || g_5aad90 == i) {
+            if (combat_attacker_army_id == i || combat_defender_army_id == i) {
                 if (s->o16 == 0)
                     viaLoc = 1;
                 else {
@@ -88,7 +88,7 @@ int Self::sprites_save_map_part(void *fp)
                 }
             }
         } else if (kind == 2) {
-            if (g_5aa7b4 == i || g_5aad90 == i) {
+            if (combat_attacker_army_id == i || combat_defender_army_id == i) {
                 if (s->o12 == 0)
                     viaLoc = 1;
                 else {
@@ -100,7 +100,7 @@ int Self::sprites_save_map_part(void *fp)
             }
         } else if (kind == 3) {
             if (s->loc == g_5aad84) {
-                int ga = ((Vt *)(void *)&g_5aad68)->get();
+                int ga = ((Vt *)(void *)&combat_defender_army)->get();
                 int gb = s->get();
                 if (ga == gb && s->o11 != 0) {
                     rec = 0;

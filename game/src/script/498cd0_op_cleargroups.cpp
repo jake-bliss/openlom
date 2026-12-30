@@ -9,5 +9,5 @@ void __cdecl op_cleargroups(GameScript *vm)
     char *q = (char *)p + (5928);
     if (q == 0)
         return;
-    ((W2PG *)q)->f4986b0();
+    ((W2PG *)q)->lst_clear_groups();
 }

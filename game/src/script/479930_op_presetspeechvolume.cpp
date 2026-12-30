@@ -9,7 +9,7 @@ void __cdecl op_presetspeechvolume(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (lom_cld(8, &(g_5867bc))) {
+    if (lom_cld(8, &(snd_directsound))) {
         if (x > 100)
             x = 100;
         if (x < 0)

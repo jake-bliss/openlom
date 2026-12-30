@@ -15,7 +15,7 @@ void __cdecl op_setunitdata(GameScript *vm)
     int idx;
     if (!fetch_unit2(vm, &u, &idx))
         return;
-    if ((char *)u == g_5aa78c || (char *)u == g_5aad68 || (char *)u == g_5ab344 || (char *)u == g_5ab920) {
+    if ((char *)u == combat_attacker_army || (char *)u == combat_defender_army || (char *)u == g_5ab344 || (char *)u == g_5ab920) {
         vm->set_error_message(g_5559c8);
         return;
     }

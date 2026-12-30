@@ -46,15 +46,15 @@ struct G5Gs2 {
     char p_players_end[2080];   
     char lom_gap_1[460]; int selected;   
 
-    void f4805b0(int *a1);
+    void net_on_add_unit(int *a1);
     int f480620(int *a1);
     int f480650(int *a1);
     int f480680(int *a1);
-    int f4806b0(int a1, int a2, int a3, int a4, int a5);
+    int send_move_army_packet(int a1, int a2, int a3, int a4, int a5);
     int f480850(void *a1);
-    int f480f10(int *a1);
-    int f480f50(int *a1);
-    int f480f70(int a1);
+    int net_on_stop_army(int *a1);
+    int net_on_end_turn(int *a1);
+    int turn_end_for_player(int a1);
     int f481290();
     int f481510();
 };
@@ -114,7 +114,7 @@ struct G5Gs7 {
 
     int f481290();
     void f481f10();
-    void f4c8760();
+    void map_region_update_ownership();
     Cq421 * tm();
 };
 
@@ -312,8 +312,8 @@ struct G5GsI {
 
     int f483c50(int a1);
     int f4b2390(void *a1);
-    int f4b2440(int *a1);
-    void f4b29e0(int a1, int a2, char *a3);
+    int net_receive_chat(int *a1);
+    void ui_show_chat_message(int a1, int a2, char *a3);
 };
 
 struct G5GsJ {

@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 extern int g_58364c;
 extern int g_55c738;
-extern unsigned char g_5d2094;
+extern unsigned char debug_step_blit_flags;
 struct R4 {
     int l, t, r, b;
     R4() {}
@@ -34,11 +34,11 @@ struct __attribute__((aligned(8))) Bmp {
     char lom_gap_4[4]; int f14; char lom_gap_5[4]; int  f18; char lom_gap_6[4]; int  f1c;
 #endif
     Bmp(void *src, void *pal, void *frame) __asm__("__ZN4G6PlC1EP5G6DdsP4G6O2P4G6O3");
-    Bmp() { g_583648 += 0x20; f494610(); }
-    ~Bmp() { g_583648 -= 0x20; f495590(); }
-    void f494610() __asm__("__ZN4G6Pl7f494610Ev");
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
-    void f494630(Bmp *src, R4 *clip) __asm__("__ZN4G6Pl7f494630EPS_Pi");
+    Bmp() { surface_memory_bytes += 0x20; surface_clear_fields(); }
+    ~Bmp() { surface_memory_bytes -= 0x20; surface_free(); }
+    void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
+    void surface_set_sub_rect(Bmp *src, R4 *clip) __asm__("__ZN4G6Pl20surface_set_sub_rectEPS_Pi");
 };
 struct Rect5 {
     Bmp *bmp;
@@ -58,8 +58,8 @@ struct Surf {
     void f495640(Rect5 *src, int x, int y, short shade, int z, int tab, int one) __asm__("__ZN4D4Ds18map_outline_495640EP4D4Mpiisiii");
 };
 struct Gfx {
-    Surf *f4754c0() __asm__("__ZN6G4CGfx7f4754c0Ev");
-    void f4755a0(Surf *s) __asm__("__ZN6G4CGfx7f4755a0EPi");
+    Surf *display_lock_back_buffer() __asm__("__ZN6G4CGfx24display_lock_back_bufferEv");
+    void display_unlock_back_buffer(Surf *s) __asm__("__ZN6G4CGfx26display_unlock_back_bufferEPi");
 #ifdef __LP64__
     void f500650(int a, int b, int c, int d) __asm__("__ZN5G10Cp11clip_500650Eiiii");
     void f4779b0(int a, int b, int c, int d, unsigned color) __asm__("__ZN6E1Menu16rect_menu_4779b0Eiiiij");
@@ -92,8 +92,8 @@ struct Imp {
     char lom_gap_4[8]; Pal *pal;
     int f49e700(int dx, int dy) __asm__("__ZN4G7R123render_blit_rect_49e700Eii");
     void f49cc80(Pos *out) __asm__("__ZN4G6Sw7f49cc80EPi");
-    int *f49de40();
-    void *f49d360() __asm__("__ZN4G6Sw7f49d360Ev");
+    int *imp_player_render_to_scratch();
+    void *imp_player_get_surface() __asm__("__ZN4G6Sw22imp_player_get_surfaceEv");
     int cls9_helper_49e070(Imp *dst, int dx, int dy, int shade, int flag, int arg);
 };
 
@@ -106,9 +106,9 @@ int Imp::cls9_helper_49e070(Imp *dst, int dx, int dy, int shade, int flag, int a
         dst->f49cc80(&b);
         int ox = b.x - a.x;
         int oy = b.y - a.y;
-        int *di = dst->f49de40();
+        int *di = dst->imp_player_render_to_scratch();
         if (di != 0) {
-            void *src = f49d360();
+            void *src = imp_player_get_surface();
             if (src != 0) {
                 int x = a.x + dx;
                 int y = a.y + dy;
@@ -142,7 +142,7 @@ int Imp::cls9_helper_49e070(Imp *dst, int dx, int dy, int shade, int flag, int a
                 if (h < 0)
                     h = 0;
                 Rect5 r1(&bm, ox, oy, w, h);
-                Surf *s = g_584ae8.f4754c0();
+                Surf *s = g_584ae8.display_lock_back_buffer();
                 if (s != 0) {
                     if (flag != 0)
                         lom_cst(8, &(s->h),  (0x180));
@@ -167,7 +167,7 @@ int Imp::cls9_helper_49e070(Imp *dst, int dx, int dy, int shade, int flag, int a
                         if (g_55c738 != 0) {
                                                         g_584ae8.f500650(R4(l, t, r, bt));
                         }
-                        if (g_5d2094 & 2) {
+                        if (debug_step_blit_flags & 2) {
                                                         g_584ae8.f4779b0(R4(l, t, r, bt), 0xaaaa);
                         }
                     } else {
@@ -198,7 +198,7 @@ int Imp::cls9_helper_49e070(Imp *dst, int dx, int dy, int shade, int flag, int a
                             if (c.b >= rb)
                                 c.b = rb;
                             if (c.l <= c.r && c.t <= c.b) {
-                                clip.f494630((Bmp *)s, &c);
+                                clip.surface_set_sub_rect((Bmp *)s, &c);
                                 int cx = x - c.l;
                                 int cy = y - c.t;
                                 ((Surf *)&clip)->f43abd0(&r1, di, cx + ox, cy + oy, 0xf, arg);
@@ -206,12 +206,12 @@ int Imp::cls9_helper_49e070(Imp *dst, int dx, int dy, int shade, int flag, int a
                                     Rect5 r3(&bm, 0, 0, frame->w, frame->h);
                                     ((Surf *)&clip)->f495640(&r3, cx, cy, (short)shade, 0, pal->tab, 1);
                                 }
-                                if (g_5d2094 & 0x10)
+                                if (debug_step_blit_flags & 0x10)
                                     g_584ae8.f4779b0(c, 0xffff);
                             }
                         }
                     }
-                    g_584ae8.f4755a0(s);
+                    g_584ae8.display_unlock_back_buffer(s);
                 }
                 return 1;
             }

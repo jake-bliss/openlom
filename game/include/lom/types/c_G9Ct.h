@@ -2,6 +2,6 @@
 
 struct G9Ct {
     int go(int) __asm__("__ZN5G1AM52goEi");
-    int f4edc30(int, int) __asm__("__ZN4G9Ct7f4edc30Eij");
-    void tsprite_50d770() __asm__("__ZN7T50d77014tsprite_50d770Ev");
+    int map_loc_free_for_terrain_mask(int, int) __asm__("__ZN4G9Ct29map_loc_free_for_terrain_maskEij");
+    void tsprite_apply_movement_flags() __asm__("__ZN7T50d77028tsprite_apply_movement_flagsEv");
 };

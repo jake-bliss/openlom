@@ -22,8 +22,8 @@ void __cdecl op_getplayerdata(GameScript *vm)
         goto err;
     if (!fetch_player(g, &pl_))
         return;
-    if (!((B4bddd0_d2 *)pl_)->f4bddd0(f.x, f.y, po)) {
-        g->set_error_message(g_55d8b8);
+    if (!((B4bddd0_d2 *)pl_)->player_resource_get(f.x, f.y, po)) {
+        g->set_error_message(msg_invalid_parameters);
         *po = 0;
     }
     VM_PUSH_LOCALVAL(g, 2, *po);

@@ -6,7 +6,7 @@ extern "C" double __cdecl cos(double);
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, atan2, cos, sin, fabs)
-extern const double g_54db80;
+extern const double double_half_missile;
 extern const double g_54dba0;
 extern const float g_54db68;
 extern int g_5aec3c;
@@ -16,7 +16,7 @@ struct Pj4ae7e0 {
 extern Pj4ae7e0 g_5876d0;
 struct Im4ae7e0 {
     int f49d890(unsigned type, int i) __asm__("__ZN7T49d89018cls9_lookup_49d890Eii");
-    unsigned short *f49abe0(unsigned type, int i, int k, unsigned *fl) __asm__("__ZN4G6Mp7f49abe0EiiiPi");
+    unsigned short *imp_seq_get_frame(unsigned type, int i, int k, unsigned *fl) __asm__("__ZN4G6Mp17imp_seq_get_frameEiiiPi");
 };
 #ifdef __LP64__
 struct Fe4ae7e0 {
@@ -72,7 +72,7 @@ void C94ae7e0::cls9_tu_4ae7e0(float *p1, float *p2, float *p3, short key)
             *cp = 0;
             int n = imp->f49d890(type, i);
             for (int k = 0; k < n; k++) {
-                unsigned short *p = imp->f49abe0((*(Sw4ae7e0 * *)((char *)this + (88)))->type, i, k, &f.fl);
+                unsigned short *p = imp->imp_seq_get_frame((*(Sw4ae7e0 * *)((char *)this + (88)))->type, i, k, &f.fl);
                 if (p != 0) {
 #ifdef __LP64__
                     Fr4ae7e0 *fr = (Fr4ae7e0 *)p;
@@ -119,10 +119,10 @@ void C94ae7e0::cls9_tu_4ae7e0(float *p1, float *p2, float *p3, short key)
         }
         int sel = (g_5aec3c + EF(int, 136) + 1) & 7;
         if (f.present[0] != 0 && f.present[4] != 0 && f.present[2] != 0) {
-            double midx = (f.xy[0][0] + f.xy[4][0]) * g_54db80;
+            double midx = (f.xy[0][0] + f.xy[4][0]) * double_half_missile;
             double dx0 = f.xy[0][0] - midx;
             double dx2 = f.xy[2][0] - midx;
-            double midy = (f.xy[0][1] + f.xy[4][1]) * g_54db80;
+            double midy = (f.xy[0][1] + f.xy[4][1]) * double_half_missile;
             f.v1[0] = g_54db68;
             f.v1[1] = g_54db68;
             f.v1[2] = 0;
@@ -132,7 +132,7 @@ void C94ae7e0::cls9_tu_4ae7e0(float *p1, float *p2, float *p3, short key)
             f.w[1] = 0;
             f.w[2] = 1.0f;
             g_5876d0.f469ae0(f.w);
-            float sq = (float)sqrt(g_54db80);
+            float sq = (float)sqrt(double_half_missile);
             double dz = -fabs(f.w[4] - f.v1[4]);
             f.w[0] = sq;
             f.w[1] = (g_5aec3c & 2) ? sq : -sq;

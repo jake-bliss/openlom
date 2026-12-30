@@ -8,9 +8,9 @@ struct Q {
     void e(int) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
 };
 struct QG {
-    void m(int *, int) __asm__("__ZN7G1CRuns7f427880EPii");
+    void m(int *, int) __asm__("__ZN7G1CRuns19path_pool_next_stepEPii");
 };
-extern QG g_5aeefc;
+extern QG path_step_pool;
 void __stdcall army_helper_4087b0(Entity *a)
 {
     if (PF(a, int, 2184) < 0)
@@ -29,7 +29,7 @@ void __stdcall army_helper_4087b0(Entity *a)
     int t = PF(a, int, 2184);
     while (t >= 0) {
         n++;
-        g_5aeefc.m(&t, 0);
+        path_step_pool.m(&t, 0);
     }
     if (dist > (n >> 1))
         ((Q *)a)->e(0);

@@ -14,10 +14,10 @@ void __cdecl op_setlightningdata(GameScript *vm)
             return;
         }
     }
-    if (g_583898 == 0) {
+    if (lightning_current == 0) {
         vm->set_error_message(g_55c988);
         return;
     }
     LOM_PUSHCOPY(vm, v);
-    ((B4a44f0 *)g_583898)->f4a44f0(vm, id);
+    ((B4a44f0 *)lightning_current)->lightning_set_data(vm, id);
 }

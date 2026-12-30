@@ -3,20 +3,20 @@
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/army_order.h"
 struct Q {
-    int is_ranged() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
-    int reach() __asm__("__ZN6ArmySl16army_slot_420600Ev");
+    int is_ranged() __asm__("__ZN6ArmySl27army_current_unit_is_rangedEv");
+    int reach() __asm__("__ZN6ArmySl23army_current_unit_rangeEv");
     int p420620() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
     int p458170() __asm__("__Z16gate_state_not_7v");
-    int friendly(int) __asm__("__ZN5G11Ia26army_flag_clear_for_5071c0Ei");
+    int friendly(int) __asm__("__ZN5G11Ia25army_is_visible_to_playerEi");
     int dead() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
-    void turn(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
-    void state(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void turn(int) __asm__("__ZN5ArmyH16army_turn_towardEi");
+    void state(int) __asm__("__ZN5Ent4114army_set_stateEi");
     void stop() __asm__("__ZN4G1BT25combat_rally_group_407900Ev");
     Entity *seek(Entity *, int, int) __asm__("__lom_abi_908e08bde7");
     int fight(Entity *, Entity *, int) __asm__("__lom_abi_cd91729c9a");
-    int move(Entity *, Entity *, int, int, int, int) __asm__("__ZN6ArmyAi16army_step_407fd0EP4Ent7P6Entityijii");
+    int move(Entity *, Entity *, int, int, int, int) __asm__("__ZN6ArmyAi16army_step_towardEP4Ent7P6Entityijii");
     void idle(Entity *) __asm__("__ZN5ArmyH18army_helper_401730EP6Entity");
-    void init(Entity *) __asm__("__ZN9Obj4010d016army_init_4010d0EP6Entity");
+    void init(Entity *) __asm__("__ZN9Obj4010d024army_reset_order_to_idleEP6Entity");
 };
 extern int g_55514c;
 struct ArmyH : ArmyUnit {

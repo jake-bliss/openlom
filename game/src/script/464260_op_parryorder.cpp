@@ -10,7 +10,7 @@ void __cdecl op_parryorder(GameScript *vm)
     }
     char *p = ((B482ac0 *)g_5aa12c)->f482ac0(id, 0);
     if (p == 0)
-        vm->set_error_message(g_555960);
+        vm->set_error_message(msg_no_army);
     else
         ((B4051c0 *)g_5aa12c)->f4051c0(p);
 }

@@ -1,4 +1,5 @@
 #include "mods_known.h"
+#include "lom_copy.h"
 #include "lom_storm.h"
 #include "mods_sha256.h"
 #include <SDL3/SDL.h>
@@ -17,16 +18,26 @@ typedef struct {
 #include "mods_known_table.h"
 #endif
 
-enum { PATH_N = LOM_KNOWN_PATH, FOUND_DEPTH = 2, LOOKED_MAX = 4000 };
+enum { FOUND_DEPTH = 2, LOOKED_MAX = 4000 };
 
 static const struct {
     const char *id, *name;
 } MODS[] = {{"gs5r3", "GS5R3"}, {"gsz", "GSZ"}};
 
+const char *lom_known_name(const char *id)
+{
+    for (size_t i = 0; i < SDL_arraysize(MODS); i++)
+        if (!strcmp(MODS[i].id, id)) return MODS[i].name;
+    return NULL;
+}
+
 static lom_files_state g_state = {{LOM_FILES_ORIGINAL, 0, "", ""}, 0, "", "", 0};
-static char g_game[PATH_N], g_user[PATH_N], g_copy[2][PATH_N], g_setup[96];
+static char g_game[LOM_PATH_N], g_user[LOM_PATH_N], g_copy[2][LOM_PATH_N], g_setup[96];
 static lom_mod_plan g_plan;
 static int g_settled;
+#define BORROWED "originals.net"
+#define BORROW_ENV "LOM_NET_ORIGINALS"
+static int g_borrow, g_borrowed;
 static char g_skipped[256];
 static void (*g_others)(lom_known_visit, void *);
 
@@ -99,7 +110,7 @@ static int original_gs(const char *path) { return original(path, KNOWN_GS, SDL_a
 /* Reading every picture takes a while, so the answer is kept until the file's size or time changes. */
 static int original_pic(const char *path)
 {
-    char note[PATH_N], line[PATH_N + 64];
+    char note[LOM_PATH_N], line[LOM_PATH_N + 64];
     SDL_PathInfo info;
     int keep = g_user[0] && SDL_GetPathInfo(path, &info) &&
                snprintf(note, sizeof note, "%s/original-pictures.txt", g_user) < (int)sizeof note;
@@ -144,7 +155,7 @@ static const char *by_names(const char *gs)
 
 void lom_known_look(const char *game, lom_files_kind *out)
 {
-    char gs[PATH_N], pic[PATH_N];
+    char gs[LOM_PATH_N], pic[LOM_PATH_N];
     uint8_t sha[32];
     *out = (lom_files_kind){LOM_FILES_ORIGINAL, 0, "", ""};
     if (!game || !game[0] || !child(game, "gs.mpq", gs, sizeof gs)) return;
@@ -202,7 +213,7 @@ void lom_known_skipped(const char *name)
 
 int lom_known_notice(char *out, size_t n)
 {
-    char told[PATH_N], now[320];
+    char told[LOM_PATH_N], now[320];
     if (!g_user[0] || !user_path(told, "mods-not-loaded.txt")) return 0;
     if (!g_skipped[0]) {
         SDL_RemovePath(told);
@@ -235,7 +246,7 @@ void lom_known_line(const char *game, char *out, size_t n)
         snprintf(out, n, "These game files have been changed. The game will run with them as they are.");
 }
 
-static int user_path(char *out, const char *rest) { return snprintf(out, PATH_N, "%s/%s", g_user, rest) < PATH_N; }
+static int user_path(char *out, const char *rest) { return snprintf(out, LOM_PATH_N, "%s/%s", g_user, rest) < LOM_PATH_N; }
 
 static int is_dir(const char *path)
 {
@@ -247,7 +258,7 @@ static int is_dir(const char *path)
 static void drop_copies(const char *folder)
 {
     static const char *const names[] = {"gs.mpq", "pic.mpq"};
-    char path[PATH_N], rel[64];
+    char path[LOM_PATH_N], rel[64];
     for (size_t i = 0; i < 2; i++) {
         snprintf(rel, sizeof rel, "%s/%s", folder, names[i]);
         if (user_path(path, rel)) SDL_RemovePath(path);
@@ -257,7 +268,7 @@ static void drop_copies(const char *folder)
 
 int lom_known_stop_using(void)
 {
-    char path[PATH_N];
+    char path[LOM_PATH_N];
     if (!g_user[0] || !user_path(path, "originals")) return 0;
     drop_copies("originals");
     return !is_dir(path);
@@ -280,7 +291,7 @@ typedef struct {
 
 static int listed(const char *deleted, const char *folder, const char *name)
 {
-    char want[PATH_N];
+    char want[LOM_PATH_N];
     size_t n = (size_t)snprintf(want, sizeof want, "%s/%s", folder, name);
     for (const char *line = deleted; line && *line; line += strcspn(line, "\n"), line += *line == '\n')
         if (strcspn(line, "\r\n") == n && !SDL_strncasecmp(line, want, n)) return 1;
@@ -290,7 +301,7 @@ static int listed(const char *deleted, const char *folder, const char *name)
 static SDL_EnumerationResult SDLCALL seed_one(void *ud, const char *dir, const char *name)
 {
     seeding *s = ud;
-    char from[PATH_N], to[PATH_N], part[PATH_N], there[PATH_N];
+    char from[LOM_PATH_N], to[LOM_PATH_N], part[LOM_PATH_N], there[LOM_PATH_N];
     SDL_PathInfo info;
     (void)dir;
     snprintf(from, sizeof from, "%s/%s", s->from, name);
@@ -299,7 +310,7 @@ static SDL_EnumerationResult SDLCALL seed_one(void *ud, const char *dir, const c
         return SDL_ENUM_CONTINUE;
     snprintf(to, sizeof to, "%s/%s", s->to, name);
     snprintf(part, sizeof part, "%s/.seeding", s->to);
-    if (!SDL_CopyFile(from, part) || !SDL_RenamePath(part, to)) {
+    if (!lom_copy_file(from, part) || !SDL_RenamePath(part, to)) {
         SDL_RemovePath(part);
         s->ok = 0;
         return SDL_ENUM_FAILURE;
@@ -312,7 +323,7 @@ static SDL_EnumerationResult SDLCALL seed_one(void *ud, const char *dir, const c
 static void seed(const char *setup)
 {
     static const char *const folders[] = {"savegame", "Multisav"};
-    char marker[PATH_N], layer[PATH_N], normal[PATH_N], rel[160], deleted[PATH_N];
+    char marker[LOM_PATH_N], layer[LOM_PATH_N], normal[LOM_PATH_N], rel[160], deleted[LOM_PATH_N];
     SDL_PathInfo info;
     snprintf(rel, sizeof rel, "setups/%s/.seeded", setup);
     if (!user_path(marker, rel) || SDL_GetPathInfo(marker, &info)) return;
@@ -321,7 +332,7 @@ static void seed(const char *setup)
     char *gone = SDL_LoadFile(deleted, NULL);
     int ok = 1;
     for (size_t i = 0; ok && i < SDL_arraysize(folders); i++) {
-        char to[PATH_N], from[PATH_N];
+        char to[LOM_PATH_N], from[LOM_PATH_N];
         snprintf(to, sizeof to, "%s/%s", layer, folders[i]);
         ok = SDL_CreateDirectory(to);
         /* The normal setup's copy of a save is newer than the game folder's, so it goes first. */
@@ -340,6 +351,7 @@ static void seed(const char *setup)
 void lom_known_settle(const char *game, const char *player_mods)
 {
     memset(&g_state, 0, sizeof g_state);
+    g_borrowed = 0;
     g_state.game.id = g_state.game.name = "";
     g_game[0] = g_user[0] = g_skipped[0] = 0;
     g_settled = 1;
@@ -352,27 +364,39 @@ void lom_known_settle(const char *game, const char *player_mods)
     SDL_CreateDirectory(g_user);
     lom_known_look(game, &g_state.game);
     drop_copies("originals.new");
-    char folder[PATH_N];
+    /* Asked for by the run before, for this run only. */
+    if (SDL_getenv(BORROW_ENV)) {
+        g_borrow = 1;
+        SDL_unsetenv_unsafe(BORROW_ENV);
+    }
+    char folder[LOM_PATH_N];
+    if (!g_borrow) drop_copies(BORROWED);
+    else if (g_state.game.kind != LOM_FILES_ORIGINAL && user_path(folder, BORROWED) &&
+             child(folder, "gs.mpq", g_copy[0], LOM_PATH_N) && child(folder, "pic.mpq", g_copy[1], LOM_PATH_N) &&
+             original_gs(g_copy[0]) && original_pic(g_copy[1])) {
+        g_state.using_copy = g_borrowed = 1;
+        return;
+    }
     if (!user_path(folder, "originals")) return;
     if (g_state.game.kind == LOM_FILES_ORIGINAL) {
         /* Verified or reinstalled: the copies have done their work. */
         if (is_dir(folder)) drop_copies("originals");
         return;
     }
-    g_state.using_copy = child(folder, "gs.mpq", g_copy[0], PATH_N) && child(folder, "pic.mpq", g_copy[1], PATH_N) &&
+    g_state.using_copy = child(folder, "gs.mpq", g_copy[0], LOM_PATH_N) && child(folder, "pic.mpq", g_copy[1], LOM_PATH_N) &&
                          original_gs(g_copy[0]) && original_pic(g_copy[1]);
 }
 
 const lom_mod_plan *lom_known_apply(const char *game, const char *player_mods, const lom_mod_plan *plan)
 {
-    static char base[PATH_N];
+    static char base[LOM_PATH_N];
     if (!g_settled) lom_known_settle(game, player_mods);
     g_settled = 0;
     if (!plan) return plan;
     g_plan = *plan;
     if (!game || !game[0] || !g_user[0] || g_state.game.kind == LOM_FILES_ORIGINAL) return plan;
     if (g_state.using_copy) {
-        if (!user_path(base, "originals")) return plan;
+        if (!user_path(base, g_borrowed ? BORROWED : "originals")) return plan;
         g_plan.base = base;
         SDL_Log("mods: reading the original files openlom copied, over the game folder");
         return &g_plan;
@@ -390,10 +414,10 @@ const lom_mod_plan *lom_known_apply(const char *game, const char *player_mods, c
 int lom_known_warning(char *out, size_t n)
 {
     static const char *const setups[][2] = {{"gs5r3", "GS5R3"}, {"gs5r3-files", "GS5R3"}, {"gsz", "GSZ"}, {"gsz-files", "GSZ"}};
-    if (!g_user[0] || (g_plan.setup && g_plan.setup[0])) return 0;
+    if (!g_user[0] || g_borrowed || (g_plan.setup && g_plan.setup[0])) return 0;
     if (g_state.game.kind != LOM_FILES_ORIGINAL && !g_state.using_copy) return 0;
     for (size_t i = 0; i < SDL_arraysize(setups); i++) {
-        char seeded[PATH_N], told[PATH_N], rel[96];
+        char seeded[LOM_PATH_N], told[LOM_PATH_N], rel[96];
         SDL_PathInfo info;
         snprintf(rel, sizeof rel, "setups/%s/.seeded", setups[i][0]);
         if (!user_path(seeded, rel) || !SDL_GetPathInfo(seeded, &info)) continue;
@@ -428,8 +452,8 @@ static void take(const char *path)
 {
     uint64_t size = size_of(path);
     if (!size) return;
-    if (!g_state.found_gs[0] && original_gs(path)) snprintf(g_state.found_gs, PATH_N, "%s", path);
-    else if (!g_state.found_pic[0] && original_pic(path)) snprintf(g_state.found_pic, PATH_N, "%s", path);
+    if (!g_state.found_gs[0] && original_gs(path)) snprintf(g_state.found_gs, LOM_PATH_N, "%s", path);
+    else if (!g_state.found_pic[0] && original_pic(path)) snprintf(g_state.found_pic, LOM_PATH_N, "%s", path);
 }
 
 static int found_both(void) { return g_state.found_gs[0] && g_state.found_pic[0]; }
@@ -437,7 +461,7 @@ static int found_both(void) { return g_state.found_gs[0] && g_state.found_pic[0]
 static SDL_EnumerationResult SDLCALL search(void *ud, const char *dir, const char *name)
 {
     hunt *h = ud;
-    char path[PATH_N];
+    char path[LOM_PATH_N];
     SDL_PathInfo info;
     if (name[0] == '.' || ++h->looked > LOOKED_MAX || snprintf(path, sizeof path, "%s%s", dir, name) >= (int)sizeof path ||
         !SDL_GetPathInfo(path, &info))
@@ -454,7 +478,7 @@ static SDL_EnumerationResult SDLCALL search(void *ud, const char *dir, const cha
 
 static int another(void *ud, const char *dir)
 {
-    char path[PATH_N];
+    char path[LOM_PATH_N];
     (void)ud;
     if (child(dir, "gs.mpq", path, sizeof path)) take(path);
     if (child(dir, "pic.mpq", path, sizeof path)) take(path);
@@ -463,7 +487,7 @@ static int another(void *ud, const char *dir)
 
 void lom_known_find(void)
 {
-    static char done[PATH_N];
+    static char done[LOM_PATH_N];
     if (!g_game[0] || g_state.game.kind == LOM_FILES_ORIGINAL || g_state.using_copy) return;
     if (found_both() && !strcmp(done, g_game)) return;
     g_state.found_gs[0] = g_state.found_pic[0] = 0;
@@ -479,24 +503,40 @@ void lom_known_find(void)
 static int copy_checked(const char *from, const char *to, int (*check)(const char *))
 {
     uint8_t a[32], b[32];
-    return SDL_CopyFile(from, to) && hash_file(from, a) && hash_file(to, b) && !memcmp(a, b, 32) && check(to);
+    return lom_copy_file(from, to) && hash_file(from, a) && hash_file(to, b) && !memcmp(a, b, 32) && check(to);
 }
 
-int lom_known_use_found(char *why, size_t n)
+static int copy_found(const char *into, char *why, size_t n)
 {
-    char next[PATH_N], gs[PATH_N], pic[PATH_N], done[PATH_N];
+    char next[LOM_PATH_N], gs[LOM_PATH_N], pic[LOM_PATH_N], done[LOM_PATH_N];
     snprintf(why, n, "The files could not be copied. Is the disk full?");
     if (!found_both() || !user_path(next, "originals.new") || !user_path(gs, "originals.new/gs.mpq") ||
-        !user_path(pic, "originals.new/pic.mpq") || !user_path(done, "originals"))
+        !user_path(pic, "originals.new/pic.mpq") || !user_path(done, into))
         return 0;
     drop_copies("originals.new");
     /* The folder takes its name only when both copies in it are whole. */
     int ok = SDL_CreateDirectory(next) && copy_checked(g_state.found_gs, gs, original_gs) &&
              copy_checked(g_state.found_pic, pic, original_pic);
     if (ok) {
-        drop_copies("originals");
+        drop_copies(into);
         ok = SDL_RenamePath(next, done);
     }
     if (!ok) drop_copies("originals.new");
     return ok;
+}
+
+int lom_known_use_found(char *why, size_t n) { return copy_found("originals", why, n); }
+
+int lom_known_borrow_found(char *why, size_t n)
+{
+    if (!copy_found(BORROWED, why, n)) return 0;
+    SDL_setenv_unsafe(BORROW_ENV, "1", 1);
+    return 1;
+}
+
+int lom_known_borrowed(void) { return g_borrowed; }
+
+void lom_known_keep_borrowed(void)
+{
+    if (g_borrowed) SDL_setenv_unsafe(BORROW_ENV, "1", 1);
 }

@@ -57,7 +57,7 @@ int D2Sx::sl_attr_fixed(int kk, int *o)
         if (e->f00 == kk)
             s += e->f04 << 8;
     }
-    u = f5291e0();
+    u = unit_get_figure_group();
     if (u != 0) {
         d = u->count;
         tot = 0;

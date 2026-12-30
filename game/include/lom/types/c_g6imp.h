@@ -3,6 +3,6 @@
 #include "rect4.h"
 
 struct G6Imp {
-    int f491910(Rect4 *, int, int) __asm__("__ZN5G6Imp7f491910EP6G5Rectii");
-    void f4935c0(void *, int, int, int, int) __asm__("__ZN5G6Imp7f4935c0EP4G6Pliiii");
+    int graphic_bounds(Rect4 *, int, int) __asm__("__ZN5G6Imp14graphic_boundsEP6G5Rectii");
+    void graphic_draw(void *, int, int, int, int) __asm__("__ZN5G6Imp12graphic_drawEP4G6Pliiii");
 };

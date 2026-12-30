@@ -41,5 +41,5 @@ void __cdecl op_lightning(GameScript *vm)
     if (!g->pop_int(&L.f14)) return;
     if (!g->pop_int(&L.f8)) return;
     if (!g->pop_int(&L.f4)) return;
-    ((W4c4B4a2da0 *)((char *)&g_584ae8 + (640)))->f4a2da0(&L);
+    ((W4c4B4a2da0 *)((char *)&g_584ae8 + (640)))->lightning_add_bolt(&L);
 }

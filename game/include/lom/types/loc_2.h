@@ -11,7 +11,7 @@ struct Loc_2 {
     unsigned char pad1b4[8];
     char cs[24];   
 
-    int f4c5ef0(int a1, int a2);
+    int region_map_alloc(int a1, int a2);
     int f4c7450(int *a1);
 };
 
@@ -54,7 +54,7 @@ struct M {
     char lom_gap_7[32]; char pmap_tail[1852];   
 
     float f4a89d0(int a1, int a2);
-    int f4abe50(int a1, int a2);
+    int map_loc_is_explored(int a1, int a2);
 char lom_gap_8[388]; };
 
 struct M4a83b0 {

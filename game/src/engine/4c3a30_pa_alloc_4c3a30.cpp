@@ -15,14 +15,14 @@ struct G8Px {
     int cap;
     char lom_gap_0[4]; int cnt;
     G8Pe *data;
-    void f4c39b0() __asm__("__ZN4G8Pa7f4c39b0Ev");
+    void ptr_array_free() __asm__("__ZN4G8Pa14ptr_array_freeEv");
     int pa_alloc_4c3a30(int n);
 };
 int G8Px::pa_alloc_4c3a30(int n)
 {
     if (n < 1)
         return 0;
-    f4c39b0();
+    ptr_array_free();
     data = new G8Pe[n];
     if (data == 0)
         return 0;

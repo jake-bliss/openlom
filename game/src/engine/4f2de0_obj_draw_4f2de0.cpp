@@ -34,12 +34,12 @@ struct D1Od {
     lom_iptr f5c;
     lom_iptr f60;
     int f64;
-    unsigned short f4f2ef0() __asm__("__ZN5G10Ob7f4f2ef0Ev");
+    unsigned short imp_sprite_current_frame_index() __asm__("__ZN5G10Ob30imp_sprite_current_frame_indexEv");
     int f4f4d20(char *rec, lom_iptr a, int b, unsigned c, unsigned d, int e, int *f, unsigned g) __asm__("__ZN4E3Ln12place_4f4d20EP5E3RecPviijiP4E3Mgi");
     int f4f4cf0(char *rec, int a, unsigned b, unsigned c, int d, int *e) __asm__("__ZN5G10Rx10fwd_4f4cf0EP4G6FriiiiPi");
     int obj_draw(int p1, unsigned p2, int *p3);
 };
-void __cdecl f4f3e30(D1Hd *, char *, lom_iptr, lom_iptr, unsigned) __asm__("__Z20blit_dispatch_4f3e30P5E3HdrP5E3EntPvPci");
+void __cdecl f4f3e30(D1Hd *, char *, lom_iptr, lom_iptr, unsigned) __asm__("__Z14imp_blit_frameP5E3HdrP5E3EntPvPci");
 int D1Od::obj_draw(int p1, unsigned p2, int *p3)
 {
     LOM_CNT(0);
@@ -50,7 +50,7 @@ int D1Od::obj_draw(int p1, unsigned p2, int *p3)
     int r = 0;
     if (lom_cld(8, &(f40)) != 0) {
         D1Tab *t = f44;
-        unsigned short idx = f4f2ef0();
+        unsigned short idx = imp_sprite_current_frame_index();
         f34 |= 0x40;
         char *rec = t->f4 + idx * D1STRIDE;
         D1Hd *h = f38;

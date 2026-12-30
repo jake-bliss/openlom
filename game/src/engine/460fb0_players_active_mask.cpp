@@ -10,7 +10,7 @@ unsigned G3GGs::players_active_mask()
     unsigned m = 0;
     int i;
     unsigned *p;
-    if (g_rec_5a8078[g_5a7d8c].state != 3) {
+    if (g_rec_5a8078[local_player_record_index].state != 3) {
         i = 0;
         p = &f[0][0];
         do {

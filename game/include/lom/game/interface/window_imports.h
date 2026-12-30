@@ -277,7 +277,7 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -287,17 +287,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -344,7 +344,7 @@ int __cdecl f504f00(int, int);
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -363,7 +363,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
@@ -377,23 +377,23 @@ struct G5Surf;
 struct G5Win {
     void f48dbf0(int a, unsigned b, int c);
     void f48dc80(int a, unsigned b, int c);
-    unsigned f48e300(unsigned a, int b, int c, int d);
+    unsigned dialog_item_hit_test(unsigned a, int b, int c, int d);
     void f48e470(int a, unsigned b, int c);
-    void f48ee50(int *p, int a);
-    G5Rect *f48eb70(G5Rect *r);
-    void f48dfc0(int a);
-    G5Rect *f48ec90(G5Rect *r);
-    int f48e8a0();
-    void f48f020(G5Surf *s);
+    void dialog_item_draw(int *p, int a);
+    G5Rect *dialog_item_bounds(G5Rect *r);
+    void dialog_item_set_focus(int a);
+    G5Rect *dialog_bounds(G5Rect *r);
+    int dialog_open_nested();
+    void dialog_paint(G5Surf *s);
     void f48f230(int a, int b);
-    void f490290(int x, int y);
-    void f48f370(int a, int b);
-    int f48ed70(int a);
-    int f48ec30(G5Rect *r, int a, int b);
-    int f48e9a0(lom_iptr a);
-    void f48ea90(int a);
-    void f48eb00(int a);
-    int f48e260(int a, int b, int c, int d);
+    void dialog_set_position(int x, int y);
+    void dialog_redraw_items(int a, int b);
+    int dialog_close(int a);
+    int dialog_bounds_at(G5Rect *r, int a, int b);
+    int dialog_open(lom_iptr a);
+    void dialog_set_x(int a);
+    void dialog_set_y(int a);
+    int dialog_contains_point(int a, int b, int c, int d);
 };
 extern "C" __declspec(dllimport) int __stdcall PtInRect(const G5Rect *r, long x, long y);
 extern G5Win *g_583614;

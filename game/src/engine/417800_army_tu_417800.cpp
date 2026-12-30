@@ -6,9 +6,9 @@ extern int g_5867a0;
 struct PlX : G8Tn {
 };
 struct ObX {
-    void f427950(void *a) __asm__("__ZN7G1CRuns7f427950EPi");
+    void path_pool_release_path(void *a) __asm__("__ZN7G1CRuns22path_pool_release_pathEPi");
 };
-extern ObX g_5aeefc;
+extern ObX path_step_pool;
 struct ArmyX : Entity {
     void army_tu_417800(lom_iptr);
 };
@@ -28,5 +28,5 @@ void ArmyX::army_tu_417800(lom_iptr)
     int w = EF(int, 2184);
     EF(int, 2212) = -1;
     if (w >= 0)
-        g_5aeefc.f427950(&EF(int, 2184));
+        path_step_pool.path_pool_release_path(&EF(int, 2184));
 }

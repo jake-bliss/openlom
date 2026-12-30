@@ -19,21 +19,21 @@ void G7Kt::f4b6050()
     G7Un *vm;
     int i = 0;
     int *q = slot;
-    unsigned st = g_584428;
+    unsigned st = assign_leader_callback;
     do {
         if (*q != 0 && (char)st == 6 && (st & 0x100) == 0) {
-            int r = f4b6030((n4b2c == 0 ? 1 : n4b2c->f4b7dd0()) - 1);
+            int r = f4b6030((n4b2c == 0 ? 1 : n4b2c->net_local_computer_id()) - 1);
             if (r >= 0) {
-                r = f4b6b30(f4b6030((n4b2c == 0 ? 1 : n4b2c->f4b7dd0()) - 1));
-                vm = g_5a7b78;
+                r = f4b6b30(f4b6030((n4b2c == 0 ? 1 : n4b2c->net_local_computer_id()) - 1));
+                vm = game_script_vm;
                 LOM_PUSH_INT_THROW(vm, 1, (-(unsigned)(i == r)));
             } else {
-                vm = g_5a7b78;
+                vm = game_script_vm;
                 LOM_PUSH_INT_THROW(vm, 1, (0));
             }
-            vm = g_5a7b78;
+            vm = game_script_vm;
             LOM_PUSH_INT_THROW(vm, 1, (-1));
-            vm = g_5a7b78;
+            vm = game_script_vm;
             if (vm->sp != 0) {
                 ScriptValue *s_ = vm->stack;
                 int n_ = vm->sp - 1;
@@ -43,8 +43,8 @@ void G7Kt::f4b6050()
             } else {
                 vm->throw_error(3);
             }
-            g_5a7b78->f4d05e0(g_584428, LOM_GPAY(g_58442c));
-            st = g_584428;
+            game_script_vm->f4d05e0(assign_leader_callback, LOM_GPAY(net_assign_leader_callback_payload));
+            st = assign_leader_callback;
         }
         i++;
         q++;

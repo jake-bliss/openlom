@@ -8,7 +8,7 @@ int __stdcall unit_group_status6_449160(G2rGrp *g)
     int a;
     int out;
     if (g != 0) {
-        if (!g->f4c1c50())
+        if (!g->army_has_prisoners())
             return 1;
         a = 0;
         c = 0;
@@ -21,7 +21,7 @@ int __stdcall unit_group_status6_449160(G2rGrp *g)
             else
                 e = LOM_P2I(g_5cd2ec.d) + ( ( lom_ix ( id * 1000) - 0 ) / 1000 * 1104 + 0 ) ;
             if (e != 0) {
-                m->f527e90(0x2e, &out);
+                m->unit_get_attr_total(0x2e, &out);
                 if (out <= m->fc)
                     a++;
                 if (*LOM_I2P(int *, e + ( 56 )) == 1) {

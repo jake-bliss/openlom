@@ -94,5 +94,5 @@ void __cdecl op_container(GameScript *vm)
     F.b = ((W4c2VM *)g)->pop_raise_inline();
     F.c = g->pop();
     if (g->pop_int(&F.X) && g->pop_int(&F.Y))
-        g->push(1, LOM_SVN(((W4c2Gc *)g_5a7b50)->f492270(&F.Y)));
+        g->push(1, LOM_SVN(((W4c2Gc *)imp_table)->graphic_new_container(&F.Y)));
 }

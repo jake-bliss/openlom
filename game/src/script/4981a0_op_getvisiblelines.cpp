@@ -4,7 +4,7 @@ void __cdecl op_getvisiblelines(GameScript *vm)
 {
     EngObj498040 *u;
     if (fetch_498040(vm, &u)) {
-        int r = ((W2Ln *)u)->f498110();
+        int r = ((W2Ln *)u)->edit_box_visible_lines();
         VM_PUSH_LOCALVAL(vm, 1, r);
     }
 }

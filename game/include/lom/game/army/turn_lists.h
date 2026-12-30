@@ -59,9 +59,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -109,7 +109,7 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
 #include "../../types/script.h"
 
@@ -390,7 +390,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -411,7 +411,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -421,17 +421,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -449,19 +449,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -481,9 +481,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -501,7 +501,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -513,8 +513,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 struct G1CNodeA {
     int w[16];
@@ -522,8 +522,8 @@ struct G1CNodeA {
     int idx;
     G1CNodeA() __asm__("__lom_thisret___ZN4G1BT21army_node_ctor_40d2e0Ev");
     ~G1CNodeA() __asm__("__lom_thisret___Z21army_node_dtor_40d300v");
-    int f40d4a0(int *fp) __asm__("__ZN12G1CRec40d4a09tu_40d4a0EPi");
-    int f40d3b0(int *fp) __asm__("__ZN8G1BNodeD22army_node_write_40d3b0EPi");
+    int f40d4a0(int *fp) __asm__("__ZN12G1CRec40d4a020move_alarm_node_readEPi");
+    int f40d3b0(int *fp) __asm__("__ZN8G1BNodeD21move_alarm_node_writeEPi");
     void f40d300() __asm__("__Z21army_node_dtor_40d300v");
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
@@ -534,8 +534,8 @@ struct G1CNodeB {
     int idx;
     G1CNodeB() __asm__("__lom_thisret___ZN13G1CNode40dcd09tu_40dcd0Ev");
     ~G1CNodeB() __asm__("__lom_thisret___Z9tu_40dcf0v");
-    int f40deb0(int *fp);
-    int f40dda0(int *fp);
+    int discover_alarm_node_read(int *fp);
+    int discover_alarm_node_write(int *fp);
     void f40dcf0() __asm__("__Z9tu_40dcf0v");
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
@@ -546,28 +546,28 @@ struct G1CListA {
     G1CNodeA *pool;
     int cnt;
     int mode;
-    void f40d580();
-    int f40d5f0(G1CNodeA *src, int at);
-    int f40d660(int id);
-    G1CNodeA *f40d6e0();
+    void move_alarm_list_free();
+    int move_alarm_list_insert(G1CNodeA *src, int at);
+    int move_alarm_list_cancel(int id);
+    G1CNodeA *move_alarm_node_alloc();
     void f40d760(G1CNodeA *n) __asm__("__ZN13G1CFree40d7609tu_40d760EP13G1CNode40d760");
     void f40e220();
-    int f40d8f0(int *fp);
-    int f40d9f0(int *fp);
+    int move_alarm_list_load(int *fp);
+    int move_alarm_list_save(int *fp);
 };
 struct G1CListB {
     G1CNodeB *head;
     G1CNodeB *pool;
     int cnt;
     int mode;
-    void f40e040();
-    int f40e0b0(G1CNodeB *src, int at);
-    int f40e120(int id);
-    G1CNodeB *f40e1a0();
+    void discover_alarm_list_free();
+    int discover_alarm_list_insert(G1CNodeB *src, int at);
+    int discover_alarm_list_cancel(int id);
+    G1CNodeB *discover_alarm_node_alloc();
     void f40d760(G1CNodeB *n) __asm__("__ZN13G1CFree40d7609tu_40d760EP13G1CNode40d760");
     void f40e220() __asm__("__ZN8G1CListA7f40e220Ev");
-    int f40e3e0(int *fp);
-    int f40e4e0(int *fp);
+    int discover_alarm_list_load(int *fp);
+    int discover_alarm_list_save(int *fp);
 };
 
 extern int g_578150;
@@ -587,14 +587,14 @@ struct G1CNodeC {
     ~G1CNodeC() __asm__("__lom_thisret___Z9tu_40eb60v");
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
-    void f40eb70(GameScript *vm, Entity *e, int p3);
-    int f40ed80(int *fp);
-    int f40ec50(int *fp);
-    int f40eec0(Entity **out, int *idx);
+    void champion_brain_run(GameScript *vm, Entity *e, int p3);
+    int champion_brain_read(int *fp);
+    int champion_brain_write(int *fp);
+    int champion_brain_locate_owner(Entity **out, int *idx);
 };
 struct G1CGS : GameState {
     Entity *f44c0c0(int, int *) __asm__("__lom_abi_b4127da079");
-    int f41d2f0(Entity *, int) __asm__("__ZN2CT14army_tu_41d2f0EP5ArmyAi");
+    int f41d2f0(Entity *, int) __asm__("__ZN2CT14army_set_ownerEP5ArmyAi");
     void f424580(int *id);
 };
 struct G1CMapX : Map {
@@ -608,50 +608,50 @@ struct G1CListC {
     G1CNodeC *head;
     G1CNodeC *pool;
     int mode;
-    void f40ef60();
-    G1CNodeC *f40f4e0(int id);
-    void f40f420(G1CNodeC *n);
-    void f40f430();
-    G1CNodeC *f40f3a0();
-    int f40f140(int id);
-    int f40efd0(G1CNodeC *src);
+    void champion_brain_list_free();
+    G1CNodeC *champion_brain_list_find(int id);
+    void champion_brain_recycle(G1CNodeC *n);
+    void champion_brain_list_clear();
+    G1CNodeC *champion_brain_alloc();
+    int champion_brain_list_remove(int id);
+    int champion_brain_list_set(G1CNodeC *src);
     int f40f1c0(ArmyA *a, unsigned mask, int unused, int key);
-    void f40f220(Entity *ent, unsigned tag, lom_svpay payload, int unused, int key);
+    void champion_brain_list_enum_matching(Entity *ent, unsigned tag, lom_svpay payload, int unused, int key);
     void f40f460(GameScript *vm);
-    int f40f500(int *fp);
-    int f40f600(int *fp);
+    int champion_brain_list_load(int *fp);
+    int champion_brain_list_save(int *fp);
 };
 struct __attribute__((aligned(8))) G1CSlotL {
     int w[19];
     ~G1CSlotL() __asm__("__lom_thisret___ZN5G12St7f526e90Ev");
 char lom_gap_0[44]; };
 struct G1CArmyC : ArmyA {
-    G1CNodeC *f4102e0(int *out);
-    int f422e90(int a, int b);
-    int f413180(int loc) __asm__("__ZN5ArmyH14army_tu_413180Ei");
-    void f423ff0(int i);
-    int f4245a0();
-    int f414e50(unsigned m, int *out) __asm__("__ZN5ArmyT14army_tu_414e50EjPi");
-    void f4237d0(int a);
-    int f4225a0(Entity *e, int k) __asm__("__ZN2Ar22army_enter_site_4225a0EPS_i");
-    int f424750(unsigned m, int a);
-    int f424990(unsigned m, int a);
-    void f426590(int n, unsigned mask);
-    int f426a10();
-    int f4235e0(int i);
+    G1CNodeC *army_find_champion_with_brain(int *out);
+    int army_swap_units(int a, int b);
+    int f413180(int loc) __asm__("__ZN5ArmyH21army_nearest_free_locEi");
+    void army_unit_military_units_remaining(int i);
+    int army_exit_site();
+    int f414e50(unsigned m, int *out) __asm__("__ZN5ArmyT16army_split_unitsEjPi");
+    void army_teleport(int a);
+    int f4225a0(Entity *e, int k) __asm__("__ZN2Ar15army_enter_siteEPS_i");
+    int army_teleport_units(unsigned m, int a);
+    int army_split_units_to_player(unsigned m, int a);
+    void army_restore_health(int n, unsigned mask);
+    int army_turns_to_destination();
+    int army_unit_count_castable_spells(int i);
     int f426b40(char *rec);
-    int f4192c0() __asm__("__ZN5ArmyH14army_tu_4192c0Ev");
+    int f4192c0() __asm__("__ZN5ArmyH22army_min_movement_leftEv");
     int f507200() __asm__("__ZN5G11Ja23army_slot_min_e8_507200Ev");
-    struct G1CObjF *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    struct G1CObjF *map_get() __asm__("__ZN4G9Ct7map_getEv");
     int f4c2a10(int x) __asm__("__ZN5G8Ent7f4c2a10Ei");
-    int f424ce0(int i);
-    int f424d30(int i);
-    int f424d80(int i);
-    int f424dd0(int i);
-    void f424e20(void *a, unsigned b, int *c, int i);
-    void f424e80(void *a, unsigned b, int *c, int i);
-    void f424ee0(void *a, unsigned b, int *c, int i);
-    void f424f40(void *a, unsigned b, int *c, int i);
+    int army_unit_current_combat_attack_spell(int i);
+    int army_unit_current_combat_defend_spell(int i);
+    int army_unit_current_terra_spell(int i);
+    int army_unit_current_general_spell(int i);
+    void army_unit_enum_combat_attack_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_combat_defend_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_terra_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_general_spells(void *a, unsigned b, int *c, int i);
 };
 struct G1CSlotP {
     int w[19];
@@ -666,23 +666,23 @@ struct G1CSlotP {
 };
 struct G1CSlotQ {
     int w[19];
-    void f522000(int *a, int *b) __asm__("__ZN5G11Sq10sum_522000EPiS0_");
+    void f522000(int *a, int *b) __asm__("__ZN5G11Sq27unit_get_hit_points_and_maxEPiS0_");
     int f528320(int k) __asm__("__ZN4D2Sy13sl_distributeEi");
 };
 struct G1CObjF {
     int f531fb0(int a, void * b) __asm__("__ZN4D2Bo9best_slotEjPc");
 };
 struct G1CObjG {
-    int f427880(int *p, int z) __asm__("__ZN7G1CRuns7f427880EPii");
+    int path_pool_next_step(int *p, int z) __asm__("__ZN7G1CRuns19path_pool_next_stepEPii");
 };
-extern G1CObjG g_5aeefc;
+extern G1CObjG path_step_pool;
 struct G1CTabH {
-    Entity *f4fbed0(void * prev) __asm__("__ZN5G10Ls15lst_find_4fbed0EP5G10Fe");
+    Entity *f4fbed0(void * prev) __asm__("__ZN5G10Ls22entity_table_next_armyEP5G10Fe");
 };
-extern G1CTabH g_5ae974;
+extern G1CTabH map_entity_table;
 struct G1CSlotR {
     int w[19];
-    char *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    char *f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
     int f525fc0() __asm__("__ZN5G12Sl7f525fc0Ev");
     int f4287c0(int k) __asm__("__ZN5G1DS419art_has_type_4287c0Ei");
 };
@@ -690,7 +690,7 @@ struct __attribute__((aligned(8))) G1CTabI {
     int cnt;
     char *f4efe80(int i) __asm__("__ZN1T12cls4_get_recEi");
 };
-extern G1CTabI g_5aee6c;
+extern G1CTabI spell_table;
 struct G1CPlrS {
     int f4beef0(int k) __asm__("__ZN4G8Bs7f4beef0Ei");
 };
@@ -705,19 +705,19 @@ struct G1CRuns {
     unsigned char *p;
     int size;
     ~G1CRuns();
-    void f4277b0();
-    int f427760(int n);
-    int f4277e0(int n);
-    int f427820(G1CRunRec *r);
-    int f427880(int *pos, int clear);
-    int f427950(int *pos);
+    void path_pool_free();
+    int path_pool_alloc(int n);
+    int path_pool_find_free_run(int n);
+    int path_pool_store(G1CRunRec *r);
+    int path_pool_next_step(int *pos, int clear);
+    int path_pool_release_path(int *pos);
 };
 extern char g_555d54[];
 struct __attribute__((aligned(8))) G1CSlotS {
     int w[19];
     int f52b110() __asm__("__ZN5G12Sl7f52b110Ev");
     int f52b210() __asm__("__ZN5G12Sl7f52b210Ev");
-    int f527820(int def) __asm__("__ZN5G12Sl7f527820Ei");
+    int unit_permanent_polymorph(int def) __asm__("__ZN5G12Sl24unit_permanent_polymorphEi");
     struct G1CLinkT *f529140() __asm__("__ZN5G12Sl7f529140Ev");
 char lom_gap_0[44]; };
 struct __attribute__((aligned(8))) G1CLinkT {
@@ -734,11 +734,11 @@ struct __attribute__((aligned(8))) G1CDefT {
 extern int g_5cd2f0;
 extern G1CDefT *g_5cd2f4;
 struct G1CArmyS : ArmyA {
-    int f427130(int i);
-    int f427720(int i);
+    int army_unit_has_special_effect(int i);
+    int army_unit_can_transfer_artifacts(int i);
     int f427440(int def);
 };
-struct G1CPktInit0 { void f48cc40() __asm__("__ZN6G5PktC15pkt_init_48cc40Ev"); };
+struct G1CPktInit0 { void f48cc40() __asm__("__ZN6G5PktC11packet_initEv"); };
 struct GameScript;
  
 struct G1CVal { unsigned tag; lom_iptr v; };
@@ -748,21 +748,21 @@ struct G1CRec80 {
     int f7c;
     G1CRec80();
     ~G1CRec80() __asm__("__lom_thisret___Z18misc_sub_80_42d430v");
-    int f427e40();
+    int art_type_current_value();
     static void *operator new[](__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3fa, 0); }
     static void operator delete[](void *p) { ENG_FREE(p); }
 };
-extern int g_5788cc;
+extern int art_type_memory_bytes;
 struct G1CVmLink { void f4d61b0(void *p) __asm__("__ZN9PairTable4initEPK9PairEntry"); };
-extern char g_5788b8[], g_5788d0[], g_578810[], g_578980[];
+extern char art_type_field_table[], g_5788d0[], art_node_field_table[], g_578980[];
 struct G1CArtTab {
     int cnt, cap;
     G1CRec80 *arr;
     ~G1CArtTab();
-    int f427c20(int n);
-    int f427d30(G1CRec80 *src);
-    void f427d70(GameScript *vm, unsigned tag, lom_svpay payload);
-    void f427df0();
+    int art_type_table_alloc(int n);
+    int art_type_table_add(G1CRec80 *src);
+    void art_type_table_enum(GameScript *vm, unsigned tag, lom_svpay payload);
+    void art_type_table_free();
 };
 extern char g_5cd340[];
 struct G1CNodeT { char p[0x14]; G1CNodeT *next; G1CNodeT(); };

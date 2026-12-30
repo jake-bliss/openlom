@@ -28,5 +28,5 @@ void __cdecl op_markborder(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    ((B4c5f90 *)&g_5aef04)->f4c5f90(e, c, b, LOM_SLOT(vm));
+    ((B4c5f90 *)&region_map)->region_map_mark_border_line(e, c, b, LOM_SLOT(vm));
 }

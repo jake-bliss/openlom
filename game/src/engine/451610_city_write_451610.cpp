@@ -1,4 +1,4 @@
-#define LOM_BIND_0 __asm__("__ZN7T452c2016city_dtor_452c20Ej")
+#define LOM_BIND_0 __asm__("__ZN7T452c2016city_scalar_dtorEj")
 #define LOM_BIND_1 __asm__("__ZN4City6vslot1Eii")
 #define LOM_BIND_2 __asm__("__ZN7Holder66vslot2Eii")
 #define LOM_BIND_3 __asm__("__ZN4City6vslot3EPi")
@@ -29,7 +29,7 @@ struct Sub8 {
     virtual void v7();
     virtual int v8(void *fp);
 };
-void __cdecl f452f30(void *self, void *fp) __asm__("__Z18city_helper_452f30P5P452fPv");
+void __cdecl f452f30(void *self, void *fp) __asm__("__Z19city_mod_list_writeP5P452fPv");
 #ifdef __LP64__
 extern void (*lom_city_image)(void *, int *);
 #endif

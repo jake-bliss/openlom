@@ -25,7 +25,7 @@ void __cdecl op_sendchatmessage(GameScript *vm)
             return;
         }
     }
-    c3_sprintf(g_5aa264, g_55ce54, s);
+    c3_sprintf(g_5aa264, str_format_s, s);
     g_5aa25c = n;
-    ((GameState *)g_5aa12c)->f4b23e0();
+    ((GameState *)g_5aa12c)->net_send_chat_packet();
 }

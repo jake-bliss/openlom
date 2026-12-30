@@ -5,7 +5,7 @@ struct G3DBlk {
 };
 extern G3DBlk g_557820;
 struct G3DHub {
-    void f519b30(int) __asm__("__ZN4E4Lt17light_rows_519b30Ei");
+    void f519b30(int) __asm__("__ZN4E4Lt35map_view_project_and_light_verticesEi");
 };
 extern G3DHub g_5876d0;
 struct G3DV64 {

@@ -1,27 +1,38 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/containers.h"
-extern int g_5cc9d4;
-struct G10E4 : G10Vt {
-    int k4;
+extern int current_player;
+struct G10E4 : Entity {
     void f50cc70() __asm__("__ZN7T50cc7014tsprite_50cc70Ev");
 };
-struct G10L4 {
-    char p[8];
-    char lom_gap_0[8]; G10E4 **arr;
-    char pc[0xc];
-    char lom_gap_1[12]; int hi;
-    char lom_gap_2[4]; char p1c[8];
-    char lom_gap_3[8]; int lo;
+struct V4f78e0 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual int v15();
+};
+struct G10L4 : EntityTable {
     void lst_each_4f78e0();
 };
 void G10L4::lst_each_4f78e0()
 {
-    for (int i = lo; i <= hi; i++) {
-        G10E4 *e = arr[i];
-        if (e != 0 && e->k4 == 1) {
-            int g = g_5cc9d4;
-            if (e->v15() == g)
-                e->f50cc70();
+    for (int i = first_dynamic; i <= max_used; i++) {
+        Entity *e = slots[i];
+        if (e != 0 && e->class_id == 1) {
+            int g = current_player;
+            if (reinterpret_cast<V4f78e0 *>(e)->v15() == g)
+                static_cast<G10E4 *>(e)->f50cc70();
         }
     }
 }

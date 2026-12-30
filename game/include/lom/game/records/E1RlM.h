@@ -5,5 +5,5 @@ struct E1RlM {
     int field00c;
     void *field010;
     unsigned char pad014[16];
-    void f477910(void *, int);
+    void dirty_region_draw_outlines(void *, int);
 };

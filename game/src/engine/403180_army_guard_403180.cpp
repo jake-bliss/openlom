@@ -21,29 +21,29 @@ void ArmyH::army_guard_403180(Entity *a)
 {
     Q *qt = (Q *)this;
     Entity *t;
-    if (g_state.f47c9e0_call(a->owner) && ((ArmyUnit *)a)->army_helper_409b90() && (t = qt->seek(a, a->location, 4)) != 0 && (!((ArmyUnit *)t)->f420620() || !((ArmyUnit *)t)->gate_state_not_7_of()) && ((ArmyUnit *)t)->army_flag_clear_for_5071c0(a->owner)) {
-        ((ArmyUnit *)qt)->army_init_4010d0(a);
+    if (g_state.f47c9e0_call(a->owner) && ((ArmyUnit *)a)->army_helper_409b90() && (t = qt->seek(a, a->location, 4)) != 0 && (!((ArmyUnit *)t)->f420620() || !((ArmyUnit *)t)->gate_state_not_7_of()) && ((ArmyUnit *)t)->army_is_visible_to_player(a->owner)) {
+        ((ArmyUnit *)qt)->army_reset_order_to_idle(a);
         lom_cst(8, &(((ArmyOrder *)this)->kind),  (0x30));
         lom_cst(8, &(((ArmyOrder *)this)->target),  (lom_cld(8, &(t->id))));
         return;
     }
     int *obj = ((Pm *)((char *)&g_state + ( 31288 )))->look(*(int *)((ArmyOrder *)this)->path);
     if (obj == 0) {
-        ((ArmyUnit *)qt)->army_init_4010d0(a);
+        ((ArmyUnit *)qt)->army_reset_order_to_idle(a);
         return;
     }
     if (((ArmyUnit *)a)->army_tu_41cdf0_2((int *)((ArmyOrder *)this)->path) == 0) {
-        ((ArmyUnit *)qt)->army_init_4010d0(a);
+        ((ArmyUnit *)qt)->army_reset_order_to_idle(a);
         return;
     }
     int lim = obj[(2)];
     t = g_state.find(((ArmyOrder *)this)->target, 0);
-    if (t == 0 || ((ArmyUnit *)t)->f407d50() || t->owner == a->owner || (((ArmyUnit *)t)->f420620() && ((ArmyUnit *)t)->gate_state_not_7_of()) || !((ArmyUnit *)t)->army_flag_clear_for_5071c0(a->owner)) {
+    if (t == 0 || ((ArmyUnit *)t)->f407d50() || t->owner == a->owner || (((ArmyUnit *)t)->f420620() && ((ArmyUnit *)t)->gate_state_not_7_of()) || !((ArmyUnit *)t)->army_is_visible_to_player(a->owner)) {
         int id = ((MapQL *)&g_state.map)->pick(a->owner, a->id);
         lom_cst(8, &(((ArmyOrder *)this)->target),  (id));
         t = g_state.find(id, 0);
         if (t == 0 || !((ArmyUnit *)a)->army_flag29_clear_506110(t)) {
-            ((ArmyUnit *)qt)->army_init_4010d0(a);
+            ((ArmyUnit *)qt)->army_reset_order_to_idle(a);
             goto idle;
         }
     }
@@ -52,7 +52,7 @@ void ArmyH::army_guard_403180(Entity *a)
         int dir = g_state.map.direction(a->location, t->location);
         if (dir != 8) {
             if (lim > 0 && d > lim) {
-                ((ArmyUnit *)qt)->army_step_407fd0(a, t, d, dir, lim, t->location);
+                ((ArmyUnit *)qt)->army_step_toward(a, t, d, dir, lim, t->location);
                 return;
             }
             if (PF(a, int, 136) != dir) {
@@ -60,7 +60,7 @@ void ArmyH::army_guard_403180(Entity *a)
                 return;
             }
             if (((ArmyUnit *)a)->army_tu_41cdf0_2((int *)((ArmyOrder *)this)->path) == 0) {
-                ((ArmyUnit *)qt)->army_init_4010d0(a);
+                ((ArmyUnit *)qt)->army_reset_order_to_idle(a);
                 return;
             }
             ((Pn *)((ArmyOrder *)this)->path)->go();

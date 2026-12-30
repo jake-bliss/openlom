@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60};
+#include "../../include/lom/maps/offmap16.h"
+
 #include "../../include/lom/game/script/ops_w4c1.h"
 void __cdecl op_eventalarm(GameScript *vm)
 {
@@ -26,7 +26,7 @@ void __cdecl op_eventalarm(GameScript *vm)
                 g->set_error_message(g_555744);
                 return;
             }
-            int *p = &ev.args[((lom_cm(lom_cv0, lom_cs0, 16, 8 + lom_ix(ev.n) * 4) - 16) / 4)];
+            int *p = &ev.args[((lom_cm(lom_offmap16_v, lom_offmap16_s, 16, 8 + lom_ix(ev.n) * 4) - 16) / 4)];
             switch (t) {
             case 1: *p = v.i; break;
             case 2: *p = v.i >> 8; break;
@@ -40,7 +40,7 @@ void __cdecl op_eventalarm(GameScript *vm)
     } while (!(t == 5 && !(v.tag & 0x100)));
     ev.tag = v.tag;
     ev.payload = v.i;
-    unsigned r = ((W4c1C40c820 *)g_5aeea0)->f40c820(&ev, id, -1, 0, 0);
+    unsigned r = ((W4c1C40c820 *)g_5aeea0)->event_alarm_list_insert(&ev, id, -1, 0, 0);
     if (g->sp == 0) {
         g->throw_error(3);
     } else {

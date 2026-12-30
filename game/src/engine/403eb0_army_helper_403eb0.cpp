@@ -7,7 +7,7 @@ struct Msg {
     int a, b, c, d, e, f, g, h, i;
     char pad[0xec - 0x24];
 };
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern R1k g_rec_5a7d90[];
 struct ArmyH : ArmyUnit {
     void army_helper_403eb0(Entity *a);
@@ -16,7 +16,7 @@ void ArmyH::army_helper_403eb0(Entity *a)
 {
     lom_cst(8, &(((ArmyOrder *)this)->kind),  (1));
     PF(a, int, 96) |= 2;
-    int st = g_rec_5a7d90[g_5a7d8c].state;
+    int st = g_rec_5a7d90[local_player_record_index].state;
     if (a->owner == st || g_state.f47c9e0_call(a->owner)) {
         ((ArmyUnit *)this)->army_helper_401730(a);
         Msg s;

@@ -15,9 +15,9 @@ struct D2Q {
     int f74;
     char p78[0xc0 - 0x78];
     int fc0; int  fc4; int  fc8; int  fcc; int  fd0; int  fd4; int  fd8; int  fdc;
-    G9Tm *f4c6fb0() __asm__("__ZN4G9Ob7f4c6fb0Ev");
-    void f51b8b0() __asm__("__ZN4D2Rg7f51b8b0Ev");
-    int f51c9b0(int i) __asm__("__ZN4G11U15get_slot_51c9b0Ei");
+    G9Tm *region_map_get() __asm__("__ZN4G9Ob14region_map_getEv");
+    void ai_resize_region_data() __asm__("__ZN4D2Rg21ai_resize_region_dataEv");
+    int f51c9b0(int i) __asm__("__ZN4G11U26diplomacy_get_relationshipEi");
     void f51cab0(G9Ob *o, unsigned mask, int *a, int *b, int *c) __asm__("__ZN4D2Sl16sum_slots_51cab0EP4G9ObjPiS2_S2_");
     void f51cb30(G9Ob *o, G9Ob *p, int *a, int *b, int *c) __asm__("__ZN4D2Q216slot_scan_51cb30EP4G9ObS1_PiS2_S2_");
     void slot_sums_51cd20(int id);
@@ -42,9 +42,9 @@ void D2Q::slot_sums_51cd20(int id)
         s1 = 0;
         T.s2 = 0;
         T.s3 = 0;
-        T.n = f4c6fb0()->cnt;
+        T.n = region_map_get()->cnt;
         if (T.n > 0 && T.n != f74)
-            f51b8b0();
+            ai_resize_region_data();
         for (i = 0; i < T.n; i++) {
             G9Ob *p = (G9Ob *)g11_51b870(i);
             unsigned m = f51c9b0(p->f4c8660());
@@ -92,8 +92,8 @@ struct D2Q {
     int f74;
     char p78[0xc0 - 0x78];
     int fc0, fc4, fc8, fcc, fd0, fd4, fd8, fdc;
-    G9Tm *f4c6fb0();
-    void f51b8b0();
+    G9Tm *region_map_get();
+    void ai_resize_region_data();
     int f51c9b0(int i);
     void f51cab0(G9Ob *o, unsigned mask, int *a, int *b, int *c);
     void f51cb30(G9Ob *o, G9Ob *p, int *a, int *b, int *c);
@@ -119,9 +119,9 @@ void D2Q::slot_sums_51cd20(int id)
         s1 = 0;
         T.s2 = 0;
         T.s3 = 0;
-        T.n = f4c6fb0()->cnt;
+        T.n = region_map_get()->cnt;
         if (T.n > 0 && T.n != f74)
-            f51b8b0();
+            ai_resize_region_data();
         for (i = 0; i < T.n; i++) {
             G9Ob *p = (G9Ob *)g11_51b870(i);
             unsigned m = f51c9b0(p->f4c8660());

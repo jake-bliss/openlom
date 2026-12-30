@@ -26,8 +26,8 @@ int ArmyC::vslot14()
 {
     int i, max = 1;
     for (i = 0; i < unit_count; i++)
-        if (max < ((G12Sl *)&slots[i])->f525fe0())
-            max = ((G12Sl *)&slots[i])->f525fe0();
+        if (max < ((G12Sl *)&slots[i])->unit_get_sight_radius())
+            max = ((G12Sl *)&slots[i])->unit_get_sight_radius();
     return max;
 }
 

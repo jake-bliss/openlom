@@ -19,7 +19,7 @@ void __cdecl op_airstrengthinregion(GameScript *vm)
     {
         W4b4AI *ai = f51d8e0();
         if (ai == 0) {
-            g->set_error_message(g_573e7c);
+            g->set_error_message(msg_no_ai);
             int n = g->sp;
             if (n != 0) {
                 n--;

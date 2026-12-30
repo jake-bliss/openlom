@@ -5,33 +5,33 @@
 #ifdef __LP64__
 #include "../../include/lom/uslot.h"
 #endif
-extern char g_579458[], g_5aa78c[], g_5aad68[], g_5af194[];
+extern char g_579458[], combat_attacker_army[], combat_defender_army[], player_table[];
 extern "C" void *memcpy(void *, const void *, unsigned) __asm__("_lom_crt_memcpy");
 #pragma intrinsic(memcpy)
 void *__cdecl operator new(__SIZE_TYPE__, const char *, int, int);
 struct ArmyS;
 
-extern char g_555130[];
+extern char str_storm_h_path_lomse[];
 struct SQ {
-    void f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
-    char *f5291e0() __asm__("__ZN5G12Sl7f5291e0Ev");
+    void f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
+    char *unit_get_figure_group() __asm__("__ZN5G12Sl21unit_get_figure_groupEv");
 };
 struct MapZ {
-    Map *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Map *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 struct ArmyS : ArmyUnit {
     void army_tu_414430();
-    void f415c20(LOM_VPI, int) __asm__("__ZN5ArmyV14army_tu_415c20EP2PTi");
-    Map *map() { return ((MapZ *)this)->f4c6fc0(); }
+    void f415c20(LOM_VPI, int) __asm__("__ZN5ArmyV15army_sort_slotsEP2PTi");
+    Map *map() { return ((MapZ *)this)->map_get(); }
 };
 void ArmyS::army_tu_414430()
 {
     int n = 0;
     int pl = LOM_LINKIDX(get_link());
-    char *P = (pl >= n && pl < 16) ? (char *)g_5af194 + ((lom_ix(pl * 7556) - 0) / 7556 * 8384 + 0) : 0;
+    char *P = (pl >= n && pl < 16) ? (char *)player_table + ((lom_ix(pl * 7556) - 0) / 7556 * 8384 + 0) : 0;
     if (P != (char *)n && (PF(P, char, 5920) & 2)) {
         f415c20(0, -1);
-        ArmyA *ga = (ArmyA *)g_5aa78c;
+        ArmyA *ga = (ArmyA *)combat_attacker_army;
         if (owner == LOM_LINKIDX(ga->get_link()) && unit_count > 0) {
             int i = 0;
             do {
@@ -39,7 +39,7 @@ void ArmyS::army_tu_414430()
                 i++;
             } while (i < unit_count);
         }
-        ArmyA *gb = (ArmyA *)g_5aad68;
+        ArmyA *gb = (ArmyA *)combat_defender_army;
         if (owner == LOM_LINKIDX(gb->get_link()) && unit_count > 0) {
             int j = 0;
             do {
@@ -50,7 +50,7 @@ void ArmyS::army_tu_414430()
     }
     int m;
     for (m = 0; m < unit_count; m++) {
-        char *s = ((SQ *)&slots[m])->f5291e0();
+        char *s = ((SQ *)&slots[m])->unit_get_figure_group();
         int k = 1;
         if (s)
             k = PF(s, int, 136);
@@ -60,12 +60,12 @@ void ArmyS::army_tu_414430()
     ((ArmyUnit *)this)->army_turn_4142e0(&ox, &oy);
     int created = 0;
     ((Entity *)g_579458)->army_zero64();
-    ((ArmyUnit *)this)->f4e7300();
+    ((ArmyUnit *)this)->army_layout_unit_groups();
     int si;
     for (si = 0; si < unit_count; si++) {
         Slot4c *sl = &slots[si];
         ((SQ *)sl)->f521e00();
-        char *s = ((SQ *)sl)->f5291e0();
+        char *s = ((SQ *)sl)->unit_get_figure_group();
         int cnt = s ? PF(s, int, 136) : 1;
         int j;
         char *q = s + (88);
@@ -151,9 +151,9 @@ void ArmyS::army_tu_414430()
                 lom_cst(8, &(e->f50),  (0));
                 int x = ox, y = oy;
                 int u, v;
-                ((ArmyUnit *)this)->f4e7400(si, &v, &u, 0);
+                ((ArmyUnit *)this)->army_unit_index_to_group_position(si, &v, &u, 0);
                 ((Entity *)g_579458)->army_helper_45a260(si, v, u, PF(e, int, 136), &x, &y);
-                lom_cst(8, &(e->location),  (((ArmyUnit *)e)->army_tu_413180(map()->loc_index(x, y))));
+                lom_cst(8, &(e->location),  (((ArmyUnit *)e)->army_nearest_free_loc(map()->loc_index(x, y))));
                 map()->insert_entity(e, e->location);
                 created++;
             }

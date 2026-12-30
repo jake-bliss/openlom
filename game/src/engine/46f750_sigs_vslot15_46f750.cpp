@@ -3,5 +3,5 @@
  
 int G4dsSigs::v15()
 {
-    return g_5831dc == 0;
+    return sigs_session == 0;
 }

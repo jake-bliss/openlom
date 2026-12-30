@@ -1,4 +1,4 @@
 #pragma once
 struct J2Sink {
-    int f489b70(void *pkt) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
+    int f489b70(void *pkt) __asm__("__ZN10D3Ph489b7015net_packet_sendEP10D3Pk489b70");
 };

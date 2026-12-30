@@ -19,7 +19,7 @@ void __cdecl op_setexplored(GameScript *vm)
         if (!script_value_decode(&x, &c, (int *)&ff[0], &ff[1]))
             goto err;
     }
-    ((B4abe80 *)g_5ae958)->f4abe80(c, b, a);
+    ((B4abe80 *)g_5ae958)->map_set_loc_explored(c, b, a);
     return;
 err:
     vm->throw_error(0xe);

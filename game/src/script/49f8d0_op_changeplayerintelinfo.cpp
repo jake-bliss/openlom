@@ -29,27 +29,27 @@ void __cdecl op_changeplayerintelinfo(GameScript *vm)
     {
         EngPlayerRec *p = (d >= 0 && d < 16) ? &g_players[d] : 0;
         if (p == 0) {
-            g->set_error_message(g_55c908);
+            g->set_error_message(msg_getplayerintelinfo_no_me);
             return;
         }
         char *q = (LOM_SLOT(vm) >= 0 && LOM_SLOT(vm) < 16) ? (char *)p + ( 3440 ) + LOM_SLOT(vm) * LOM_HSTRIDE : 0;
         if (q == 0) {
-            g->set_error_message(g_55c8e0);
+            g->set_error_message(msg_no_you_player);
             return;
         }
         e = 0x32;
-        if (g_5a7d84 != 0) {
+        if (generic_event_proc != 0) {
             do { int _n = (g_vm_5a7b78)->sp; if (_n != 0) { _n--; (g_vm_5a7b78)->sp = _n; lom_cst(8, &((g_vm_5a7b78)->stack[_n].tag),  ((1))); lom_sv_put((g_vm_5a7b78)->stack[_n], (d)); } else { (g_vm_5a7b78)->throw_error(3); } } while (0);
             do { int _n = (g_vm_5a7b78)->sp; if (_n != 0) { _n--; (g_vm_5a7b78)->sp = _n; lom_cst(8, &((g_vm_5a7b78)->stack[_n].tag),  ((1))); lom_sv_put((g_vm_5a7b78)->stack[_n], ((vm_slot))); } else { (g_vm_5a7b78)->throw_error(3); } } while (0);
             do { int _n = (g_vm_5a7b78)->sp; if (_n != 0) { _n--; (g_vm_5a7b78)->sp = _n; lom_cst(8, &((g_vm_5a7b78)->stack[_n].tag),  ((1))); lom_sv_put((g_vm_5a7b78)->stack[_n], (10)); } else { (g_vm_5a7b78)->throw_error(3); } } while (0);
-            g_vm_5a7b78->exec_checked(g_5a7d84, LOM_GPAY(g_5a7d88), -2);
+            g_vm_5a7b78->exec_checked(generic_event_proc, LOM_GPAY(g_5a7d88), -2);
             GameScript *h = g_vm_5a7b78;
             ScriptValue v = h->pop();
             if (!script_value_decode(&v, &e, (int *)&f1, &f2)) {
                 h->throw_error(0xe);
             }
         }
-        ((W4c4B49f320 *)(q + 0x18))->f49f320(b, a, e);
+        ((W4c4B49f320 *)(q + 0x18))->player_intel_add_clamped(b, a, e);
         return;
     }
 err:

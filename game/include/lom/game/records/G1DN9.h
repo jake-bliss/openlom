@@ -7,5 +7,5 @@ struct __attribute__((aligned(8))) G1DN9 {
     char r[4];
     int f13a8; int  f13ac;
     void f478c00(int) __asm__("__ZN5E1Snd15snd_play_478c00Ei");
-    void f478920() __asm__("__ZN9G4CSndObj7f478920Ev");
+    void sound_stop_owner_channels() __asm__("__ZN9G4CSndObj25sound_stop_owner_channelsEv");
 };

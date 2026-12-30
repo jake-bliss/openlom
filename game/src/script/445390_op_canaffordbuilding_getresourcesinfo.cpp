@@ -3,12 +3,12 @@
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/nfield.h"
 void __cdecl op_canaffordbuilding_getresourcesinfo(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/445390_op_canaffordbuilding_getresourcesinfo.cpp: view parted flow: V:__Z37op_canaffordbuilding_getresourcesinfoP10GameScript:city:58386@src/vm/445390_op_canaffordbuilding_getresourcesinfo.cpp + 0x0 as T:B13@src/eng/43e910_bldg_tu_43e910.cpp");
+{LOM_UNSHIFTED("src/vm/445390_op_canaffordbuilding_getresourcesinfo.cpp: view parted flow: V:__Z37op_canaffordbuilding_getresourcesinfoP10GameScript:city:58386@src/vm/445390_op_canaffordbuilding_getresourcesinfo.cpp + 0x0 as T:B13@src/eng/43e910_building_enum_possible.cpp");
     int r_d04 = 1, r_d08 = 1, r_gold = 1, r_cfc = 1, ok = 1;
     int a, adj, c, id;
     Entity *b;
     Player *pl;
-    int *cost;
+    int *cost = 0;
     {
         ScriptValue s = vm->pop();
         int f; float g;
@@ -58,7 +58,7 @@ void __cdecl op_canaffordbuilding_getresourcesinfo(GameScript *vm)
             Entity *sp = g_state.find(id, 1);
             int x;
             if (sp != 0 && ((OgSp *)sp)->f50f7b0(&x) != 0) {
-                int k = g_5ae974.f452a50(x);
+                int k = map_entity_table.f452a50(x);
                 if (k != -1) {
                     b = g_state.find(k, 3);
                     if (b != 0 && sp->get_link() == b->get_link()) {
@@ -75,6 +75,10 @@ void __cdecl op_canaffordbuilding_getresourcesinfo(GameScript *vm)
                 }
             }
         }
+    }
+    if (!cost) {
+        ok = 0;
+        goto out;
     }
     r_gold = cost[3] <= (*(int *)((char *)(void *)((lom_iptr)(b) | 0) + (328))) << 8;
     r_cfc = cost[4] <= OG_FLD(pl, 3392);

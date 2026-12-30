@@ -1,4 +1,7 @@
 #include "lom_install.h"
+#include "lom_copy.h"
+#include "lom_wide.h"
+#include "lom_headless.h"
 #include "lom_platform.h"
 #include <SDL3/SDL.h>
 #include <stdlib.h>
@@ -18,7 +21,6 @@
 #define LOM_FIND_INSTALL 0
 #endif
 
-#define PATH_N 1024
 #define MAX_CHILDREN 2048
 #define STEAM_APP "404040"
 
@@ -41,7 +43,7 @@ static const char *const required[] = {"lomse.exe", "gs.mpq", "imp.mpq", "pic.mp
 
 static void join(char *out, size_t n, const char *dir, const char *rel)
 {
-    char raw[PATH_N];
+    char raw[LOM_PATH_N];
     size_t l = SDL_strlen(dir);
     while (l > 1 && (dir[l - 1] == '/' || dir[l - 1] == '\\')) l--;
     SDL_snprintf(raw, sizeof raw, "%.*s%s%s", (int)l, dir, *rel ? "/" : "", rel);
@@ -60,14 +62,14 @@ static int kind_of(const char *path)
 
 static int has_file(const char *dir, const char *name)
 {
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     join(p, sizeof p, dir, name);
     return kind_of(p) == SDL_PATHTYPE_FILE;
 }
 
 static int has_dir(const char *dir, const char *name)
 {
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     join(p, sizeof p, dir, name);
     return kind_of(p) == SDL_PATHTYPE_DIRECTORY;
 }
@@ -98,14 +100,14 @@ static int guarded(const walk *w, const char *dir)
     static const char *const fenced[] = {"Documents", "Desktop", "Downloads", "Library/Containers", "Library/Group Containers",
                                          "Library/Mobile Documents", "Library/CloudStorage", "Pictures", "Movies", "Music"};
     if (!w->automatic || w->os != LOM_OS_MAC || !w->env || !w->env->home) return 0;
-    char real[PATH_N * 4];
+    char real[LOM_PATH_N * 4];
     SDL_strlcpy(real, dir, sizeof real);
 #ifndef SDL_PLATFORM_WINDOWS
     char link[PATH_MAX];
     if (realpath(dir, link)) SDL_strlcpy(real, link, sizeof real);
 #endif
     for (size_t i = 0; i < sizeof fenced / sizeof *fenced; i++) {
-        char bad[PATH_N];
+        char bad[LOM_PATH_N];
         SDL_snprintf(bad, sizeof bad, "%s%s/%s", w->env->root, w->env->home, fenced[i]);
         size_t l = SDL_strlen(bad);
         const char *both[2] = {dir, real};
@@ -164,7 +166,7 @@ static int children(walk *w, const char *dir, child_fn fn)
     if (a.n) SDL_qsort(a.v, (size_t)a.n, sizeof *a.v, by_name);
     int stop = 0;
     for (int i = 0; i < a.n; i++) {
-        char p[PATH_N];
+        char p[LOM_PATH_N];
         SDL_snprintf(p, sizeof p, "%s/%s", dir, a.v[i]);
         if (!stop) stop = fn(w, p, a.v[i]);
         SDL_free(a.v[i]);
@@ -198,7 +200,7 @@ static int named_child(walk *w, const char *path, const char *name)
 
 static int named_in(walk *w, const char *base, const char *rel)
 {
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     join(p, sizeof p, base, rel);
     return children(w, p, named_child);
 }
@@ -226,7 +228,7 @@ static int vdf_values(const char *file, const char *key, int numbered, int (*fn)
         next = SDL_strchr(line, '\n');
         if (next) *next++ = 0;
         const char *p = line;
-        char k[128], v[PATH_N];
+        char k[128], v[LOM_PATH_N];
         while (*p == ' ' || *p == '\t') p++;
         if (!quoted(&p, k, sizeof k)) continue;
         while (*p == ' ' || *p == '\t') p++;
@@ -241,13 +243,13 @@ static int vdf_values(const char *file, const char *key, int numbered, int (*fn)
 typedef struct steam {
     walk *w;
     const char *prefix;
-    char lib[PATH_N];
+    char lib[LOM_PATH_N];
 } steam;
 
 static int steam_installdir(void *ud, const char *value)
 {
     steam *s = ud;
-    char rel[PATH_N], p[PATH_N];
+    char rel[LOM_PATH_N], p[LOM_PATH_N];
     SDL_snprintf(rel, sizeof rel, "steamapps/common/%s", value);
     join(p, sizeof p, s->lib, rel);
     return game_at(s->w, p);
@@ -255,7 +257,7 @@ static int steam_installdir(void *ud, const char *value)
 
 static int steam_library(steam *s, const char *lib)
 {
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     if (guarded(s->w, lib)) return 0;
     SDL_strlcpy(s->lib, lib, sizeof s->lib);
     join(p, sizeof p, lib, "steamapps/appmanifest_" STEAM_APP ".acf");
@@ -265,7 +267,7 @@ static int steam_library(steam *s, const char *lib)
 
 static void windows_path(const char *prefix, const char *win, char *out, size_t n)
 {
-    char rel[PATH_N];
+    char rel[LOM_PATH_N];
     if (!prefix || !win[0] || win[1] != ':') {
         SDL_strlcpy(out, win, n);
         return;
@@ -284,7 +286,7 @@ static void windows_path(const char *prefix, const char *win, char *out, size_t 
 static int steam_listed(void *ud, const char *value)
 {
     steam *s = ud;
-    char lib[PATH_N];
+    char lib[LOM_PATH_N];
     windows_path(s->prefix, value, lib, sizeof lib);
     return steam_library(s, lib);
 }
@@ -292,7 +294,7 @@ static int steam_listed(void *ud, const char *value)
 static int steam_root(walk *w, const char *root, const char *prefix)
 {
     steam s = {.w = w, .prefix = prefix};
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     if (guarded(w, root) || kind_of(root) != SDL_PATHTYPE_DIRECTORY) return 0;
     if (steam_library(&s, root)) return 1;
     join(p, sizeof p, root, "steamapps/libraryfolders.vdf");
@@ -309,7 +311,7 @@ static int wine_prefix(walk *w, const char *prefix)
                                          "Program Files/Sierra", "Program Files (x86)/Sierra", "Program Files/Sierra On-Line",
                                          "Program Files (x86)/Sierra On-Line"};
     static const char *const steams[] = {"drive_c/Program Files (x86)/Steam", "drive_c/Program Files/Steam"};
-    char c[PATH_N], p[PATH_N];
+    char c[LOM_PATH_N], p[LOM_PATH_N];
     if (guarded(w, prefix) || !has_dir(prefix, "drive_c")) return 0;
     join(c, sizeof c, prefix, "drive_c");
     for (size_t i = 0; i < sizeof places / sizeof *places; i++)
@@ -324,7 +326,7 @@ static int wine_prefix(walk *w, const char *prefix)
 static int wrapper(walk *w, const char *app)
 {
     static const char *const inside[] = {"Contents/SharedSupport/prefix", "Contents/SharedSupport/wineprefix", "Contents/Resources"};
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     for (size_t i = 0; i < sizeof inside / sizeof *inside; i++) {
         join(p, sizeof p, app, inside[i]);
         if (wine_prefix(w, p)) return 1;
@@ -340,7 +342,7 @@ static int app_child(walk *w, const char *path, const char *name)
     if (!ours(name)) return 0;
     static const char *const inside[] = {"Contents/Resources", "Contents/Resources/game", "Contents/Resources/Game"};
     for (size_t i = 0; i < sizeof inside / sizeof *inside; i++) {
-        char p[PATH_N];
+        char p[LOM_PATH_N];
         join(p, sizeof p, path, inside[i]);
         if (game_at(w, p) || children(w, p, named_child)) return 1;
     }
@@ -355,7 +357,7 @@ static int prefix_child(walk *w, const char *path, const char *name)
 
 static int proton_child(walk *w, const char *path, const char *name)
 {
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     (void)name;
     join(p, sizeof p, path, "pfx");
     return wine_prefix(w, p);
@@ -363,7 +365,7 @@ static int proton_child(walk *w, const char *path, const char *name)
 
 static void under_home(const lom_install_env *e, const char *rel, char *out, size_t n)
 {
-    char h[PATH_N];
+    char h[LOM_PATH_N];
     SDL_snprintf(h, sizeof h, "%s%s", e->root, e->home);
     join(out, n, h, rel);
 }
@@ -379,7 +381,7 @@ static int search_mac(walk *w)
 {
     static const char *const apps[] = {"Applications", "Applications/Wineskin", "Applications/Sikarugir", "Applications/Kegworks",
                                        "Applications/CrossOver"};
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     under_home(w->env, "Library/Application Support/Steam", p, sizeof p);
     if (steam_root(w, p, NULL)) return 1;
     under_root(w->env, "/Applications", p, sizeof p);
@@ -413,7 +415,7 @@ static int search_linux(walk *w)
                                           "Games/Heroic/Prefixes/default", ".cxoffice", ".PlayOnLinux/wineprefix",
                                           ".local/share/bottles/bottles",
                                           ".var/app/com.usebottles.bottles/data/bottles/bottles"};
-    char p[PATH_N], q[PATH_N];
+    char p[LOM_PATH_N], q[LOM_PATH_N];
     EACH(steams, i) {
         under_home(w->env, steams[i], p, sizeof p);
         if (steam_root(w, p, NULL)) return 1;
@@ -441,7 +443,7 @@ static int search_linux(walk *w)
 #ifdef SDL_PLATFORM_WINDOWS
 static int registry_string(HKEY root, const wchar_t *key, const wchar_t *value, char *out, size_t n)
 {
-    wchar_t wide[PATH_N];
+    wchar_t wide[LOM_PATH_N];
     DWORD cb = sizeof wide;
     if (RegGetValueW(root, key, value, RRF_RT_REG_SZ | RRF_SUBKEY_WOW6432KEY, NULL, wide, &cb) != ERROR_SUCCESS &&
         (cb = sizeof wide, RegGetValueW(root, key, value, RRF_RT_REG_SZ, NULL, wide, &cb) != ERROR_SUCCESS))
@@ -456,7 +458,7 @@ static int registry_string(HKEY root, const wchar_t *key, const wchar_t *value, 
 static int search_registry(walk *w)
 {
     static const wchar_t *const gog[] = {L"SOFTWARE\\WOW6432Node\\GOG.com\\Games", L"SOFTWARE\\GOG.com\\Games"};
-    char p[PATH_N];
+    char p[LOM_PATH_N];
     if (registry_string(HKEY_CURRENT_USER, L"Software\\Valve\\Steam", L"SteamPath", p, sizeof p) && steam_root(w, p, NULL)) return 1;
     EACH(gog, i) {
         HKEY k;
@@ -482,7 +484,7 @@ static int search_windows(walk *w)
     static const char *const drives[] = {"C:", "D:", "E:", "F:"};
     static const char *const on_drive[] = {"GOG Games", "Games", "Sierra", "SteamLibrary/steamapps/common", ""};
     const char *pf[2] = {w->env->program_files_x86, w->env->program_files};
-    char p[PATH_N], q[PATH_N];
+    char p[LOM_PATH_N], q[LOM_PATH_N];
 #ifdef SDL_PLATFORM_WINDOWS
     if (!*w->env->root && search_registry(w)) return 1;
 #endif
@@ -522,7 +524,7 @@ int lom_install_locate(int os, const char *picked, lom_install_visit visit, void
         if (wrapper(&w, picked)) return 1;
         static const char *const inside[] = {"Contents/Resources", "Contents/Resources/game"};
         EACH(inside, i) {
-            char p[PATH_N];
+            char p[LOM_PATH_N];
             join(p, sizeof p, picked, inside[i]);
             if (game_at(&w, p) || children(&w, p, named_child)) return 1;
         }
@@ -537,13 +539,13 @@ typedef struct pickup {
     const lom_install_ops *ops;
     char *dir;
     size_t n;
-    char why[PATH_N * 2];
+    char why[LOM_PATH_N * 2];
 } pickup;
 
 static int take(void *ud, const char *dir)
 {
     pickup *k = ud;
-    char missing[256], exe[PATH_N], err[512];
+    char missing[256], exe[LOM_PATH_N], err[512];
     if (!lom_install_check(dir, missing, sizeof missing)) {
         if (!k->why[0])
             SDL_snprintf(k->why, sizeof k->why, "The game folder %s is incomplete.\nMissing: %s", dir, missing);
@@ -570,7 +572,7 @@ static void cut_last(char *path)
 static int own_folder(const lom_install_env *env, pickup *k)
 {
     walk w = {.os = env->os, .automatic = 1, .env = env};
-    char at[PATH_N];
+    char at[LOM_PATH_N];
     if (!env->program || !*env->program) return 0;
     SDL_strlcpy(at, env->program, sizeof at);
     size_t l = SDL_strlen(at);
@@ -618,7 +620,7 @@ int lom_install_choose(const lom_install_ops *ops, const lom_install_env *env, c
                        char *dir, size_t n)
 {
     pickup k = {.ops = ops, .dir = dir, .n = n};
-    char at[PATH_N];
+    char at[LOM_PATH_N];
     if (explicit_dir && *explicit_dir) {
         absolute(explicit_dir, at, sizeof at);
         if (lom_install_locate(env->os, at, take, &k)) return 1;
@@ -643,7 +645,7 @@ int lom_install_choose(const lom_install_ops *ops, const lom_install_env *env, c
         return 1;
     }
     for (;;) {
-        char message[PATH_N * 3], picked[PATH_N];
+        char message[LOM_PATH_N * 3], picked[LOM_PATH_N];
         const char *first = k.why[0] ? k.why : env->ask ? "" : "Lords of Magic Special Edition was not found.";
         SDL_snprintf(message, sizeof message, "%s%s%s", first, *first ? "\n\n" : "",
                      "Choose the folder your copy of the game is installed in.");
@@ -659,18 +661,9 @@ int lom_install_choose(const lom_install_ops *ops, const lom_install_env *env, c
     }
 }
 
-static int headless(void)
-{
-    const char *v = SDL_getenv("LOM_T3_HEADLESS");
-    if (v && *v && *v != '0') return 1;
-    v = SDL_getenv("SDL_VIDEO_DRIVER");
-    if (!v) v = SDL_getenv("SDL_VIDEODRIVER");
-    return v && !SDL_strcasecmp(v, "dummy");
-}
-
 typedef struct folder {
     SDL_AtomicInt done;
-    char path[PATH_N], error[256];
+    char path[LOM_PATH_N], error[256];
 } folder;
 
 static void SDLCALL picked_folder(void *ud, const char *const *list, int filter)
@@ -686,7 +679,7 @@ static void ui_tell(void *ud, const char *message)
 {
     (void)ud;
     SDL_Log("%s", message);
-    if (!headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Lords of Magic", message, NULL);
+    if (!lom_headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Lords of Magic", message, NULL);
 }
 
 static void (*g_describe)(const char *game, char *out, size_t n);
@@ -696,7 +689,7 @@ void lom_install_describe(void (*line)(const char *, char *, size_t)) { g_descri
 void lom_install_warn(const char *text)
 {
     SDL_Log("mods: %s", text);
-    if (!headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Lords of Magic", text, NULL);
+    if (!lom_headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_WARNING, "Lords of Magic", text, NULL);
 }
 
 /* Information only: the folder is used whatever it says. */
@@ -707,13 +700,13 @@ static void ui_note(void *ud, const char *dir)
     if (g_describe) g_describe(dir, line, sizeof line);
     if (!line[0]) return;
     SDL_Log("%s", line);
-    if (!headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Lords of Magic", line, NULL);
+    if (!lom_headless()) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, "Lords of Magic", line, NULL);
 }
 
 static int ui_pick(void *ud, const char *message, char *out, size_t n)
 {
     (void)ud;
-    if (headless()) {
+    if (lom_headless()) {
         SDL_Log("%s\nStart with --game <folder> or set LOM_GAME_DIR.", message);
         return 0;
     }
@@ -750,7 +743,7 @@ static int ui_pick(void *ud, const char *message, char *out, size_t n)
 
 static const char *g_explicit;
 static int g_ask;
-static char g_game[PATH_N];
+static char g_game[LOM_PATH_N];
 
 const char *lom_install_game(void) { return g_game; }
 
@@ -772,7 +765,7 @@ static lom_install_env host_env(void);
 
 int lom_install_find(char *dir, size_t n)
 {
-    char user[PATH_N], keep[PATH_N];
+    char user[LOM_PATH_N], keep[LOM_PATH_N];
     const lom_install_ops ops = {lom_data_load, ui_pick, ui_tell, NULL, ui_note};
     lom_install_env env = host_env();
     env.ask = g_ask;
@@ -825,7 +818,7 @@ static int take_args(int *argc, char **argv)
 static int change_dir(const char *dir)
 {
 #ifdef SDL_PLATFORM_WINDOWS
-    wchar_t *w = (wchar_t *)SDL_iconv_string("UTF-16LE", "UTF-8", dir, SDL_strlen(dir) + 1);
+    wchar_t *w = lom_wide(dir);
     int ok = w && SetCurrentDirectoryW(w);
     SDL_free(w);
     return ok;
@@ -852,11 +845,11 @@ void lom_install_mods(const lom_mod_plan *(*load)(const char *player_mods)) { g_
 
 static int copy_if_file(const char *from, const char *to)
 {
-    char real[PATH_N];
+    char real[LOM_PATH_N];
     SDL_PathInfo pi;
     if (lom_path_resolve(from, real, sizeof real) != LOM_OK || !SDL_GetPathInfo(real, &pi) || pi.type != SDL_PATHTYPE_FILE)
         return 1;
-    return SDL_CopyFile(real, to);
+    return lom_copy_file(real, to);
 }
 
 typedef struct {
@@ -867,7 +860,7 @@ typedef struct {
 static SDL_EnumerationResult SDLCALL copy_leader(void *ud, const char *dir, const char *name)
 {
     copying *c = ud;
-    char from[PATH_N], to[PATH_N];
+    char from[LOM_PATH_N], to[LOM_PATH_N];
     (void)dir;
     SDL_snprintf(from, sizeof from, "%s/%s", c->from, name);
     SDL_snprintf(to, sizeof to, "%s/%s", c->to, name);
@@ -879,7 +872,7 @@ static SDL_EnumerationResult SDLCALL copy_leader(void *ud, const char *dir, cons
    last, so a setup that was not finished is made again. */
 static int seed_setup(const char *normal, const char *layer)
 {
-    char dead[PATH_N], from[PATH_N], to[PATH_N], real[PATH_N], list[8192] = "savegame\nmultisav\n";
+    char dead[LOM_PATH_N], from[LOM_PATH_N], to[LOM_PATH_N], real[LOM_PATH_N], list[8192] = "savegame\nmultisav\n";
     SDL_PathInfo pi;
     SDL_snprintf(dead, sizeof dead, "%s.deleted", layer);
     if (SDL_GetPathInfo(dead, &pi)) return 1;
@@ -914,7 +907,7 @@ static int seed_setup(const char *normal, const char *layer)
 /* The game folder is only ever read. Saves and settings go to the player folder: one for each save setup. */
 int lom_install_enter(const char *game, const lom_mod_plan *plan)
 {
-    char user[PATH_N], normal[PATH_N], layer[PATH_N], why[PATH_N * 2];
+    char user[LOM_PATH_N], normal[LOM_PATH_N], layer[LOM_PATH_N], why[LOM_PATH_N * 2];
     if (!user_dir(user, sizeof user)) {
         ui_tell(NULL, "The folder for saves and settings could not be created.");
         return 0;
@@ -926,7 +919,7 @@ int lom_install_enter(const char *game, const lom_mod_plan *plan)
     lom_files_confine_reset();
     int ok = (!own || (SDL_CreateDirectory(layer) && seed_setup(normal, layer))) && lom_files_set_layers(game, layer) == LOM_OK;
     if (ok && plan && plan->on) {
-        char registry[PATH_N];
+        char registry[LOM_PATH_N];
         const char *app = SDL_GetBasePath();
         SDL_snprintf(registry, sizeof registry, "%slom_registry.ini", app ? app : "");
         for (int i = 0; i < plan->layers && ok; i++) ok = lom_files_add_layer(plan->layer[i]) == LOM_OK;
@@ -952,9 +945,9 @@ int lom_install_boot(int *argc, char **argv)
     }
     const char *named = g_explicit ? g_explicit : SDL_getenv("LOM_GAME_DIR");
     int find = (named && *named) || g_ask || (!flag("LOM_RUN_HERE") && (LOM_FIND_INSTALL || flag("LOM_FIND_INSTALL")));
-    char err[512], dir[PATH_N], user[PATH_N];
+    char err[512], dir[LOM_PATH_N], user[LOM_PATH_N];
     if (!find) {
-        char found[PATH_N];
+        char found[LOM_PATH_N];
         const char *exe = SDL_getenv("LOM_EXE");
         if (!exe) exe = lom_path_resolve("lomse.exe", found, sizeof found) == LOM_OK ? found : "lomse.exe";
         err[0] = 0;
@@ -972,13 +965,16 @@ int lom_install_boot(int *argc, char **argv)
     if (!lom_install_find(dir, sizeof dir)) return 0;
     const lom_mod_plan *plan = NULL;
     if (g_mods) {
-        char mods[PATH_N];
+        char mods[LOM_PATH_N];
         int have = user_dir(user, sizeof user);
         if (have) SDL_snprintf(mods, sizeof mods, "%s/mods", user);
         if (g_look && have) g_look(dir, mods);
         plan = g_mods(have ? mods : NULL);
         if (g_known && have) plan = g_known(dir, mods, plan);
     }
+#ifdef SDL_PLATFORM_WINDOWS
+    SDL_Log("mods on: %s", plan && plan->on ? plan->names : "none");
+#endif
     if (!lom_install_enter(dir, plan)) return 0;
     SDL_strlcpy(g_game, dir, sizeof g_game);
     return 1;

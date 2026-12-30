@@ -27,7 +27,7 @@ void __cdecl op_numturnstoreachsprite(GameScript *vm)
     EngUnit *u;
     if (!fetch_unit(g, &u))
         return;
-    Entity *c = ((W4c6Reg *)&g_5ae974)->f4f6000(sid);
+    Entity *c = ((W4c6Reg *)&map_entity_table)->f4f6000(sid);
     if (c == 0) {
         g->set_error_message(g_573e94);
         VM_PUSH_LOCALVAL(g, 1, -1);

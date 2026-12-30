@@ -15,14 +15,14 @@ void __cdecl op_free(GameScript *vm)
         W4B3_DLG->f500570(id);
         return;
     }
-    W4b3Page *p = W4B3_PAGES->f491ec0(id);
+    W4b3Page *p = W4B3_PAGES->graphic_get_page(id);
     if (p != 0) {
-        int n = *(int *)g_5a7b50;
+        int n = *(int *)imp_table;
         for (int i = 0; i < n; i++) {
-            W4b3Page **d = (W4b3Page **)W4B3_DOODS->f492760(i);
+            W4b3Page **d = (W4b3Page **)W4B3_DOODS->graphic_get_doodad(i);
             if (d != 0 && *d == p)
                 *d = 0;
         }
     }
-    W4B3_PAGES3->f491c40(id);
+    W4B3_PAGES3->graphic_free_index(id);
 }

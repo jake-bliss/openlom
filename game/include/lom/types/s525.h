@@ -11,7 +11,7 @@ struct __attribute__((aligned(8))) S525 {
 };
 
 struct Sb {
-    void f42d4f0();
+    void fx_set_free();
 };
 
 struct Sb421 {
@@ -240,11 +240,11 @@ struct __attribute__((aligned(8))) Self_2 {
     unsigned f24;
     char q[32];
     int f48;
-    Item *f428080(int type);
-    int f428110(int key);
-    int f428210(int *p);
-    Item *f428840(int key);
-    int f4282a0(int a, int b, int key, int mode);
+    Item *art_list_create_artifact(int type);
+    int art_list_remove_artifact(int key);
+    int art_list_can_wield(int *p);
+    Item *art_list_find_by_key(int key);
+    int art_list_set_wielded(int a, int b, int key, int mode);
 };
 
 struct Self_3 {
@@ -343,7 +343,7 @@ struct SinkY {
 };
 
 struct Slot {
-    void f524d70(void *);
+    void unit_load_slot(void *);
 };
 
 struct Slot2 {

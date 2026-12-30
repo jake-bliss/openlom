@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_h_d.h"
 void __cdecl op_isgreattemple(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/50f690_op_isgreattemple.cpp: view parted flow: V:__Z16op_isgreattempleP10GameScript:t:53686@src/vm/50f690_op_isgreattemple.cpp + 0x0 as T:T50f790@src/eng/50f790_tsprite_50f790.cpp");
+{LOM_UNSHIFTED("src/vm/50f690_op_isgreattemple.cpp: view parted flow: V:__Z16op_isgreattempleP10GameScript:t:53686@src/vm/50f690_op_isgreattemple.cpp + 0x0 as T:T50f790@src/eng/50f790_tsprite_is_great_temple.cpp");
     int x, f;
     float g;
     ScriptValue v = ((OhVMd *)vm)->pop_raise_inline();

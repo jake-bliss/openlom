@@ -6,9 +6,9 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 struct __attribute__((aligned(8))) J1Mb0_b0 { char c[20]; ~J1Mb0_b0() __asm__("__lom_thisret___ZN5G7Fr87f4af520Ev"); };
 struct __attribute__((aligned(8))) J1Mc4_c4 { char c[108]; ~J1Mc4_c4() __asm__("__lom_thisret___Z15ui_thunk_49a210Pv"); char lom_gap_0[92]; };
 struct __attribute__((aligned(8))) J1M130_130 { char c[1208]; ~J1M130_130() __asm__("__ZN4G7ClD1Ev"); char lom_gap_0[616]; };
-struct __attribute__((aligned(8))) J1M5e8_5e8 { char c[32]; ~J1M5e8_5e8() { g_583648 -= 0x20; ((Surf *)this)->f495590(); } char lom_gap_0[32]; };
-struct __attribute__((aligned(8))) J1M608_608 { char c[40]; ~J1M608_608() { g_583648 -= 0x20; ((Surf *)this)->f495590(); } char lom_gap_0[32]; };
-struct __attribute__((aligned(8))) J1M630_630 { char c[48]; ~J1M630_630() { g_583648 -= 0x20; ((Surf *)this)->f495590(); } char lom_gap_0[32]; };
+struct __attribute__((aligned(8))) J1M5e8_5e8 { char c[32]; ~J1M5e8_5e8() { surface_memory_bytes -= 0x20; ((Surf *)this)->surface_free(); } char lom_gap_0[32]; };
+struct __attribute__((aligned(8))) J1M608_608 { char c[40]; ~J1M608_608() { surface_memory_bytes -= 0x20; ((Surf *)this)->surface_free(); } char lom_gap_0[32]; };
+struct __attribute__((aligned(8))) J1M630_630 { char c[48]; ~J1M630_630() { surface_memory_bytes -= 0x20; ((Surf *)this)->surface_free(); } char lom_gap_0[32]; };
 struct __attribute__((aligned(8))) J1M660_660 { char c[1500]; ~J1M660_660() __asm__("__ZN5ArmyCD1Ev"); char lom_gap_0[916]; };
 struct __attribute__((aligned(8))) J1Mc3c_c3c { char c[1500]; ~J1Mc3c_c3c() __asm__("__ZN5ArmyCD1Ev"); char lom_gap_0[916]; };
 struct __attribute__((aligned(8))) J1M1218_1218 { char c[1500]; ~J1M1218_1218() __asm__("__ZN5ArmyCD1Ev"); char lom_gap_0[916]; };
@@ -39,7 +39,7 @@ struct __attribute__((aligned(8))) J1E489950 { char c[24]; ~J1E489950() __asm__(
 struct __attribute__((aligned(8))) J1M22db0_22db0 { char c[280]; ~J1M22db0_22db0() __asm__("__ZN6G2BNetD1Ev"); char lom_gap_0[32]; };
 struct J1M22ec8_22ec8 { char c[408]; ~J1M22ec8_22ec8() __asm__("__lom_thisret___ZN4G9Nl7f4ef2d0Ev"); };
 struct J1M23060_23060 { char c[64]; ~J1M23060_23060(); };
-struct J1Lc47fa40 { void f52b260() __asm__("__ZN5G12LC7f52b260Ev"); };
+struct J1Lc47fa40 { void polymorph_table_clear() __asm__("__ZN5G12LC21polymorph_table_clearEv"); };
 struct J1D47fa40 {
     char p0[0xb0];
     char lom_gap_0[128]; J1Mb0_b0 mb0;
@@ -93,6 +93,6 @@ J1D47fa40::~J1D47fa40()
     if (h)
         CloseHandle(h);
 #ifdef __LP64__
-    ((J1Lc47fa40 *)&g_5cd18c)->f52b260();
+    ((J1Lc47fa40 *)&g_5cd18c)->polymorph_table_clear();
 #endif
 }

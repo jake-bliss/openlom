@@ -8,7 +8,7 @@ struct LfJ {
     int f28; int  f2c; int  f30;
     ScriptValue sv34;
     int f3c; int  f40; int  f44; int  f48; int  f4c; int  f50; int  f54;
-    LfJ *init() __asm__("__ZN5BldgJ14bldg_tu_43be40Ev");
+    LfJ *init() __asm__("__ZN5BldgJ18building_info_ctorEv");
     LfJ() { init(); }
-    ~LfJ() { g_579088 -= 0x58; }
+    ~LfJ() { building_info_memory_bytes -= 0x58; }
 };

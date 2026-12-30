@@ -30,11 +30,11 @@ void T49dbe0::army_update_49dbe0()
     G6Sw *s = (G6Sw *)this;
     G6Mp *m = (G6Mp *)s->sk.src;
     if (m != 0) {
-        s->f49ca00();
+        s->imp_player_create_surface();
         m = (G6Mp *)s->sk.src;
-        s->a24 = LOM_P2I(m->f49adb0(s->a4));
-        s->a20 = LOM_P2I(m->f49acf0(s->a4, s->f49dcf0(s->a10, s->a14), &s->a28));
-        s->a1c = (G6Fr *)m->f49abe0(s->a4, s->f49dcf0(s->a10, s->a14), s->ac, &s->a28);
+        s->a24 = LOM_P2I(m->imp_seq_get_record(s->a4));
+        s->a20 = LOM_P2I(m->imp_seq_get_direction(s->a4, s->f49dcf0(s->a10, s->a14), &s->a28));
+        s->a1c = (G6Fr *)m->imp_seq_get_frame(s->a4, s->f49dcf0(s->a10, s->a14), s->ac, &s->a28);
         s->a2c |= 1;
     }
 #else

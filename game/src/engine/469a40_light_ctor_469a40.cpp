@@ -1,7 +1,7 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/c_g3dblk.h"
-extern G3DBlk g_5577e0;
+extern G3DBlk camera_preset_matrix;
 extern G3DBlk g_5578a0;
 struct G3GLight {
     virtual void v0() = 0;
@@ -26,7 +26,7 @@ struct G3GLight {
 };
 G3GLight::G3GLight()
 {
-    b64 = g_5577e0;
+    b64 = camera_preset_matrix;
     ba4 = g_5578a0;
     be4 = g_5578a0;
     b124 = g_5578a0;

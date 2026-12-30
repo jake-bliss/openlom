@@ -2,45 +2,14 @@
 
 #include "../lp64.h"
 #include "unit_slot.h"
+#include "army_head.h"
 
 struct Entity;
 struct Map;
 struct ArmyC;
 
-struct ArmySlots {
-    int f415470() __asm__("__ZN5ArmyH14army_tu_415470Ev");
-};
 
-struct ArmyUnit : Entity {
-    char pad_94[0x98 - 0x94];
-    int unit_count;
-    char pad_9c[0xa0 - 0x9c];
-    int f50;
-    char pad_a4[0xa8 - 0xa4];
-    int f54;
-    char pad_ac[0xb0 - 0xac];
-    lom_iptr f58;
-    int f5c;
-    int f60;
-    int f64;
-    char pad_c4[0xc8 - 0xc4];
-    int f68;
-    int pad_cc;
-    int f6c;
-    int pad_d4;
-    int f70;
-    int pad_dc;
-    int f74;
-    int pad_e4;
-    unsigned char f78;
-    char pad_e9[0xf0 - 0xe9];
-    int f7c;
-    char pad_f4[0x178 - 0xf4];
-    unsigned char command;
-    unsigned char fc1;
-    short command_arg;
-    char pad_17c[0x180 - 0x17c];
-    union { ArmySlots sub; char fc4[0x888 - 0x180]; Slot4c slots[15]; };
+struct ArmyUnit : ArmyHead {
     int f538;
     char pad_88c[0x890 - 0x88c];
     int f53c;
@@ -84,23 +53,23 @@ struct ArmyUnit : Entity {
     int f5d4;
     char f5d8;
 
-    int f506340() __asm__("__ZN5G11Cm21army_can_merge_506340Ev");
+    int f506340() __asm__("__ZN5G11Cm16army_can_stealthEv");
     int f420560() __asm__("__ZN4Self14army_tu_420560Ev");
-    void f41e170(int) __asm__("__ZN4Self14army_tu_41e170Ei");
-    int f421960() __asm__("__ZN4Self14army_tu_421960Ev");
-    int f420490() __asm__("__ZN4Self14army_tu_420490Ev");
-    void f41efa0(unsigned) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void f41e170(int) __asm__("__ZN4Self22army_remove_units_maskEi");
+    int f421960() __asm__("__ZN4Self16army_total_valueEv");
+    int f420490() __asm__("__ZN4Self34army_visibility_for_current_playerEv");
+    void f41efa0(unsigned) __asm__("__ZN5Ent4114army_set_stateEi");
     int f420890(int) __asm__("__ZN4Self14army_tu_420890Ei");
-    void f415fd0(ArmyUnit *) __asm__("__ZN5ArmyW14army_tu_415fd0EPS_");
-    void f415170(ArmyC *, int) __asm__("__ZN5ArmyU14army_tu_415170EPS_j");
+    void f415fd0(ArmyUnit *) __asm__("__ZN5ArmyW10army_mergeEPS_");
+    void f415170(ArmyC *, int) __asm__("__ZN5ArmyU22army_copy_masked_unitsEPS_j");
     int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
-    unsigned f407d60() __asm__("__ZN4G1BT22army_flag_bit10_407d60Ev");
+    unsigned f407d60() __asm__("__ZN4G1BT17army_is_retreatedEv");
     unsigned f407d70() __asm__("__ZN4G1BT22army_flag_bit28_407d70Ev");
     unsigned f407d80() __asm__("__ZN4G1BT22army_flag_bit11_407d80Ev");
     __attribute__((always_inline)) int &facing() { return *(int *)&city_army; }
     int f420620() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
-    int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
-    int f420600() __asm__("__ZN6ArmySl16army_slot_420600Ev");
+    int f4205e0() __asm__("__ZN6ArmySl27army_current_unit_is_rangedEv");
+    int f420600() __asm__("__ZN6ArmySl23army_current_unit_rangeEv");
     void *f431160(int) __asm__("__ZN16G2aSlotArr43116027ui_find_first_active_431160Ei");
 #include "army_calls.h"
     int &player48() { return owner; }

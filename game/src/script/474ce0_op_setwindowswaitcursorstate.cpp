@@ -16,11 +16,11 @@ void __cdecl op_setwindowswaitcursorstate(GameScript *vm)
     if (on != 0) {
         if (g_58327c == 0) {
 #ifdef __LP64__
-            ((W4a2B474a60 *)g_5a9e04)->f474a60(lom_wait_cursor);
+            ((W4a2B474a60 *)g_5a9e04)->cursor_save_state(lom_wait_cursor);
             g_58327c = 1;
 #else
             char buf[12];
-            W4a2WC *p = ((W4a2B474a60 *)g_5a9e04)->f474a60(buf);
+            W4a2WC *p = ((W4a2B474a60 *)g_5a9e04)->cursor_save_state(buf);
             g_583270.a = p->a;
             g_583270.b = p->b;
             int c = p->c;
@@ -28,14 +28,14 @@ void __cdecl op_setwindowswaitcursorstate(GameScript *vm)
             g_583270.c = c;
 #endif
         }
-        ((W4a2B474a60 *)g_5a9e04)->f474af0();
+        ((W4a2B474a60 *)g_5a9e04)->cursor_show_wait();
         return;
     }
     if (g_58327c != 0) {
 #ifdef __LP64__
-        ((W4a2B474a60 *)g_5a9e04)->f474a90(lom_wait_cursor);
+        ((W4a2B474a60 *)g_5a9e04)->cursor_restore_state(lom_wait_cursor);
 #else
-        ((W4a2B474a60 *)g_5a9e04)->f474a90(&g_583270);
+        ((W4a2B474a60 *)g_5a9e04)->cursor_restore_state(&g_583270);
 #endif
         g_58327c = 0;
     }

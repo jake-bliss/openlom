@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_setcombatmousetrackproc(GameScript *vm)
 {
-    g_5a7d7c = vm->pop_inline();
+    combat_mouse_track_proc = vm->pop_inline();
 }

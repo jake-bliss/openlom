@@ -2,18 +2,18 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/sound_manager.h"
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern Rec1k g_rec_5a7d90[];
 extern float g_586754, g_586750;
 int SoundManager::f41ee00(int id)
 {
     ArmyUnit *n = g_state.find_unit(id, 0);
     if (n == 0) return 0;
-    Rec1k *rr = &g_rec_5a7d90[g_5a7d8c];
+    Rec1k *rr = &g_rec_5a7d90[local_player_record_index];
     if (n->owner == rr->state && flag != 0) return -4;
     void *c = n->f431160(0);
     int o = n->owner;
-    int g = g_5a7d8c;
+    int g = local_player_record_index;
     if (c != 0) {
         if (o == g) return -4;
         fb = fb - (float)n->f421960();

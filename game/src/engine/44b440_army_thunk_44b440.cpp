@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-void f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+void net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
 void army_thunk_44b440()
 {
-    f4b7dd0();
+    net_local_computer_id();
 }

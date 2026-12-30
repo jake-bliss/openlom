@@ -14,5 +14,5 @@ void __cdecl op_setambientloop(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4c4d30 *)(g_585b94 + ((lom_ix(i * 0xd0) - 0) / 208 * 224 + 0)))->f4c4d30(v);
+    ((B4c4d30 *)(g_585b94 + ((lom_ix(i * 0xd0) - 0) / 208 * 224 + 0)))->ring_queue_set_head(v);
 }

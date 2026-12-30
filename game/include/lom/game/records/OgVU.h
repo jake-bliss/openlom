@@ -54,8 +54,8 @@ struct P7Obj {
     S12Sub2 * b;
     S12Sub2 * c;
     void f4b0400(int id);
-    void f4b02c0(int);
-    void f4b0310(int);
+    void mount_sprites_set_action(int);
+    void mount_sprites_set_facing(int);
     int f4b0960(int);
     void f4b0520(int a, int b);
 };

@@ -11,7 +11,7 @@ void __cdecl op_getplayernumbercontact(GameScript *vm)
     }
     EngPlayer *p;
     if (fetch_player(vm, &p)) {
-        int r = ((B4bcb60 *)p)->f4bcb60(id);
+        int r = ((B4bcb60 *)p)->player_get_contact_count(id);
         VM_PUSH_LOCALVAL(vm, 1, r);
     }
 }

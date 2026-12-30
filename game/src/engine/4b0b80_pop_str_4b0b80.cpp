@@ -14,11 +14,11 @@ lom_uptr __stdcall g7_4b0b80(unsigned tag, int *pl, int p3)
 #endif
     G7Un *vm;
     if ((char)tag == 6 && (tag & 0x100) == 0) {
-        vm = g_5a7b78;
+        vm = game_script_vm;
         VM_PUSH_LOCALVAL(vm, 1, p3);
     }
-    g_5a7b78->f4d05e0(tag, LOM_SVP(pl));
-    vm = g_5a7b78;
+    game_script_vm->f4d05e0(tag, LOM_SVP(pl));
+    vm = game_script_vm;
     unsigned t;
     int *pq;
     if (vm->sp < vm->stack_limit) {

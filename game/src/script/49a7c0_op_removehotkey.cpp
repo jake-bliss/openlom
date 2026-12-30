@@ -13,7 +13,7 @@ void __cdecl op_removehotkey(GameScript *vm)
             goto bad;
         if (f == 0)
             k += 1000;
-        ((B49a3e0 *)g_584cc4)->f49a3e0(k);
+        ((B49a3e0 *)hotkey_table)->hotkey_table_remove(k);
         return;
     }
 bad:

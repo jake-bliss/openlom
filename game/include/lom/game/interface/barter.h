@@ -57,9 +57,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -107,7 +107,7 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
 #include "../../types/script.h"
 
@@ -388,7 +388,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #pragma intrinsic(memset)
@@ -409,7 +409,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -419,17 +419,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -447,19 +447,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -479,9 +479,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -499,7 +499,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -511,8 +511,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 struct G2aVm {
     char p00[0x50];
@@ -525,7 +525,7 @@ struct G2aVm {
     char lom_gap_3[12]; int error_code;
     char lom_gap_4[4]; char p94[0xa4 - 0x94];
     char lom_gap_5[16]; int error_aux;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned tag, lom_svpay payload) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void throw_error(int code)
     {
@@ -536,9 +536,9 @@ struct G2aVm {
     }
 };
 struct G2aPool {
-    lom_iptr f492760(int id) __asm__("__ZN8G6ImpArr7f492760Ei");
+    lom_iptr graphic_get_doodad(int id) __asm__("__ZN8G6ImpArr18graphic_get_doodadEi");
 };
-extern G2aPool g_5a7b50;
+extern G2aPool imp_table;
 struct __attribute__((aligned(8))) G2aSz {
     int f0; char lom_gap_0[4]; int  f4; int  f8; int  fc; int  f10;
 };
@@ -551,11 +551,11 @@ struct G2aBItem {
     short v, w;
     char t, u;
     int f432bc0();
-    void f432be0();
-    void f432c70(int *ty, int *b, int *c, int *d);
-    int f432d40(char ty, int b, int c, int d);
-    int f434680(struct G2aBarter *bt, int a) __asm__("__ZN10D3It43468024barter_item_value_434680Eli");
-    int f4344a0(struct G2aBarter *bt, int a, int side) __asm__("__ZN7D1BItem23barter_item_eval_4344a0EP9G2aBarterii");
+    void barter_item_revalidate_unit();
+    void barter_item_get(int *ty, int *b, int *c, int *d);
+    int barter_item_set(char ty, int b, int c, int d);
+    int f434680(struct G2aBarter *bt, int a) __asm__("__ZN10D3It43468024barter_item_market_valueEli");
+    int f4344a0(struct G2aBarter *bt, int a, int side) __asm__("__ZN7D1BItem27barter_item_perceived_valueEP9G2aBarterii");
 };
 struct __attribute__((aligned(8))) G2aSlot {
     char b[0x4c];
@@ -589,42 +589,42 @@ struct G2aBarter {
     char f1c; char  f1d; char  f1e; char  f1f;
     int f20; int  f24;
     G2aBItem it[14];
-    int f4321b0();
-    int f4321d0(int a);
-    int f432200(int a);
-    int f432230(int a);
-    int f432260(int a);
-    int f4322b0(int a);
-    int f432310(int a, int b);
-    int f432430(int a);
+    int barter_is_active();
+    int barter_set_state_propose(int a);
+    int barter_set_state_accept(int a);
+    int barter_set_state_not_interested(int a);
+    int barter_set_state_renegotiate(int a);
+    int barter_set_state_cancel_renegotiate(int a);
+    int barter_set_state_attack(int a, int b);
+    int barter_session_cancel(int a);
     int f4339d0(int unused, int a);
-    int f4348c0(int a, int b);
-    int f434920(int a, int b);
+    int barter_side_market_value(int a, int b);
+    int barter_side_perceived_value(int a, int b);
     int f435440() __asm__("__ZN1S1fEv$86ae8014");
-    void f435960(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435b70(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435890(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    int f435670(int pid, int packed);
-    int f435e80(int pid, int packed);
-    void f4311a0();
-    int f435770(int pid, int packed);
-    void f435a10(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435ac0(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435c70(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435d20(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    void f435dd0(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
-    int f435480();
-    int f432360(G2aUnit *s, G2aUnit *t);
-    G2aBItem *f432a60(int a, int b);
-    G2aBItem *f432a90(int a, int b, int c);
+    void barter_enum_artifacts(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_units(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_items(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    int barter_add_item(int pid, int packed);
+    int barter_item_quantity(int pid, int packed);
+    void barter_apply_unit_transfers();
+    int barter_remove_item(int pid, int packed);
+    void barter_enum_spells(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_armies(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_cities(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_buildings(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    void barter_enum_terrain_sprites(G2aVm *vm, int pid, unsigned tag, lom_svpay payload);
+    int barter_passive_player();
+    int barter_session_start(G2aUnit *s, G2aUnit *t);
+    G2aBItem *barter_item_for_current_player(int a, int b);
+    G2aBItem *barter_item_slot(int a, int b, int c);
 };
 extern G2aBarter g_5789e0;
 extern G2aBarter g_584cd4;
 struct G2aUiB {
-    void f431a10(G2aBarter *s);
-    void f41d2f0(struct G2aArmyX *a, int o) __asm__("__ZN2CT14army_tu_41d2f0EP5ArmyAi");
+    void barter_send_state(G2aBarter *s);
+    void f41d2f0(struct G2aArmyX *a, int o) __asm__("__ZN2CT14army_set_ownerEP5ArmyAi");
     G2aObj *f485080(int id, int k) __asm__("__ZN9GameState11lookup_armyEii");
     G2aObj *f44c0c0(int id, int *out) __asm__("__lom_abi_b4127da079");
-    struct G2aArt *f4298a0(int id, int *o1, int *o2) __asm__("__ZN7G1DTab224art_find_in_table_4298a0EiPiS0_");
+    struct G2aArt *f4298a0(int id, int *o1, int *o2) __asm__("__ZN7G1DTab219world_find_artifactEiPiS0_");
 };
 extern G2aUiB g_5aa12c;

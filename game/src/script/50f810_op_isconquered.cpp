@@ -11,7 +11,7 @@ void __cdecl op_isconquered(GameScript *vm)
     }
     S12Tsp *t = (S12Tsp *)g_state.find(x, 1);
     if (!t) {
-        vm->set_error_message(g_573af4);
+        vm->set_error_message(msg_no_terrain_sprite);
         VM_PUSH_LOCALVAL(vm, 1, 0);
         return;
     }

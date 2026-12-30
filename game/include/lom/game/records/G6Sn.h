@@ -10,9 +10,9 @@ struct G6Sn {
     int a120;
     G6Sn(lom_iptr a, lom_iptr b);
     ~G6Sn();
-    void f49ab00();
-    void f49ab20();
+    void imp_reset();
+    void imp_free();
     void f49ab90(int v);
     void f49b450(lom_iptr a, lom_iptr b) __asm__("__ZN4E2Sn7sn_loadEPhPi");
-    int f49b220();
+    int imp_load_palette();
 };

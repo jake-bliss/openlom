@@ -8,7 +8,7 @@ struct Cb {
     int f4a6f60(int, int) __asm__("__ZN7M4a6f6020map_nearest_free_locEii");
 };
 extern int g_5ae9c4;
-extern int g_5564b8[];
+extern int satellite_child_offsets[];
 extern int g_5564e8;
 extern int g_5564ec;
 extern int g_5564f0;
@@ -27,18 +27,18 @@ void BldgH::bldg_site_pos(int *out, int kind)
     int y = me[(14)] / g_5ae9c4;
     switch (kind) {
     case 9:
-        x = g_5564b8[fl * 6] + x;
-        y = g_5564b8[fl * 6 + 1] + y;
+        x = satellite_child_offsets[fl * 6] + x;
+        y = satellite_child_offsets[fl * 6 + 1] + y;
         break;
     case 10:
-        x = g_5564b8[fl * 6 + 2] + x;
-        y = g_5564b8[fl * 6 + 3] + y;
+        x = satellite_child_offsets[fl * 6 + 2] + x;
+        y = satellite_child_offsets[fl * 6 + 3] + y;
         break;
     default:
         break;
     case 0xc:
-        x = g_5564b8[fl * 6 + 4] + x;
-        y = g_5564b8[fl * 6 + 5] + y;
+        x = satellite_child_offsets[fl * 6 + 4] + x;
+        y = satellite_child_offsets[fl * 6 + 5] + y;
         break;
     case 0xe:
         x = g_5564e8 + x;

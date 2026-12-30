@@ -5,5 +5,5 @@ struct ArmyS : ArmyA {
 };
 int ArmyS::army_slot_flag_419440()
 {
-    return slots[cur].w[(16)] & 2;
+    return slots[f50].w[(16)] & 2;
 }

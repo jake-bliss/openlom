@@ -19,10 +19,10 @@ struct D1Glyph {
     unsigned char ox; unsigned char  oy; unsigned char  w; unsigned char  pad;
 };
 struct D1Dst {
-    int f47efd0(int r, int g, int b) __asm__("__ZN5D1Pal18pal_nearest_47efd0Eiii");
+    int f47efd0(int r, int g, int b) __asm__("__ZN5D1Pal26font_surface_nearest_colorEiii");
     void f497270(int x, int y, int one, int h, short c) __asm__("__ZN4D1Fr9fill_rectEiijit");
     void f495db0(void *rec, int x, int y) __asm__("__ZN5E2Pl37pl_blitEP4E2Spii");
-    void f496340(void *rec, int x, int y, int z) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void f496340(void *rec, int x, int y, int z) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
 };
 #ifdef __LP64__
 struct D1Rec {

@@ -3,7 +3,7 @@
 void __cdecl op_geteventcity(GameScript *vm)
 {
     ScriptValue v;
-    v.i = g_5d2edc;
+    v.i = event_city;
     v.tag = 1;
     vm_push_valarg(vm, v);
 }

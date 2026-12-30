@@ -8,6 +8,6 @@ void __cdecl op_canceltickalarm(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B40b4d0 *)g_5aee78)->f40b4d0(id))
+    if (!((B40b4d0 *)g_5aee78)->tick_alarm_list_cancel(id))
         vm->set_error_message(g_555754);
 }

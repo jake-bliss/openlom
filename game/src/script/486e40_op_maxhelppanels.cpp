@@ -8,5 +8,5 @@ void __cdecl op_maxhelppanels(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B486b80 *)&g_5aa1f0)->f486b80(id);
+    ((B486b80 *)&g_5aa1f0)->help_panels_allocate(id);
 }

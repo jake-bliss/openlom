@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/graphics/surfaces.h"
 #include "../../include/lom/lp64.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct D4Bx {
     char p[0x4c];
     void f4ecc90() __asm__("__ZN4G9Bx7f4ecc90Ev");
@@ -16,7 +16,7 @@ struct __attribute__((aligned(8))) D4Rc {
 struct __attribute__((aligned(8))) D4Ob {
     char p[0x28];
     char lom_gap_0[40]; int f28;
-    D4Rc *f43be20() __asm__("__ZN4Self14bldg_tu_43be20Ev");
+    D4Rc *f43be20() __asm__("__ZN4Self17building_get_infoEv");
     void bx_op_set_4ef070();
 };
 
@@ -27,11 +27,11 @@ void D4Ob::bx_op_set_4ef070()
         g_5cca70.f4ecc90();
         return;
     }
-    GameScript *vm = g_5a7b78;
+    GameScript *vm = game_script_vm;
     int uv = f28;
     VM_PUSH_LOCALVAL(vm, 1, uv);
-    g_5a7b78->exec_value(rc->tag, LOM_SVSTORED(rc->pl));
-    vm = g_5a7b78;
+    game_script_vm->exec_value(rc->tag, LOM_SVSTORED(rc->pl));
+    vm = game_script_vm;
     ScriptValue a;
     if (vm->sp < vm->stack_limit) {
         ScriptValue *st = vm->stack;
@@ -44,7 +44,7 @@ void D4Ob::bx_op_set_4ef070()
     }
     if ((char)a.tag == 0)
         return;
-    vm = g_5a7b78;
+    vm = game_script_vm;
     ScriptValue b;
     if (vm->sp < vm->stack_limit) {
         ScriptValue *st = vm->stack;
@@ -57,7 +57,7 @@ void D4Ob::bx_op_set_4ef070()
     }
     if ((char)b.tag == 0)
         return;
-    vm = g_5a7b78;
+    vm = game_script_vm;
     ScriptValue c;
     if (vm->sp < vm->stack_limit) {
         ScriptValue *st = vm->stack;
@@ -70,7 +70,7 @@ void D4Ob::bx_op_set_4ef070()
     }
     if ((char)c.tag == 0)
         return;
-    vm = g_5a7b78;
+    vm = game_script_vm;
     ScriptValue d;
     if (vm->sp < vm->stack_limit) {
         ScriptValue *st = vm->stack;
@@ -87,7 +87,7 @@ void D4Ob::bx_op_set_4ef070()
         vm->throw_error(0xe);
         d.p = 0;
     }
-    vm = g_5a7b78;
+    vm = game_script_vm;
     ScriptValue t = vm->pop();
     int e = vm->error_code;
     vm->error_code = 0;

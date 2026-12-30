@@ -2,7 +2,7 @@
 struct __attribute__((aligned(8))) G11Sl {
     int w[19];
     int f525fc0() __asm__("__ZN5G12Sl7f525fc0Ev");
-    int f5228b0(int a, int b) __asm__("__ZN4D2Rq14sl_eval_5228b0Eii");
+    int f5228b0(int a, int b) __asm__("__ZN4D2Rq14unit_get_levelEii");
 char lom_gap_0[44]; };
 struct __attribute__((aligned(8))) G11Ue {
     char p[0x124];

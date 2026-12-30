@@ -4,18 +4,18 @@
 
 #include "../../include/lom/types/c_R1k.h"
 extern char g_5aa12c[];
-extern char g_5aa78c[];
-extern char g_5aad68[];
+extern char combat_attacker_army[];
+extern char combat_defender_army[];
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
-extern int g_5a7d8c;
-extern int g_5aa7d4;
+extern int local_player_record_index;
+extern int combat_attacker_player;
 extern R1k g_rec_5a7d90[];
 struct Tb {
-    int f4e7400(int, int *, int *, int) __asm__("__ZN4G9Pg7f4e7400EiPiS0_i");
+    int army_unit_index_to_group_position(int, int *, int *, int) __asm__("__ZN4G9Pg33army_unit_index_to_group_positionEiPiS0_i");
 };
 struct Sub {
-    void f4010d0(void *) __asm__("__ZN9Obj4010d016army_init_4010d0EP6Entity");
+    void f4010d0(void *) __asm__("__ZN9Obj4010d024army_reset_order_to_idleEP6Entity");
 };
 struct Sl {
     void f428680(int, int) __asm__("__ZN4Self18army_helper_428680Eii");
@@ -62,15 +62,15 @@ void ArmyH::army_reset_state()
             s += (120);
         } while (i < unit_count);
     }
-    if (((GameState *)&g_5aa12c)->f47c9e0_u(owner) == 0 && owner == g_rec_5a7d90[g_5a7d8c].state) {
+    if (((GameState *)&g_5aa12c)->f47c9e0_u(owner) == 0 && owner == g_rec_5a7d90[local_player_record_index].state) {
         char c8[4];
-        if (owner == g_5aa7d4) {
-            if (((Tb *)&g_5aa78c)->f4e7400(f5ac, (int *)c8, &a, 1) != 0) {
+        if (owner == combat_attacker_player) {
+            if (((Tb *)&combat_attacker_army)->army_unit_index_to_group_position(f5ac, (int *)c8, &a, 1) != 0) {
                 f5d8 = c8[0] + 1;
                 return;
             }
         } else {
-            if (((Tb *)&g_5aad68)->f4e7400(f5ac, (int *)c8, &a, 1) != 0)
+            if (((Tb *)&combat_defender_army)->army_unit_index_to_group_position(f5ac, (int *)c8, &a, 1) != 0)
                 f5d8 = c8[0] + 1;
         }
     }

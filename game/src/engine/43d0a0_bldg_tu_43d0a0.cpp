@@ -70,7 +70,7 @@ struct ArmyC : Holder6 {
     Obj6 *p598;
     char p59c[0x5dc - 0x59c];
     ArmyC();
-    int read(void *fp) __asm__("__ZN5ArmyR14army_tu_4122a0EPv");
+    int read(void *fp) __asm__("__ZN5ArmyR9army_readEPv");
     ~ArmyC(); virtual void scalar_dtor_slot(unsigned);
 char lom_gap_4[8]; };
 struct BldgC : Holder6 {

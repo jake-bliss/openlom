@@ -3,8 +3,8 @@
  
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #include "../../types/script.h"
 
 typedef void (__cdecl *ScriptOp)(GameScript *vm);
@@ -285,16 +285,16 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern int g_55572c;
 extern int g_555728;
 extern ScriptValue g_5787c8;
 extern char g_578a80[];
-extern int g_555870;
+extern int army_combat_display_options;
 extern int g_555d74;
 extern int g_555d70;
-extern int g_555d6c;
+extern int current_artifact_id;
 extern int g_584cf4;
 extern int g_584cec;
 extern int g_584cf8;
@@ -314,7 +314,7 @@ extern ScriptValue g_5789c8;
 extern ScriptValue g_5789c0;
 extern ScriptValue g_5789d8;
 extern ScriptValue g_579068;
-extern ScriptValue g_578f58;
+extern ScriptValue building_delta_proc;
 extern ScriptValue g_579070;
 extern ScriptValue g_579078;
 extern ScriptValue g_5792a8;
@@ -338,7 +338,7 @@ struct CurArt { char pad[0x10]; int f10; };
 extern CurArt *g_5788c4;
 extern char g_555e24[];
 extern int g_555f34;
-extern int g_555730;
+extern int champion_brain_army_id;
 extern int g_555734;
 extern int g_584cdc;
 extern int g_584ce0;
@@ -346,7 +346,7 @@ struct BarterSlots { void clear(); };
 extern BarterSlots g_584cd4;
 #include "../../types/c_records.h"
 extern OffPair g_5564d0[];
-extern OffPair g_5564b8[];
+extern OffPair satellite_child_offsets[];
 extern float g_5a79ec;
 extern float g_587718;
 extern float g_58771c;
@@ -365,8 +365,8 @@ static inline int opsc_dec_float(const ScriptValue *p, float *o)
     return 0;
 }
 
-extern CS3 g_5ccd70[];
-extern CS3 g_5cce24[];
+extern CS3 combat_attacker_unit_outcomes[];
+extern CS3 combat_defender_unit_outcomes[];
 struct __attribute__((aligned(8))) UnitRecC { char pad0[0x1c]; char lom_gap_0[28]; int f1c; char lom_gap_1[4]; char pad1[0x164 - 0x20]; char lom_gap_2[68]; int f164; char pad2[0x3e8 - 0x168]; };
 extern int g_5cd2f0;
 extern UnitRecC *g_5cd2f4;

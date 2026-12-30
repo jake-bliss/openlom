@@ -4,7 +4,7 @@ int G6Sw::f49cb20(int *ox, int *oy, int key, int idx)
 {
     G6Fr *f;
     if (idx >= 0) {
-        f = (G6Fr *)((G6Mp *)sk.src)->f49abe0(a4, f49dcf0(a10, a14), idx, &idx);
+        f = (G6Fr *)((G6Mp *)sk.src)->imp_seq_get_frame(a4, f49dcf0(a10, a14), idx, &idx);
     } else {
         f = a1c;
         idx = lom_cld(8, &(a28));

@@ -1,4 +1,4 @@
 struct MapB9 : Map {
-    int f4edbb0(int loc);
+    int map_loc_occupied_by_army(int loc);
     int near_free(int from, unsigned mask);
 };

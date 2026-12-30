@@ -1,6 +1,6 @@
 #pragma once
 
 struct G1CArmyC {
-    void f4245a0() __asm__("__ZN8G1CArmyC7f4245a0Ev");
-    void f4237d0(int) __asm__("__ZN8G1CArmyC7f4237d0Ei");
+    void army_exit_site() __asm__("__ZN8G1CArmyC14army_exit_siteEv");
+    void army_teleport(int) __asm__("__ZN8G1CArmyC13army_teleportEi");
 };

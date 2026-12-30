@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 struct Q {
     int a() __asm__("__ZN5G12Sl7f525e80Ev");
-    int b() __asm__("__ZN10G1DS42c68021art_count_free_42c680Ev");
+    int b() __asm__("__ZN10G1DS42c68024art_list_count_unwieldedEv");
 };
 struct Self : ArmyA {
     int army_tu_41e310(int a, int b, int *o1, int *o2);

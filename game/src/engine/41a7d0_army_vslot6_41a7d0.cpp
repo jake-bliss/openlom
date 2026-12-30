@@ -3,7 +3,7 @@
 #include "../../include/lom/types/c_g6sw.h"
 extern int g_5af134;
 extern int g_5aeef4;
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern int g_5a8078[];
 extern const float g_54d430;
 struct __attribute__((aligned(8))) A6Spr : G6Sw {
@@ -12,12 +12,12 @@ struct __attribute__((aligned(8))) A6Spr : G6Sw {
     void f49d880() __asm__("__Z19render_thunk_49d880v");
 };
 struct A6Q {
-    int f4b02a0() __asm__("__ZN5G7Tr37f4b02a0Ev");
+    int mount_sprites_any() __asm__("__ZN5G7Tr317mount_sprites_anyEv");
     void f4b0960(int a) __asm__("__ZN7T4b096018cls7_helper_4b0960Ei");
-    void f4b02c0(int a) __asm__("__ZN6G7Tr3b7f4b02c0Ej");
+    void mount_sprites_set_action(int a) __asm__("__ZN6G7Tr3b24mount_sprites_set_actionEj");
 };
 struct A6S {
-    void f401fd0(void *a) __asm__("__ZN5ArmyH18army_helper_401fd0EP6Entity");
+    void f401fd0(void *a) __asm__("__ZN5ArmyH22army_face_order_targetEP6Entity");
 };
 struct A6P {
     void f4f2470() __asm__("__ZN7P4f247018army_helper_4f2470Ev");
@@ -73,19 +73,19 @@ struct A6 {
     int f5d4;
     int f420580() __asm__("__ZN6ArmyQL18army_player_420580Ev");
     int f420560() __asm__("__ZN4Self14army_tu_420560Ev");
-    int f506190() __asm__("__ZN5G11Qa20army_vm_query_506190Ev");
+    int f506190() __asm__("__ZN5G11Qa27army_stealth_cooldown_ticksEv");
     int f419440() __asm__("__ZN5ArmyS21army_slot_flag_419440Ev");
     void f419490(int a) __asm__("__ZN4Self14army_tu_419490Ei");
-    void f41efa0(int a) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void f41efa0(int a) __asm__("__ZN5Ent4114army_set_stateEi");
     int f4209e0(int loc) __asm__("__ZN5ArmyH15army_best_scoreEi");
     int f4f6830(int a) __asm__("__ZN7Holder66vslot6Ei");
     void f401120() __asm__("__ZN5ArmyH18army_helper_401120Ev");
     void f401100() __asm__("__ZN5ArmyH18army_helper_401100Ev");
     void f41dc10(int a) __asm__("__ZN4Self14army_tu_41dc10Ei");
     void f41dc40() __asm__("__ZN4Self14army_tu_41dc40Ev");
-    void f41ebb0(int a) __asm__("__ZN5ArmyT14army_tu_41ebb0Ei");
-    int f419f30(int a) __asm__("__ZN6ArmyMv14army_tu_419f30Ei");
-    int f4c1c50() __asm__("__ZN5G8Ent7f4c1c50Ev");
+    void f41ebb0(int a) __asm__("__ZN5ArmyT24army_start_state_effectsEi");
+    int f419f30(int a) __asm__("__ZN6ArmyMv14army_move_tickEi");
+    int army_has_prisoners() __asm__("__ZN5G8Ent18army_has_prisonersEv");
     void f419af0(int a, int l) __asm__("__ZN4Self14army_tu_419af0Eii");
     int f47d680(int a) __asm__("__ZN4Cls712cls7_nonnullEPv");
     void f411b50(int a) __asm__("__ZN5ArmyH14army_tu_411b50Ei");
@@ -134,13 +134,13 @@ int ArmyC::vslot6(int arg)
     }
     if (f58 > 0) {
         g_5aeef4 = 1;
-        if (g_5a8078[g_5a7d8c << 8] == 3) {
+        if (g_5a8078[local_player_record_index << 8] == 3) {
             if (--f58 <= 1) {
                 if (f5c > 0) {
                     lom_cst(8, &(f58),  (1));
                     s68.f401fd0(this);
                     f5c--;
-                    if (q55c.f4b02a0()) {
+                    if (q55c.mount_sprites_any()) {
                         q55c.f4b0960(arg);
                         if (spr58c)
                             spr58c->f49d880();
@@ -192,7 +192,7 @@ int ArmyC::vslot6(int arg)
         t568.cls7_helper_42dbb0(arg);
         if (!spr || f60 < 1)
             return f4f6830(arg);
-        int n = spr->f49d8f0();
+        int n = spr->imp_player_frame_count();
         int cur = spr->frame;
         int a, b;
         int was = spr->f49cb20(&b, &a, 2, -1);
@@ -208,7 +208,7 @@ int ArmyC::vslot6(int arg)
                 for (int i = 0; i < n; i++) {
                     if (spr->f49cb20(&b, &a, 2, i) || spr->f49cb20(&b, &a, 4, i)) {
                         spr->frame = (LOM_UNSHIFTED("src/eng/41a7d0_army_vslot6_41a7d0.cpp:213: st: access through a polymorphic slot"), i - 1);
-                        spr->f49d9a0();
+                        spr->imp_player_step_frame();
                         lom_cst(8, &(f20),  (n - i));
                         return arg;
                     }
@@ -216,7 +216,7 @@ int ArmyC::vslot6(int arg)
             } else if (spr->frame == n - 1) {
                 int k = n - 2 > 0 ? n - 2 : 0;
                 spr->frame = (LOM_UNSHIFTED("src/eng/41a7d0_army_vslot6_41a7d0.cpp:221: st: access through a polymorphic slot"), k - 1);
-                spr->f49d9a0();
+                spr->imp_player_step_frame();
                 lom_cst(8, &(f20),  (n - k));
                 if (!now)
                     lom_cst(8, &(f56c),  (0));
@@ -235,23 +235,23 @@ int ArmyC::vslot6(int arg)
         if (!g_5aa12c.f482ac0(i, 0))
             return 1;
         if (k == 1) {
-            if (l != loc && f4c1c50() == 1) {
+            if (l != loc && army_has_prisoners() == 1) {
                 A6 *p = g_5aa12c.f482ac0(f5b4, 0);
                 if (p)
                     p->f419af0(arg, l);
             }
             return 1;
         }
-        if (l != loc && f4c1c50() == 1) {
+        if (l != loc && army_has_prisoners() == 1) {
             A6 *p = g_5aa12c.f482ac0(f5b4, 0);
             if (p)
                 p->f419af0(arg, l);
         }
     }
-    if (g_5a8078[g_5a7d8c << 8] == 3) {
+    if (g_5a8078[local_player_record_index << 8] == 3) {
         f401100();
     } else {
-        q55c.f4b02c0(f47d680(2));
+        q55c.mount_sprites_set_action(f47d680(2));
         f411b50(2);
         f41ebb0(2);
     }

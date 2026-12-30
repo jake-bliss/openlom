@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72};
+#include "../../include/lom/maps/offmap19.h"
+
 #include "../../include/lom/game/script/ops_w4c1.h"
 struct __attribute__((aligned(8))) W4c1Dco : W4c1Dc {
     char lom_gap_0[4]; int z44;
@@ -49,7 +49,7 @@ void __cdecl op_discoveralarm(GameScript *vm)
                     g->set_error_message(g_555744);
                     return;
                 }
-                if (!script_value_decode(&t, &o.args[((lom_cm(lom_cv0, lom_cs0, 19, 20 + lom_ix(o.n) * 4) - 40) / 4)], &fx, &scr)) {
+                if (!script_value_decode(&t, &o.args[((lom_cm(lom_offmap19_v, lom_offmap19_s, 19, 20 + lom_ix(o.n) * 4) - 40) / 4)], &fx, &scr)) {
                     g->set_error_message(g_555738);
                     return;
                 }
@@ -61,7 +61,7 @@ void __cdecl op_discoveralarm(GameScript *vm)
         o.payload = t.i;
     }
     if (o.f40dfb0()) {
-        unsigned r = ((W4c1C40e0b0 *)g_5aeec0)->f40e0b0(&o, -1);
+        unsigned r = ((W4c1C40e0b0 *)g_5aeec0)->discover_alarm_list_insert(&o, -1);
         if (g->sp != 0) {
             int n = g->sp - 1;
             g->sp = n;

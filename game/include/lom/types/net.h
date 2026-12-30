@@ -8,12 +8,12 @@ struct Net : SNet {
     void f4b7870();
     void f4b7940(int);
     void f4b7b90(int);
-    lom_iptr f4b7bc0(int);
-    void f4b7c20(int);
-    int f4b7c80(char *);
-    void f4b7d40();
-    char * f4b7df0(int);
-    char * f4b8060(int);
+    lom_iptr net_game_name_at(int);
+    void net_add_provider_name(int);
+    int net_add_game_name(char *);
+    void net_interface_cleanup();
+    char * net_provider_name_at(int);
+    char * net_computer_name_at(int);
 };
 
 struct __attribute__((aligned(8))) G8N3 {
@@ -33,5 +33,5 @@ struct G8Rm {
 };
 
 struct G8Z2 {
-    void f4b4dc0(int *);
+    void net_handle_checksum_packet(int *);
 };

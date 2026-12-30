@@ -96,9 +96,9 @@ struct B5876 {
     void f517a50(int, int);
     void f518560(int a1);
     void f518580(int a1);
-    void f519a10();
+    void map_view_alloc_vertex_grid();
     int f519b30(int a1);
-    int f519da0(int a1, int a2, int *a3);
+    int map_view_pick_tile_at_point(int a1, int a2, int *a3);
     void f51ab30(int a1, int a2, int a3, int a4);
     int int_(int a1, int a2, int a3);
     void go(float *a1);
@@ -164,7 +164,7 @@ struct TileDefs {
 
     int lookup(int a1);   
     void * f509280(int a1, LOM_VPI a2);
-    void * f509420(int a1);
+    void * tileset_self_match(int a1);
     int f509570(void *a1);
 };
 
@@ -209,39 +209,39 @@ struct Bolt {
     char pmap_tail[1852];   
 
     int f406a80(int a1, int a2);
-    void f4a3360(int a1, int a2, int a3, int a4);
+    void bolt_draw_jagged(int a1, int a2, int a3, int a4);
     void f4a3800(int a1, int a2, int a3, int a4);
     void f4a4be0(int a1);
     int f4a4f20(int a1, int a2, int a3);
-    int f4a52e0(int *a1, int a2);
-    int f4a5440(int *a1);
-    int f4a54e0(int *a1);
-    int f4a5550(int *a1);
+    int map_read_cells(int *a1, int a2);
+    int map_write_cells(int *a1);
+    int map_write_loc_flags(int *a1);
+    int map_read_loc_flags(int *a1);
     void f4a6400(float a1);
     float f4a6460();
     int f4a83b0(int a1);
     int f4a8540();
     int f4a8580(int a1);
     int f4a85f0();
-    int f4a8640(int a1);
-    int f4a8ac0(int a1, int a2, int *a3, int *a4);
+    int map_save_level(int a1);
+    int map_dist_wrap(int a1, int a2, int *a3, int *a4);
     int f4a8b50(int a1, int a2);
-    void f4a93f0(int a1, int a2, int a3, int a4);
-    int f4a9470();
+    void map_set_view_rect(int a1, int a2, int a3, int a4);
+    int map_build_combat_map();
     void f4a9ad0();
-    void f4a9e60(unsigned a1, unsigned a2);
+    void map_or_loc_flags_if_masked(unsigned a1, unsigned a2);
     void f4aaf50(int a1, int a2, int a3);
-    void f4ab950(int a1, int a2, int a3, int a4, int *a5, int *a6);
-    void f4aba20(int a1, int a2);
-    int f4abdc0(int a1, int a2);
-    int f4abe50(int a1, int a2);
-    void f4abe80(int, int, int);
+    void map_wrapped_midpoint(int a1, int a2, int a3, int a4, int *a5, int *a6);
+    void map_midpoint_loc(int a1, int a2);
+    int map_loc_in_player_sight(int a1, int a2);
+    int map_loc_is_explored(int a1, int a2);
+    void map_set_loc_explored(int, int, int);
     int f4abec0(int, int, unsigned int);
-    int f4b0230(int a1);
+    int map_loc_index_valid(int a1);
     void f4b15e0(unsigned char *a1, S12Tsp *a2);
-    void f4b1730(char *a1, EntR *a2);
+    void map_path_build_cost_map(char *a1, EntR *a2);
     int f4b17d0(EntR *a1, int a2, int a3, int a4);
-    int f4b18c0(LOM_VPI a1, int a2, int a3, char *a4, int *a5);
+    int map_path_make_straight_moves(LOM_VPI a1, int a2, int a3, char *a4, int *a5);
 };
 
 struct CSigsPlayer {
@@ -297,7 +297,7 @@ struct D1Od {
     virtual void v3(int a1, int a2);
     virtual void v4();
     int f4f2de0(int a1, unsigned a2, int *a3);
-    unsigned short f4f2ef0();
+    unsigned short imp_sprite_current_frame_index();
     int f4f4cf0(char *a1, int a2, unsigned a3, unsigned a4, int a5, int *a6);
     int f4f4d20(void *, unsigned int, int, int, unsigned int, int, void *, int);
 };
@@ -388,7 +388,7 @@ struct D5Pick {
 
     void f5091c0();
     int * f509280(int a1, int *a2);
-    int * f509420(int a1);
+    int * tileset_self_match(int a1);
     void f509680();
 };
 
@@ -497,7 +497,7 @@ struct Map {
     void f41fda0();
     int f420910(int a1, int a2);
     int f421960();
-    void f4245a0();
+    void army_exit_site();
     void f42f120(Map *a1, int *a2, int *a3);
     void f4372e0();
     int rank();   
@@ -518,10 +518,10 @@ struct Map {
     void f457b00();
     int f462be0(int a1, int a2);
     void f468320(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void f479640();
-    void f47a7b0();
+    void music_fade_out();
+    void sound_stop_ambient_loop();
     void f47af50();
-    void f47c4b0();
+    void path_job_queues_drain();
     unsigned f482ac0(int a1, int a2);
     void f489b70(int *a1);
     void f48cc70(int a1);
@@ -536,7 +536,7 @@ struct Map {
     int get_tile(int a1, int a2);   
     int load_named(int a1);   
     int load_buf(void *a1, int a2);   
-    int fn_4a5cb0(int, int, int);  
+    int map_set_terrain(int, int, int);  
     void * f4a5f40(void *a1, int a2, int a3);
     int f4a6180(int a1, int a2);
     int f4a61e0(int a1, int a2);
@@ -548,7 +548,7 @@ struct Map {
     float f4a64d0(float a1, float a2);
     void f4a6600(float *a1, int a2, int a3);
     void f4a6700(LOM_VPI a1, int a2, int a3, LOM_VPI a4);
-    void f4a6a10(int a1);
+    void sprite_zorder_draw_all(int a1);
     int link_loc(Entity *a1, int a2);   
     int unlink(Entity *a1, int a2);   
     int move_entity(Entity *, int, int);  
@@ -564,12 +564,12 @@ struct Map {
     int id_at(int a1, int a2, int a3);   
     int in_view(int a1);   
     void f4a85f0();
-    void f4a8640(short a1);
+    void map_save_level(short a1);
     void f4a8700(short a1);
     int chebyshev(int a1, int a2);   
     float euclid(int a1, int a2);   
     int dist_sq(int a1, int a2);   
-    int f4a8ac0(int a1, int a2, int *a3, int *a4);
+    int map_dist_wrap(int a1, int a2, int *a3, int *a4);
     int direction(int a1, int a2);   
     void update_vis(int a1, int a2, Entity *a3);   
     int get_flagword(unsigned int *, int);  
@@ -579,15 +579,15 @@ struct Map {
     void f4a9f50();
     void f4aac90();
     int adjacent(int a1, int a2);   
-    int f4aba20(int a1, int a2);
+    int map_midpoint_loc(int a1, int a2);
     int f4aba70(int a1, int a2, unsigned a3, unsigned a4);
-    int f4b7dd0();
+    int net_local_computer_id();
     void f4bb160(int a1);
-    static Map * __cdecl f4c6fc0();
+    static Map * __cdecl map_get();
     void f4d05e0(unsigned a1, int *a2);
     void f4ecc90();
-    int f4edbb0(int a1);
-    int f4edc30(int, unsigned int);
+    int map_loc_occupied_by_army(int a1);
+    int map_loc_free_for_terrain_mask(int, unsigned int);
     int f4edca0(int a1, int a2, int a3);
     int f4ede30(int a1, unsigned a2);
     void f4ee150(int, int, int, int, int, int, int);
@@ -599,9 +599,9 @@ struct Map {
     void f50ca30(int a1);
     void f519b30(int a1);
     void f51ab30(int a1, int a2, int a3, int a4);
-    int f525f10();
+    int unit_is_leader();
     void f52b6f0(int a1, int a2);
-    int f52d140();
+    int sel_get_current_army_id();
     unsigned f531fb0(unsigned a1, char *a2);
     int f532820(int, float, int, float, float);
     int f532c30(int **a1, int a2, int a3, int a4);
@@ -673,12 +673,12 @@ struct E2Lv {
         char raw[76];
     };
 
-    void f4b1c20(char a1, char a2, int a3);
-    void f4b1cc0(int a1, char a2, int a3);
-    void f4b1d00(int a1, char a2, int a3);
-    int f4b1d40();
-    char * f4b1db0(char a1);
-    void f4b30e0(char *);
+    void net_option_set_value(char a1, char a2, int a3);
+    void net_option_set_min(int a1, char a2, int a3);
+    void net_option_set_max(int a1, char a2, int a3);
+    int net_options_turn_time_limit_ms();
+    char * net_option_at(char a1);
+    void net_set_scenario_name(char *);
 };
 
 struct E2Mk {
@@ -691,7 +691,7 @@ struct E2Mk {
     int h;   
 
     void f468320(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void f4a9e60(unsigned a1, unsigned a2);
+    void map_or_loc_flags_if_masked(unsigned a1, unsigned a2);
     void f4a9f50();
     void f4aac90();
 };
@@ -699,7 +699,7 @@ struct E2Mk {
 struct E2Sw4 {
     unsigned char pad000[8];
 
-    int f4bf0a0(void *a1);
+    int bitset_write(void *a1);
 };
 
 struct E2Sw1 {
@@ -748,23 +748,23 @@ struct E2Sw5 {
     int f_15b0;   
     unsigned char pad15b4[1716];
 
-    int f40b7d0(void *a1);
-    int f40c230(void *a1);
-    int f40ccf0(void *a1);
-    int f40d9f0(void *a1);
-    int f40e4e0(void *a1);
-    int f40f600(void *a1);
+    int tick_alarm_list_save(void *a1);
+    int turn_alarm_list_save(void *a1);
+    int event_alarm_list_save(void *a1);
+    int move_alarm_list_save(void *a1);
+    int discover_alarm_list_save(void *a1);
+    int champion_brain_list_save(void *a1);
     int f482af0(const char *);
     int f4839a0(void *a1, void *a2, void *a3);
-    int f4a5440(void *a1);
-    int f4a54e0(void *a1);
+    int map_write_cells(void *a1);
+    int map_write_loc_flags(void *a1);
     int f4bce20(int *);
-    int f4c4010(void *a1);
-    int f4c7390(void *a1);
-    int f4c8fc0(void *a1);
+    int quest_list_write(void *a1);
+    int region_map_write(void *a1);
+    int scenario_flags_write(void *a1);
     int f4f6bc0(void *a1);
-    int f52b3b0(void *a1);
-    int f52d040(void *a1);
+    int polymorph_table_save(void *a1);
+    int sel_save_to_file(void *a1);
 };
 
 struct Region2 {
@@ -784,29 +784,29 @@ struct Region2 {
     int a5[16];   
     int w198;   
 
-    void f4c51a0();
-    void f4c51d0();
-    Region2 * f4c5200();
-    void f4c5210();
-    char * f4c5220();
-    void f4c5230(const char *);
-    int f4c52a0(int a1);
-    int f4c52c0(int a1);
-    void f4c52e0(int a1, int a2);
-    void f4c5310(int a1, int a2);
+    void map_region_init();
+    void map_region_free();
+    Region2 * map_region_ctor();
+    void map_region_dtor_thunk();
+    char * map_region_get_name();
+    void map_region_set_name(const char *);
+    int map_region_has_race(int a1);
+    int map_region_has_faith(int a1);
+    void map_region_set_race(int a1, int a2);
+    void map_region_set_faith(int a1, int a2);
     EntR * f4c54b0(int a1, EntR *a2);
     void f4c5800();
-    int f4c5840(void *a1);
-    int f4c5950(void *a1);
-    void f4c6f70();
-    Cq421 * f4c6fb0();
-    char * f4c6fc0();
+    int map_region_write(void *a1);
+    int map_region_read(void *a1);
+    void map_region_free_neighbor_list();
+    Cq421 * region_map_get();
+    char * map_get();
     void f4c6fd0(int a1, unsigned a2, int *a3, GameScript *a4);
     short * f4c70f0(int a1, unsigned a2);
     short * f4c7150(short *a1, unsigned a2);
-    int f4c71c0(int a1, int *a2, int *a3, int *a4);
-    void f4c7240(unsigned a1, int *a2, GameScript *a3);
-    int f4c72e0(int a1, int a2);
+    int map_region_get_strengths(int a1, int *a2, int *a3, int *a4);
+    void map_region_enum_adjacent_regions(unsigned a1, int *a2, GameScript *a3);
+    int map_region_add_adjacency(int a1, int a2);
     int f4c8660();
     int f4c8670();
 };
@@ -981,7 +981,7 @@ struct EntC {
     int f44f190(int a1);
     void f451d30(int, int);
     int slot_fe0(int a1);   
-    int f452410(GameScript *a1, unsigned a2, lom_svpay a3);
+    int city_enum_possible_buildings(GameScript *a1, unsigned a2, lom_svpay a3);
     int go(int a1);
     int f(int a1, int a2, int a3, int a4);
 };
@@ -1143,7 +1143,7 @@ struct EntR {
     unsigned f407d60();
     unsigned f407d70();
     unsigned int f407d80();
-    NodeC * f4102e0(int *a1);
+    NodeC * army_find_champion_with_brain(int *a1);
     void f410af0(int a1);
     void f411760();
     void f4117f0(int a1);
@@ -1188,16 +1188,16 @@ struct EntR {
     int f421960();
     int enter(EntR *, int);  
     void f422d90();
-    void f4237d0(int a1);
-    int f423ff0(int a1);
-    void f4245a0();
-    void f424990(int a1, int a2);
-    int f426a10();
+    void army_teleport(int a1);
+    int army_unit_military_units_remaining(int a1);
+    void army_exit_site();
+    void army_split_units_to_player(int a1, int a2);
+    int army_turns_to_destination();
     void f426b40(int *a1);
     int f426d20();
-    int f427130(int a1);
-    int f427820(int *a1);
-    void f427950(int *a1);
+    int army_unit_has_special_effect(int a1);
+    int path_pool_store(int *a1);
+    void path_pool_release_path(int *a1);
     void f42c260();
     void f42c290();
     void *f431160(int a1);
@@ -1215,25 +1215,25 @@ struct EntR {
     void f4ba8d0(int *a1);
     void f4bb140(int *a1);
     void f4bbb70(int *a1, int *a2);
-    int f4c1b40(int a1, int a2);
-    void f4c1bc0(char *);
-    void f4c1c20(char *);
-    int f4c1c50();
+    int army_send_prisoner_and_escort(int a1, int a2);
+    void army_make_prisoner_of(char *);
+    void army_set_held_prisoner(char *);
+    int army_has_prisoners();
     int f4c1c90(unsigned a1);
-    int f4c1cc0();
-    int f4c1cf0();
+    int army_prisoners_unconscious();
+    int army_is_prisoner();
     int f4c1d30();
     void f4c1d70();
     int f4c2330();
-    void f4c2370();
+    void army_release_prisoners();
     void f4c23b0(char *);
-    void f4c2450();
+    void army_restore_from_prisoner();
     void f4c24e0();
-    void f4c2520();
+    void army_execute_prisoners();
     int f4c2a10(int a1);
     int f4c2a70();
-    int f4c37c0();
-    int f4e73e0();
+    int army_is_unconscious();
+    int army_unit_group_count();
     int f4e7700();
     void f4ecd20(EntR *a1, int a2);
     int f4ee130(int a1);
@@ -1251,7 +1251,7 @@ struct EntR {
     __int64 f5221f0(int a1, int a2);
     int f522870();
     void f52bb10(int a1, int a2);
-    void f52bc40();
+    void selection_clear();
     int f52d160();
     void f52ff40(int *a1);
     int go(S12Tsp *a1);
@@ -1371,7 +1371,7 @@ struct G10Fq2 {
     char dir[260];   
 
     void f504f60();
-    void f504fb0(int a1, int a2);
+    void save_trim_temp_log(int a1, int a2);
     void f5050d0();
     char * f505110(int, int);
 };
@@ -1496,7 +1496,7 @@ struct G11Pk2 {
     void f4896c0();
     void f48a080(int a1);
     void f4a19c0(int a1, int a2, int a3);
-    void f4b2310();
+    void net_send_options_packet();
     int f50b9a0();
     int f50b9d0();
     void f4a19c0();   
@@ -2142,7 +2142,7 @@ struct G1APs6E {
 };
 
 struct G1BGs {
-    void f40c900(G1BNodeC *a1);
+    void event_alarm_broadcast(G1BNodeC *a1);
 };
 
 struct G1BNode {
@@ -2166,8 +2166,8 @@ struct G1BNodeC {
     int idx;   
     G1BNodeC *next;   
 
-    int f40c650(int *a1);
-    int f40c700(int *a1);
+    int event_alarm_node_write(int *a1);
+    int event_alarm_node_read(int *a1);
     void * operator_new(unsigned a1);
     void operator_delete(void *a1);
 };
@@ -2429,7 +2429,7 @@ struct G3GMapx {
 };
 
 struct G3MSub4d4c {
-    void f40b620(GameScript *a1, unsigned a2, int a3);
+    void tick_alarm_list_run(GameScript *a1, unsigned a2, int a3);
 };
 
 struct G3MapOr {
@@ -2462,14 +2462,14 @@ struct G4CLQ {
     int on;   
     unsigned char pad088[112];
 
-    int f47be80(void *a1);
-    int f47bfb0(void *a1);
-    int f47bfe0(int *a1);
+    int path_job_submit_request(void *a1);
+    int path_job_pop_request(void *a1);
+    int path_job_push_result(int *a1);
     void f47c040(int *a1);
     void f47c280(void *a1);
     void f47c350();
     void f47c370(void *a1);
-    G5MapMv * f4c6fc0();
+    G5MapMv * map_get();
 };
 
 struct G4dsMgr {
@@ -2521,15 +2521,15 @@ struct G5Gs2 {
     char p_players_end[2080];   
     char lom_gap_1[460]; int selected;   
 
-    void f4805b0(int *a1);
+    void net_on_add_unit(int *a1);
     int f480620(int *a1);
     int f480650(int *a1);
     int f480680(int *a1);
-    int f4806b0(int a1, int a2, int a3, int a4, int a5);
+    int send_move_army_packet(int a1, int a2, int a3, int a4, int a5);
     int f480850(void *a1);
-    int f480f10(int *a1);
-    int f480f50(int *a1);
-    int f480f70(int a1);
+    int net_on_stop_army(int *a1);
+    int net_on_end_turn(int *a1);
+    int turn_end_for_player(int a1);
     int f481290();
     int f481510();
 };
@@ -2589,7 +2589,7 @@ struct G5Gs7 {
 
     int f481290();
     void f481f10();
-    void f4c8760();
+    void map_region_update_ownership();
     Cq421 *tm() { return (Cq421 *)((LOM_UNSHIFTED("include/lom/entity_map_state.h:2593: +: object of unknown layout"), (char *)this + 0x4dd8)); }
 };
 
@@ -2788,8 +2788,8 @@ struct G5GsI {
 
     int f483c50(int a1);
     int f4b2390(void *a1);
-    int f4b2440(int *a1);
-    void f4b29e0(int a1, int a2, char *a3);
+    int net_receive_chat(int *a1);
+    void ui_show_chat_message(int a1, int a2, char *a3);
 };
 
 struct G5GsJ {
@@ -2933,11 +2933,11 @@ struct G5MapMv {
     int f4a51c0(int a1, int a2);
     int f4b1260(int *, int, int);
     int f4b13a0(int);
-    void f4b13f0();
-    void f4b1460();
-    int f4b1490(void *a1, int *a2);
+    void map_path_init();
+    void map_path_free();
+    int army_compute_path(void *a1, int *a2);
     int f4b17d0(EntR *a1, int a2, int a3, int a4);
-    int f4b18c0(void *a1, int a2, int a3, int *a4, int *a5);
+    int map_path_make_straight_moves(void *a1, int a2, int a3, int *a4, int *a5);
 char lom_gap_8[388]; };
 
 struct G5NetMsg {
@@ -2953,13 +2953,13 @@ struct G5PlB {
     int f15dc;
     unsigned char pad15e0[1956];
 
-    int f4bb560();
+    int player_is_local();
     void f4bc9c0(Cur *a1);
     void f4bcb20();
 };
 
 struct G5PlD {
-    int f4bd5b0(int a1);
+    int player_set_leader_unit_type(int a1);
 };
 
 struct G5Prog7 {
@@ -2985,11 +2985,11 @@ struct G5S2 {
     unsigned char pad014[16];
     int first;   
 
-    int f4eeb00(void *a1);
+    int map_write_scenario_sprites(void *a1);
 };
 
 struct G5S3 {
-    int f4c8fc0(void *a1);
+    int scenario_flags_write(void *a1);
 };
 
 struct G5S5 {
@@ -3029,7 +3029,7 @@ struct G5Scan {
 struct G5Sl {
     int f4bb0c0(int a1);
     int f4bb0e0(int a1);
-    int f4bb560();
+    int player_is_local();
 };
 
 struct G5Slot {
@@ -3038,7 +3038,7 @@ struct G5Slot {
 };
 
 struct G5XferF {
-    int f4b7380(int a1);
+    int net_clear_player_wait_bit(int a1);
 };
 
 struct G5XferG {
@@ -3046,7 +3046,7 @@ struct G5XferG {
 };
 
 struct G7E30 {
-    void f4b0d80();
+    void mount_type_release_imps();
     void f4b0dc0(int *a1, int *a2);
 };
 
@@ -3065,12 +3065,12 @@ struct G7Pb {
     int cur;   
     short *buf;   
 
-    int f4a4100(const char *);
+    int lightning_load_palette(const char *);
 };
 
 struct G7Rs {
-    void f4b45f0();
-    void f4b4610();
+    void net_clear_messages();
+    void net_tick_flush_pending();
     void f4b4a50();
     void f4b6f70();
 };
@@ -3093,9 +3093,9 @@ struct G7Sub {
 struct G7Tab {
     int v[100];   
 
-    void f4a1930();
-    void f4a1950(int a1, int a2);
-    int f4a19a0(int a1, int a2);
+    void combat_spells_used_clear();
+    void combat_spells_used_add(int a1, int a2);
+    int combat_spells_used_get(int a1, int a2);
 };
 
 struct __attribute__((aligned(8))) G7Tm {
@@ -3271,7 +3271,7 @@ struct GameState {
     void f41d2f0(EntR *a1, int a2);
     void f429150(int a1, int a2, int a3, int a4, int a5);
     int f4298a0(int a1, int *a2, int *a3);
-    void f431a10(Barter *a1);
+    void barter_send_state(Barter *a1);
     int f43c4e0(int *);
     int f449b10(int *a1);
     S12Tsp * f44c0c0(int a1, int *a2);
@@ -3284,7 +3284,7 @@ struct GameState {
     void f4605b0();
     void f460eb0(int a1);
     unsigned f460fb0();
-    int f47c520();
+    int path_worker_start_thread();
     int f47c570(int *a1, int a2);
     int f47c9e0(int a1);
     int f4828d0(unsigned char a1, short a2);
@@ -3302,24 +3302,24 @@ struct GameState {
     void f488640();
     void f48a080(int a1);
     void f4a1c10(D5Pl *a1, D5Pl *a2, int a3);
-    int f4bec20(int *a1);
-    int f4c0400(int *a1);
+    int player_apply_set_data(int *a1);
+    int player_apply_set_name(int *a1);
     void f4c1120(int a1);
-    void f4c1320(int a1, int a2, int a3, int a4);
-    int f4c19b0(int a1, int a2);
-    int f4c1a30(int *a1);
+    void army_send_free_prisoners(int a1, int a2, int a3, int a4);
+    int army_send_stealth_mode(int a1, int a2);
+    int army_apply_stealth_mode(int *a1);
     void f4c1e80(int a1, int a2);
-    void f4c2550(int a1, int a2);
+    void army_send_execute_prisoners(int a1, int a2);
     void f507260(int a1);
     int f507b60(int *a1);
     void f50ba00();
     int f51ba70();
     int f527920(int *a1);
-    void * f52d240();
+    void * sel_find_current_army();
     int f52d710(int a1);
-    void f5303b0(int a1);
+    void sel_post_packet_54(int a1);
     int f5303f0(int *a1);
-    void f5304c0(int a1);
+    void sel_post_packet_55(int a1);
     int *p(int o) { return (int *)((char *)this + o); }
     Entity * lookup_city(int a1, int a2);
     MvPl *pl(int o)
@@ -3357,7 +3357,7 @@ struct GsQ {
     char p_players_end[2080];   
     char lom_gap_3[460]; int selected;   
 
-    int f44ffd0(void *a1);
+    int net_handle_hire_unit(void *a1);
     int f45c460(int a1, int a2);
     int f45c5e0(int a1, int a2, int a3);
     int f480130(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int *a8, int *a9, int a10, int a11);
@@ -3371,7 +3371,7 @@ struct Holder_2 {
 
     int f4154a0();
     signed char f4e72b0(int a1);
-    void f4e7300();
+    void army_layout_unit_groups();
 };
 
 struct I3Rec {
@@ -3444,47 +3444,47 @@ struct ListC {
     int mode;   
     NodeA *cur;   
 
-    int f40b460(NodeA *a1, int a2);
-    int f40b4d0(int a1);
-    NodeA * f40b550();
-    void f40b5d0(NodeA *a1);
-    void f40b5e0();
-    void f40b620(void *a1, unsigned a2, unsigned a3);
-    int f40b6d0(int *a1);
-    int f40b7d0(int *a1);
-    int f40bec0(NodeB *a1, int a2);
-    int f40bf30(int a1);
-    NodeB * f40bfb0();
-    void f40c030(NodeB *a1);
-    void f40c040();
-    void f40c080(void *a1, int a2, int a3);
-    int f40c130(int *a1);
-    int f40c230(int *a1);
-    unsigned f40c820(G1BNodeC *a1, unsigned a2, unsigned a3, int a4, int a5);
-    int f40c9c0(int a1);
-    int f40ca40(int, int);
-    G1BNodeC * f40ca70();
-    void f40caf0(G1BNodeC *a1);
-    void f40cb00();
-    int f40cbf0(int *a1);
-    int f40ccf0(int *a1);
+    int tick_alarm_list_insert(NodeA *a1, int a2);
+    int tick_alarm_list_cancel(int a1);
+    NodeA * tick_alarm_node_alloc();
+    void tick_alarm_node_recycle(NodeA *a1);
+    void tick_alarm_list_clear();
+    void tick_alarm_list_run(void *a1, unsigned a2, unsigned a3);
+    int tick_alarm_list_load(int *a1);
+    int tick_alarm_list_save(int *a1);
+    int turn_alarm_list_insert(NodeB *a1, int a2);
+    int turn_alarm_list_cancel(int a1);
+    NodeB * turn_alarm_node_alloc();
+    void turn_alarm_node_recycle(NodeB *a1);
+    void turn_alarm_list_clear();
+    void turn_alarm_list_run(void *a1, int a2, int a3);
+    int turn_alarm_list_load(int *a1);
+    int turn_alarm_list_save(int *a1);
+    unsigned event_alarm_list_insert(G1BNodeC *a1, unsigned a2, unsigned a3, int a4, int a5);
+    int event_alarm_list_cancel(int a1);
+    int event_alarm_list_find_by_key(int, int);
+    G1BNodeC * event_alarm_node_alloc();
+    void event_alarm_node_recycle(G1BNodeC *a1);
+    void event_alarm_list_clear();
+    int event_alarm_list_load(int *a1);
+    int event_alarm_list_save(int *a1);
     void f40e220();
-    void f40ef60();
-    int f40efd0(NodeC *a1);
-    int f40f140(int a1);
+    void champion_brain_list_free();
+    int champion_brain_list_set(NodeC *a1);
+    int champion_brain_list_remove(int a1);
     int f40f1c0(void *, unsigned int, int, int);
-    void f40f220(Entity *, unsigned int, lom_svpay, int, int);
-    NodeC * f40f3a0();
-    void f40f420(NodeC *a1);
-    void f40f430();
+    void champion_brain_list_enum_matching(Entity *, unsigned int, lom_svpay, int, int);
+    NodeC * champion_brain_alloc();
+    void champion_brain_recycle(NodeC *a1);
+    void champion_brain_list_clear();
     void f40f460(GameScript *a1);
-    NodeC * f40f4e0(int);
-    int f40f500(int *a1);
-    int f40f600(int *a1);
+    NodeC * champion_brain_list_find(int);
+    int champion_brain_list_load(int *a1);
+    int champion_brain_list_save(int *a1);
     void f469d80(float a1);
     void f469e80(float a1);
-    ListC * f4755e0();
-    void f4756c0(ListC *a1);
+    ListC * display_lock_render_buffer();
+    void display_unlock_render_buffer(ListC *a1);
     int f482ac0(int a1, int a2);
     void f495370(char *a1);
     void f495db0(void *a1, int a2, int a3);
@@ -3493,15 +3493,15 @@ struct ListC {
     void f4a9ca0(int a1);
     int f4bbf80(int a1, int a2, int a3);
     int f4c10e0();
-    int f4c5c00();
-    void f4c5ef0(int a1, int a2);
+    int region_map_free();
+    void region_map_alloc(int a1, int a2);
     int f4ef2e0();
     void f5000f0(int a1);
     void f504ce0(int a1, int a2);
     void f505970(int a1, int a2);
     void f5059a0(int a1, float a2);
     void f51ab30(int a1, int a2, int a3, int a4);
-    int f52b260();
+    int polymorph_table_clear();
     int f52c720(int a1);
 };
 
@@ -3514,10 +3514,10 @@ struct LocObs {
     char lom_gap_1[24]; int f1b8;   
 
     void f4a90b0(int a1);
-    int f4acea0(int a1, int a2);
+    int map_same_region(int a1, int a2);
     void fn_4c5ef0(int a1, int a2);   
-    void f4c6660();
-    void f4c8cf0();
+    void region_map_label_connectivity();
+    void region_map_clear_cells();
     void f4f76b0();
     int f521c70(int a1, int a2);
     int same(unsigned fl, int b, int a)
@@ -3528,14 +3528,14 @@ struct LocObs {
             return 1;
         if (fl & 0x40000) {
             if (f1b8 == 0)
-                f4c6660();
+                region_map_label_connectivity();
             if (b >= 0 && a >= 0 && b < cnt && a < cnt)
                 return *(short *)(base + 2 + b * 6) == *(short *)(base + 2 + a * 6) ? 1 : 0;
             return 0;
         }
         if (fl & 0x80000) {
             if (f1b8 == 0)
-                f4c6660();
+                region_map_label_connectivity();
             if (b >= 0 && a >= 0 && b < cnt && a < cnt)
                 return *(short *)(base + 4 + b * 6) == *(short *)(base + 4 + a * 6) ? 1 : 0;
         }
@@ -3556,7 +3556,7 @@ struct Loc_2 {
     unsigned char pad1b4[8];
     char cs[24];   
 
-    int f4c5ef0(int a1, int a2);
+    int region_map_alloc(int a1, int a2);
     int f4c7450(int *a1);
 };
 
@@ -3598,7 +3598,7 @@ struct M {
     char lom_gap_7[32]; char pmap_tail[1852];   
 
     float f4a89d0(int a1, int a2);
-    int f4abe50(int a1, int a2);
+    int map_loc_is_explored(int a1, int a2);
     int a(int, int);
 char lom_gap_8[388]; };
 
@@ -3765,7 +3765,7 @@ struct MapB9 {
     char lom_gap_7[32]; char pmap_tail[1852];   
 
     int f4131a0(int, unsigned int, int, int);
-    int f4edbb0(int a1);
+    int map_loc_occupied_by_army(int a1);
     int near_free(int a1, unsigned a2);
     int go(int a1, unsigned a2, int a3, int a4);
     int f4a7a50(int, unsigned int);
@@ -3864,7 +3864,7 @@ struct MapD {
 
     int f4a5170(int a1, int a2);
     float f4a5210(int a1, int a2);
-    int f4a55d0(int a1, int a2);
+    int map_fit_terrain_to_elevation(int a1, int a2);
     int f4a59d0(int, int, float);
     int f4a5cb0(int a1, int a2, int a3);
     int f4a5ed0(int a1, int a2, int a3);
@@ -3994,7 +3994,7 @@ struct MapT {
 
     void f454200(int a1, int a2, int a3);
     float f4a5210(int a1, int a2);
-    int f4a55d0(int a1, int a2);
+    int map_fit_terrain_to_elevation(int a1, int a2);
     int f4a5cb0(int a1, int a2, int a3);
     void f4a5f40(float *, int, int);
     void go(float *a1, int a2, int a3);
@@ -4039,9 +4039,9 @@ struct Map_2 {
     char pmap_tail[1852];   
 
     void f4a90b0(int a1);
-    int f4a91d0(int a1, int a2, int a3, int a4);
+    int map_zero_visibility(int a1, int a2, int a3, int a4);
     void f4a9220(int a1, int a2, int a3, int a4);
-    void f4a91d0();   
+    void map_zero_visibility();   
 };
 
 struct Map_3 {
@@ -4081,7 +4081,7 @@ struct Map_3 {
     unsigned char tiledefs[40];   
     char pmap_tail[1852];   
 
-    int f4a52e0(void *a1, int a2);
+    int map_read_cells(void *a1, int a2);
     void f4a90b0(int a1);
     int f4a9ca0(int a1);
 };
@@ -4103,7 +4103,7 @@ struct NodeA {
 
     void f40b0e0(GameScript *);
     int f40b180(void *);
-    int f40b2b0(int *a1);
+    int tick_alarm_node_read(int *a1);
     void * operator_new(unsigned a1);
     void operator_delete(void *a1);
     void go(GameScript *a1);
@@ -4121,8 +4121,8 @@ struct NodeB {
     int idx;   
 
     void f40bb40(GameScript *);
-    int f40bbe0(int *a1);
-    int f40bd10(int *a1);
+    int turn_alarm_node_write(int *a1);
+    int turn_alarm_node_read(int *a1);
     void * operator_new(unsigned a1);
     void operator_delete(void *a1);
     void go(GameScript *a1);
@@ -4301,8 +4301,8 @@ struct Page {
 };
 
 struct Pages {
-    int f491df0(char *a1);
-    int f491ec0(int a1);
+    int graphic_load_page_lbm(char *a1);
+    int graphic_get_page(int a1);
 };
 
 struct __attribute__((aligned(8))) Prog {
@@ -4329,19 +4329,19 @@ struct Sc512 {
     int f278;
 
     void f512350(int a1, int a2);
-    int f512710(int a1, LOM_VPI a2, LOM_VPI a3, LOM_VPI a4, int a5);
+    int tri_draw_textured_lit(int a1, LOM_VPI a2, LOM_VPI a3, LOM_VPI a4, int a5);
     int int_(int a1, int a2, int a3);
 };
 
 struct Scen {
     unsigned fl;   
 
-    Scen * f4c8f80();
-    void f4c8f90();
-    int f4c8fa0(void *a1);
-    int f4c8fc0(void *a1);
-    int f4c8fe0(int a1, int a2);
-    int f4c9030(int a1, unsigned *a2);
+    Scen * scenario_flags_ctor();
+    void scenario_flags_reset();
+    int scenario_flags_read(void *a1);
+    int scenario_flags_write(void *a1);
+    int scenario_flags_set(int a1, int a2);
+    int scenario_flags_get(int a1, unsigned *a2);
     unsigned int f4c9070(unsigned int);
     int f4c9090(int a1);
 };
@@ -4457,7 +4457,7 @@ struct State {
 };
 
 struct W4b4LevelSet {
-    int f4a8640(short a1);
+    int map_save_level(short a1);
 };
 
 struct W4c3Cfg {
@@ -4550,20 +4550,20 @@ struct WorldObj_3 {
     int f4a0ca0(int a1, int a2);
 };
 
-extern Blk g_5577e0;
+extern Blk camera_preset_matrix;
 extern Blk g_557820;
 extern Blk g_5578a0;
 extern G1BT_5 g_578098;
 extern G1BT_6 g_5780e8;
-extern Entity *g_5787b0;
+extern Entity *attack_target_entity;
 extern CSigsPlayer g_583138[];
-extern E1Ln *g_58340c;
+extern E1Ln *follower_free_list_head;
 extern Entity g_583440;
 extern E1Ln *g_5836f4;
 extern E3Sf *g_584ab0;
 extern B5876 g_5876d0;
 extern GameState g_5aa12c;
-extern Holder_2 g_5aad68;
+extern Holder_2 combat_defender_army;
 extern Entity g_5ab344;
 extern Entity g_5ab920;
 extern Entity g_5abefc;
@@ -4575,12 +4575,12 @@ extern Entity g_5ae22c;
 extern Entity *g_5ae94c;
 extern Entity *g_5ae950;
 extern Map g_5ae958;
-extern EntityTable g_5ae974;
-extern I3Rec *g_5ae9ac;
-extern TileDefs g_5aea30;
+extern EntityTable map_entity_table;
+extern I3Rec *map_cells;
+extern TileDefs terrain_types;
 extern E4Tr *g_5aeb84;
 extern ListC g_5aeed0;
-extern LocObs g_5aef04;
-extern EngPlayerRec g_5af194[16];
+extern LocObs region_map;
+extern EngPlayerRec player_table[16];
 extern G7Tab g_5ccffc;
-extern D2Cmd g_5d2ed0;
+extern D2Cmd ai_event_type;

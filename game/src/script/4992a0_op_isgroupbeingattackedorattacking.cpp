@@ -12,7 +12,7 @@ void __cdecl op_isgroupbeingattackedorattacking(GameScript *vm)
     {
         EngPlayerRec *p = (g_combat_none >= 0 && g_combat_none < 16) ? &g_players[g_combat_none] : 0;
         if (p == 0) {
-            vm->set_error_message(g_55c710);
+            vm->set_error_message(msg_no_player);
         } else {
             char *grp = (char *)p + (5928);
             if (grp != 0 && ((B498880 *)grp)->f498880(id) != 0) {

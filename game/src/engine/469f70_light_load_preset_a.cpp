@@ -1,9 +1,9 @@
 extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/c_g3dblk.h"
-extern G3DBlk g_5577e0;
+extern G3DBlk camera_preset_matrix;
 struct G3DHub {
-    void f519b30(int) __asm__("__ZN4E4Lt17light_rows_519b30Ei");
+    void f519b30(int) __asm__("__ZN4E4Lt35map_view_project_and_light_verticesEi");
 };
 extern G3DHub g_5876d0;
 struct G3DV64 {
@@ -25,7 +25,7 @@ struct G3DV64 {
 };
 void G3DV64::light_load_preset_a()
 {
-    blk = g_5577e0;
+    blk = camera_preset_matrix;
     upd();
     g_5876d0.f519b30(1);
 }

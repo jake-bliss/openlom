@@ -5,7 +5,7 @@ int G9Lx::f4d4a10(unsigned *key)
 {
     G9Sw t;
     char buf[1000];
-    f4d4b10(&t, key);
+    script_lex_next_token(&t, key);
     int *b;
     unsigned a = 0;
     if (err == 0) {
@@ -35,6 +35,6 @@ int G9Lx::f4d4a10(unsigned *key)
         f53a090(buf, "scan failed: %s: line %d column %d\r\n", LOM_I2P(char *, f874), f878, f87c);
     if (aux == 0)
         f4d4550();
-    f4d41c0(buf);
+    script_raise_error_message(buf);
     return 0;
 }

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/lp64.h"
-struct G5Chk5 { int f48a400() __asm__("__ZN6G5GsAW15net_role_48a400Ev"); };
+struct G5Chk5 { int f48a400() __asm__("__ZN6G5GsAW13net_game_roleEv"); };
 struct G5Gs82 { unsigned all_ready_481b40(); };
 unsigned G5Gs82::all_ready_481b40()
 {

@@ -4,7 +4,7 @@ struct __attribute__((aligned(8))) G11Ent {
 char lom_gap_0[104]; };
 struct G11Id {
     int idx;
-    G11Ent *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    G11Ent *f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
     int bit_521e50();
 };
 int G11Id::bit_521e50()

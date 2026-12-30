@@ -5,7 +5,7 @@ struct __attribute__((aligned(8))) P {
     char lom_gap_0[100]; int kind;
 };
 struct Q {
-    P *a() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    P *a() __asm__("__ZN5G11Id20unit_type_get_recordEv");
 };
 struct ArmyH : ArmyA {
     char *army_helper_401020(char *a);

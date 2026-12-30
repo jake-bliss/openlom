@@ -12,7 +12,7 @@ void __cdecl op_enterterrainsprite(GameScript *vm)
     if (fetch_unit(vm, &u)) {
         Entity *e = g_state.find(x, 1);
         if (!e)
-            vm->set_error_message(g_573af4);
+            vm->set_error_message(msg_no_terrain_sprite);
         else
             ((OhdBE *)u)->f4225a0(e, 0);
     }

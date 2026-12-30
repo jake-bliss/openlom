@@ -27,7 +27,7 @@ struct __attribute__((aligned(8))) E1It {
     char lom_gap_7[108]; E1Sl sl[1];
 };
 struct E1Lp {
-    E1It *f4fbe60(E1It *cur, int z) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei");
+    E1It *f4fbe60(E1It *cur, int z) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei");
 };
 struct __attribute__((aligned(8))) E1Ar {
     char p[0x15dc];
@@ -35,42 +35,42 @@ struct __attribute__((aligned(8))) E1Ar {
     char q[0x1d84 - 0x15e0];
 char lom_gap_1[500]; };
 struct E1Net {
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
-    void f4b7410(int a, int b, int c) __asm__("__ZN6J2Xfer7f4b7410Eiii");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
+    void net_send_file_compressed(int a, int b, int c) __asm__("__ZN6J2Xfer24net_send_file_compressedEiii");
 };
 struct E1Vm {
     void f4d09a0(int a, lom_svpay b, int c) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
 };
 struct E1Mp {
     void f4a85f0() __asm__("__ZN5G7Map7f4a85f0Ev");
-    void f4a8640(short a) __asm__("__ZN5G7Map7f4a8640Ei");
+    void map_save_level(short a) __asm__("__ZN5G7Map14map_save_levelEi");
     void f4a4b00(int a) __asm__("__ZN3Map11free_arraysEi");
     float f4a6460() __asm__("__ZN3Map8get_f2e0Ev");
-    void f4a6400(float a) __asm__("__ZN7M4a64009fn_4a6400Ef");
+    void f4a6400(float a) __asm__("__ZN7M4a640015map_rotate_viewEf");
     void f4a6470() __asm__("__ZN3Map14clear_entitiesEv");
 };
 struct E1Obj {
-    void f478a20() __asm__("__ZN9G4CSndObj7f478a20Ev");
-    void f478fb0() __asm__("__ZN4G4CS7f478fb0Ev");
-    void f478ff0() __asm__("__ZN9G4CSndObj7f478ff0Ev");
-    void f524230() __asm__("__Z23pool_each_523160_524230P7G12Pool");
-    void f4af530() __asm__("__ZN7T4af53014cls9_tu_4af530Ev");
-    void f4b0f10() __asm__("__ZN4G7Ar7f4b0f10Ev");
-    void f42e1b0() __asm__("__Z25spell_free_all_tab_42e1b0P8G1DSpTab");
-    void f43c2e0() __asm__("__ZN4Self14bldg_tu_43c2e0Ev");
+    void sound_stop_all_channels() __asm__("__ZN9G4CSndObj23sound_stop_all_channelsEv");
+    void sound_release_static_slots() __asm__("__ZN4G4CS26sound_release_static_slotsEv");
+    void sound_release_idle_dynamic_slots() __asm__("__ZN9G4CSndObj32sound_release_idle_dynamic_slotsEv");
+    void f524230() __asm__("__Z28unit_type_table_release_impsP7G12Pool");
+    void f4af530() __asm__("__ZN7T4af53026missile_types_release_impsEv");
+    void mount_types_release_imps() __asm__("__ZN4G7Ar24mount_types_release_impsEv");
+    void f42e1b0() __asm__("__Z27aura_type_table_free_imagesP8G1DSpTab");
+    void f43c2e0() __asm__("__ZN4Self30building_info_list_free_imagesEv");
     void f4f1890() __asm__("__ZN8G10EvArr22imp_release_all_4f1890Ev");
     void f50d110() __asm__("__ZN7T50d11014tsprite_50d110Ev");
-    void f519980() __asm__("__ZN5G11Fg16free_grid_519980Ev");
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
-    void f508b00() __asm__("__ZN5G11Rs18res_release_508b00Ev");
-    void f469e80(float a) __asm__("__ZN6G3FLtB16light_rot_469e80Ef");
+    void f519980() __asm__("__ZN5G11Fg25map_view_free_vertex_gridEv");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
+    void f508b00() __asm__("__ZN5G11Rs12tileset_freeEv");
+    void f469e80(float a) __asm__("__ZN6G3FLtB21camera_set_rotation_zEf");
     void f469bf0() __asm__("__ZN8G3GLight3updEv");
-    void f519a10() __asm__("__ZN4D2Gr7f519a10Ev");
+    void map_view_alloc_vertex_grid() __asm__("__ZN4D2Gr26map_view_alloc_vertex_gridEv");
     void f51ab90() __asm__("__ZN5G11Vw11view_51ab90Ev");
-    void f51a8c0(int a, int b) __asm__("__ZN5G11Or18set_origin2_51a8c0Eii");
+    void f51a8c0(int a, int b) __asm__("__ZN5G11Or33map_view_set_scroll_limit_screensEii");
     void f5000f0(int a) __asm__("__ZN4D5Sc19scene_switch_5000f0Ei");
-    void f5047e0(const char *a, const char *b, int c) __asm__("__ZN5G10Sn13msgbox_5047e0EPKcS1_j");
-    void f504ce0(int a, int b) __asm__("__ZN4E4Sc19view_refresh_504ce0Eii");
+    void f5047e0(const char *a, const char *b, int c) __asm__("__ZN5G10Sn15win_message_boxEPKcS1_j");
+    void f504ce0(int a, int b) __asm__("__ZN4E4Sc12view_refreshEii");
     void f48a340() __asm__("__ZN6G5GsAY22net_replay_msgs_48a340Ev");
 };
 struct E1Bt {
@@ -105,7 +105,7 @@ struct __attribute__((aligned(8))) E1Cb {
     char pend[0x230c0 - 0x5068 - 16 * 0x1d84];
     char lom_gap_11[460]; int f230c0;
     char *f453ab0() __asm__("__ZN7G2dGame15game_cmd_453ab0Ev");
-    int f483120(const char *s) __asm__("__ZN10J1Ld48312016load_game_483120El");
+    int f483120(const char *s) __asm__("__ZN10J1Ld48312019load_game_from_fileEl");
     void f481610(int a) __asm__("__ZN10E2Gs48161013time_set_viewEi");
     void f461ec0() __asm__("__ZN8G3GWorld20sync_first_live_unitEv");
     void f488660(short a, int b) __asm__("__ZN6G5GsAN15set_pair_488660Ess");
@@ -113,22 +113,22 @@ struct __attribute__((aligned(8))) E1Cb {
     int combat_reload();
 };
 extern SoundManager g_585408;
-extern E1Obj g_5cd2ec, g_5cd2f8, g_5cd328, g_5cd334, g_5cd310, g_5aee6c, g_5cd304, g_5876d0, g_587954, g_584ae8;
-extern E1Net *g_5d1e84;
+extern E1Obj g_5cd2ec, spell_missile_type_table, g_5cd328, g_5cd334, g_5cd310, spell_table, g_5cd304, g_5876d0, g_587954, g_584ae8;
+extern E1Net *network_session;
 extern E1Net g_5cd358;
-extern E1Vm *g_5a7b78;
+extern E1Vm *game_script_vm;
 extern int g_5a7c64, g_5a7c68;
-extern short g_5cd1c0;
-extern E1Ln *g_58340c;
+extern short combat_proc_id;
+extern E1Ln *follower_free_list_head;
 extern E1Ln *g_5836f4;
 extern int g_587874, g_587878, g_5878f4, g_5878f8;
 extern char g_555f64[];
 extern char g_5575c8[];
 int E1Cb::combat_reload()
 {
-    g_585408.f478a20();
-    g_585408.f478fb0();
-    g_585408.f478ff0();
+    g_585408.sound_stop_all_channels();
+    g_585408.sound_release_static_slots();
+    g_585408.sound_release_idle_dynamic_slots();
     for (E1It *it = lp.f4fbe60(0, 0); it != 0; it = lp.f4fbe60(it, 0)) {
         for (int i = 0; i < it->f4c; i++)
             (&it->sl[0])[i].f4286d0(it->f28, i);
@@ -143,14 +143,14 @@ int E1Cb::combat_reload()
     if (sel != 0) {
         int want = sel->f15dc;
         int have;
-        if (g_5d1e84 != 0)
-            have = g_5d1e84->f4b7dd0();
+        if (network_session != 0)
+            have = network_session->net_local_computer_id();
         else
             have = 1;
         if (want != have)
             sel = 0;
     }
-    g_5a7b78->f4d09a0(g_5a7c64, LOM_GPAY(g_5a7c68), 0);
+    game_script_vm->f4d09a0(g_5a7c64, LOM_GPAY(g_5a7c68), 0);
     if (sel != 0) {
         int n = 0;
         int other = 0;
@@ -172,25 +172,25 @@ int E1Cb::combat_reload()
         if (n > 0)
             f230c0 = 1;
         mp.f4a85f0();
-        mp.f4a8640(g_5cd1c0);
-        f488660(g_5cd1c0, f230c0 != 0);
+        mp.map_save_level(combat_proc_id);
+        f488660(combat_proc_id, f230c0 != 0);
     }
     g_584ae8.f51a8c0(0, 0);
     f481610(fa8);
     g_5cd2ec.f524230();
-    g_5cd2f8.f4af530();
-    g_5cd328.f4b0f10();
+    spell_missile_type_table.f4af530();
+    g_5cd328.mount_types_release_imps();
     g_5cd334.f42e1b0();
     g_5cd310.f43c2e0();
-    g_5aee6c.f4f1890();
+    spell_table.f4f1890();
     g_5cd304.f50d110();
-    while (g_58340c != 0) {
-        E1Ln *p = g_58340c;
-        g_58340c = g_58340c->next;
+    while (follower_free_list_head != 0) {
+        E1Ln *p = follower_free_list_head;
+        follower_free_list_head = follower_free_list_head->next;
         if (p != 0)
             ((E1Vd *)p)->d(1);
     }
-    g_58340c = 0;
+    follower_free_list_head = 0;
     while (g_5836f4 != 0) {
         E1Ln *p = g_5836f4;
         g_5836f4 = g_5836f4->next;
@@ -204,7 +204,7 @@ int E1Cb::combat_reload()
     }
     g_5836f4 = 0;
     g_5876d0.f519980();
-    g_587954.f495590();
+    g_587954.surface_free();
     E1Mp *m = &mp;
     m->f4a4b00(1);
     o4904.f508b00();
@@ -217,7 +217,7 @@ int E1Cb::combat_reload()
     m->f4a6400(fac - t);
     g_5876d0.f469e80(fac);
     g_5876d0.f469bf0();
-    g_5876d0.f519a10();
+    g_5876d0.map_view_alloc_vertex_grid();
     f4840 = 1;
     g_584ae8.f5000f0(fa8);
     g_587874 = g_5878f4;
@@ -227,7 +227,7 @@ int E1Cb::combat_reload()
     g_584ae8.f504ce0(1, 0);
     g_584ae8.f48a340();
     if (sel != 0) {
-        g_5cd358.f4b7410(0x53, 0, -1);
+        g_5cd358.net_send_file_compressed(0x53, 0, -1);
         f45cdd0();
     }
     f658 = -1;

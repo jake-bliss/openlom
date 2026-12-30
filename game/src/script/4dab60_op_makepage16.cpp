@@ -18,7 +18,7 @@ void __cdecl op_makepage16(GameScript *vm)
         goto report;
     }
     {
-        int r = ((B491cd0 *)g_5a7b50)->f491cd0(LOM_SLOT(vm), x, 1);
+        int r = ((B491cd0 *)imp_table)->graphic_new_page(LOM_SLOT(vm), x, 1);
         do { int _n = (g)->sp; if (_n != 0) { _n--; (g)->sp = _n; lom_cst(8, &((g)->stack[_n].tag),  ((1))); lom_sv_put((g)->stack[_n], (r)); } else { (g)->throw_error(3); } } while (0);
         return;
     }

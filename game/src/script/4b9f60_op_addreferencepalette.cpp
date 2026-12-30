@@ -14,7 +14,7 @@ void __cdecl op_addreferencepalette(GameScript *vm)
         s = 0;
     }
     if (s) {
-        int r = ((B4b9e20 *)g_5cd34c)->f4b9e20(s);
+        int r = ((B4b9e20 *)g_5cd34c)->sprite_ref_palette_add(s);
         VM_PUSH_LOCALVAL(vm, 1, r);
     } else {
         VM_PUSH_LOCALVAL(vm, 1, -1);

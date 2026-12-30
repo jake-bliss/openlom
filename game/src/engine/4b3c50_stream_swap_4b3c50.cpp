@@ -11,7 +11,7 @@ void G7Fp::f4b3c50()
     if (m->menu_mood != 0)
         ((G7A *)m)->f4b3a40();
     else
-        ((G7A *)m)->f4b3ac0();
+        ((G7A *)m)->snd_build_mood_track_name();
     m->part = 1 - m->part;
     s->fp = ((G7Rm2 *)&g_584ae8)->f4fe6e0(m->next);
     f4b3990();

@@ -48,7 +48,7 @@ int E4Vw::f5192d0(char k)
     }
     p[(106)] -= dx;
     p[(107)] -= dy;
-    g_5ae974.f4f6540(-dx, -dy);
+    map_entity_table.f4f6540(-dx, -dy);
     g_5a9e04.f472b80(-dx, -dy);
     return 1;
 }

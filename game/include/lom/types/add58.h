@@ -44,17 +44,17 @@ struct ArmyC_2 {
     int cur;
     unsigned char pad54[112];
     unsigned char slots[1140];
-    int f424750(unsigned m, int a);
-    void f426590(int n, unsigned mask);
-    int f4235e0(int i);
-    int f424ce0(int i);
-    int f424d30(int i);
-    int f424d80(int i);
-    int f424dd0(int i);
-    void f424e20(void *a, unsigned b, int *c, int i);
-    void f424e80(void *a, unsigned b, int *c, int i);
-    void f424ee0(void *a, unsigned b, int *c, int i);
-    void f424f40(void *a, unsigned b, int *c, int i);
+    int army_teleport_units(unsigned m, int a);
+    void army_restore_health(int n, unsigned mask);
+    int army_unit_count_castable_spells(int i);
+    int army_unit_current_combat_attack_spell(int i);
+    int army_unit_current_combat_defend_spell(int i);
+    int army_unit_current_terra_spell(int i);
+    int army_unit_current_general_spell(int i);
+    void army_unit_enum_combat_attack_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_combat_defend_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_terra_spells(void *a, unsigned b, int *c, int i);
+    void army_unit_enum_general_spells(void *a, unsigned b, int *c, int i);
 };
 
 struct __attribute__((aligned(8))) ArmyD {
@@ -415,7 +415,7 @@ struct ArmyH_5 {
     int cur;
     unsigned char pad54[112];
     unsigned char slots[1140];
-    void *f429560(int, int *);
+    void *army_find_artifact_in_units(int, int *);
 };
 
 struct ArmyH_6 {
@@ -554,7 +554,7 @@ struct __attribute__((aligned(8))) ArmyN {
 };
 
 struct ArmyObj {
-    int f4edc30(int, int);
+    int map_loc_free_for_terrain_mask(int, int);
 };
 
 struct ArmyObj_10 {
@@ -632,7 +632,7 @@ struct ArmyObj_18 {
 };
 
 struct ArmyObj_19 {
-    char *f432a60(int a, int b);
+    char *barter_item_for_current_player(int a, int b);
 };
 
 struct __attribute__((aligned(8))) ArmyObj_2 {
@@ -649,11 +649,11 @@ struct ArmyObj_20 {
 };
 
 struct ArmyObj_21 {
-    int f530200(void **a, int *b);
+    int sel_get_army_and_unit(void **a, int *b);
 };
 
 struct ArmyObj_22 {
-    int f42c460(int owner, int idx);
+    int art_unit_can_wield(int owner, int idx);
 };
 
 struct ArmyObj_3 {
@@ -700,9 +700,9 @@ struct ArmyPair {
     int w0;
     int w1;
     int w2;
-    int f42f3c0(int, int, unsigned *);
-    int f42f430(int, int, int);
-    int f42f480(int, int, int *);
+    int autocalc_count_units_with_fate(int, int, unsigned *);
+    int autocalc_set_unit_fate(int, int, int);
+    int autocalc_get_unit_fate(int, int, int *);
     ArmyPair();
     ~ArmyPair();
 };

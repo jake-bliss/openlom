@@ -44,7 +44,7 @@ G9V2 G9Lt::f4ea470(int idx, int kind)
         v.p = n214;
         return v;
     case 9:
-        u = f4e9f00();
+        u = ui_selection_box_get_mask();
     }
     v.t = 1;
     v.p = u;

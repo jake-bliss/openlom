@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/machine.h"
 struct G3MSub4d4c {
-    void f40b620(GameScript *vm, unsigned v, int one) __asm__("__ZN8G1BListA7f40b620EPvjj");
+    void tick_alarm_list_run(GameScript *vm, unsigned v, int one) __asm__("__ZN8G1BListA19tick_alarm_list_runEPvjj");
 };
 struct __attribute__((aligned(8))) G3MCombat9b0 {
     char p0[0x4d4c];
@@ -13,6 +13,6 @@ struct __attribute__((aligned(8))) G3MCombat9b0 {
 };
 void G3MCombat9b0::combat_reload_map()
 {
-    s4d4c.f40b620(g_vm_5a7b78, f5008, 1);
+    s4d4c.tick_alarm_list_run(g_vm_5a7b78, f5008, 1);
     f45c9e0();
 }

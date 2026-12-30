@@ -17,9 +17,9 @@ struct G {
 struct A : ArmyA {
     void b(int) __asm__("__ZN5ArmyH21army_apply_slot_movesEi");
 };
-extern int g_5a7d8c;
-extern int g_5a7bf4, g_5a7bf8;
-extern G *g_5a7b78;
+extern int local_player_record_index;
+extern int army_changed_proc, g_5a7bf8;
+extern G *game_script_vm;
 struct Self : GameState {
     int army_tu_41e250(Msg *m);
 };
@@ -30,7 +30,7 @@ int Self::army_tu_41e250(Msg *m)
         return 0;
     int owner = a->owner;
     int idx;
-    if (owner == PF(g_5a7d90, int, g_5a7d8c << 10) && (a->flags & 0x20))
+    if (owner == PF(g_5a7d90, int, local_player_record_index << 10) && (a->flags & 0x20))
         idx = lom_cld(8, &(a->id));
     else
         idx = -1;
@@ -39,14 +39,14 @@ int Self::army_tu_41e250(Msg *m)
         A *b = (A *)lookup_army(idx, 0x2f);
         if (b && b->unit_count > 0) {
 #ifdef __LP64__
-            ((GameScript *)g_5a7b78)->exec_checked(g_5a7bf4, LOM_GPAY(g_5a7bf8), 0);
+            ((GameScript *)game_script_vm)->exec_checked(army_changed_proc, LOM_GPAY(g_5a7bf8), 0);
 #else
-            g_5a7b78->a(g_5a7bf4, g_5a7bf8, 0);
+            game_script_vm->a(army_changed_proc, g_5a7bf8, 0);
 #endif
             net_pop_unit2_4869d0(owner);
             return 1;
         }
-        ((Rec *)g_5a7d90)[g_5a7d8c].a(idx, -1);
+        ((Rec *)g_5a7d90)[local_player_record_index].a(idx, -1);
     }
     net_pop_unit2_4869d0(owner);
     return 1;

@@ -9,16 +9,16 @@ extern "C" int lom_clicks_fired(void);
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
-extern char g_584ae8[], g_584ca8[], g_584d60[], g_585b88[], g_585b8c[], g_5876d0[], g_5cd358[], g_5d1e84[];
+extern char g_584ae8[], g_584ca8[], g_584d60[], g_585b88[], g_585b8c[], g_5876d0[], g_5cd358[], network_session[];
 extern SoundManager g_585408;
 #include "../../include/lom/lp64.h"
 extern "C" int f53a110();
-extern "C" int f48c150() __asm__("__Z15net_step_48c150v");
+extern "C" int f48c150() __asm__("__Z17net_frame_advancev");
 extern int g_5834f4, g_5834e8, g_5834f0, g_5834ec, g_5834dc, g_583578, g_5834e0, g_5834e4;
-extern int g_5d2ca0, g_5a7d8c, g_5a7adc, g_585b90, g_5876d4, g_586780, g_58677c, g_586788;
+extern int app_quit_flag, local_player_record_index, g_5a7adc, g_585b90, g_5876d4, g_586780, ambient_volume_setting, g_586788;
 extern int g_5a8078[];
-extern char g_5a79e4;
-extern long g_5a7b78;
+extern char ui_edge_scroll_dir;
+extern long game_script_vm;
 extern char g_5a7a14[];
 struct E2Vt {
     int pad[4];
@@ -26,19 +26,19 @@ struct E2Vt {
 struct E2Ob {
     int f4c9810() __asm__("__ZN5G9Dlg7f4c9810Ev");
     void f51a930() __asm__("__ZN7E4GBase2v9Ev");
-    void f4b4610() __asm__("__ZN4G7Rs7f4b4610Ev");
+    void net_tick_flush_pending() __asm__("__ZN4G7Rs22net_tick_flush_pendingEv");
     int f4c5ca0(int a, int b) __asm__("__ZN4G9Tm7f4c5ca0Eii");
-    void f40b620(long a, int b, int c) __asm__("__ZN8G1BListA7f40b620EPvjj");
+    void tick_alarm_list_run(long a, int b, int c) __asm__("__ZN8G1BListA19tick_alarm_list_runEPvjj");
     void f4a6850() __asm__("__ZN5G7ZSl7f4a6850Ev");
     void f51ac00(void *p) __asm__("__ZN7E4GBase2v3El");
-    void f4a6a10(int a) __asm__("__ZN5G7ZSl7f4a6a10Ei");
-    void f5007e0(int a) __asm__("__ZN4E3Wd17win_redraw_5007e0Ei");
-    void f476c20() __asm__("__ZN5D1Gfx22gfx_flush_dirty_476c20Ev");
+    void sprite_zorder_draw_all(int a) __asm__("__ZN5G7ZSl22sprite_zorder_draw_allEi");
+    void f5007e0(int a) __asm__("__ZN4E3Wd14win_redraw_allEi");
+    void f476c20() __asm__("__ZN5D1Gfx19display_flush_dirtyEv");
     int f4f66a0(int t) __asm__("__ZN7T4f66a019shared_vslot_4f66a0Ei");
     int f4f6270() __asm__("__ZN11EntityTable14build_sorted_aEv");
     void f4f62f0() __asm__("__ZN11EntityTable14build_sorted_bEv");
-    void f4a2e60() __asm__("__ZN4G7Sl7f4a2e60Ev");
-    void f47aed0(int a) __asm__("__ZN9G4CSndObj7f47aed0Ei");
+    void lightning_tick() __asm__("__ZN4G7Sl14lightning_tickEv");
+    void sound_ambient_tick(int a) __asm__("__ZN9G4CSndObj18sound_ambient_tickEi");
 };
 struct E2Dv {
     virtual int __stdcall v0() = 0;
@@ -83,13 +83,13 @@ struct __attribute__((aligned(8))) E2Tk {
     int a228b0;
     int f482180() __asm__("__ZN6G5Gs1024time_players_idle_482180Ev");
     void f4819c0(int v) __asm__("__lom_abi_bb85e796d9");
-    int f484e10() __asm__("__ZN5G5GsZ21get_phase_flag_484e10Ev");
+    int f484e10() __asm__("__ZN5G5GsZ14game_pause_getEv");
     void f460eb0(int v) __asm__("__ZN5G3HPl25player_mask_update_460eb0Ei");
-    void f40afc0() __asm__("__ZN4G1BT22time_flush_cmds_40afc0Ev");
-    void f461a00() __asm__("__ZN4G3VG18combat_tick_461a00Ev");
+    void f40afc0() __asm__("__ZN4G1BT27army_flush_pending_commandsEv");
+    void f461a00() __asm__("__ZN4G3VG11combat_tickEv");
     void f481a30(int t) __asm__("__ZN6G5Gs8321end_turn_slots_481a30Ei");
     int f481f80() __asm__("__ZN5G5Gs918net_can_act_481f80Ev");
-    void f482020() __asm__("__ZN10E2Gs48202023time_left_banner_482020Ev");
+    void f482020() __asm__("__ZN10E2Gs48202028turn_timer_update_and_bannerEv");
     void f48a0e0() __asm__("__ZN6G5GsAV16net_watch_48a0e0Ev");
     void f417930() __asm__("__ZN2G714army_tu_417930Ev");
     void f504810() __asm__("__ZN4E4Bs14buttons_504810Ev");
@@ -109,7 +109,7 @@ unsigned E2Tk::main_tick()
         }
     }
     if ((int)(t0 - a228b0) < a228ac) {
-        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && g_5a79e4 > -1) {
+        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && ui_edge_scroll_dir > -1) {
             OBJ(E2Ob, g_5876d0)->f51a930();
             return 0;
         }
@@ -145,7 +145,7 @@ unsigned E2Tk::main_tick()
             }
         } else {
             int k;
-            E2Vt *nv = *(E2Vt **)g_5d1e84;
+            E2Vt *nv = *(E2Vt **)network_session;
             if (nv == 0 || (k = *(int *)((char *)nv + (272))) < 1)
                 k = 1;
             if (k < 2)
@@ -153,8 +153,8 @@ unsigned E2Tk::main_tick()
         }
     }
     g_5834dc = t0;
-    OBJ(E2Ob, g_5cd358)->f4b4610();
-    if (g_5d2ca0 != 0)
+    OBJ(E2Ob, g_5cd358)->net_tick_flush_pending();
+    if (app_quit_flag != 0)
         return 0;
     unsigned t1 = GetTickCount();
     g_583578 = 0;
@@ -171,14 +171,14 @@ unsigned E2Tk::main_tick()
         }
     }
     if (!ok) {
-        if (g_5a8078[g_5a7d8c * 256] == 3)
+        if (g_5a8078[local_player_record_index * 256] == 3)
             f461a00();
         int c = a5008 + 1;
         a5008 = c;
-        ((E2Ob *)&o4d4c)->f40b620(g_5a7b78, c, 0);
+        ((E2Ob *)&o4d4c)->tick_alarm_list_run(game_script_vm, c, 0);
         GetTickCount();
         f481a30(t1);
-        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && g_5a79e4 == -1)
+        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && ui_edge_scroll_dir == -1)
             ((E2Ob *)&o482c)->f4a6850();
 #ifdef __LP64__
         lom_dbg_tn("mvc", a4dc8, 0, 0, 0);
@@ -193,25 +193,25 @@ unsigned E2Tk::main_tick()
         f48a0e0();
         if (local_8 > 0 && (a5008 & 1) != 0 && f482180() != 0) {
             g_5834e0 = g_5834e0 + 1;
-            OBJ(E2Ob, g_584ca8)->f4a2e60();
+            OBJ(E2Ob, g_584ca8)->lightning_tick();
             return r;
         }
         g_5834e4 = g_5834e4 + 1;
         if (OBJ(E2Ob, g_584d60)->f4c9810() == 0) {
-            if (g_5a79e4 > -1) {
+            if (ui_edge_scroll_dir > -1) {
                 OBJ(E2Ob, g_5876d0)->f51a930();
             } else if (g_5a7adc != 0) {
                 OBJ(E2Ob, g_5876d0)->f51ac00(g_5a7a14);
-                ((E2Ob *)&o482c)->f4a6a10(0);
-                if (g_5a8078[g_5a7d8c * 256] == 8)
+                ((E2Ob *)&o482c)->sprite_zorder_draw_all(0);
+                if (g_5a8078[local_player_record_index * 256] == 8)
                     f504810();
                 OBJ(E2Ob, g_584ae8)->f5007e0(0);
                 OBJ(E2Ob, g_584ae8)->f476c20();
             }
         }
-        OBJ(E2Ob, g_584ca8)->f4a2e60();
+        OBJ(E2Ob, g_584ca8)->lightning_tick();
         E2Dv *d = *(E2Dv **)g_585b8c;
-        if (d != 0 && g_5a8078[g_5a7d8c * 256] == 2) {
+        if (d != 0 && g_5a8078[local_player_record_index * 256] == 2) {
             char loc4[4];
             d->v9(loc4);
             if ((loc4[0] & 5) != 0) {
@@ -233,11 +233,11 @@ unsigned E2Tk::main_tick()
         if (g_5876d4 == -1 && e != 0) {
             e->v6(&g_586780);
             int cur = g_586780;
-            if (cur < g_58677c) {
+            if (cur < ambient_volume_setting) {
                 cur = cur + 200;
                 g_586780 = cur;
-                if (cur > g_58677c) {
-                    cur = g_58677c;
+                if (cur > ambient_volume_setting) {
+                    cur = ambient_volume_setting;
                     g_586780 = cur;
                 }
                 E2Dv *e2 = *(E2Dv **)g_585b88;
@@ -246,34 +246,34 @@ unsigned E2Tk::main_tick()
         }
         int rr = f53a110();
         if (((rr * 100) + (((rr * 100) >> 31) & 0x7fff)) >> 15 == 0x2a)
-            g_585408.f47aed0(g_585b90);
-        if (g_5a8078[g_5a7d8c * 256] != 3)
+            g_585408.sound_ambient_tick(g_585b90);
+        if (g_5a8078[local_player_record_index * 256] != 3)
             f417930();
         return r;
     }
-    if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && g_5a79e4 > -1) {
+    if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && ui_edge_scroll_dir > -1) {
         OBJ(E2Ob, g_5876d0)->f51a930();
         return 0;
     }
     if (g_5a7adc != 0) {
         ((E2Ob *)&o482c)->f4a6850();
         OBJ(E2Ob, g_5876d0)->f51ac00(g_5a7a14);
-        ((E2Ob *)&o482c)->f4a6a10(0);
+        ((E2Ob *)&o482c)->sprite_zorder_draw_all(0);
         OBJ(E2Ob, g_584ae8)->f5007e0(0);
         OBJ(E2Ob, g_584ae8)->f476c20();
     }
     return 0;
 }
 #else
-extern char g_584ae8[], g_584ca8[], g_584d60[], g_585b88[], g_585b8c[], g_5876d0[], g_5cd358[], g_5d1e84[];
+extern char g_584ae8[], g_584ca8[], g_584d60[], g_585b88[], g_585b8c[], g_5876d0[], g_5cd358[], network_session[];
 extern SoundManager g_585408;
 extern "C" int f53a110();
 extern "C" int f48c150();
 extern int g_5834f4, g_5834e8, g_5834f0, g_5834ec, g_5834dc, g_583578, g_5834e0, g_5834e4;
-extern int g_5d2ca0, g_5a7d8c, g_5a7adc, g_585b90, g_5876d4, g_586780, g_58677c, g_586788;
+extern int app_quit_flag, local_player_record_index, g_5a7adc, g_585b90, g_5876d4, g_586780, ambient_volume_setting, g_586788;
 extern int g_5a8078[];
-extern char g_5a79e4;
-extern long g_5a7b78;
+extern char ui_edge_scroll_dir;
+extern long game_script_vm;
 extern char g_5a7a14[];
 struct E2Vt {
     int pad[4];
@@ -281,19 +281,19 @@ struct E2Vt {
 struct E2Ob {
     int f4c9810();
     void f51a930();
-    void f4b4610();
+    void net_tick_flush_pending();
     int f4c5ca0(int a, int b);
-    void f40b620(long a, int b, int c);
+    void tick_alarm_list_run(long a, int b, int c);
     void f4a6850();
     void f51ac00(void *p);
-    void f4a6a10(int a);
+    void sprite_zorder_draw_all(int a);
     void f5007e0(int a);
     void f476c20();
     int f4f66a0(int t);
     int f4f6270();
     void f4f62f0();
-    void f4a2e60();
-    void f47aed0(int a);
+    void lightning_tick();
+    void sound_ambient_tick(int a);
 };
 struct E2Dv {
     virtual int __stdcall v0() = 0;
@@ -356,7 +356,7 @@ unsigned E2Tk::main_tick()
 {
     unsigned t0 = GetTickCount();
     if ((int)(t0 - a228b0) < a228ac) {
-        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && g_5a79e4 > -1) {
+        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && ui_edge_scroll_dir > -1) {
             OBJ(E2Ob, g_5876d0)->f51a930();
             return 0;
         }
@@ -392,7 +392,7 @@ unsigned E2Tk::main_tick()
             }
         } else {
             int k;
-            E2Vt *nv = *(E2Vt **)g_5d1e84;
+            E2Vt *nv = *(E2Vt **)network_session;
             if (nv == 0 || (k = *(int *)((char *)nv + 0x100)) < 1)
                 k = 1;
             if (k < 2)
@@ -400,8 +400,8 @@ unsigned E2Tk::main_tick()
         }
     }
     g_5834dc = t0;
-    OBJ(E2Ob, g_5cd358)->f4b4610();
-    if (g_5d2ca0 != 0)
+    OBJ(E2Ob, g_5cd358)->net_tick_flush_pending();
+    if (app_quit_flag != 0)
         return 0;
     unsigned t1 = GetTickCount();
     g_583578 = 0;
@@ -418,14 +418,14 @@ unsigned E2Tk::main_tick()
         }
     }
     if (!ok) {
-        if (g_5a8078[g_5a7d8c * 256] == 3)
+        if (g_5a8078[local_player_record_index * 256] == 3)
             f461a00();
         int c = a5008 + 1;
         a5008 = c;
-        ((E2Ob *)&o4d4c)->f40b620(g_5a7b78, c, 0);
+        ((E2Ob *)&o4d4c)->tick_alarm_list_run(game_script_vm, c, 0);
         GetTickCount();
         f481a30(t1);
-        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && g_5a79e4 == -1)
+        if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && ui_edge_scroll_dir == -1)
             ((E2Ob *)&o482c)->f4a6850();
         a4dcc = a4dc8;
         a4dc8 = 0;
@@ -437,25 +437,25 @@ unsigned E2Tk::main_tick()
         f48a0e0();
         if (local_8 > 0 && (a5008 & 1) != 0 && f482180() != 0) {
             g_5834e0 = g_5834e0 + 1;
-            OBJ(E2Ob, g_584ca8)->f4a2e60();
+            OBJ(E2Ob, g_584ca8)->lightning_tick();
             return r;
         }
         g_5834e4 = g_5834e4 + 1;
         if (OBJ(E2Ob, g_584d60)->f4c9810() == 0) {
-            if (g_5a79e4 > -1) {
+            if (ui_edge_scroll_dir > -1) {
                 OBJ(E2Ob, g_5876d0)->f51a930();
             } else if (g_5a7adc != 0) {
                 OBJ(E2Ob, g_5876d0)->f51ac00(g_5a7a14);
-                ((E2Ob *)&o482c)->f4a6a10(0);
-                if (g_5a8078[g_5a7d8c * 256] == 8)
+                ((E2Ob *)&o482c)->sprite_zorder_draw_all(0);
+                if (g_5a8078[local_player_record_index * 256] == 8)
                     f504810();
                 OBJ(E2Ob, g_584ae8)->f5007e0(0);
                 OBJ(E2Ob, g_584ae8)->f476c20();
             }
         }
-        OBJ(E2Ob, g_584ca8)->f4a2e60();
+        OBJ(E2Ob, g_584ca8)->lightning_tick();
         E2Dv *d = *(E2Dv **)g_585b8c;
-        if (d != 0 && g_5a8078[g_5a7d8c * 256] == 2) {
+        if (d != 0 && g_5a8078[local_player_record_index * 256] == 2) {
             char loc4[4];
             d->v9(loc4);
             if ((loc4[0] & 5) != 0) {
@@ -477,11 +477,11 @@ unsigned E2Tk::main_tick()
         if (g_5876d4 == -1 && e != 0) {
             e->v6(&g_586780);
             int cur = g_586780;
-            if (cur < g_58677c) {
+            if (cur < ambient_volume_setting) {
                 cur = cur + 200;
                 g_586780 = cur;
-                if (cur > g_58677c) {
-                    cur = g_58677c;
+                if (cur > ambient_volume_setting) {
+                    cur = ambient_volume_setting;
                     g_586780 = cur;
                 }
                 E2Dv *e2 = *(E2Dv **)g_585b88;
@@ -490,19 +490,19 @@ unsigned E2Tk::main_tick()
         }
         int rr = f53a110();
         if (((rr * 100) + (((rr * 100) >> 31) & 0x7fff)) >> 15 == 0x2a)
-            g_585408.f47aed0(g_585b90);
-        if (g_5a8078[g_5a7d8c * 256] != 3)
+            g_585408.sound_ambient_tick(g_585b90);
+        if (g_5a8078[local_player_record_index * 256] != 3)
             f417930();
         return r;
     }
-    if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && g_5a79e4 > -1) {
+    if (OBJ(E2Ob, g_584d60)->f4c9810() == 0 && ui_edge_scroll_dir > -1) {
         OBJ(E2Ob, g_5876d0)->f51a930();
         return 0;
     }
     if (g_5a7adc != 0) {
         ((E2Ob *)&o482c)->f4a6850();
         OBJ(E2Ob, g_5876d0)->f51ac00(g_5a7a14);
-        ((E2Ob *)&o482c)->f4a6a10(0);
+        ((E2Ob *)&o482c)->sprite_zorder_draw_all(0);
         OBJ(E2Ob, g_584ae8)->f5007e0(0);
         OBJ(E2Ob, g_584ae8)->f476c20();
     }

@@ -3,7 +3,7 @@
  
 int G4dsSigs::v17()
 {
-    if (g_5831dc == 0)
+    if (sigs_session == 0)
         return 0;
     v1();
     return 1;

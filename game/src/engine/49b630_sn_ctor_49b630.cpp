@@ -7,6 +7,6 @@ G6Sn::G6Sn(lom_iptr a, lom_iptr b)
     a114 = 0;
     a118 = 1;
     g_583718 += 0x124;
-    f49ab00();
+    imp_reset();
     f49b450(a, b);
 }

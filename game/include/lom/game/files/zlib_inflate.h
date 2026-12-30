@@ -81,4 +81,4 @@ extern J4Uint g_5d51e8;
 extern J4Huft *g_5d4154;
 extern J4Huft *g_5d4150;
 extern int g_5d51f0;
-extern char g_55d368[6];
+extern char str_zlib_version[6];

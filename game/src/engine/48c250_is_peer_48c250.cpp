@@ -8,11 +8,11 @@ int __cdecl is_peer_48c250(int a)
     int r = a == g_583580 || a == g_583584;
     if (!r) {
 #ifdef __LP64__
-        char c = *((G7Lv *)((char *)&g_state + lom_gsoff(0x520)))->f4b1db0(8);
-        char *q = ((G7Lv *)((char *)&g_state + lom_gsoff(0x520)))->f4b1db0(8);
+        char c = *((G7Lv *)((char *)&g_state + lom_gsoff(0x520)))->net_option_at(8);
+        char *q = ((G7Lv *)((char *)&g_state + lom_gsoff(0x520)))->net_option_at(8);
 #else
-        char c = *((G7Lv *)((char *)&g_state + 0x520))->f4b1db0(8);
-        char *q = ((G7Lv *)((char *)&g_state + 0x520))->f4b1db0(8);
+        char c = *((G7Lv *)((char *)&g_state + 0x520))->net_option_at(8);
+        char *q = ((G7Lv *)((char *)&g_state + 0x520))->net_option_at(8);
 #endif
         char d = q[4];
         int x = c;

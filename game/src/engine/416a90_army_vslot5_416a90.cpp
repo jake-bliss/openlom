@@ -30,7 +30,7 @@
 #else
 #define SurfArg int
 #endif
-extern char g_5af194[];
+extern char player_table[];
 #ifdef __LP64__
 extern "C" void lom_log(int, const char *, ...);
 extern "C" char *getenv(const char *);
@@ -65,17 +65,17 @@ struct __attribute__((aligned(8))) B10bLk {
     char lom_gap_2[4]; char p0c[0x20 - 0xc];
 #endif
     B10bLk *f4950c0(SurfArg surf) __asm__("__ZN4G6PlC1EP5G6Dds");
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
-    void f496880(B10bHd *h, int x, int y, int z, int k) __asm__("__ZN5D4Pl620pl_blit_shade_496880EP4D4Spiihh");
-    void f496340(B10bHd *h, int x, int y, int z) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
+    void f496880(B10bHd *h, int x, int y, int z, int k) __asm__("__ZN5D4Pl625surface_blit_keyed_shadowEP4D4Spiihh");
+    void f496340(B10bHd *h, int x, int y, int z) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
     B10bLk(SurfArg surf) { f4950c0(surf); }
     ~B10bLk();
 char lom_gap_3[20]; };
-extern int g_583648;
+extern int surface_memory_bytes;
 inline B10bLk::~B10bLk()
 {
-    g_583648 -= 0x20;
-    f495590();
+    surface_memory_bytes -= 0x20;
+    surface_free();
 }
 struct __attribute__((aligned(8))) B10bSo {
     char p00[0x10];
@@ -86,7 +86,7 @@ struct __attribute__((aligned(8))) B10bSo {
 struct B10bFt : G6Imp {
 };
 struct B10bFm {
-    B10bFt *f491c20(int id) __asm__("__ZN8G6ImpArr7f491c20Ei");
+    B10bFt *graphic_slot_at(int id) __asm__("__ZN8G6ImpArr15graphic_slot_atEi");
 };
 struct B10bPlr {
     void f42d800(int v) __asm__("__ZN4Self18army_helper_42d800Ei");
@@ -122,17 +122,17 @@ struct B10bSq {
 struct B10bRs {
     void f500650(Rect4 rc) __asm__("__lom_abi_9092bb7100");
 };
-extern unsigned g_555870;
+extern unsigned army_combat_display_options;
 extern B10bHd *g_5787d8;
 extern int g_5787e0, g_5787e4;
 extern B10bHd *g_5787e8;
 extern int g_5787f0, g_5787f4;
-extern B10bHd *g_5787f8;
-extern B10bHd *g_5787fc;
-extern SurfArg g_585170;
+extern B10bHd *stealth_seen_image;
+extern B10bHd *detect_thief_image;
+extern SurfArg win_back_surface;
 extern int g_5844d0, g_5844d4;
 extern char g_55d6f0;
-extern B10bFm g_5a7b50;
+extern B10bFm imp_table;
 struct B10bDr : ArmyA {
     int show(int sh);
 };
@@ -141,17 +141,17 @@ struct ArmyC : B10bDr {
 };
 inline int B10bDr::show(int sh)
 {
-    unsigned v = g_555870 & (0xf << sh);
+    unsigned v = army_combat_display_options & (0xf << sh);
     if (v == 0)
         return 0;
     if (v != (unsigned)(0xf << sh)) {
-        if ((g_555870 & (1 << sh)) && !(flags & 0x20))
+        if ((army_combat_display_options & (1 << sh)) && !(flags & 0x20))
             return 0;
-        if ((g_555870 & (2 << sh)) && (flags & 0x20))
+        if ((army_combat_display_options & (2 << sh)) && (flags & 0x20))
             return 0;
-        if ((g_555870 & (4 << sh)) && !((ArmyUnit *)this)->army_is_current_416a70())
+        if ((army_combat_display_options & (4 << sh)) && !((ArmyUnit *)this)->army_owned_by_current_player())
             return 0;
-        if ((g_555870 & (8 << sh)) && ((ArmyUnit *)this)->army_is_current_416a70())
+        if ((army_combat_display_options & (8 << sh)) && ((ArmyUnit *)this)->army_owned_by_current_player())
             return 0;
     }
     return 1;
@@ -198,7 +198,7 @@ int ArmyC::vslot5(int x, int y, int z)
             ((ArmyUnit *)this)->army_tu_4166d0(x, y);
         return 0;
     }
-    if (((ArmyUnit *)this)->f4c1cf0()) {
+    if (((ArmyUnit *)this)->army_is_prisoner()) {
         G8Ent *o = (G8Ent *)g_state.find(army().f5b0, 0);
         if (o && o->f4c1d30())
             return 0;
@@ -208,7 +208,7 @@ int ArmyC::vslot5(int x, int y, int z)
     lom_cst(8, &(PF(this, int, 48)),  (y));
     lom_cst(8, &(PF(this, int, 40)),  (x));
     PF(this, int, 2332) = ey;
-    B10bPlr *pl = (owner >= 0 && owner < 16) ? (B10bPlr *)((char *)g_5af194 + ((lom_ix(owner * 0x1d84) - 0) / 7556 * 8384 + 0)) : 0;
+    B10bPlr *pl = (owner >= 0 && owner < 16) ? (B10bPlr *)((char *)player_table + ((lom_ix(owner * 0x1d84) - 0) / 7556 * 8384 + 0)) : 0;
     if (show(12) && pl && ((ArmyUnit *)this)->army_player_420580())
         pl->f42d800(id + g_5af134);
     int saved = PF(this, int, 112);
@@ -222,9 +222,9 @@ int ArmyC::vslot5(int x, int y, int z)
         if (show(12) && pl && ((ArmyUnit *)this)->army_player_420580())
             ((Self *)(pl))->army_helper_42d9f0(PF(this, O *, 88), x, y, b);
     }
-    if (g_5a7d90[g_5a7d8c].f2e8 != 6 || (flags & 0x20))
+    if (g_5a7d90[local_player_record_index].f2e8 != 6 || (flags & 0x20))
         ((ArmyUnit *)this)->army_tu_4166d0(x, y);
-    ((ArmyUnit *)this)->fn_4f68b0(x, y, b, PF(this, void *, 2336));
+    ((ArmyUnit *)this)->entity_draw(x, y, b, PF(this, void *, 2336));
     LOM_A5(3);
     if (~flags & 0x100) {
         ((B10bMa *)((char *)this + ( 2224 )))->f4b05b0(x, y, PF(this, int, 112), b);
@@ -234,7 +234,7 @@ int ArmyC::vslot5(int x, int y, int z)
     }
     lom_cst(8, &(PF(this, int, 112)),  (saved));
     if (~flags & 0x100) {
-        int cur = g_5a7d90[g_5a7d8c].f0;
+        int cur = g_5a7d90[local_player_record_index].f0;
         if (((ArmyUnit *)this)->army_player_420580()) {
             B10bSo *s;
             Rect4 rc;
@@ -248,26 +248,26 @@ int ArmyC::vslot5(int x, int y, int z)
             } else
                 s = 0;
             if (s == 0 && !((flags & 2) && g_5787d8) && !((flags & 0x80) && g_5787e8) &&
-                !((flags & 0x20000000) && g_5787f8))
+                !((flags & 0x20000000) && stealth_seen_image))
                 return 1;
-            B10bLk lk(g_585170);
+            B10bLk lk(win_back_surface);
             LOM_A5(4);
             if (lk.ok) {
                 LOM_A5(5);
                 lk.mode = 0x180;
                 if (s) {
-                    s->f10 = ((ArmyUnit *)this)->army_tu_4219a0();
+                    s->f10 = ((ArmyUnit *)this)->army_average_health_percent();
                     s->f430730(&lk, pt.x + x, pt.y + y);
                     s->f430500(pt.x + x, pt.y + y, 1);
-                    if (PF(this, signed char, 2412) >= 0 && owner == g_5a7d90[g_5a7d8c].f0) {
-                        B10bFt *ft = g_5a7b50.f491c20(PF(pl, int, 160));
+                    if (PF(this, signed char, 2412) >= 0 && owner == g_5a7d90[local_player_record_index].f0) {
+                        B10bFt *ft = imp_table.graphic_slot_at(PF(pl, int, 160));
                         if (ft) {
                             signed char c = PF(this, signed char, 2412);
                             g_55d6f0 = (c >= 0 && c <= 9) ? c + '0' : ' ';
                             int tx = g_5844d0 + pt.x + x;
                             int ty = g_5844d4 + pt.y + y;
-                            if (ft->f491910(&rc, tx, ty)) {
-                                ft->f4935c0(&lk, tx, ty, -1, 1);
+                            if (ft->graphic_bounds(&rc, tx, ty)) {
+                                ft->graphic_draw(&lk, tx, ty, -1, 1);
                                 ((B10bRs *)&g_584ae8)->f500650(rc);
                             }
                         }
@@ -283,28 +283,28 @@ int ArmyC::vslot5(int x, int y, int z)
                     int l = x + g_5787f0, t = y + g_5787f4;
                     b10b_dirty(l, t, g_5787e8->w + l - 1, g_5787e8->h + t - 1);
                 }
-                if ((flags & 0x20000000) && g_5787f8) {
-                    int opp = owner == g_5aa7d4 ? g_5aadb0 : g_5aa7d4;
+                if ((flags & 0x20000000) && stealth_seen_image) {
+                    int opp = owner == combat_attacker_player ? combat_defender_player : combat_attacker_player;
                     if (owner == cur && !(army().f5cc & (1 << opp))) {
-                        int hw = g_5787f8->w / 2;
-                        int hh = g_5787f8->h / 2 + 50;
-                        b10b_blit(lk, g_5787f8, x - hw, y - hh);
+                        int hw = stealth_seen_image->w / 2;
+                        int hh = stealth_seen_image->h / 2 + 50;
+                        b10b_blit(lk, stealth_seen_image, x - hw, y - hh);
                         int l = x - hw, t = y - hh;
-                        b10b_dirty(l, t, g_5787f8->w + l - 1, g_5787f8->h + t - 1);
+                        b10b_dirty(l, t, stealth_seen_image->w + l - 1, stealth_seen_image->h + t - 1);
                     }
                 }
-                if ((flags & 0x40000000) && g_5787fc) {
-                    int w = g_5787f8->w;
-                    int hh = g_5787f8->h / 2 + 50;
-                    b10b_blit(lk, g_5787fc, x - w - 8, y - hh);
+                if ((flags & 0x40000000) && detect_thief_image) {
+                    int w = stealth_seen_image->w;
+                    int hh = stealth_seen_image->h / 2 + 50;
+                    b10b_blit(lk, detect_thief_image, x - w - 8, y - hh);
                     int l = x - w - 8, t = y - hh;
-                    b10b_dirty(l, t, g_5787fc->w + l - 1, g_5787fc->h + t - 1);
+                    b10b_dirty(l, t, detect_thief_image->w + l - 1, detect_thief_image->h + t - 1);
                 }
             }
             return 1;
         }
-        if ((flags & 0x20000000) && g_5787f8) {
-            B10bLk lk(g_585170);
+        if ((flags & 0x20000000) && stealth_seen_image) {
+            B10bLk lk(win_back_surface);
             if (lk.ok) {
                 lk.mode = 0x180;
                 int bit = 1 << cur;
@@ -313,23 +313,23 @@ int ArmyC::vslot5(int x, int y, int z)
                 if ((owner == cur && (PF(this, int, 2400) & m) != m) || (owner != cur && !(army().f5cc & bit)))
                     vis = 1;
                 if (vis) {
-                    int hw = g_5787f8->w / 2;
-                    int hh = g_5787f8->h / 2 + 25;
-                    b10b_blit(lk, g_5787f8, x - hw, y - hh);
+                    int hw = stealth_seen_image->w / 2;
+                    int hh = stealth_seen_image->h / 2 + 25;
+                    b10b_blit(lk, stealth_seen_image, x - hw, y - hh);
                     int l = x - hw, t = y - hh;
-                    b10b_dirty(l, t, g_5787f8->w + l - 1, g_5787f8->h + t - 1);
+                    b10b_dirty(l, t, stealth_seen_image->w + l - 1, stealth_seen_image->h + t - 1);
                 }
             }
         }
-        if ((flags & 0x40000000) && g_5787fc) {
-            B10bLk lk(g_585170);
+        if ((flags & 0x40000000) && detect_thief_image) {
+            B10bLk lk(win_back_surface);
             if (lk.ok) {
                 lk.mode = 0x180;
-                int w = g_5787f8->w;
-                int hh = g_5787f8->h / 2 + 25;
-                b10b_blit(lk, g_5787fc, x - w - 8, y - hh);
+                int w = stealth_seen_image->w;
+                int hh = stealth_seen_image->h / 2 + 25;
+                b10b_blit(lk, detect_thief_image, x - w - 8, y - hh);
                 int l = x - w - 8, t = y - hh;
-                b10b_dirty(l, t, g_5787fc->w + l - 1, g_5787fc->h + t - 1);
+                b10b_dirty(l, t, detect_thief_image->w + l - 1, detect_thief_image->h + t - 1);
             }
         }
     }

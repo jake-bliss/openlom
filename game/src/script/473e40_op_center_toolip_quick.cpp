@@ -6,7 +6,7 @@ void __cdecl op_center_toolip_quick(GameScript *vm)
     float scr;
     int x, b, y;
     GameScript *g = vm;
-    ((W4c3B473930 *)g_5a9e04)->f473930();
+    ((W4c3B473930 *)g_5a9e04)->tooltip_hide();
     ScriptValue a = g->pop_inline();
     ScriptValue v;
     unsigned tg;

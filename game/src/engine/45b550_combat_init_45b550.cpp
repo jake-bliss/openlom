@@ -4,21 +4,22 @@ extern "C" void *memmove(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/gsoff.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/types/sound_manager.h"
-extern char g_584ae8[], g_584ca8[], g_5876d0[], g_5aa1c4[], g_5aa1c8[], g_5aa78c[], g_5aad68[], g_5ae958[], g_5ae9c4[];
+extern "C" void lom_trail(const char *);
+extern char g_584ae8[], g_584ca8[], g_5876d0[], enter_exit_progress_filename_proc[], g_5aa1c8[], combat_attacker_army[], combat_defender_army[], g_5ae958[], g_5ae9c4[];
 extern SoundManager g_585408;
 extern int g_573428, g_587874, g_587878, g_5878f4, g_5878f8, g_583580, g_583584, g_5830ec, g_5830e8;
-extern int g_5a7d8c, g_5a7d90[], g_5a8078[], g_5a7990, g_5a7994, g_5d1e84;
+extern int local_player_record_index, g_5a7d90[], g_5a8078[], g_5a7990, g_5a7994, network_session;
 extern float g_586750, g_586754, g_586758, g_58675c;
 extern char g_583100;
 struct E1O {
     void f4a2e30() __asm__("__ZN4G7Sl7f4a2e30Ev");
     void f4372e0() __asm__("__ZN6G2BNet7f4372e0Ev");
-    void f47c4b0() __asm__("__ZN5G4CL27f47c4b0Ev");
+    void path_job_queues_drain() __asm__("__ZN5G4CL221path_job_queues_drainEv");
     float f4a6460() __asm__("__ZN3Map8get_f2e0Ev");
     void f4a8700(short s) __asm__("__lom_abi_89ac0febc5");
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
     int f462be0(int a, int b) __asm__("__ZN7G3GTask2goEii");
-    int f421960() __asm__("__ZN4Self14army_tu_421960Ev");
+    int f421960() __asm__("__ZN4Self16army_total_valueEv");
     void f41d1d0(int a, int b) __asm__("__ZN10GameScript4pushEj9lom_svpay");
     void f4d05e0(unsigned a, int *b) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f4176d0(int a) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
@@ -30,28 +31,28 @@ struct E1O {
     void f4ef070() __asm__("__ZN4D4Ob16bx_op_set_4ef070Ev");
     void f4a6dd0(int *a, int b, int c) __asm__("__ZN3Map11move_entityEP6Entityii");
     int f4a8b50(int a, int b) __asm__("__ZN3Map9directionEii");
-    int f420910(int a, int b) __asm__("__ZN4Self14army_tu_420910Eii");
-    void f4245a0() __asm__("__ZN8G1CArmyC7f4245a0Ev");
-    int f52d140() __asm__("__ZN4G12Z7f52d140Ev");
+    int f420910(int a, int b) __asm__("__ZN4Self17army_can_step_dirEii");
+    void army_exit_site() __asm__("__ZN8G1CArmyC14army_exit_siteEv");
+    int sel_get_current_army_id() __asm__("__ZN4G12Z23sel_get_current_army_idEv");
     void f52b6f0(int a, int b) __asm__("__ZN4E4Ms18mark_select_52b6f0Eij");
-    void f41fda0() __asm__("__ZN5Ar41f14army_tu_41fda0Ev");
-    void f504ce0(int a, int b) __asm__("__ZN4E4Sc19view_refresh_504ce0Eii");
-    void f42f120(E1O *a, int *b, int *c) __asm__("__ZN8G1DPair224army_pair_restore_42f120EP6G1DVm2PiPv");
-    void f47a7b0() __asm__("__ZN9G4CSndObj7f47a7b0Ev");
-    void f479640() __asm__("__ZN9G4CSndObj7f479640Ev");
+    void f41fda0() __asm__("__ZN5Ar41f16army_center_viewEv");
+    void f504ce0(int a, int b) __asm__("__ZN4E4Sc12view_refreshEii");
+    void f42f120(E1O *a, int *b, int *c) __asm__("__ZN8G1DPair217autocalc_test_runEP6G1DVm2PiPv");
+    void sound_stop_ambient_loop() __asm__("__ZN9G4CSndObj23sound_stop_ambient_loopEv");
+    void music_fade_out() __asm__("__ZN9G4CSndObj14music_fade_outEv");
     void f4f76b0() __asm__("__ZN6Pool7614pool_tu_4f76b0Ev");
-    int f406a80(int a, int b) __asm__("__ZN6G1AM6B19map_centroid_406a80Eii");
+    int f406a80(int a, int b) __asm__("__ZN6G1AM6B24player_armies_center_locEii");
     void f51ab30(int a, int b, int c, int d) __asm__("__ZN7E4GBase3v10Eiiii");
     void f4a9f50() __asm__("__ZN4E2Mk9map_marksEv");
     void f4aac90() __asm__("__ZN4G7Mc7f4aac90Ev");
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
     void f4bb160(int a) __asm__("__ZN4G8Tn7f4bb160Ei");
-    void f519b30(int a) __asm__("__ZN4E4Lt17light_rows_519b30Ei");
+    void f519b30(int a) __asm__("__ZN4E4Lt35map_view_project_and_light_verticesEi");
     void f4a6470() __asm__("__ZN3Map14clear_entitiesEv");
-    void f48cc70(int a) __asm__("__ZN6G5PktD20pkt_init_kind_48cc70Ec");
-    void f489b70(int *a) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
+    void f48cc70(int a) __asm__("__ZN6G5PktD21packet_init_with_typeEc");
+    void f489b70(int *a) __asm__("__ZN10D3Ph489b7015net_packet_sendEP10D3Pk489b70");
 };
-extern E1O *g_5a7b78;
+extern E1O *game_script_vm;
 extern int __cdecl f48c130() __asm__("__Z16lock_tick_48c130v");
 extern int __cdecl f48c7c0() __asm__("__Z21net_peer_check_48c7c0v");
 extern int __cdecl f48cd80() __asm__("__Z21net_reset_host_48cd80v");
@@ -77,7 +78,7 @@ struct E1Ga {
     void f4605b0() __asm__("__ZN4E1Sc14scenario_startEv");
     unsigned f460fb0() __asm__("__ZN5G3GGs19players_active_maskEv");
     void f460eb0(int a) __asm__("__ZN5G3HPl25player_mask_update_460eb0Ei");
-    void f45d2e0(int a, int b, int c, int d, int e, LOM_VPI f, LOM_VPI g, LOM_VPI h, LOM_VPI i) __asm__("__ZN3GsF13combat_45d2e0EiiPviiPsS1_ll");
+    void f45d2e0(int a, int b, int c, int d, int e, LOM_VPI f, LOM_VPI g, LOM_VPI h, LOM_VPI i) __asm__("__ZN3GsF19combat_setup_battleEiiPviiPsS1_ll");
     int combat_init(int *a);
 };
 static void cp(int *d, int *s, int n)
@@ -103,7 +104,8 @@ static int *plr(E1Ga *g, int i)
 #define p(o) ((int *)((char *)this + (o)))
 #endif
 int E1Ga::combat_init(int *a)
-{LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:u3:22470@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~48:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN5D5Sel17sel_assign_5305b0Ei:e:52407@src/eng/5305b0_sel_assign_5305b0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:u2:22407@src/eng/45b550_combat_init_45b550.cpp + 0x0 as A:__ZN4Self14bldg_tu_43be20Ev:t");
+{
+    lom_trail("battle load start");LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:u3:22470@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~48:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:t1~59:19171@src/eng/45b550_combat_init_45b550.cpp + 0x0 as V:__ZN5D5Sel27sel_handle_combat_group_keyEi:e:52407@src/eng/5305b0_sel_handle_combat_group_key.cpp"); LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp: view parted flow: V:__ZN4E1Ga11combat_initEPi:u2:22407@src/eng/45b550_combat_init_45b550.cpp + 0x0 as A:__ZN4Self17building_get_infoEv:t");
     if (a[0] == (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:103: []: object of unknown layout"), a[2]) || (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:103: []: object of unknown layout"), a[1]) == (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:103: []: object of unknown layout"), a[3])) return 0;
     *p(168932) = 0;
     *p(32116) = 0;
@@ -122,7 +124,7 @@ int E1Ga::combat_init(int *a)
     *p(32144) = 0;
     if ((*(unsigned char *)((LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:119: +: object of unknown layout"), a + 7)) & 1) == 0) {
         ((E1O *)p(168096))->f4372e0();
-        ((E1O *)p(166432))->f47c4b0();
+        ((E1O *)p(166432))->path_job_queues_drain();
     }
     *p(29320) = 0;
     *p(29324) = 0;
@@ -142,7 +144,7 @@ int E1Ga::combat_init(int *a)
     g_5878f4 = g_587874;
     g_5878f8 = g_587878;
     E1O *pv = (E1O *)p(29616);
-    *p(292) = g_5a8078[g_5a7d8c * 0x100];
+    *p(292) = g_5a8078[local_player_record_index * 0x100];
     *(float *)p(296) = pv->f4a6460();
     int *t0 = f485080(pa, 0x2f);
     if (t0 == 0) return 0;
@@ -176,7 +178,7 @@ int E1Ga::combat_init(int *a)
         int *r = t0 + 0x31;
 #endif
         do {
-            if (((E1O *)r)->f525f10() != 0) {
+            if (((E1O *)r)->unit_is_leader() != 0) {
                 *p(29328) = 1;
                 break;
             }
@@ -196,7 +198,7 @@ int E1Ga::combat_init(int *a)
         int *r = t1 + 0x31;
 #endif
         do {
-            if (((E1O *)r)->f525f10() != 0) {
+            if (((E1O *)r)->unit_is_leader() != 0) {
                 *p(29332) = 1;
                 break;
             }
@@ -287,13 +289,13 @@ int E1Ga::combat_init(int *a)
         } while (i < t1[(38)]);
     }
     *p(29304) = sum;
-    *p(29308) = ((E1O *)g_5aa78c)->f421960();
-    *p(29312) = ((E1O *)g_5aad68)->f421960();
+    *p(29308) = ((E1O *)combat_attacker_army)->f421960();
+    *p(29312) = ((E1O *)combat_defender_army)->f421960();
     *p(2560) = lom_cld ( 8 , & ( t0[( 36 )]) ) ;
     *p(2564) = lom_cld ( 8 , & ( t1[( 36 )]) ) ;
-    if (*(char *)g_5aa1c4 != 0) {
-        g_5a7b78->f41d1d0(1, -1);
-        g_5a7b78->f4d05e0(*(unsigned *)g_5aa1c4, *(int **)g_5aa1c8);
+    if (*(char *)enter_exit_progress_filename_proc != 0) {
+        game_script_vm->f41d1d0(1, -1);
+        game_script_vm->f4d05e0(*(unsigned *)enter_exit_progress_filename_proc, *(int **)g_5aa1c8);
     }
     int *pl = plr(this, t0[(36)]);
     g_583580 = pl ? pl[(1481)] : *(int *)0x15dc;
@@ -350,31 +352,31 @@ int E1Ga::combat_init(int *a)
             d = pv->f4a8b50(t0[(14)], t1[(14)]);
             lom_cst(8, &(t0[(34)]),  (d - 4U & 7));
         }
-        ((E1O *)t0)->f4245a0();
+        ((E1O *)t0)->army_exit_site();
         a[0] = lom_cld(8, &(t0[(20)]));
         (LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:351: []: object of unknown layout"), a[4]) = lom_cld(8, &(t0[(14)]));
     }
     int d2 = pv->f4a8b50(t1[(14)], t0[(14)]);
     lom_cst(8, &(t1[(34)]),  (d2));
     lom_cst(8, &(t0[(34)]),  (d2 - 4U & 7));
-    if (g_5a7d90[g_5a7d8c * 0x100] == t0[(36)]) {
+    if (g_5a7d90[local_player_record_index * 0x100] == t0[(36)]) {
         int v = t0[(20)];
-        E1O *tb = (E1O *)(g_5a7d90 + g_5a7d90[g_5a7d8c * 0x100] * 0x100);
-        if (tb->f52d140() != v) tb->f52b6f0(v, 0);
+        E1O *tb = (E1O *)(g_5a7d90 + g_5a7d90[local_player_record_index * 0x100] * 0x100);
+        if (tb->sel_get_current_army_id() != v) tb->f52b6f0(v, 0);
     }
-    if (g_5a7d90[g_5a7d8c * 0x100] == t1[(36)]) {
+    if (g_5a7d90[local_player_record_index * 0x100] == t1[(36)]) {
         int v = t1[(20)];
-        E1O *tb = (E1O *)(g_5a7d90 + g_5a7d90[g_5a7d8c * 0x100] * 0x100);
-        if (tb->f52d140() != v) tb->f52b6f0(v, 0);
+        E1O *tb = (E1O *)(g_5a7d90 + g_5a7d90[local_player_record_index * 0x100] * 0x100);
+        if (tb->sel_get_current_army_id() != v) tb->f52b6f0(v, 0);
     }
-    if (g_5a7d90[g_5a7d8c * 0x100] == t1[(36)]) {
+    if (g_5a7d90[local_player_record_index * 0x100] == t1[(36)]) {
         g_5830ec = t1[( 14 )] % *p(29812);
         g_5830e8 = t1[( 14 )] / *p(29812);
         ((E1O *)t1)->f41fda0();
         ((E1O *)g_584ae8)->f504ce0(1, 0);
     }
     int e1, e2;
-    if (g_5a7d90[g_5a7d8c * 0x100] == t1[(36)]) {
+    if (g_5a7d90[local_player_record_index * 0x100] == t1[(36)]) {
         e1 = *p(29312);
         e2 = *p(29308);
     } else {
@@ -386,21 +388,21 @@ int E1Ga::combat_init(int *a)
     g_586758 = g_586754;
     g_58675c = g_586750;
     if ((*(unsigned char *)((LOM_UNSHIFTED("src/eng/45b550_combat_init_45b550.cpp:384: +: object of unknown layout"), a + 7)) & 1) == 0) {
-        g_585408.f47a7b0();
-        g_585408.f479640();
+        g_585408.sound_stop_ambient_loop();
+        g_585408.music_fade_out();
         f48cd80();
         f4605b0();
         ((E1O *)p(29656))->f4f76b0();
         *p(32220) = 0;
         *p(32180) = f460fb0();
         f460eb0(*p(32168));
-        if (g_5a7d90[g_5a7d8c * 0x100] != *p(2712) && g_5a7d90[g_5a7d8c * 0x100] != *p(5128))
+        if (g_5a7d90[local_player_record_index * 0x100] != *p(2712) && g_5a7d90[local_player_record_index * 0x100] != *p(5128))
             ((E1O *)g_5876d0)->f51ab30(g_5a7990 / 2, g_5a7994 / 2, 0x140, 0xc0);
-        if (g_5a7d90[g_5a7d8c * 0x100] == *p(2712)) {
+        if (g_5a7d90[local_player_record_index * 0x100] == *p(2712)) {
             int r = ((E1O *)g_5ae958)->f406a80(*p(2712), -1);
             ((E1O *)g_5876d0)->f51ab30(r % *(int *)g_5ae9c4, r / *(int *)g_5ae9c4, 0x140, 0xc0);
         }
-        if (g_5a7d90[g_5a7d8c * 0x100] == *p(5128)) {
+        if (g_5a7d90[local_player_record_index * 0x100] == *p(5128)) {
             int r = ((E1O *)g_5ae958)->f406a80(*p(5128), -1);
             ((E1O *)g_5876d0)->f51ab30(r % *(int *)g_5ae9c4, r / *(int *)g_5ae9c4, 0x140, 0xc0);
         }
@@ -410,7 +412,7 @@ int E1Ga::combat_init(int *a)
         int *pq = plr(this, *p(2560));
         if (pq != 0) {
             int v = pq[(1481)];
-            int nv = lom_cld(8, &(g_5d1e84)) == 0 ? 1 : ((E1O *)lom_cld(8, &(g_5d1e84)))->f4b7dd0();
+            int nv = lom_cld(8, &(network_session)) == 0 ? 1 : ((E1O *)lom_cld(8, &(network_session)))->net_local_computer_id();
             if (v != nv) pq = 0;
             if (pq != 0) {
                 int buf[66];
@@ -425,12 +427,13 @@ int E1Ga::combat_init(int *a)
         ((E1O *)g_5876d0)->f519b30(1);
         ((E1O *)g_5ae958)->f4a6470();
         ((E1O *)g_584ae8)->f504ce0(1, 0);
-        g_5a7b78->f4d05e0(*(unsigned *)p(392), *(int **)p(400));
+        game_script_vm->f4d05e0(*(unsigned *)p(392), *(int **)p(400));
     } else {
-        ((E1O *)p(24328))->f42f120(g_5a7b78, t0, t1);
+        ((E1O *)p(24328))->f42f120(game_script_vm, t0, t1);
         *p(167720) = 0;
         f45d2e0(t0[(20)], t1[(20)], 1, 0, 0, 0, 0, 0, 0);
     }
+    lom_trail("battle map ready");
     return 1;
 }
 #ifdef __LP64__

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/machine.h"
-extern ScriptValue g_5a7bc4[45];
+extern ScriptValue script_user_procs[45];
 extern char g_5729dc[];
 void __cdecl op_setuserproc(GameScript *vm)
 {
@@ -15,5 +15,5 @@ void __cdecl op_setuserproc(GameScript *vm)
         vm->set_error_message(g_5729dc);
         return;
     }
-    g_5a7bc4[idx] = proc;
+    script_user_procs[idx] = proc;
 }

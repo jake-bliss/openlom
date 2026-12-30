@@ -4,5 +4,5 @@ struct G7Pb {
     int cur;   
     short *buf;   
 
-    int f4a4100(char *a1);
+    int lightning_load_palette(char *a1);
 };

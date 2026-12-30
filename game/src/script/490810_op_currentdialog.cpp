@@ -3,6 +3,6 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_currentdialog(GameScript *vm)
 {
-    int x = g_5a79bc;
+    int x = current_dialog_id;
     VM_PUSH_LOCALVAL(vm, 1, x);
 }

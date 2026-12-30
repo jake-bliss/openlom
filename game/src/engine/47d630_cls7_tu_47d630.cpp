@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/c_g7tr3.h"
 struct H47d630 {
-    int h(int a) __asm__("__ZN4G6Sw7f49da80Ei");
+    int h(int a) __asm__("__ZN4G6Sw23imp_player_set_sequenceEi");
 };
 struct T47d630 {
     char p[0x88];
@@ -14,7 +14,7 @@ struct T47d630 {
 void T47d630::cls7_tu_47d630(int a)
 {
     if (b8 != 0) {
-        if (s88.f4b02a0())
+        if (s88.mount_sprites_any())
             b8->h(g(a));
         else
             b8->h(a);

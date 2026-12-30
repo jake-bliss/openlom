@@ -7,7 +7,7 @@ void __cdecl op_armycantransferartifacts(GameScript *vm)
     if (fetch_unit(vm, &u)) {
         int i;
         for (i = 0; i < LOM_UCOUNT(u); i++) {
-            if (!((B427720 *)u)->f427720(i)) {
+            if (!((B427720 *)u)->army_unit_can_transfer_artifacts(i)) {
                 VM_PUSH_LOCALVAL(vm, 1, 0);
                 return;
             }

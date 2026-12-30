@@ -198,18 +198,21 @@ int32_t lom_game_guid(void *g)
 
 #define CS_MAGIC 0x314d4f4cu
 #define CS_MAGIC_OFF 16
+#define CS_BEING_MADE 0x3f4d4f4cu
 
 static lom_mutex *cs_mutex(void *cs)
 {
-    uint32_t magic;
+    uint32_t *magic = (uint32_t *)((char *)cs + CS_MAGIC_OFF);
     lom_mutex *m;
-    memcpy(&magic, (char *)cs + CS_MAGIC_OFF, sizeof magic);
-    if (magic != CS_MAGIC) {
-        m = lom_mutex_create();
-        magic = CS_MAGIC;
-        memcpy(cs, &m, sizeof m);
-        memcpy((char *)cs + CS_MAGIC_OFF, &magic, sizeof magic);
-        return m;
+    for (;;) {
+        uint32_t seen = __atomic_load_n(magic, __ATOMIC_ACQUIRE);
+        if (seen == CS_MAGIC) break;
+        if (seen != CS_BEING_MADE && __atomic_compare_exchange_n(magic, &seen, CS_BEING_MADE, 0, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
+            m = lom_mutex_create();
+            memcpy(cs, &m, sizeof m);
+            __atomic_store_n(magic, CS_MAGIC, __ATOMIC_RELEASE);
+            return m;
+        }
     }
     memcpy(&m, cs, sizeof m);
     return m;

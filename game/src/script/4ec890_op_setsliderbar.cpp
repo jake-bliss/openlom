@@ -23,7 +23,7 @@ void __cdecl op_setsliderbar(GameScript *vm)
                     g->raise_error(0xe);
                     return;
                 }
-                int *o = ((W4c5B492790 *)g_5a7b50)->f492790(LOM_SLOT(vm));
+                int *o = ((W4c5B492790 *)imp_table)->graphic_get_slider(LOM_SLOT(vm));
                 if (o == 0) {
                     g->set_error_message(g_573088);
                     return;

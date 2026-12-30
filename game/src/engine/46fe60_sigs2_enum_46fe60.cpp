@@ -2,14 +2,14 @@
 #include "../../include/lom/lom.h"
 #include "j1.h"
 extern char g_557c1c[];
-extern int __stdcall f470bc0(int, int, int, int, int, int) __asm__("__Z20net_cb_create_470bc0iiiiii");
-extern int __stdcall f470c30(int, int, int, int, int, int) __asm__("__Z18dp_cb_false_470c30iiiii");
+extern int __stdcall f470bc0(int, int, int, int, int, int) __asm__("__Z25snet_callback_create_gameiiiiii");
+extern int __stdcall f470c30(int, int, int, int, int, int) __asm__("__Z20snet_callback_false5iiiii");
 int J1Sigs2::f46fe60(int h)
 {
     int r = 0;
     int a[15];
     memset(a, 0, 0x3c);
-    a[4] = g_55b1b0;
+    a[4] = save_version;
     int b[4];
     memset(b, 0, 16);
     a[6] = 0x10;

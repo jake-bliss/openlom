@@ -20,14 +20,14 @@ void G8Cm::f4bf760(int p)
     a20 = -1;
     G8Tn *t;
     if (p >= 0 && p < 16)
-        t = (G8Tn *)&((G8Pl *)&g_5af194)[p];
+        t = (G8Tn *)&((G8Pl *)&player_table)[p];
     else
         t = 0;
     do {
         if (i != p) {
             a10 = i;
-            a28 = t->f4bcb60(i);
-            (*(G8Vm **)&g_5a7b78)->f4d05e0(loc.a, LOM_SVSTORED(loc.b));
+            a28 = t->player_get_contact_count(i);
+            (*(G8Vm **)&game_script_vm)->f4d05e0(loc.a, LOM_SVSTORED(loc.b));
         }
         i++;
     } while (i < 16);

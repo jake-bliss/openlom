@@ -52,20 +52,20 @@ void __cdecl op_dialoginfo(GameScript *vm)
             g->set_error_message(g_55c384);
             return;
         }
-        if (((W4c3B48D760 *)o)->f48d760(c2, c1, LOM_SLOT(vm), d.tag, LOM_SVQ(d), c.tag, LOM_SVQ(c), b.tag, LOM_SVQ(b), a.tag, LOM_SVQ(a)) == 0) {
+        if (((W4c3B48D760 *)o)->dialog_set_info(c2, c1, LOM_SLOT(vm), d.tag, LOM_SVQ(d), c.tag, LOM_SVQ(c), b.tag, LOM_SVQ(b), a.tag, LOM_SVQ(a)) == 0) {
             g->set_error_message(g_55c3a8);
             return;
         }
         char *q = (char *)PF(o, lom_iptr, 208);
         if (q == 0)
             return;
-        int *p = ((W4c3B48D810 *)q)->f48d810(PF(o, int, 216));
+        int *p = ((W4c3B48D810 *)q)->dialog_item_at(PF(o, int, 216));
         if (p == 0)
             return;
         c1 = lom_cld(8, &(p[0]));
         LOM_SLOT_SET(GameScript *, vm, p[( 2 )]);
-        ((W4c3B48EA90 *)o)->f48ea90((((lom_win *)(PF(o, lom_iptr, 208)))->f3c) + c1);
-        ((W4c3B48EB00 *)o)->f48eb00((((lom_win *)(PF(o, lom_iptr, 208)))->f40) + (vm_slot));
+        ((W4c3B48EA90 *)o)->dialog_set_x((((lom_win *)(PF(o, lom_iptr, 208)))->f3c) + c1);
+        ((W4c3B48EB00 *)o)->dialog_set_y((((lom_win *)(PF(o, lom_iptr, 208)))->f40) + (vm_slot));
     }
     return;
 bad:

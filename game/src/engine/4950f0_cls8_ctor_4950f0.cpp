@@ -5,15 +5,15 @@
 #else
 #define SurfArg int
 #endif
-extern int g_583648;
+extern int surface_memory_bytes;
 struct T4950f0 {
-    void a() __asm__("__ZN4G6Pl7f494610Ev");
-    void b(SurfArg, lom_iptr) __asm__("__ZN4G6Pl7f495170EP5G6Ddsl");
+    void a() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    void b(SurfArg, lom_iptr) __asm__("__ZN4G6Pl12surface_lockEP5G6Ddsl");
     T4950f0 *cls8_ctor_4950f0(SurfArg x, int y);
 };
 T4950f0 *T4950f0::cls8_ctor_4950f0(SurfArg x, int y)
 {
-    g_583648 += 0x20;
+    surface_memory_bytes += 0x20;
     a();
     b(x, y);
     return this;

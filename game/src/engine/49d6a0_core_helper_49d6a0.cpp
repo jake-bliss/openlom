@@ -18,14 +18,14 @@ struct Bm {
     Bm(void *, void *, void *) __asm__("__ZN4G6PlC1EP5G6DdsP4G6O2P4G6O3");
     ~Bm() __asm__("__lom_thisret___ZN4G6Pl7f495590Ev");
 };
-extern int g_583648, g_58364c;
+extern int surface_memory_bytes, g_58364c;
 struct Self : Entity {
     int core_helper_49d6a0(int x, int y);
 };
 int Self::core_helper_49d6a0(int x, int y)
 {
     if (PF(this, char *, 56) != 0) {
-        int *p = f49d360();
+        int *p = imp_player_get_surface();
         if (p != 0 && x >= 0 && y >= 0) {
             char *h = PF(this, char *, 56);
             if (x < (int)PF(h, unsigned short, 2) && y < (int)PF(h, unsigned short, 4)) {
@@ -46,7 +46,7 @@ int Self::core_helper_49d6a0(int x, int y)
                     r = 0xffffffff;
                 }
                 g_58364c -= 0x14;
-                g_583648 -= 0x20;
+                surface_memory_bytes -= 0x20;
                 return r;
             }
         }

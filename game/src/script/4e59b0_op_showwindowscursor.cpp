@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_showwindowscursor(GameScript *vm)
 {
-    ((W2Tip *)g_5a9e04)->f474ad0();
+    ((W2Tip *)g_5a9e04)->cursor_show_system();
 }

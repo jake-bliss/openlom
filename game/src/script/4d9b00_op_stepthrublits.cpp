@@ -8,5 +8,5 @@ void __cdecl op_stepthrublits(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    g_5d2094 = x;
+    debug_step_blit_flags = x;
 }

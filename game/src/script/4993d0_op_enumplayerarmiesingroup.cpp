@@ -24,10 +24,10 @@ void __cdecl op_enumplayerarmiesingroup(GameScript *vm)
     }
     EngPlayerRec *pl = (id >= 0 && id < 16) ? &g_players[id] : 0;
     if (pl == 0) {
-        vm->set_error_message(g_55c710);
+        vm->set_error_message(msg_no_player);
         return;
     }
     char *grp = (char *)pl + (5928);
     if (grp != 0)
-        ((B498770 *)grp)->f498770(a, p.tag, LOM_SVV(p), vm);
+        ((B498770 *)grp)->lst_enum_group_armies(a, p.tag, LOM_SVV(p), vm);
 }

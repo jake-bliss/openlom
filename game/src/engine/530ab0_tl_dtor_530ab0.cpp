@@ -5,11 +5,11 @@ struct D2Td {
     void *p;
     void f530ac0();
 };
-extern D2Td g_5d3820;
+extern D2Td enum_files_list;
 extern void __cdecl f53bce0(void *p);
 void __cdecl tl_free_stub()
 {
-    g_5d3820.f530ac0();
+    enum_files_list.f530ac0();
 }
 void D2Td::f530ac0()
 {

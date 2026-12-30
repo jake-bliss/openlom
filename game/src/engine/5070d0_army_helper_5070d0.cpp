@@ -1,13 +1,19 @@
 #include "../../include/lom/unit.h"
-extern int g_5aa7d4, g_5aadb0;
-struct __attribute__((aligned(8))) T5070d0 {
-    char p[0x48];
-    char lom_gap_0[72]; int f48;
-    char lom_gap_1[4]; char q[0x5cc - 0x4c];
-    char lom_gap_2[840]; unsigned f5cc;
+extern int combat_attacker_player, combat_defender_player;
+struct Entity;
+struct Map;
+struct Player;
+struct ArmyUnit;
+struct BldgUnit;
+struct CityUnit;
+struct SpriteUnit;
+struct TransientUnit;
+#include "../../include/lom/types/entity.h"
+#include "../../include/lom/types/army_unit.h"
+struct __attribute__((aligned(8))) T5070d0 : ArmyUnit {
     void a() __asm__("__ZN4Self18army_helper_506ec0Ev");
     int b() __asm__("__ZN1S1fEv$0add5e03");
-    int c() __asm__("__ZN5G11Af18army_flag29_506100Ev");
+    int c() __asm__("__ZN5G11Af25army_is_moving_stealthilyEv");
     int d() __asm__("__ZN6ArmyQL18army_player_420580Ev");
     void e(int) __asm__("__ZN5G11Ha25army_flag29_spread_506fb0Ei");
     void army_helper_5070d0();
@@ -20,9 +26,9 @@ void T5070d0::army_helper_5070d0()
             e(0);
             return;
         }
-        int pl = g_5aa7d4;
-        if (f48 == pl)
-            pl = g_5aadb0;
+        int pl = combat_attacker_player;
+        if (owner == pl)
+            pl = combat_defender_player;
         if ((1 << pl) & f5cc) {
             e(0);
             return;

@@ -18,6 +18,6 @@ void __cdecl op_addquestdefinition(GameScript *vm)
     }
     if (s == 0)
         VM_PUSH_LOCALVAL(vm, 1, -1);
-    int r = ((B4c3b20 *)g_5cd2e0)->f4c3b20(s);
+    int r = ((B4c3b20 *)quest_definition_table)->f4c3b20(s);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

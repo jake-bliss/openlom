@@ -13,5 +13,5 @@ void __cdecl op_cleardialog(GameScript *vm)
         vm->set_error_message(g_55c384);
         return;
     }
-    ((W4a2B48d620 *)d)->f48d620();
+    ((W4a2B48d620 *)d)->dialog_clear_items();
 }

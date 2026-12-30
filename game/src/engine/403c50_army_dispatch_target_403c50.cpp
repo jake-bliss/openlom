@@ -14,7 +14,7 @@ void ArmyH::army_dispatch_target_403c50(Entity *a)
 {
     Entity *e = g_state.find(((ArmyOrder *)this)->target, 0);
     if (e == 0 || ((Q *)e)->dead()) {
-        ((ArmyUnit *)this)->army_helper_403c30(a);
+        ((ArmyUnit *)this)->army_end_order_and_hold_here(a);
         return;
     }
     if (((ArmyOrder *)this)->f0c < 0) {

@@ -17,18 +17,18 @@ struct G7Att {
     int f5c, f60;
     void f49f200();
     G7Att *f49f230();
-    int f49f240(void *fp);
-    int f49f2a0(void *fp);
-    int f49f300(int i);
-    void f49f320(int i, int d, int lim);
-    void f49f370(int i, int x, int lim);
+    int player_intel_read(void *fp);
+    int player_intel_write(void *fp);
+    int player_intel_get(int i);
+    void player_intel_add_clamped(int i, int d, int lim);
+    void player_intel_set_clamped(int i, int x, int lim);
     void f49f3c0(int lim);
-    void f49f410(int lim);
+    void player_intel_raise_to_floor(int lim);
 };
 
 struct G7Hook {
-    int f4a44f0(void *p, int i);
-    int f4a4510(void *p, int i);
+    int lightning_set_data(void *p, int i);
+    int lightning_get_data(void *p, int i);
 };
 
 struct G7Ob3 {
@@ -83,7 +83,7 @@ struct G7Fr8 {
     int *p8;
     void f4af520();
     void f4b0e00();
-    int f4b0e30(int n);
+    int mount_types_alloc(int n);
 };
 
 struct G7V {
@@ -94,14 +94,14 @@ struct __attribute__((aligned(8))) G7Tr3 {
     void *a;
     void *b;
     void *c;
-    int f4b02a0();
+    int mount_sprites_any();
 };
 
 struct G7Ar {
     int p0, n;
     lom_iptr base;
     lom_iptr f4b0ee0(int i);
-    void f4b0f10();
+    void mount_types_release_imps();
 };
 
 struct G7GrB {
@@ -143,9 +143,9 @@ struct G7Sb {
     int w20;
     int done, stop;
     char name[256];
-    void f4b32c0();
-    int f4b3320(char *name);
-    int f4b3580(char *name, int a);
+    void snd_stream_close();
+    int snd_stream_open_wav(char *name);
+    int snd_stream_start_file(char *name, int a);
 };
 static_assert(sizeof(G7Sb) == 312, "the stride of the two streams");
 
@@ -184,7 +184,7 @@ struct __attribute__((aligned(8))) G7Sx {
     char lom_gap_1[32]; char s4e0[0x104];
     char lom_gap_2[68]; int w5e4;
     void f4b2df0();
-    void f4b28b0(int p);
+    void ui_create_ingame_message_box(int p);
 };
 
 struct __attribute__((aligned(8))) G7Z1 {

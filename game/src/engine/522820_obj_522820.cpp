@@ -4,7 +4,7 @@ struct __attribute__((aligned(8))) P522820 {
     char lom_gap_0[92]; int f11c;
 };
 struct T522820 {
-    P522820 *g() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    P522820 *g() __asm__("__ZN5G11Id20unit_type_get_recordEv");
     int obj_522820();
 };
 int T522820::obj_522820()

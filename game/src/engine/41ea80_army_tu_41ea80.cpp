@@ -4,7 +4,7 @@ struct Msg {
     int id;
 };
 struct E {
-    void a(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void a(int) __asm__("__ZN5Ent4114army_set_stateEi");
 };
 int __stdcall army_tu_41ea80(Msg *m)
 {

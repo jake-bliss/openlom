@@ -20,7 +20,7 @@ void __cdecl op_swapcontainerspots(GameScript *vm)
             goto bad;
     }
     {
-        char *o = ((B4927f0 *)g_5a7b50)->f4927f0(d);
+        char *o = ((B4927f0 *)imp_table)->graphic_get_container(d);
         if (o == 0) {
             vm->set_error_message(g_557a44);
             return;

@@ -8,9 +8,9 @@
 #endif
 G6Pl::G6Pl(G6Dds *s, G6O2 *o, G6O3 *c)
 {
-    g_583648 += 0x20;
-    f494610();
-    f495170(s, lom_cld(8, &(o->f11c)));
+    surface_memory_bytes += 0x20;
+    surface_clear_fields();
+    surface_lock(s, lom_cld(8, &(o->f11c)));
     if (*G6O_INFO(o) & 0x33)
         lom_cst(8, &(pitch),  (((G6Fr *)c)->w));
 }

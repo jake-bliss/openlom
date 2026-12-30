@@ -274,7 +274,7 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -284,17 +284,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -335,7 +335,7 @@ int __cdecl f504f00(int, int);
 
 extern "C" int f539660(const void *, int, int, void *);
 extern "C" int f5397f0(void *, int, int, void *);
-extern int g_55b1b0;
+extern int save_version;
 namespace g2dr_ns { extern int g_5aa12c; }
 using namespace g2dr_ns;
 struct G2dNode {
@@ -343,8 +343,8 @@ struct G2dNode {
     G2dNode *next;
     G2dNode() __asm__("__lom_thisret___ZN5G12Ob7f526bf0Ev");
     ~G2dNode() __asm__("__lom_thisret___ZN5G12Ob7f526c10Ev");
-    int f526c20(void *fp) __asm__("__ZN5G12Ob7f526c20EPv");
-    int f526d10(void *fp) __asm__("__ZN5G12Ob7f526d10EPv");
+    int unit_effect_load(void *fp) __asm__("__ZN5G12Ob16unit_effect_loadEPv");
+    int unit_effect_save(void *fp) __asm__("__ZN5G12Ob16unit_effect_saveEPv");
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,216,220,224,228,232,236,240,244,272};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216,220,224,228,232};
+#include "../../include/lom/maps/offmap59.h"
+
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
@@ -13,7 +13,7 @@ struct Nd {
 struct ArmyH : ArmyA {
     void army_tu_415b10(ArmyH *other, int flag);
 };
-char *f427b80(int) __asm__("__Z19art_type_def_427b80i");
+char *f427b80(int) __asm__("__Z12art_type_defi");
 void ArmyH::army_tu_415b10(ArmyH *other, int flag)
 {
     if (other != 0) {
@@ -39,9 +39,9 @@ void ArmyH::army_tu_415b10(ArmyH *other, int flag)
                             n->d &= 0xffffffe0;
                         g_state.army_transfer_art_slot_4291a0_2(this, idx, other, first, n->c);
                         if (flag != 0) {
-                            void *m = ((ArmyUnit *)other)->f429560(c, &out);
+                            void *m = ((ArmyUnit *)other)->army_find_artifact_in_units(c, &out);
                             if (m != 0)
-                                g_state.art_push_record_4288e0(m);
+                                g_state.army_add_artifact_to_won_list(m);
                         }
                         n = *(Nd **)pp;
                     } else {

@@ -7,8 +7,8 @@ struct Vd {
     char lom_gap_0[40]; void *l[6];
 };
 struct Sb {
-    void f4b0260() __asm__("__ZN5G7Tri7f4b0260Ev");
-    void f42d4f0() __asm__("__ZN6G1DImp7f42d4f0Ev");
+    void mount_sprites_free() __asm__("__ZN5G7Tri18mount_sprites_freeEv");
+    void fx_set_free() __asm__("__ZN6G1DImp11fx_set_freeEv");
 };
 struct ArmyH : ArmyA {
     void army_tu_4117f0(unsigned fl);
@@ -20,7 +20,7 @@ void ArmyH::army_tu_4117f0(unsigned fl)
     char *p = (char *)this + (432);
     do {
         if (f1 != 0) {
-            Vd *v = ((G12Sl *)(p - (48)))->f5291e0();
+            Vd *v = ((G12Sl *)(p - (48)))->unit_get_figure_group();
             if (v != 0) {
                 for (int k = 0; k < 6; k++)
                     v->l[k] = 0;
@@ -36,7 +36,7 @@ void ArmyH::army_tu_4117f0(unsigned fl)
     if ((fl & 2) != 0) {
         if (PF(this, Vd *, 88) != 0) {
             lom_delete(PF(this, Vd *, 88));
-            lom_cst(8, &(PF(this, int, 88)),  (0));
+            lom_cst(8, &(this->f2c),  (0));
         }
         if (PF(this, Vd *, 2320) != 0) {
             lom_delete(PF(this, Vd *, 2320));
@@ -46,10 +46,10 @@ void ArmyH::army_tu_4117f0(unsigned fl)
             lom_delete(PF(this, Vd *, 2336));
             PF(this, void *, 2336) = 0;
         }
-        ((Sb *)((char *)this + (2224)))->f4b0260();
-        ((Sb *)((char *)this + (2248)))->f42d4f0();
+        ((Sb *)((char *)this + (2224)))->mount_sprites_free();
+        ((Sb *)((char *)this + (2248)))->fx_set_free();
     } else {
-        lom_cst(8, &(PF(this, int, 88)),  (0));
+        lom_cst(8, &(this->f2c),  (0));
         PF(this, void *, 2320) = 0;
         PF(this, void *, 2336) = 0;
         lom_cst(8, &(PF(this, int, 2240)),  (0));
@@ -60,7 +60,7 @@ void ArmyH::army_tu_4117f0(unsigned fl)
         PF(this, void *, 2296) = 0;
         PF(this, void *, 2304) = 0;
     }
-    lom_cst(8, &(PF(this, int, 152)),  (0));
+    lom_cst(8, &(this->unit_count),  (0));
     lom_cst(8, &(PF(this, int, 2184)),  (-1));
     PF(this, int, 2212) = -1;
 }

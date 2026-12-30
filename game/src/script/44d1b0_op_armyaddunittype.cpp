@@ -23,9 +23,9 @@ void __cdecl op_armyaddunittype(GameScript *vm)
     }
     if (!fetch_unit(g, (EngUnit **)&army))
         return;
-    slot.f529200(T.bid, 0);
+    slot.unit_slot_init(T.bid, 0);
     if (T.idx < W4C2_FLD(army, 152)) {
-        ((W4c2Sl *)(army + ((lom_ix(T.idx * 0x4c) - 0) / 76 * 120 + 0) + (384)))->f526ea0();
+        ((W4c2Sl *)(army + ((lom_ix(T.idx * 0x4c) - 0) / 76 * 120 + 0) + (384)))->unit_slot_release();
 #ifdef __LP64__
         lom_urow_copy(lom_urow(army, T.idx), &slot, 1);
 #else

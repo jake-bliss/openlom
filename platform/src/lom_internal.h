@@ -11,6 +11,16 @@ void *lom_window_sdl(void);
 #include "lom_platform.h"
 const lom_gfx_observer *lom_gfx_obs(void);
 
+bool lom_window_presents(void);
+void lom_pump_emit(lom_tape_input_ev e);
+void lom_pump_text(const char *utf8);
+void lom_drive_run(int win_w, int win_h);
+void lom_drive_record(const char *fmt, ...);
+void lom_drive_record_move(int x, int y);
+#ifdef LOM_TEST_HOOKS
+void lom_drive_script(void);
+#endif
+
 typedef struct {
     uint64_t fed, rendered, callbacks, trimmed, under_frames, max_gap_ns;
     uint32_t trims, underruns, ring, ring_min, ring_max;

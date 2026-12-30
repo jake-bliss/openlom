@@ -1,2 +1,2 @@
 #pragma once
-struct B4928e0 { int *f4928e0(int) __asm__("__ZN8G6ImpArr7f4928e0Ei"); };
+struct B4928e0 { int *graphic_get_remap(int) __asm__("__ZN8G6ImpArr17graphic_get_remapEi"); };

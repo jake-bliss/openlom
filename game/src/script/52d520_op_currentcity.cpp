@@ -2,6 +2,6 @@
 #include "../../include/lom/game/script/ops_w2a.h"
 void __cdecl op_currentcity(GameScript *vm)
 {
-    int r = ((W2Sel *)(g_slotbase + (g_curslot << 10)))->f52d0e0();
+    int r = ((W2Sel *)(g_slotbase + (g_curslot << 10)))->sel_get_current_city_id();
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

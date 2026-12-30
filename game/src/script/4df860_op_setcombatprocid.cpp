@@ -8,5 +8,5 @@ void __cdecl op_setcombatprocid(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    g_5cd1c0 = (short)x;
+    combat_proc_id = (short)x;
 }

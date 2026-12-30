@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/c_g3dblk.h"
-extern G3DBlk g_5577e0;
+extern G3DBlk camera_preset_matrix;
 extern G3DBlk g_557820;
 struct G3DCV {
     virtual void v0();
@@ -26,8 +26,8 @@ int G3DCV::light_set_color_all(int v)
     c0 = v;
     int t = v;
     c1 = t;
-    g_5577e0.v[0] = v;
-    g_5577e0.v[5] = t;
+    camera_preset_matrix.v[0] = v;
+    camera_preset_matrix.v[5] = t;
     g_557820.v[0] = v;
     g_557820.v[5] = t;
     upd();

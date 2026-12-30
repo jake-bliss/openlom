@@ -21,7 +21,7 @@ void __cdecl op_longmovetolocation(GameScript *vm)
     EngUnit *u;
     if (!fetch_unit(vm, &u)) return;
     if (loc < 0 || loc >= g_state.map.loc_count) {
-        vm->set_error_message(g_55cc04);
+        vm->set_error_message(msg_invalid_location);
         return;
     }
     ((OhdUnit2 *)u)->f420b80(loc, 0x40, a, -1, -1, 0);

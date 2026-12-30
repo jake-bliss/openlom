@@ -8,6 +8,6 @@ void __cdecl op_removechampionbrain(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B40f140 *)g_5aeed0)->f40f140(id))
+    if (!((B40f140 *)g_5aeed0)->champion_brain_list_remove(id))
         vm->set_error_message(g_555754);
 }

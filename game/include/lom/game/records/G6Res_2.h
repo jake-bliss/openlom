@@ -2,7 +2,7 @@ struct G6Res {
     int *data;
     int cnt;
     int cap;
-    int f4b9d60(int);
-    lom_iptr f4b9e00(int);
-    int f4b9e20(char *);
+    int sprite_ref_palette_array_alloc(int);
+    lom_iptr sprite_ref_palette_get(int);
+    int sprite_ref_palette_add(char *);
 };

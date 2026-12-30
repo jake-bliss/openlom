@@ -63,9 +63,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -113,8 +113,8 @@ extern int g_5d2d60;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
 #define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
 #include "../../types/script.h"
 
@@ -395,7 +395,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -416,7 +416,7 @@ extern "C" double sqrt(double);
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -426,17 +426,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -454,19 +454,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -486,9 +486,9 @@ extern int g_557310[3];
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -506,7 +506,7 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/Rec7.h"
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -518,8 +518,8 @@ extern int g_5787cc;
 #include "../records/ArmyRd.h"
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;
 
 #include "../records/W2NetS.h"
 #include "../../types/w2gm.h"
@@ -557,7 +557,7 @@ extern char g_5cd358[];
 extern char g_5cd2ec[];
 extern SoundManager g_585408;
 extern char g_5a9e04[];
-extern char g_5863c8[];
+extern char music_stream[];
 extern char g_5864f4[];
 extern char g_584d60[];
 extern char g_5876d0[];
@@ -565,15 +565,15 @@ extern char g_572944[];
 
 extern char g_5aee78[];
 
-extern int g_5ae9c8;
+extern int map_height;
 extern char g_584cd4[];
-extern char g_5a7b50[];
+extern char imp_table[];
 extern char g_5ae8e8[];
-extern char g_584c1c[];
-extern char g_5ccff4[];
+extern char spell_cast_data[];
+extern char spell_request_queue[];
 extern char g_55b458[];
-extern W2NetS *g_5d1e84;
-extern char g_5aa64c[];
+extern W2NetS *network_session;
+extern char net_multiplayer_options[];
 extern char g_5557b8[];
 void __cdecl f453010(EngKind3 *k, GameScript *vm, ScriptValue v);
 extern char g_55c6f4[];
@@ -693,12 +693,12 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/B52fab0.h"
 extern B428f70 *g_5788c4;
 extern B453340 *g_5792f8;
-extern B4a4510 *g_583898;
+extern B4a4510 *lightning_current;
 extern B410d10 *g_5aee88;
 extern B410d50 *g_5aee9c;
 
 extern char g_584ca8[];
-extern char g_584cc4[];
+extern char hotkey_table[];
 
 extern char g_5863bc[];
 
@@ -706,14 +706,14 @@ extern char g_5869f4[];
 
 extern char g_5aa12c[];
 
-extern char g_5ae974[];
+extern char map_entity_table[];
  
 extern char g_5aee8c[];
 extern char g_5aeea0[];
 extern char g_5aeeb0[];
 extern char g_5aeec0[];
 extern char g_5aeed0[];
-extern char g_5cd2e0[];
+extern char quest_definition_table[];
 extern char g_5cd328[];
 extern char g_5cd334[];
 extern char g_5cd340[];
@@ -722,7 +722,7 @@ extern char g_5cd34c[];
 extern char g_555754[];
 extern char g_555764[];
 extern char g_5557c8[];
-extern char g_555960[];
+extern char msg_no_army[];
 extern char g_555e24[];
 extern char g_555ea0[];
 extern char g_555ff0[];
@@ -733,30 +733,30 @@ extern char g_55c42c[];
 extern char g_55c700[];
 extern char g_55c988[];
 extern char g_55cd84[];
-extern char g_55cfb0[];
+extern char msg_no_filename[];
 extern char g_55d4a0[];
 extern char g_55d5e4[];
 extern char g_572684[];
-extern char g_5729c8[];
+extern char msg_failed[];
 extern char g_573398[];
 extern char g_5743c4[];
-extern int g_555d6c;
+extern int current_artifact_id;
 extern int g_555d70;
 extern int g_555d74;
-extern int g_5787f8;
-extern int g_5787fc;
+extern int stealth_seen_image;
+extern int detect_thief_image;
 extern int g_58678c;
 extern int g_586790;
 extern int g_5867a0;
 extern int g_5a9dec;
 extern int g_5a9e40;
 extern int g_5aa644;
-extern int g_5aa7b4;
-extern int g_5aad90;
+extern int combat_attacker_army_id;
+extern int combat_defender_army_id;
 void __cdecl f453070(EngKind3 *k, int id);
 
-extern char g_5aa78c[];
-extern char g_5aad68[];
+extern char combat_attacker_army[];
+extern char combat_defender_army[];
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(void *);
 
 static inline int w2b_cvt_f(const ScriptValue *p, float *h)
@@ -800,7 +800,7 @@ static inline int W2c1ClrErr(GameScript *vm)
 extern char g_55d838[];
 int __cdecl f4bcae0(int a, int *out);
 #include "../records/B4beef0.h"
-extern char g_5727cc[];
+extern char msg_no_doodad[];
 extern char g_572924[];
 extern char g_572970[];
 extern char g_57299c[];
@@ -829,7 +829,7 @@ extern char g_5ae8e8[];
 #include "../records/B4bfdf0.h"
 #include "../records/B491c20.h"
 #include "../records/B508f70.h"
-extern char g_5aea30[];
+extern char terrain_types[];
 extern char g_579274[];
 extern char g_572950[];
 #include "../records/B49a3e0.h"
@@ -855,7 +855,7 @@ extern char g_5aa1dc[];
 extern char *g_5aa1e4;
 #include "../records/B4562f0.h"
 #include "../records/B405130.h"
-extern char g_5577cc[];
+extern char msg_army_not_found[];
 #include "../records/B407cf0.h"
 #include "../records/B406460.h"
 static inline int W2c3ClrErr(GameScript *vm)
@@ -871,7 +871,7 @@ static inline int W2c3ClrErr(GameScript *vm)
 extern char g_585b94[];
 #include "../records/B498880.h"
 #include "../records/B498e70.h"
-extern char g_55c710[];
+extern char msg_no_player[];
 
 #include "../records/B4988d0.h"
 #include "../records/B485080.h"
@@ -915,7 +915,7 @@ static inline int w2c4_clr_err(GameScript *vm)
 #include "../records/B4b7df0.h"
 extern char g_55d438[];
 extern char g_572718[];
-extern char g_572890[];
+extern char msg_no_button[];
 extern char g_5728d4[];
 extern char g_573a60[];
 extern char g_573a3c[];
@@ -926,7 +926,7 @@ extern char g_5736d0[];
 #include "../records/B500050.h"
 extern char g_5730b0[];
 extern char g_572af0[];
-extern char g_5aea30[];
+extern char terrain_types[];
 extern int g_5aea44;
 extern int *g_5aea50;
 #include "../records/B5091c0.h"
@@ -990,7 +990,7 @@ int __cdecl f432ae0(int a, int b, int c, int d);
 #include "../records/B462e10.h"
 #include "../records/B4050e0_d2.h"
 #include "../records/B4bddd0_d2.h"
-extern char g_55d8b8[];
+extern char msg_invalid_parameters[];
 #include "../records/B407270_d2.h"
 #include "../records/B4348c0_d2.h"
 #include "../records/B493330_d2.h"
@@ -1013,8 +1013,8 @@ extern char g_57289c[];
 extern char g_573e68[];
 extern char g_573f6c[];
 #include "../records/B4bef40_d2.h"
-extern char g_55c908[];
-extern char g_55c8e0[];
+extern char msg_getplayerintelinfo_no_me[];
+extern char msg_no_you_player[];
 extern int g_587878;
 extern int g_587874;
 #include "../records/B51ab90_d2.h"
@@ -1024,7 +1024,7 @@ extern char g_572850[];
 extern char g_579274[];
 #include "../records/B49f300_d2.h"
 #include "../records/B4061f0_d2.h"
-extern int g_5a9dd0[];
+extern int highlight_colors[];
 extern char g_5743b8[];
 #include "../records/B507a90_d2.h"
 #include "../../types/s469ae0_d2.h"
@@ -1053,7 +1053,7 @@ extern char g_555f20[];
 #include "../records/B480010.h"
 #include "../records/B493300.h"
 extern char g_5728bc[];
-extern int g_5a9dd0[];
+extern int highlight_colors[];
 extern char g_5743b8[];
 #include "../records/B51fe20.h"
 extern char g_573f6c[];
@@ -1064,7 +1064,7 @@ extern char g_55c598[];
 #include "../records/B4932d0.h"
 extern char g_5728a4[];
 #include "../records/B498aa0.h"
-extern char g_55c710[];
+extern char msg_no_player[];
 extern char g_55c71c[];
 #include "../records/B437310.h"
 #include "../records/B493390.h"
@@ -1078,7 +1078,7 @@ extern char g_55c840[];
 #include "../records/B449ab0.h"
 extern char g_55da60[];
 #include "../records/B4c5ec0.h"
-extern char g_5af194[];
+extern char player_table[];
 extern char g_573e30[];
 #include "../records/B51c960.h"
 #include "../records/B410cf0.h"
@@ -1097,7 +1097,7 @@ extern char g_573e0c[], g_573df4[];
 #include "../records/B51c940.h"
 int __cdecl f4bdce0(GameScript *vm, int *o);
 #include "../records/B4bde00.h"
-extern char g_55d8b8[];
+extern char msg_invalid_parameters[];
 int __cdecl f41be40(GameScript *vm, int *o);
 int __cdecl f45a100(int c, int b, int a, int d);
 #include "../../types/r4p4_records.h"
@@ -1259,7 +1259,7 @@ extern char g_5727b4[], g_572798[];
 #include "../records/B504ce0.h"
 #include "../records/B519a10.h"
 #include "../records/B519b30.h"
-extern char g_5867c0[];
+extern char smk_player[];
 #include "../records/B531030.h"
 #include "../records/B505110.h"
 #include "../records/B506010.h"
@@ -1289,46 +1289,46 @@ extern char g_578a80[];
 #include "../records/B5228b0.h"
 extern char g_572ac0[];
 extern char g_572aa4[];
-extern char g_572864[];
+extern char msg_bad_arguments[];
 #include "../records/B4fbc50.h"
 #include "../records/B527e90.h"
 #include "../records/B502eb0.h"
 extern char g_55d658[];
-extern char g_5ae974[];
+extern char map_entity_table[];
 #include "../records/B5305b0.h"
 #include "../records/B5280f0.h"
 #include "../records/B529a90_2.h"
 #include "../records/B530ae0.h"
 #include "../records/B531120.h"
-extern int g_5869e0;
+extern int video_pos_y;
 extern int g_5869dc;
 extern int g_5869e4;
 extern int g_5869f0;
-extern char g_5743ec[];
-extern char g_5d3820[];
+extern char msg_playvideo_failed[];
+extern char enum_files_list[];
 #include "../../types/w3a4surf.h"
 extern W3a4Surf *g_585174;
-extern void *g_58516c;
+extern void *win_primary_surface;
 
 struct W4b3_4c3b60 { int f4c3b60(int id) __asm__("__ZN4G8Pa7f4c3b60Ei"); };
-struct W4b3_4c3b00 { char **f4c3b00(int id) __asm__("__ZN4G8Pa7f4c3b00Ei"); };
-struct W4b3_4c3de0 { void f4c3de0(int id, int st) __asm__("__ZN4G8Ax18ax_push_new_4c3de0Eic"); };
-struct W4b3_4c3ea0 { int f4c3ea0(int id) __asm__("__ZN4G8Ar7f4c3ea0Ei"); };
-struct W4b3_4c3ef0 { void f4c3ef0(int idx, char st) __asm__("__ZN4G8Ar7f4c3ef0Eic"); };
-struct W4b3_4c3ed0 { char *f4c3ed0(int idx) __asm__("__ZN4G8Ar7f4c3ed0Ei"); };
-struct W4b3_4c3be0 { char f4c3be0() __asm__("__ZN4G8Qb7f4c3be0Ev"); };
+struct W4b3_4c3b00 { char **ptr_array_at(int id) __asm__("__ZN4G8Pa12ptr_array_atEi"); };
+struct W4b3_4c3de0 { void f4c3de0(int id, int st) __asm__("__ZN4G8Ax14quest_list_addEic"); };
+struct W4b3_4c3ea0 { int quest_list_find(int id) __asm__("__ZN4G8Ar15quest_list_findEi"); };
+struct W4b3_4c3ef0 { void quest_list_set_status(int idx, char st) __asm__("__ZN4G8Ar21quest_list_set_statusEic"); };
+struct W4b3_4c3ed0 { char *quest_list_at(int idx) __asm__("__ZN4G8Ar13quest_list_atEi"); };
+struct W4b3_4c3be0 { char quest_state_get_status() __asm__("__ZN4G8Qb22quest_state_get_statusEv"); };
 struct W4b3Region;
-struct W4b3_4c5ec0 { W4b3Region *f4c5ec0(int id) __asm__("__ZN4G9Tm7f4c5ec0Ei"); };
+struct W4b3_4c5ec0 { W4b3Region *region_map_get_region(int id) __asm__("__ZN4G9Tm21region_map_get_regionEi"); };
 struct W4b3Region {
-    void f4c5230(char *s) __asm__("__ZN4G9Ob7f4c5230EPKc");
-    int f4c52a0(unsigned char race) __asm__("__ZN4G9Ob7f4c52a0Ei");
-    int f4c52c0(unsigned char faith) __asm__("__ZN4G9Ob7f4c52c0Ei");
-    void f4c52e0(unsigned char race, int on) __asm__("__ZN4G9Ob7f4c52e0Eii");
-    void f4c5310(unsigned char faith, int on) __asm__("__ZN4G9Ob7f4c5310Eii");
+    void map_region_set_name(char *s) __asm__("__ZN4G9Ob19map_region_set_nameEPKc");
+    int map_region_has_race(unsigned char race) __asm__("__ZN4G9Ob19map_region_has_raceEi");
+    int map_region_has_faith(unsigned char faith) __asm__("__ZN4G9Ob20map_region_has_faithEi");
+    void map_region_set_race(unsigned char race, int on) __asm__("__ZN4G9Ob19map_region_set_raceEii");
+    void map_region_set_faith(unsigned char faith, int on) __asm__("__ZN4G9Ob20map_region_set_faithEii");
 };
 #define W4B3_REGIONS ((W4b3_4c5ec0 *)(g_5aa12c + 0x4dd8))
 struct W4b3Region2 {
-    void f4c7240(unsigned tag, lom_svpay proc, GameScript *vm) __asm__("__ZN4G9Ob7f4c7240EjPiP4G9Vm");
+    void map_region_enum_adjacent_regions(unsigned tag, lom_svpay proc, GameScript *vm) __asm__("__ZN4G9Ob32map_region_enum_adjacent_regionsEjPiP4G9Vm");
     void f4c6fd0(int loc, unsigned tag, lom_svpay proc, GameScript *vm) __asm__("__ZN4G9Ob7f4c6fd0EijPiP4G9Vm");
 };
 extern char g_55da74[];
@@ -1336,23 +1336,23 @@ extern char g_55da94[];
 extern char g_5aec60[];
 extern char g_55dac4[];
 struct W4b3Scen {
-    int f4c9030(int id, int *out) __asm__("__ZN4G9Fl7f4c9030EiPj");
+    int scenario_flags_get(int id, int *out) __asm__("__ZN4G9Fl18scenario_flags_getEiPj");
     int f4c9090(int id) __asm__("__ZN1S1fEi$a080fc96");
 };
 #define W4B3_SCEN ((W4b3Scen *)g_5aec60)
-extern int g_5cc9d4;
+extern int current_player;
 struct __attribute__((aligned(8))) W4b3Ent { char unk0[0x1c]; char lom_gap_0[28]; int f1c; char lom_gap_1[4]; char unk20[0x28 - 0x20]; char lom_gap_2[8]; int f28; char lom_gap_3[4]; char unk2c[0x48 - 0x2c]; char lom_gap_4[28]; int f48; char lom_gap_5[4]; char unk4c[0x548 - 0x4c]; char lom_gap_6[776]; int f548; };
 struct W4b3_4f6000 { W4b3Ent *f4f6000(int id) __asm__("__ZN11EntityTable3getEi"); };
-struct W4b3_4fbe60 { W4b3Ent *f4fbe60(W4b3Ent *prev, int z) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); };
-extern char g_572584[];
-extern char g_5572ec[];
+struct W4b3_4fbe60 { W4b3Ent *f4fbe60(W4b3Ent *prev, int z) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei"); };
+extern char msg_no_sprite[];
+extern char str_fopen_rb[];
 extern char g_5725a4[];
 struct _iobuf;
 extern "C" _iobuf *__cdecl fopen(const char *, const char *) __asm__("_lom_crt_fopen");
 extern "C" int __cdecl fclose(_iobuf *);
 extern "C" char *__cdecl strstr(const char *, const char *);
 struct __attribute__((aligned(8))) W4b3Slot {
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
     int f522350(int owner, int idx, int *out) __asm__("__lom_abi_b59eeafc86");
     char d[0x4c];
 char lom_gap_0[44]; };
@@ -1363,13 +1363,13 @@ struct __attribute__((aligned(8))) W4b3Unit {
     char lom_gap_2[32]; int unit_count;
     char lom_gap_3[4]; char u50[0xc4 - 0x50];
     char lom_gap_4[108]; W4b3Slot slots[1];
-    int f4c1cf0() __asm__("__ZN5G8Ent7f4c1cf0Ev");
+    int army_is_prisoner() __asm__("__ZN5G8Ent16army_is_prisonerEv");
 };
 struct W4b3Imp {
-    void f4b0310(int x) __asm__("__ZN6G7Tr3b7f4b0310Ei");
-    void f4b02c0(int x) __asm__("__ZN6G7Tr3b7f4b02c0Ej");
+    void mount_sprites_set_facing(int x) __asm__("__ZN6G7Tr3b24mount_sprites_set_facingEi");
+    void mount_sprites_set_action(int x) __asm__("__ZN6G7Tr3b24mount_sprites_set_actionEj");
 };
-struct W4b3Face { void f49dcc0(int x) __asm__("__ZN4G6Sw7f49dcc0Ei"); };
+struct W4b3Face { void imp_player_set_heading(int x) __asm__("__ZN4G6Sw22imp_player_set_headingEi"); };
 struct W4b3Army {
     virtual void v00();
     virtual void v04();
@@ -1393,14 +1393,14 @@ struct W4b3Army {
 extern char g_5726bc[];
 extern char g_5726cc[];
 struct W4b3Page {
-    int f4a2420(char *s) __asm__("__ZN5G7Pbm15pbm_save_4a2420EPc");
-    int f43b500(char *s) __asm__("__ZN8E1BmpSrc16bmp_write_43b500EPKc");
+    int f4a2420(char *s) __asm__("__ZN5G7Pbm12gfx_save_lbmEPc");
+    int f43b500(char *s) __asm__("__ZN8E1BmpSrc9bmp_writeEPKc");
 };
 struct W4b3Pages {
-    int f491df0(char *s) __asm__("__ZN8G6ImpArr7f491df0El");
-    W4b3Page *f491ec0(int id) __asm__("__ZN8G6ImpArr7f491ec0Ei");
+    int graphic_load_page_lbm(char *s) __asm__("__ZN8G6ImpArr21graphic_load_page_lbmEl");
+    W4b3Page *graphic_get_page(int id) __asm__("__ZN8G6ImpArr16graphic_get_pageEi");
 };
-#define W4B3_PAGES ((W4b3Pages *)g_5a7b50)
+#define W4B3_PAGES ((W4b3Pages *)imp_table)
 static inline char *w4b3_pop_str_r(GameScript *vm)
 {
     ScriptValue v = vm_pop_raise(vm);
@@ -1419,32 +1419,32 @@ extern char g_5726dc[];
 extern char g_5726f8[];
 struct __attribute__((aligned(8))) W4b3Pic { int f0; char lom_gap_0[4]; int w; char lom_gap_1[4]; int h; };
 struct W4b3Pages2 { W4b3Pic **f492de0(int id) __asm__("__ZN8G6ImpArr7f492de0Ei"); };
-#define W4B3_PAGES2 ((W4b3Pages2 *)g_5a7b50)
+#define W4B3_PAGES2 ((W4b3Pages2 *)imp_table)
 extern char g_57276c[];
 #define W4B3_PIC_NAME(p) (*(char **)((char *)(p) + 0x1c))
 struct __attribute__((aligned(8))) W4b3Dood {
     char d0[0xc];
     char lom_gap_0[4]; int w;
     int h; LOM_PAD(4);
-    void f495a90() __asm__("__ZN5G6Pl47f495a90Ev");
+    void doodad_clamp_rect() __asm__("__ZN5G6Pl417doodad_clamp_rectEv");
 };
-struct W4b3Doods { W4b3Dood *f492760(int id) __asm__("__ZN8G6ImpArr7f492760Ei"); };
-#define W4B3_DOODS ((W4b3Doods *)g_5a7b50)
+struct W4b3Doods { W4b3Dood *graphic_get_doodad(int id) __asm__("__ZN8G6ImpArr18graphic_get_doodadEi"); };
+#define W4B3_DOODS ((W4b3Doods *)imp_table)
 struct W4b3Dlg {
-    void *f5005f0(int id) __asm__("__ZN5G10Tb14tab_get_5005f0Ej");
-    void f500570(int id) __asm__("__ZN5G10Tc15tab_trim_500570Ej");
+    void *f5005f0(int id) __asm__("__ZN5G10Tb14win_get_dialogEj");
+    void f500570(int id) __asm__("__ZN5G10Tc15win_free_dialogEj");
 };
 #define W4B3_DLG ((W4b3Dlg *)&g_dialog_reg)
-struct W4b3Pages3 { void f491c40(int id) __asm__("__ZN8G6ImpArr7f491c40Ei"); };
-#define W4B3_PAGES3 ((W4b3Pages3 *)g_5a7b50)
-extern char g_57260c[];
+struct W4b3Pages3 { void graphic_free_index(int id) __asm__("__ZN8G6ImpArr18graphic_free_indexEi"); };
+#define W4B3_PAGES3 ((W4b3Pages3 *)imp_table)
+extern char msg_no_page[];
 extern char g_57280c[];
 extern char g_5727fc[];
 struct W4b3Surf;
 struct W4b3Dood2 {
     W4b3Surf *s;
     int a, b, c, d;
-    int f495a40() __asm__("__ZN5G6Pl47f495a40Ev");
+    int doodad_is_valid() __asm__("__ZN5G6Pl415doodad_is_validEv");
 };
 struct W4b3Surf { void f496250(W4b3Dood2 *dst, int a, int b, int c, int d) __asm__("__ZN4D1Tr9tile_rowsEP4D1R5iiii"); };
 extern char g_572874[];
@@ -1453,7 +1453,7 @@ extern char g_5728e8[];
 struct W4b3Btn { int f0; void *f4; int f8; };
 struct W4b3Edit { char d0[0x14]; W4b3Pic **f14; };
 struct W4b3Ctls {
-    W4b3Btn *f493330(int id) __asm__("__ZN8G6ImpArr7f493330Ei");
-    W4b3Edit *f493360(int id) __asm__("__ZN8G6ImpArr7f493360Ei");
+    W4b3Btn *graphic_get_button(int id) __asm__("__ZN8G6ImpArr18graphic_get_buttonEi");
+    W4b3Edit *graphic_get_edit_box(int id) __asm__("__ZN8G6ImpArr20graphic_get_edit_boxEi");
 };
-#define W4B3_CTLS ((W4b3Ctls *)g_5a7b50)
+#define W4B3_CTLS ((W4b3Ctls *)imp_table)

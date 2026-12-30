@@ -31,7 +31,7 @@ void __cdecl op_longmoveevent(GameScript *vm)
         if (n >= 0)
             fl = 0x20040;
         if (loc < 0 || loc >= g_state.map.loc_count) {
-            vm->set_error_message(g_573ee8);
+            vm->set_error_message(msg_invalid_destination);
             return;
         }
         ((OhdUnit *)u)->f420b80(loc, fl, a, eid, n, 0);

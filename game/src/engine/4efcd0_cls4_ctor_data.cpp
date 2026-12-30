@@ -1,13 +1,13 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/add_spell_rec.h"
 #define S S_5435c446
-extern int g_584938;
+extern int spell_def_alloc_bytes;
 struct S : AddSpellRec {
     S();
 };
 S::S()
 {
-    g_584938 += 0xac;
+    spell_def_alloc_bytes += 0xac;
     f0 = 2;
     f8 = -1;
     fc = -1;

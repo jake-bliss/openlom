@@ -6,6 +6,6 @@ struct G8Bs {
     int f4bef40(int i);
     int f4befb0(int i);
     void f4bf000(G8Vm *v, unsigned a, int *b);
-    int f4bf0a0(void *fp);
-    int f4bf100(void *fp);
+    int bitset_write(void *fp);
+    int bitset_read(void *fp);
 };

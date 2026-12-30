@@ -23,7 +23,7 @@ void __cdecl op_getselectionbox(GameScript *vm)
         if (script_value_decode(&v, &x14, (int *)&f1, &f2)) {
             v = ((W2c2VM *)g)->pop_raise_inline();
             if (script_value_decode(&v, LOM_SLOT_ADDR(vm), (int *)&f1, &f2)) {
-                int *o = ((W4c5B492820 *)g_5a7b50)->f492820(LOM_SLOT(vm));
+                int *o = ((W4c5B492820 *)imp_table)->graphic_get_selection_box(LOM_SLOT(vm));
                 if (o == 0) {
                     g->set_error_message(g_572af0);
                     if (g->sp != 0) {

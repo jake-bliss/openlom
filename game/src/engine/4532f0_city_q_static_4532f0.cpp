@@ -19,14 +19,14 @@ struct __attribute__((aligned(8))) G2dQ {
 };
 G2dQ g_5792c8;
 struct G2dW {
-    int city_q_call_6220_453320(lom_iptr a, int b);
-    int city_q_call_61e0_453340(lom_iptr a, int b);
+    int city_mod_data_pop_field(lom_iptr a, int b);
+    int city_mod_data_push_field(lom_iptr a, int b);
 };
-int G2dW::city_q_call_6220_453320(lom_iptr a, int b)
+int G2dW::city_mod_data_pop_field(lom_iptr a, int b)
 {
     return g_5792c8.f4d6220(a, b, LOM_P2I(this));
 }
-int G2dW::city_q_call_61e0_453340(lom_iptr a, int b)
+int G2dW::city_mod_data_push_field(lom_iptr a, int b)
 {
     return g_5792c8.f4d61e0(a, b, LOM_P2I(this));
 }

@@ -9,7 +9,7 @@ struct Node {
     char lom_gap_1[4]; int cnt;
     char lom_gap_2[4]; char p0c[0x40 - 0xc];
     char lom_gap_3[52]; Node *next;
-    void f40d310(VmX *vm) __asm__("__ZN5ArmyH18army_helper_40d310EP1Q");
+    void f40d310(VmX *vm) __asm__("__ZN5ArmyH20move_alarm_node_fireEP1Q");
 };
 struct Self {
     Node *head;

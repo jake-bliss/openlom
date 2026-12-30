@@ -18,7 +18,7 @@ struct __attribute__((aligned(8))) ItY {
     int a11c;
     int a120;
     int f49b450(unsigned char *name, int *p2);
-    void f49ab20();
+    void imp_free();
     void f49ae00(const char *name, E2Ed *q);
     void f49ab90(int);
     ItY();
@@ -33,7 +33,7 @@ struct __attribute__((aligned(8))) Item {
     int fc;
     unsigned f10;
     char lom_gap_0[4]; Item * next;
-    int f42c500(int, int, int);
+    int art_unit_can_use_spell(int, int, int);
     int f42c300(int a, int b);
 };
 

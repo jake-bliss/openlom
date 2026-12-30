@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_e.h"
 void __cdecl op_gschecksumon(GameScript *vm)
 {
-    g_584600 = 1;
+    gs_checksum_enabled = 1;
 }

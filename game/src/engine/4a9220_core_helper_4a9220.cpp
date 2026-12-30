@@ -2,10 +2,10 @@
 #include "../../include/lom/game/core/engine.h"
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-extern double g_54dae8;
-extern int g_5a7d8c;
+extern double const_neg_half_double;
+extern int local_player_record_index;
 extern Rec1k g_rec_5a7d90[];
-struct Ov4a9 { void f517a50(int, int) __asm__("__ZN4S51718core_helper_517a50Eii"); };
+struct Ov4a9 { void f517a50(int, int) __asm__("__ZN4S51722map_view_update_vertexEii"); };
 extern Ov4a9 g_5876d0;
 struct Mp4a9 : Map {
     void core_helper_4a9220(int k, int a1, int a2, int owner);
@@ -28,7 +28,7 @@ void Mp4a9::core_helper_4a9220(int k, int a1, int a2, int owner)
             if (y < 0) y += ch;
             else if (y >= ch) y -= ch;
             int idx = y * cw + x;
-            int d = (int)(sqrt((double)(b * b + a * a)) - g_54dae8);
+            int d = (int)(sqrt((double)(b * b + a * a)) - const_neg_half_double);
             if (d <= a1) {
                 locs[idx].flags |= bit;
                 v = a2;
@@ -38,7 +38,7 @@ void Mp4a9::core_helper_4a9220(int k, int a1, int a2, int owner)
                 if (v < a2) v = a2;
             }
             if ((locs[idx].flags & bit) != 0 && EF(int, 136) < v) v = ( lom_cld ( 8 , & EF(int, 136 ) ));
-            if (owner == g_rec_5a7d90[g_5a7d8c].state) {
+            if (owner == g_rec_5a7d90[local_player_record_index].state) {
                 short *p = &cells[idx].vis;
                 if (*p > v) {
                     *p = (short)v;

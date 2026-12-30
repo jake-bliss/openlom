@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
-extern Entity *g_5787b0;
+extern Entity *attack_target_entity;
 struct ArmyH : ArmyA {
     void army_alert_allies_407e80();
 };
@@ -9,7 +9,7 @@ void ArmyH::army_alert_allies_407e80()
 {
     int buf[30];
     int n2;
-    if (g_5787b0 != 0 && g_5787b0->army().f74 == id && g_5787b0->army().f78 != 0) {
+    if (attack_target_entity != 0 && attack_target_entity->army().f74 == id && attack_target_entity->army().f78 != 0) {
         int n = ((ArmyUnit *)this)->army_collect_group_407d90(buf);
         if (n > 0) {
             int *p = buf;
@@ -17,7 +17,7 @@ void ArmyH::army_alert_allies_407e80()
                 Entity *e = g_state.find(*p, 0);
                 if (e != 0) {
                     lom_cst(8, &(e->army().f68),  (0x15));
-                    lom_cst(8, &(e->army().f6c),  (lom_cld(8, &(g_5787b0->id))));
+                    lom_cst(8, &(e->army().f6c),  (lom_cld(8, &(attack_target_entity->id))));
                     lom_cst(8, &(e->army().f70),  (-1));
                     e->army().f78 &= ~3;
                     lom_cst(8, &(e->army().f7c),  (0));

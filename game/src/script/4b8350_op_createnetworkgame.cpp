@@ -18,8 +18,8 @@ void __cdecl op_createnetworkgame(GameScript *vm)
         s = a.s;
     }
     if (s) {
-        if (g_5d1e84)
-            r = g_5d1e84->create_game(s);
+        if (network_session)
+            r = network_session->create_game(s);
         else
             r = 0;
     }

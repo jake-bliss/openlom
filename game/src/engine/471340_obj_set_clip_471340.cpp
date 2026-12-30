@@ -21,12 +21,12 @@ void J1Obj471340::f471340(J1Rect r)
             f34 += r.t;
         }
         J1Tmp14 tmp(&lk, f28, f2c, f30, f34);
-        tmp.f495a90();
+        tmp.doodad_clamp_rect();
         f30 = tmp.d;
         f34 = tmp.e;
         if (tmp.d >= 1 && tmp.e >= 1) {
             if (f4 < tmp.d || f8 < tmp.e)
-                f4952c0(tmp.d, tmp.e, ((unsigned)((Surf *)&lk)->flags >> 2) & 1);
+                surface_allocate(tmp.d, tmp.e, ((unsigned)((Surf *)&lk)->flags >> 2) & 1);
             if (f0) {
                 f495db0(&tmp, 0, 0);
                 f20 = 1;

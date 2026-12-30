@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(void *);
-extern int g_55d648;
+extern int path_indicator_imp;
 extern int g_5a9de0;
 extern int g_sort_flag;
 struct E3Pt {
@@ -24,7 +24,7 @@ int E3Lst::lst_activate_4fbb10(int a, int b)
         if (((unsigned char *)&recs[i])[(96)] & 2) {
             recs[i].set_flag2(1);
             lom_cst(8, &(recs[i].loc1c),  (a));
-            recs[i].f4f5a90(g_55d648);
+            recs[i].f4f5a90(path_indicator_imp);
             recs[i].f4f5b30(4);
             recs[i].f44 = 4;
             recs[i].vslot7();

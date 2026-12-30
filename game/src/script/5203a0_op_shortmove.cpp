@@ -24,7 +24,7 @@ void __cdecl op_shortmove(GameScript *vm)
         return;
     }
     if (loc < 0 || loc >= g_state.map.loc_count) {
-        vm->set_error_message(g_573ee8);
+        vm->set_error_message(msg_invalid_destination);
         return;
     }
     army->f420b80(loc, 0, a, -1, -1, 0);

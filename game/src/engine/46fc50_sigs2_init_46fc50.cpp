@@ -1,8 +1,8 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/lom.h"
 #include "j1.h"
-extern void __stdcall f470480(int) __asm__("__Z25net_cb_player_join_470480i");
-extern void __stdcall f4704a0(int *) __asm__("__Z26net_cb_player_leave_4704a0Pi");
+extern void __stdcall f470480(int) __asm__("__Z19snet_on_player_joini");
+extern void __stdcall f4704a0(int *) __asm__("__Z20snet_on_player_leavePi");
 void J1Sigs2::f46fc50(const char *name)
 {
     char *b = (char *)this;
@@ -11,7 +11,7 @@ void J1Sigs2::f46fc50(const char *name)
     d4 = 1;
     f36c = 0;
     f120 = 1;
-    f390 = ((J1SessBase *)this)->f4b7dd0();
+    f390 = ((J1SessBase *)this)->net_local_computer_id();
     d0 = 1;
     *(int *)(b + (16)) = f2c4;
     *(int *)(b + (20)) = 1;

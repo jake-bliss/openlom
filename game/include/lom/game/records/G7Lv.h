@@ -1,9 +1,9 @@
 struct G7Lv {
-    char *f4b1db0(char idx);
-    char *f4b1db0(int idx);
-    int f4b1d40();
-    void f4b1c20(char a, char b, int c);
-    void f4b1cc0(int idx, char v, int notify);
-    void f4b1d00(int idx, char v, int notify);
-    void f4b30e0(char *name);
+    char *net_option_at(char idx);
+    char *net_option_at(int idx);
+    int net_options_turn_time_limit_ms();
+    void net_option_set_value(char a, char b, int c);
+    void net_option_set_min(int idx, char v, int notify);
+    void net_option_set_max(int idx, char v, int notify);
+    void net_set_scenario_name(char *name);
 };

@@ -11,7 +11,7 @@ void __cdecl op_geteditboxtext(GameScript *vm)
         vm->error_code = 0xe;
         goto rep;
     }
-    o = ((B493360 *)g_5a7b50)->f493360(a);
+    o = ((B493360 *)imp_table)->graphic_get_edit_box(a);
     if (o == 0) {
         vm->set_error_message(g_572924);
         return;

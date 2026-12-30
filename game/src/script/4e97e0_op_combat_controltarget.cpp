@@ -5,8 +5,8 @@ void __cdecl op_combat_controltarget(GameScript *vm)
     W4b4CEnt *u;
     if (!fetch_unit(vm, (EngUnit **)&u))
         return;
-    int last = (*(int *)(g_5ae974 + (48)));
-    for (int i = (*(int *)(g_5ae974 + (72))); i <= last; i++) {
+    int last = (*(int *)(map_entity_table + (48)));
+    for (int i = (*(int *)(map_entity_table + (72))); i <= last; i++) {
         W4b4CEnt *e = W4B4_CTAB->f4f6000(i);
         if (e == 0 || e->dead != 0 || e->f407d50() != 0)
             continue;

@@ -47,7 +47,7 @@ void __cdecl op_numturnstoreachcity(GameScript *vm)
     }
     Entity *a = g_state.lookup_army(aid, 0x2f);
     if (a == 0) {
-        g->set_error_message(g_5577cc);
+        g->set_error_message(msg_army_not_found);
         VM_PUSH_LOCALVAL(g, 1, -1);
         return;
     }

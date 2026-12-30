@@ -2,7 +2,7 @@
 #include "../../include/lom/game/battle/army_orders_classes.h"
 extern int g_579080;
 struct Glob43c310 {
-    int fn(int a, int b, int c, int d) __asm__("__ZN9Rec58bArr14bldg_tu_43c310Eiiii");
+    int fn(int a, int b, int c, int d) __asm__("__ZN9Rec58bArr23building_info_list_findEiiii");
 };
 extern Glob43c310 g_5cd310;
 BldgC::BldgC(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)

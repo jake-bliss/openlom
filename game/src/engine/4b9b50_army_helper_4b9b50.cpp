@@ -4,7 +4,7 @@
 #include "../../include/lom/types/c_G8Hr.h"
 struct O58446c {
     lom_iptr f4b9a90(char *a, short *pal, int pct) __asm__("__ZN1L21army_helper_find_linkElli");
-    LOM_VPI f4b9940(char *a, short *pal, int pct, int *out) __asm__("__ZN7T4b994018army_helper_4b9940ElliPi");
+    LOM_VPI f4b9940(char *a, short *pal, int pct, int *out) __asm__("__ZN7T4b994029sprite_effect_palette_acquireElliPi");
 };
 extern O58446c g_58446c;
 struct P4b9b50 : G8Hr_c {

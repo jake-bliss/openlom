@@ -1,5 +1,5 @@
 struct G4dsSigs2 {
-    virtual void f470210();  
+    virtual void snet_session_destroy_library();  
     virtual void vfn1();
     virtual void vfn2();
     virtual void vfn3();

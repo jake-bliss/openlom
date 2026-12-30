@@ -9,17 +9,22 @@ struct __attribute__((aligned(8))) D5En {
 struct D5Tb {
     D5En *f482ac0(int id, int k) __asm__("__ZN9GameState4findEii");
 };
-struct __attribute__((aligned(8))) D5Hv {
-    char p00[0x1b8];
-    char lom_gap_0[192]; int mode;
-    char p1bc[0x232a4 - 0x1bc];
-    char lom_gap_1[1236]; int sel;
+struct Entity;
+struct Map;
+struct Player;
+struct ArmyUnit;
+struct BldgUnit;
+struct CityUnit;
+struct SpriteUnit;
+struct TransientUnit;
+#include "../../include/lom/types/app_obj.h"
+struct __attribute__((aligned(8))) D5Hv : AppObj {
     unsigned f502e40() __asm__("__ZN5G10Ps13lookup_502e40Ev");
     void f502eb0(int a, int b, int c, int d) __asm__("__ZN4E3Mw15mouse_up_502eb0Eiiii");
     void ui_hover_500f40(int unused, int x, int y);
 };
-extern int g_573408;
-extern int g_57340c;
+extern int ui_last_hover_x;
+extern int ui_last_hover_y;
 #define D5RT ((G4CUiCall *)((char *)this + 0x2531c))
 #define D5TB ((D5Tb *)((char *)this + 0x25644))
 #define D5MP ((Map *)((char *)this + 0x29e70))
@@ -30,48 +35,48 @@ void D5Hv::ui_hover_500f40(int unused, int x, int y)
     int cell = -1;
     int ent;
     if (y >= 0x180) {
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(0x2b);
-        g_57340c = y;
-        g_573408 = x;
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(0x2b);
+        ui_last_hover_y = y;
+        ui_last_hover_x = x;
         return;
     }
     ent = ((Map *)((char *)this + (184536)))->find_id(x, y);
     D5En *e = ((D5Tb *)((char *)this + (154920)))->f482ac0(ent, 7);
     if (e != 0)
         ent = lom_cld(8, &(e->f44));
-    if (g_573408 == x && g_57340c == y)
+    if (ui_last_hover_x == x && ui_last_hover_y == y)
         return;
-    switch (mode) {
+    switch (f1b8) {
     case 2:
     case 4:
-        cell = ((Map *)((char *)this + (184536)))->fn_4a6180(x, y);
+        cell = ((Map *)((char *)this + (184536)))->map_loc_at_screen(x, y);
         break;
     case 3:
         break;
     case 5:
         if (ent == -1)
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(2);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(2);
         else
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(1);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(1);
         return;
     default:
         return;
     case 7:
     case 0x16:
         if (ent < 0) {
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(4);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(4);
             return;
         }
         e = ((D5Tb *)((char *)this + (154920)))->f482ac0(ent, 0);
         if (e != 0) {
             if (e->owner != *(int *)((char *)this + sel * 0x400 + (145468))) {
-                ((G4CUiCall *)((char *)this + (153792)))->f472740(6);
+                ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(6);
                 return;
             }
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(5);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(5);
             return;
         }
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(6);
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(6);
         return;
     case 0xb:
     case 0xd:
@@ -82,15 +87,15 @@ void D5Hv::ui_hover_500f40(int unused, int x, int y)
     case 0x18:
     case 0x1a:
         if (ent < 0) {
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(((G4CUiCall *)((char *)this + (153792)))->f500e00(mode, 2));
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(((G4CUiCall *)((char *)this + (153792)))->f500e00(f1b8, 2));
             return;
         }
         e = ((D5Tb *)((char *)this + (154920)))->f482ac0(ent, 0);
         if (e != 0 && e->owner != *(int *)((char *)this + sel * 0x400 + (145468))) {
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(((G4CUiCall *)((char *)this + (153792)))->f500e00(mode, 1));
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(((G4CUiCall *)((char *)this + (153792)))->f500e00(f1b8, 1));
             return;
         }
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(((G4CUiCall *)((char *)this + (153792)))->f500e00(mode, 2));
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(((G4CUiCall *)((char *)this + (153792)))->f500e00(f1b8, 2));
         return;
     case 0xf:
     case 0x10: {
@@ -99,7 +104,7 @@ void D5Hv::ui_hover_500f40(int unused, int x, int y)
             ent = 2;
         else
             ent = 1;
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(((G4CUiCall *)((char *)this + (153792)))->f472df0(u, ent));
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(((G4CUiCall *)((char *)this + (153792)))->f472df0(u, ent));
         return;
     }
     }

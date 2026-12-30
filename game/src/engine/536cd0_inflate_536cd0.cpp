@@ -5,7 +5,7 @@
 
 int __cdecl f537270(J4InflateBlocks *, J4ZStreamI *, int) __asm__("_inflate_blocks_537270");
 void __cdecl f537160(J4InflateBlocks *, J4ZStreamI *, J4Ulg *) __asm__("_inflate_blocks_reset_537160");
-extern char g_5745b8[], g_5745a4[], g_57458c[], g_57451c[], g_574574[];
+extern char inflate_msg_unknown_method[], inflate_msg_invalid_window[], inflate_msg_bad_header[], inflate_msg_need_dictionary[], inflate_msg_bad_data_check[];
 
 #define J4_NEEDBYTE {if (z->avail_in == 0) return r; r = J4_F;}
 #define J4_F (f == 4 ? -5 : 0)
@@ -24,13 +24,13 @@ extern "C" int __cdecl inflate_536cd0(J4ZStreamI *z, int f)
         J4_NEEDBYTE
         if ((( lom_cst ( 8 , & (z->state->sub.method ) , ( J4_NEXTBYTE) ) ) & 0xf) != 8) {
             z->state->mode = 13;
-            z->msg = g_5745b8;
+            z->msg = inflate_msg_unknown_method;
             lom_cst(8, &(z->state->sub.marker),  (5));
             break;
         }
         if ((z->state->sub.method >> 4) + 8 > z->state->wbits) {
             z->state->mode = 13;
-            z->msg = g_5745a4;
+            z->msg = inflate_msg_invalid_window;
             lom_cst(8, &(z->state->sub.marker),  (5));
             break;
         }
@@ -40,7 +40,7 @@ extern "C" int __cdecl inflate_536cd0(J4ZStreamI *z, int f)
         b = J4_NEXTBYTE;
         if (((z->state->sub.method << 8) + b) % 31) {
             z->state->mode = 13;
-            z->msg = g_57458c;
+            z->msg = inflate_msg_bad_header;
             lom_cst(8, &(z->state->sub.marker),  (5));
             break;
         }
@@ -69,7 +69,7 @@ extern "C" int __cdecl inflate_536cd0(J4ZStreamI *z, int f)
         return 2;
     case 6:
         z->state->mode = 13;
-        z->msg = g_57451c;
+        z->msg = inflate_msg_need_dictionary;
         lom_cst(8, &(z->state->sub.marker),  (0));
         return -2;
     case 7:
@@ -105,7 +105,7 @@ extern "C" int __cdecl inflate_536cd0(J4ZStreamI *z, int f)
         z->state->sub.check.need += (J4Ulg)J4_NEXTBYTE;
         if (z->state->sub.check.was != z->state->sub.check.need) {
             z->state->mode = 13;
-            z->msg = g_574574;
+            z->msg = inflate_msg_bad_data_check;
             lom_cst(8, &(z->state->sub.marker),  (5));
             break;
         }

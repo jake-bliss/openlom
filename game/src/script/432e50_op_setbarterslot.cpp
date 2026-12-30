@@ -39,10 +39,10 @@ bad:
             b = (int)v.f;
         }
     }
-    char *s = ((W4c1C432a60 *)g_584cd4)->f432a60(b, LOM_SLOT(vm));
+    char *s = ((W4c1C432a60 *)g_584cd4)->barter_item_for_current_player(b, LOM_SLOT(vm));
     if (s != 0) {
         w4c1f432b30(a, &o1, &o2, &o3, &o4);
-        ((W4c1C432d40 *)s)->f432d40(o1, o2, o3, o4);
+        ((W4c1C432d40 *)s)->barter_item_set(o1, o2, o3, o4);
         return;
     }
     g->set_error_message(g_556038);

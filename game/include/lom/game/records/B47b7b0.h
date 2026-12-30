@@ -1,2 +1,2 @@
 #pragma once
-struct B47b7b0 { int f47b7b0(int a) __asm__("__ZN5G4CRn7f47b7b0Ei"); };
+struct B47b7b0 { int edit_input_get_data(int a) __asm__("__ZN5G4CRn19edit_input_get_dataEi"); };

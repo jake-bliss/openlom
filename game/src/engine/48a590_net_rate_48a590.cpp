@@ -1,18 +1,18 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/net_ui.h"
 extern unsigned g_55b578;
-extern int g_583574, g_55b574, g_58358c, g_583588, g_5835e4, g_5cc9d8;
-struct G5NetV { int f4b78c0() __asm__("__ZN3G8N7f4b78c0Ev"); };
+extern int g_583574, net_frame_bound, g_58358c, g_583588, g_5835e4, g_5cc9d8;
+struct G5NetV { int net_count_active_computers() __asm__("__ZN3G8N26net_count_active_computersEv"); };
 void net_rate_48a590(void)
 {
     int n;
-    if (g_5d1e84 != 0)
-        n = ((G5NetV *)g_5d1e84)->f4b78c0();
+    if (network_session != 0)
+        n = ((G5NetV *)network_session)->net_count_active_computers();
     else
         n = 1;
     if (n < 2 || g_583574 != 0) {
         g_55b578 = 1;
-    } else if (g_55b574 - g_583560 == 0) {
+    } else if (net_frame_bound - net_tick == 0) {
         g_58358c++;
         if (g_5835e4 != 0)
             g_583588++;

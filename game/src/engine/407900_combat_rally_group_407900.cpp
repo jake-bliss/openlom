@@ -3,9 +3,9 @@
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/types/c_g12sl.h"
 extern GameState g_5aa12c;
-extern EntityTable g_5ae974;
+extern EntityTable map_entity_table;
 extern Map g_5ae958;
-extern int g_5ae98c;
+extern int map_entity_high_index;
 extern float g_54d388;
 struct __attribute__((aligned(8))) G1BT : ArmyUnit {
     int combat_rally_group_407900();
@@ -17,9 +17,9 @@ int G1BT::combat_rally_group_407900()
         return 0;
     if (((G12Sl *)fc4)->f525fc0() >= 0)
         return 0;
-    int hi = g_5ae98c;
+    int hi = map_entity_high_index;
     for (int i = 0; i <= hi; i++) {
-        ArmyUnit *e = g_5ae974.get_army(i);
+        ArmyUnit *e = map_entity_table.get_army(i);
         if (e != 0 && e->class_id == 0 && e->owner == owner && e->f407d50() == 0 && e->f420620() == 0 && e->id != id && e->f5ac_u == f5ac_u && e->f68 == 1) {
             if (g_5ae958.euclid(e->location, location) <= g_54d388) {
                 lom_cst(8, &(e->f68),  (2));

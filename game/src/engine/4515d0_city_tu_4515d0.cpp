@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 struct Gen {
-    int g(int a, int b, int c, int d) __asm__("__ZN9Rec58bArr14bldg_tu_43c310Eiiii");
+    int g(int a, int b, int c, int d) __asm__("__ZN9Rec58bArr23building_info_list_findEiiii");
 };
 extern Gen g_5cd310;
 struct __attribute__((aligned(8))) T4515d0 {

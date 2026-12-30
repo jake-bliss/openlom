@@ -15,7 +15,7 @@ struct E2Sp {
 };
 struct E2Pl3 : G6Pl {
     void pl_blit(E2Sp *sp, int dx, int dy);
-    void f438950(E2Sp *s, int dx, int dy) __asm__("__ZN7G2cPage21gfx_blit_pal16_438950EP7G2cBlitii");
+    void f438950(E2Sp *s, int dx, int dy) __asm__("__ZN7G2cPage14gfx_blit_pal16EP7G2cBlitii");
 };
 void E2Pl3::pl_blit(E2Sp *sp, int dx, int dy)
 {

@@ -1,10 +1,10 @@
 #pragma once
 struct W2Ar {
-    int f521ed0() __asm__("__ZN5G11Id10bit_521ed0Ev");
-    int f521fc0() __asm__("__ZN5G11Sq10sum_521fc0Ev");
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
-    int f525f20() __asm__("__ZN5G12Sl7f525f20Ev");
-    void f525f80(int a) __asm__("__ZN5G12Sl7f525f80Ei");
-    int f527860() __asm__("__ZN5G12Sl7f527860Ev");
-    int f5278b0() __asm__("__ZN5G12Sl7f5278b0Ev");
+    int f521ed0() __asm__("__ZN5G11Id22unit_type_is_city_gateEv");
+    int f521fc0() __asm__("__ZN5G11Sq21unit_total_hit_pointsEv");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
+    int unit_is_heir() __asm__("__ZN5G12Sl12unit_is_heirEv");
+    void unit_set_heir_flag(int a) __asm__("__ZN5G12Sl18unit_set_heir_flagEi");
+    int unit_is_polymorphed() __asm__("__ZN5G12Sl19unit_is_polymorphedEv");
+    int unit_get_original_type() __asm__("__ZN5G12Sl22unit_get_original_typeEv");
 };

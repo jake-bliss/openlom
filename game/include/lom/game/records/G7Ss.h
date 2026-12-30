@@ -8,7 +8,7 @@ struct G7Ss {
     int p20;
     int f24, f28;
     char padz[0x12c - 0x2c];
-    void f4b32c0();
+    void snd_stream_close();
     void f4b3c50();
     void f4b3990();
 };

@@ -2,5 +2,5 @@
 #include "../../include/lom/game/net/turn_sync.h"
 void G8Arr::f4b9d50()
 {
-    f4b9dc0();
+    sprite_ref_palette_array_free();
 }

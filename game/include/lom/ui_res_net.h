@@ -26,18 +26,18 @@ struct B10bSo {
     void f430730(Surf *, int, int);
     void f46bad0(Surf *, int, int);
     void f430500(int, int, int);
-    void f495c00(Surf *, int, int);
-    void f497770(Surf *, int, int);
-    void f4e9db0(Surf *, int, int);
+    void button_draw(Surf *, int, int);
+    void edit_box_draw(Surf *, int, int);
+    void ui_selection_box_draw(Surf *, int, int);
     void f4eba40(Surf *, int, int);
 };
 
 struct B479a00 {
-    void f479a00(int);
+    void music_set_volume(int);
 };
 
 struct B47a830 {
-    void f47a830(int);
+    void sound_play_ambient_loop(int);
 };
 
 struct B47fe80 {
@@ -88,13 +88,13 @@ struct B4888 {
     int f4885e0();
     void f4b8e20(int);
     void f461a00();
-    int f480f70(int);
+    int turn_end_for_player(int);
     void f482a20(int, int, int);
     EntR * f482ac0(int, int);
 };
 
 struct B4b3cb0 {
-    void f4b3cb0(int);
+    void snd_set_mood_level(int);
 };
 
 struct B4bbcc0 {
@@ -102,7 +102,7 @@ struct B4bbcc0 {
 };
 
 struct B4bebc0 {
-    void f4bebc0(int, int, int, int);
+    void player_send_set_data(int, int, int, int);
 };
 
 struct B4ecdf0 {
@@ -123,11 +123,11 @@ struct Blit {
     int f18;
     int f1c;
     int f20;
-    int f476010(int, int, int, int);
+    int dirty_region_add_rect(int, int, int, int);
     int f476e10(Blit *);
     void f476fb0(int, int, int, int);
     int f477010(int, int, int, int);
-    int f476010(G7Rect);   
+    int dirty_region_add_rect(G7Rect);   
     int f476fb0(G7Rect);   
 };
 
@@ -138,14 +138,14 @@ struct Bmp {
     char lom_gap_1[4]; int stride;
     char lom_gap_2[4]; int field010;
     char lom_gap_3[4]; unsigned flags;
-    void f4952c0(int, int, int);
+    void surface_allocate(int, int, int);
 #ifdef __LP64__
                     
 #endif
 };
 
 struct Box {
-    void * f471540(void *);
+    void * widget_get_rect(void *);
     void f471490();
 };
 
@@ -158,7 +158,7 @@ struct Buf {
     unsigned char pad007[1];
     unsigned char f8;
     unsigned char pad009[255];
-    int f48cc70(char) __asm__("__ZN6G5PktD20pkt_init_kind_48cc70Ec");
+    int f48cc70(char) __asm__("__ZN6G5PktD21packet_init_with_typeEc");
     void f48cc40();
 };
 #pragma pack(pop)
@@ -183,24 +183,24 @@ struct Gfx {
     unsigned char pad000[444];
     int f1bc;
     int f46a050(int);
-    void f4753d0();
-    Surf * f4754c0();
-    void f4755a0(int *);
+    void display_present_back_buffer();
+    Surf * display_lock_back_buffer();
+    void display_unlock_back_buffer(int *);
     void f500650(int, int, int, int);
     int f503790(int, int, int);
     int f504740(unsigned short);
     int f504b20();
     int f504ce0(int, int);
     int f51a850();
-    int f4750b0(int, int, int, int);
-    int f4751e0();
-    void f475360();
-    void f475370();
-    Surf * f4755e0();
-    void f4756c0(int *);
+    int display_create_offscreen_surface(int, int, int, int);
+    int display_init_directdraw();
+    void display_restore_primary();
+    void display_shutdown();
+    Surf * display_lock_render_buffer();
+    void display_unlock_render_buffer(int *);
     void f476c20();
     void f4779b0(int, int, int, int, int);
-    int f47b4b0(int);
+    int edit_mode_set(int);
     void f4fe370();
     int f5000f0(int);
     int f5007e0(int);
@@ -213,14 +213,14 @@ struct Gfx {
 
 struct D1Gfx : Gfx {
     void f476c20();
-    void f476980(Blit *);
+    void display_blit_dirty_rects(Blit *);
 };
 
 struct __attribute__((aligned(8))) D1Snd {
     unsigned char base000[5048];
-    int f4784f0();
+    int sound_find_free_channel();
     int f478a70(int);
-    void f479050(int *, void **);
+    void sound_release_slot(int *, void **);
     int f478c00(int);
 char lom_gap_0[472]; };
 
@@ -287,15 +287,15 @@ struct Imp {
     unsigned char pad19c[40];
     int f4552b0(int);
     void f455540(int *, int);
-    int f471900();
+    int cursor_drag_box_active();
     void f471950();
-    void f4722d0(int, int);
+    void cursor_set_position(int, int);
     void f472700(int, int, int) __asm__("__ZN5G4CUi7f472700Eiii");
-    int f472740(unsigned int);
+    int cursor_set_type(unsigned int);
     int f4727b0(unsigned char *);
-    void f472ac0();
-    void f472b10();
-    int * f472bf0();
+    void drag_box_start();
+    void drag_box_stop();
+    int * drag_box_rect_pointer();
     int f472df0(int, int);
     void f473870(int);
     int f407d50();
@@ -304,19 +304,19 @@ struct Imp {
     int f454ec0(int, int);
     int f458170();
     int f46c700(int, int, int);
-    void f4718d0(int);
-    void f472260();
-    void f472720();
+    void cursor_set_visible(int);
+    void cursor_overlay_erase();
+    void cursor_redraw();
     void f472b80(int, int);
-    void f473930();
-    void f473990();
-    void f4739e0();
-    void f473a40(int *);
-    void f4747d0(int, int, int);
-    W4a2WC * f474a60(void *);
-    void f474a90(void *);
-    void f474ad0();
-    void f474af0();
+    void tooltip_hide();
+    void tooltip_reset();
+    void tooltip_tick();
+    void tooltip_set_borders(int *);
+    void cursor_warp(int, int, int);
+    W4a2WC * cursor_save_state(void *);
+    void cursor_restore_state(void *);
+    void cursor_show_system();
+    void cursor_show_wait();
     int f47b490(int, int, int);
     unsigned int f482ac0(int, int);
     int f484e10();
@@ -337,12 +337,12 @@ struct Imp {
     int f503040(int);
     int f503250(int, int, int);
     int f5041a0(int, int);
-    int f52bc40();
+    int selection_clear();
     int f52be00();
     int f52c0c0(int, int, int, int, int);
-    int f52d0e0();
-    int f52d140();
-    Imp * f52d240();
+    int sel_get_current_city_id();
+    int sel_get_current_army_id();
+    Imp * sel_find_current_army();
     void f52e220(S12Tsp *);
 };
 
@@ -358,9 +358,9 @@ struct D2Ra4 {
     unsigned short *cache;
     int cap;
     int used;
-    int f4750b0(int, int, int, int);
-    int f49b180(int, int, int, int);
-    unsigned short * f49b2a0(unsigned char *, void *);
+    int display_create_offscreen_surface(int, int, int, int);
+    int gfx_fit_surface(int, int, int, int);
+    unsigned short * gfx_find_or_add_palette(unsigned char *, void *);
     char * f4fe670(char *);
 };
 
@@ -555,11 +555,11 @@ struct D5SmkH {
 
 struct G7Pq {
     void f4b3a40();
-    void f4b3ac0();
-    void f4b3d20();
-    int f4b3620(char *, int);
+    void snd_build_mood_track_name();
+    void snd_start_mood_music();
+    int snd_play_file_on_slot(char *, int);
     int f4b3680(char *);
-    void f4b3cb0(int);
+    void snd_set_mood_level(int);
 };
 
 struct D5Sub : G7Pq {
@@ -570,8 +570,8 @@ struct D5Sub : G7Pq {
     unsigned char padfb4[1024];
     int field13b4;
     void f4b2fb0();
-    void f4b40b0(int);
-    void f4739e0();
+    void snd_play_faith_music(int);
+    void tooltip_tick();
     void f482230();
     void f4b2820();
     void f4b4200();
@@ -599,8 +599,8 @@ struct Dlgs {
 };
 
 struct E1Al {
-    int * f48d810(int);
-    void * f48eb70(void *);
+    int * dialog_item_at(int);
+    void * dialog_item_bounds(void *);
 };
 
 struct E1RlM {
@@ -610,7 +610,7 @@ struct E1RlM {
     int field00c;
     void *field010;
     unsigned char pad014[16];
-    void f477910(D4Surf *, unsigned int);
+    void dirty_region_draw_outlines(D4Surf *, unsigned int);
 };
 
 struct Pg2 {
@@ -624,7 +624,7 @@ struct Pg2 {
     int f47efd0(int, int, int);
     void f4946d0(int, int, int, int, int);
     void f497270(int, int, unsigned int, int, unsigned short);
-    void f4952c0(int, int, int);
+    void surface_allocate(int, int, int);
 };
 
 struct E1Menu {
@@ -656,8 +656,8 @@ struct E1Menu {
     int field4d5cc;
     int field4d5d0;
     void f4779b0(int, int, int, int, unsigned int);
-    void f475360();
-    void f476980(E1RL *);
+    void display_restore_primary();
+    void display_blit_dirty_rects(E1RL *);
     int f502bd0();
 };
 
@@ -674,11 +674,11 @@ struct Surf {
     void m438950(void *, int, int);   
     void m43aaa0(void *, int, int, unsigned char);   
     void f47fd20();
-    void f494610() __asm__("__ZN4G6Pl7f494610Ev");
-    int f494630(Surf *, int *);
+    void surface_clear_fields() __asm__("__ZN4G6Pl20surface_clear_fieldsEv");
+    int surface_set_sub_rect(Surf *, int *);
     Surf * f4950c0(int);
     Surf * f4950f0(int, int);
-    void f495590() __asm__("__ZN4G6Pl7f495590Ev");
+    void surface_free() __asm__("__ZN4G6Pl12surface_freeEv");
     void f495db0(void *, int, int) __asm__("__ZN5E2Pl37pl_blitEP4E2Spii");
     void f495f90(void *, int, int, int, int);
     void f4960f0(void *, int, int, int, int);
@@ -687,16 +687,16 @@ struct Surf {
     void b(int, int);
     int f43b500(int);
     void f46ba80();
-    void f478410();
+    void sound_manager_shutdown();
     int f47efd0(int, int, int);
-    void f491b00();
+    void graphic_table_free();
     void f4944b0();
     void f494560();
-    void f4945f0();
+    void crop_payload_release();
     void f4946d0(int, int, int, int, int);
-    void f495080();
-    int f495170(G6Dds *, int);
-    int f4952c0(int, int, int);
+    void surface_unlock();
+    int surface_lock(G6Dds *, int);
+    int surface_allocate(int, int, int);
     void f495370(int);
     void f495640(void *, int, int, int, int, int, int);
     void f495960();
@@ -707,9 +707,9 @@ struct Surf {
     void f496f70(void *, int, int, unsigned char);
     void f497270(int, int, int, int, int);
     void f49b680();
-    void f4b64d0();
-    void f4c4bb0();
-    void f4c9900();
+    void net_close();
+    void ring_queue_free();
+    void script_window_destroy();
     void f4e9d90();
     void f531030();
 };
@@ -719,7 +719,7 @@ struct E1Pl : Surf {
 };
 
 struct E1Rg {
-    void f476980(Blit *);
+    void display_blit_dirty_rects(Blit *);
 };
 
 struct E2Dg {
@@ -736,7 +736,7 @@ struct E2Mp {
 };
 
 struct E2Ub {
-    int * f48ee40();
+    int * dialog_background_image();
 };
 
 struct E2WnA {
@@ -748,7 +748,7 @@ struct E2WnC {
 };
 
 struct E2WnD {
-    void f4ea0a0(int, int, int);
+    void ui_selection_box_mouse(int, int, int);
 };
 
 struct E3Dl {
@@ -774,12 +774,12 @@ struct E3Dl {
     int f202c4;
     unsigned char pad202c8[4];
     void f519980();
-    int f519a10();
-    void f51b020(int *, int *);
+    int map_view_alloc_vertex_grid();
+    void map_view_get_light_level_range(int *, int *);
     char f51b4e0(int, int);
-    void f51b5d0(GameScript *, unsigned int, int *);
+    void map_view_enum_bad_faces(GameScript *, unsigned int, int *);
     int f51b2d0(void *, void *, void *);
-    void f51b5d0(GameScript *, ScriptValue);   
+    void map_view_enum_bad_faces(GameScript *, ScriptValue);   
 };
 
 struct __attribute__((aligned(8))) E3Pl {
@@ -789,11 +789,11 @@ struct __attribute__((aligned(8))) E3Pl {
 char lom_gap_0[8]; };
 
 struct E3S1 {
-    void f4c4b10(int, int);
+    void ring_queue_init(int, int);
 };
 
 struct E3S2 {
-    int f524100(int);
+    int unit_type_table_alloc(int);
 };
 
 struct E3S5 {
@@ -838,7 +838,7 @@ struct E4Kx {
     char s4c0[32];
     char s4e0[260];
     int w5e4;
-    void f4b28b0(int);
+    void ui_create_ingame_message_box(int);
     void f4b2d60();
     void f4b2df0();
 };
@@ -857,8 +857,8 @@ struct Fnt {
     unsigned char field010[7168];
     unsigned char pad1c10[4];
     void f47eb90(unsigned int, int, int);
-    int f47edc0(int, int, char *);
-    int f47ee90(char *, int);
+    int font_collect_letters(int, int, char *);
+    int font_line_break_length(char *, int);
     void f47ef90(int, int);
     int f47f420(const char *, int, int, int);
 };
@@ -868,15 +868,15 @@ struct Font {
     int field004;
     int off;
     int fc;
-    int f47ef30(char *, int);
+    int font_text_width(char *, int);
     void f47f0a0(Surf *, unsigned char *, int, int, int, int, int);
-    int f47ee90(const char *, int);
+    int font_line_break_length(const char *, int);
     void f47f230(void *, const char *, int *, int, int, int);
 };
 
 struct Font_2 : Font {
     void f47f230(void *, char *, int *, int, int, int);
-    int f47ee90(const char *, int);
+    int font_line_break_length(const char *, int);
 };
 
 struct G10Bu {
@@ -937,35 +937,35 @@ struct G10Fd {
 
 struct G5Win2 {
     void f48dc80(int, unsigned int, int);
-    void f48dfc0(int);
-    int f48e0a0(int, int);
-    int f48e260(int, int, int, int);
-    unsigned int f48e300(unsigned int, int, int, int);
+    void dialog_item_set_focus(int);
+    int dialog_on_key(int, int);
+    int dialog_contains_point(int, int, int, int);
+    unsigned int dialog_item_hit_test(unsigned int, int, int, int);
     int f48e470(int, unsigned int, int);
-    int f48e9a0(int);
-    void f48ea90(int);
-    void f48eb00(int);
-    void * f48d810(int);
+    int dialog_open(int);
+    void dialog_set_x(int);
+    void dialog_set_y(int);
+    void * dialog_item_at(int);
     void f48dbf0(int, unsigned int, int);
     int f48dd30(int, unsigned int, int);
-    int f48e170(int, int);
-    int f48e8a0();
-    void * f48eb70(void *);
-    int f48ec30(void *, int, int);
-    void * f48ec90(void *);
-    int f48ed70(int);
-    void * f48ee40();
-    void f48ee50(int *, int);
-    void f48f020(Surf *);
+    int dialog_item_on_key(int, int);
+    int dialog_open_nested();
+    void * dialog_item_bounds(void *);
+    int dialog_bounds_at(void *, int, int);
+    void * dialog_bounds(void *);
+    int dialog_close(int);
+    void * dialog_background_image();
+    void dialog_item_draw(int *, int);
+    void dialog_paint(Surf *);
     void f48f230(int, int);
-    void f48f370(int, int);
-    void f490290(int, int);
+    void dialog_redraw_items(int, int);
+    void dialog_set_position(int, int);
 };
 
 struct G10Fn : G5Win2 {
-    int f48fc00(unsigned int);
-    void f490370(int);
-    int f490290(int, int);
+    int dialog_contains_child(unsigned int);
+    void dialog_set_focus_item(int);
+    int dialog_set_position(int, int);
 };
 
 struct G10Lh {
@@ -996,11 +996,11 @@ struct G10Ps {
 };
 
 struct G10Rw {
-    G10Rc * f48ec90(G10Rc *);
-    void f48f020(void *);
-    void f48f370(unsigned long, int);
-    G10Rw * f48d810(int);
-    G10Rc * f48eb70(G10Rc *);
+    G10Rc * dialog_bounds(G10Rc *);
+    void dialog_paint(void *);
+    void dialog_redraw_items(unsigned long, int);
+    G10Rw * dialog_item_at(int);
+    G10Rc * dialog_item_bounds(G10Rc *);
 };
 
 struct G10Sl2 {
@@ -1008,22 +1008,22 @@ struct G10Sl2 {
     int field000[22];
     Surf field058;
     int field078[2];
-    int f48d5b0(int);
-    void f48d620();
-    int f48d730();
-    void f48d740();
-    int f48d760(int, int, int, int, int, int, int, int, int, int, int);
-    int f48d840();
-    int f48d8b0(int, unsigned int, int, int, int, int, int, int, int, int);
-    int f48d970(unsigned int, int, int, int, int, int, int, int, int);
-    void * f48dab0(int, int, int *, int);
-    void f48d6d0();
-    int f48d810(int);
-    int * f48ee40();
+    int dialog_allocate_items(int);
+    void dialog_clear_items();
+    int dialog_has_items();
+    void dialog_destroy_items();
+    int dialog_set_info(int, int, int, int, int, int, int, int, int, int, int);
+    int dialog_add_blank_item();
+    int dialog_set_item(int, unsigned int, int, int, int, int, int, int, int, int);
+    int dialog_add_item(unsigned int, int, int, int, int, int, int, int, int);
+    void * dialog_find_widget_at(int, int, int *, int);
+    void dialog_free_items();
+    int dialog_item_at(int);
+    int * dialog_background_image();
 };
 
 struct G10Sm {
-    void f474ad0();
+    void cursor_show_system();
 };
 
 struct __attribute__((aligned(8))) G10Wc {
@@ -1120,9 +1120,9 @@ struct G11Gr_2 {
     int f518b20(int, int, int, int);
     int f518ba0(int, int);
     int f518c50(int, int, int);
-    void f512710(int, void *, void *, void *, int);
-    void f517e10(char);
-    int f5190d0(E1RL *);
+    void tri_draw_textured_lit(int, void *, void *, void *, int);
+    void view_scroll_blit(char);
+    int view_blit_dirty_rects(E1RL *);
     int f5192d0(char);
     int f519480(int);
     void f5195c0(char);
@@ -1173,15 +1173,15 @@ struct __attribute__((aligned(8))) G11Vw {
 struct G12Bt {
     unsigned char pad000[1024];
     int f52b640(int);
-    int f52d290(int);
-    int f52d320(int);
-    int f52d390(int);
+    int sel_select_city(int);
+    int sel_select_building(int);
+    int sel_select_terrain_sprite(int);
     void f52b6f0(int, int);
-    int f52bc40();
+    int selection_clear();
     int f52bd30(int);
     void f52c0c0(int, int, int, int, int);
-    unsigned int f52d190();
-    EntR * f52d240();
+    unsigned int sel_get_current_unit_mask();
+    EntR * sel_find_current_army();
     void f530440(EntR *);
 };
 
@@ -1241,22 +1241,22 @@ struct __attribute__((aligned(8))) G3CImpKey10 {
     char lom_gap_0[4]; int id_004;
     int f46ba90();
     int f46bab0();
-    int f493f50(int *, int, int);
+    int remap_bounds(int *, int, int);
     int f4304e0();
     int f4304f0();
     unsigned int f430560();
-    int f493960(int *, int, int);
-    int f493ea0(LOM_VPI, int, int, int, int);
+    int crop_clipped_bounds(int *, int, int);
+    int remap_draw(LOM_VPI, int, int, int, int);
     unsigned int f493f80();
     int * f49cc10(int *, int, int);
-    int f4ea300();
-    int f4ea320();
-    int f4ec440();
-    int f4ec450();
+    int ui_selection_box_width();
+    int ui_selection_box_height();
+    int ui_slider_bar_width();
+    int ui_slider_bar_height();
 };
 
 struct G3JHub {
-    void f475360();
+    void display_restore_primary();
 };
 
 struct G3MEnt {
@@ -1308,13 +1308,13 @@ struct G3SResB {
     LOMX_D_G3SResB
     int kind;
     G3USub *sub;
-    int f4918d0() __asm__("__ZN6G6ImpQ7f4918d0Ev");
-    int f4918f0() __asm__("__ZN6G6ImpQ7f4918f0Ev");
-    int f491910(void *, int, int) __asm__("__ZN5G6Imp7f491910EP6G5Rectii");
+    int graphic_width() __asm__("__ZN6G6ImpQ13graphic_widthEv");
+    int graphic_height() __asm__("__ZN6G6ImpQ14graphic_heightEv");
+    int graphic_bounds(void *, int, int) __asm__("__ZN5G6Imp14graphic_boundsEP6G5Rectii");
     unsigned f493520();
     void f4935a0(int);
-    int f4935c0(Surf *, int, int, int, int);
-    void f491680();
+    int graphic_draw(Surf *, int, int, int, int);
+    void graphic_slot_release();
 };
 
 struct G4CRs {
@@ -1322,7 +1322,7 @@ struct G4CRs {
 };
 
 struct G5Cell2 {
-    signed char * f4b1db0(int);
+    signed char * net_option_at(int);
 };
 
 struct G5CellB {
@@ -1453,7 +1453,7 @@ struct G5ImpO {
     unsigned fl;
     int field010;
     int field014;
-    void f495900(int);
+    void button_set_pressed(int);
     void f4958e0();
 #ifdef __LP64__
                    
@@ -1465,11 +1465,11 @@ struct G5ImpP {
     int field010;
     unsigned char pad014[36];
     int f497b00(int, int);
-    void f497ac0(int);
+    void edit_box_set_focused(int);
 };
 
 struct G5NetR {
-    int f4b78c0();
+    int net_count_active_computers();
 };
 
 struct G5Obj1 {
@@ -1480,11 +1480,11 @@ struct G5Obj1 {
 
 struct G5Obj2 {
     void *head;
-    void f52b260();
+    void polymorph_table_clear();
     void f43ba50();
     void f52b250();
-    int f52b2a0(void *);
-    int f52b3b0(void *);
+    int polymorph_table_load(void *);
+    int polymorph_table_save(void *);
 };
 
 struct G5Obj3 {
@@ -1536,7 +1536,7 @@ struct G5PkL {
 };
 
 struct G5PlC {
-    void f4bbf20(int);
+    void player_set_controller(int);
 };
 
 struct G5XferB {
@@ -1547,12 +1547,12 @@ struct G5XferB {
     char * f4b9570(unsigned char, short);
     int f4b9610(LOM_VPI);
     void f4b6f20();
-    int f4b7410(int, int, int);
+    int net_send_file_compressed(int, int, int);
     void f4b7760(int, int, int);
 };
 
 struct G5XferD {
-    int f4b7410(int, int, int);
+    int net_send_file_compressed(int, int, int);
 };
 
 struct G5XferE {
@@ -1580,13 +1580,13 @@ struct G6Adv {
     unsigned char pad034[8];
     void *pal;
     void f49cc80(int *);
-    int * f49d360();
+    int * imp_player_get_surface();
     int f49e700(int, int);
     int * f49cc10(int *, int, int);
     unsigned int f49cd80(unsigned int, unsigned int, int, int, int);
-    void f49d510(Surf *, int, int, int, int);
+    void imp_player_blit(Surf *, int, int, int, int);
     void f49d880();
-    int * f49de40();
+    int * imp_player_render_to_scratch();
     int f49e070(G6Adv *, int, int, int, int, int);
 };
 
@@ -1631,22 +1631,22 @@ struct G7Bb {
     SNet *field4b2c;
     char field4b30[156];
     unsigned w4bcc;
-    void f4b4c20(int, int);
+    void net_post_checksum_packet(int, int);
 };
 
 struct __attribute__((aligned(8))) G7GsB {
     unsigned char base000[143564];
-    int f4b2310();
+    int net_send_options_packet();
     void f4b7b10(int, int);
-    int f4b7b50(int, int);
-    void f4c03b0(int, char *);
+    int net_post_assign_leader_packet(int, int);
+    void player_send_set_name(int, char *);
     void f461020(int *);
     int f483010(char *, void *, char *);
     int f483c50(int);
     void f483cd0();
     void f483cf0();
     void f4b79e0(int, int);
-    int f4b9470();
+    int net_post_guid_table_packet();
 char lom_gap_0[25380]; };
 
 struct G7Nb {
@@ -1659,7 +1659,7 @@ struct __attribute__((aligned(8))) G7Pk {
     int w134;
     char s138[1];
     unsigned char pad139[3];
-    void f4b23e0();
+    void net_send_chat_packet();
 };
 
 struct G7ZSl {
@@ -1668,7 +1668,7 @@ struct G7ZSl {
     int field02c;
     char lom_gap_1[4]; int field030;
     void f4a6850();
-    void f4a6a10(int);
+    void sprite_zorder_draw_all(int);
 };
 
 struct G8Cq {
@@ -1735,13 +1735,13 @@ struct SNet {
     unsigned char pad38c[4];
     int field390;
     int field394;
-    int * f4b7890(int);
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    int * net_computer_slot_by_id(int);
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
     int a();
     int f46fe60(int);
     void f4b69a0(const char *, int, int);
-    void f4b7410(int, int, int);
-    int f4b78c0();
+    void net_send_file_compressed(int, int, int);
+    int net_count_active_computers();
     int f4b80f0(int);
     int f4b8ba0(char *);
     void f5047d0(const char *);
@@ -1756,50 +1756,50 @@ struct Net : SNet {
     void f4b7870();
     int f4b7940(int);
     void f4b7b90(int);
-    char * f4b7bc0(int);
-    int f4b7c20(const char *);
-    int f4b7c80(const char *);
-    void f4b7d40();
-    char * f4b7df0(int);
-    char * f4b8060(int);
+    char * net_game_name_at(int);
+    int net_add_provider_name(const char *);
+    int net_add_game_name(const char *);
+    void net_interface_cleanup();
+    char * net_provider_name_at(int);
+    char * net_computer_name_at(int);
     Net * m449f70();
     Net * m449fd0(unsigned int);
     int m44a010(unsigned int);
-    int m44a050();
-    int m44a100();
-    int m44a160(const char *);
+    int netsession_select_tcp_provider();
+    int netsession_close();
+    int netsession_create_player_host(const char *);
     int m44a2f0(int);
-    int m44a460(char);
-    int m44a7f0();
+    int netsession_lobby_connect(char);
+    int netsession_enum_providers();
     void m44a820(int, int);
     int m44a840(const char *, const G2cGuid *, const char *);
     int m44a910();
-    int m44a920();
-    void m44a930();
-    const char * m44aa20(int);
-    int m44abc0(int);
-    void m44acd0();
-    void m44af90(void *);
-    void m44b0a0();
-    int m44b130(void *);
-    int m44b210(char *, int);
+    int netsession_is_disconnected();
+    void netsession_cleanup();
+    const char * netsession_error_name(int);
+    int netsession_select_provider(int);
+    void netsession_get_network_computers();
+    void netsession_log_unhandled_message(void *);
+    void netsession_enum_sessions();
+    int netsession_receive_message(void *);
+    int netsession_send_message(char *, int);
     void f4b66c0();
-    Net * f4b6840(unsigned char);
+    Net * net_interface_scalar_dtor(unsigned char);
     void f4b6900(char *, int);
     void f4b69a0(const char *, int, int);
     void f4b69e0();
-    void f4b7380(int);
-    int * f4b7890(int);
-    int f4b78c0();
+    void net_clear_player_wait_bit(int);
+    int * net_computer_slot_by_id(int);
+    int net_count_active_computers();
     char f4b7930();
-    int f4b7dd0();
+    int net_local_computer_id();
     void f4b7e20();
     void f4b7f90();
-    int f4b80a0(const char *, int);
+    int net_set_local_computer_name(const char *, int);
     int f4b80f0(int);
     void f4b8b80();
     void f4b8b90();
-    int f4b9550(int);
+    int net_find_computer_slot(int);
     void f5047d0(const char *);
     void f51bc30();
 };
@@ -1811,8 +1811,8 @@ struct __attribute__((aligned(8))) G8N3 {
     char field104[652];
     int cur;
     void f4b7f90();
-    int *f4b7890(int);  
-    int f4b7dd0();  
+    int *net_computer_slot_by_id(int);  
+    int net_local_computer_id();  
 };
 
 struct G8Rm {
@@ -1827,7 +1827,7 @@ struct G8Rm {
 };
 
 struct G8Z2 {
-    void f4b4dc0(int *);
+    void net_handle_checksum_packet(int *);
 };
 
 struct G9Ui {
@@ -1879,34 +1879,34 @@ struct Imp_2 {
     void f4f3240(int, unsigned short);
     int f4f34c0();
     int f4f3550();
-    int f4f3570();
-    int f4f3610();
-    void * f4f2c90(unsigned char);
+    int imp_sprite_play_once();
+    int imp_sprite_play_chain();
+    void * imp_sprite_delete(unsigned char);
     void f4f2d40();
-    unsigned short f4f2ef0();
+    unsigned short imp_sprite_current_frame_index();
     void f4f2f50(int, int);
     void f4f2f70(unsigned int);
-    void f4f2f90(unsigned int, unsigned short);
-    void f4f2fc0(unsigned short, int, unsigned short);
+    void imp_sprite_set_frame(unsigned int, unsigned short);
+    void imp_sprite_set_sequence(unsigned short, int, unsigned short);
     void f4f3110(unsigned short);
     void f4f31f0(int, unsigned short, int, unsigned short);
     void f4f3220(int, unsigned short, int);
-    int f4f3260(float);
-    int f4f32a0(float);
-    int f4f32d0();
-    int f4f3380();
-    int f4f3420();
+    int imp_sprite_advance_frame(float);
+    int imp_sprite_retreat_frame(float);
+    int imp_sprite_tick_by_time();
+    int imp_sprite_play_wrap_forward();
+    int imp_sprite_play_wrap_backward();
     int f4f35a0();
     void f4f3640();
-    unsigned int f4f3660();
+    unsigned int imp_sprite_direction_frame();
     void f4f36d0(int *);
     void f4f36f0(int *);
-    void f4f3710(int, int);
+    void imp_sprite_set_box_around_point(int, int);
 };
 
 struct Lnk {
     Lnk *next;
-    int f48ed70(int);
+    int dialog_close(int);
 };
 
 struct LockDDS {
@@ -1963,11 +1963,11 @@ struct Net_2 {
     int field110;
     int field114;
     void f4372e0();
-    int f437310(int, int, int, unsigned int);
-    void f437380(int, int, int, int, int, int);
+    int ai_add_best_eta_attack_request(int, int, int, unsigned int);
+    void ai_add_closest_army_request(int, int, int, int, int, int);
     int f4378f0();
     void f437fb0(int **);
-    void f437380(void *, int, ScriptValue, ScriptValue);   
+    void ai_add_closest_army_request(void *, int, ScriptValue, ScriptValue);   
 };
 
 struct OhdTS {
@@ -2005,9 +2005,9 @@ struct Pix2 {
     unsigned short m91a;
     unsigned short m91c;
     unsigned short m91e;
-    int f474ee0(int, int, int);
-    void f474e70(int *, int *, int *, short);
-    void f474f30(int);
+    int rgb_to_pixel16(int, int, int);
+    void pixel16_to_rgb(int *, int *, int *, short);
+    void display_detect_pixel_format(int);
     int f511630(unsigned char *, unsigned char *);
 };
 
@@ -2038,8 +2038,8 @@ struct Res {
     int f503040(int);
     void f503220(int);
     void f5057a0(GameScript *, unsigned int, int *);
-    void f475360();
-    void f47b4b0(int);
+    void display_restore_primary();
+    void edit_mode_set(int);
     void f4f6670(void *);
     void f4fe590();
     int f4fed50();
@@ -2132,20 +2132,20 @@ struct Sigs {
     void * del_dtor(int);
     Sigs * f4eab10();
     int f4eab70(void *, int, int, int);
-    int f4eac00();
+    int net_sigs_wait_new_game_ack();
     void f4eacf0();
     int f4ead10();
-    int f4eaed0();
-    int f4eb080();
-    void f4eb110();
-    int f4eb130();
-    int f4eb170(char *, int, int *);
+    int net_sigs_load_procs();
+    int net_sigs_unload();
+    void net_sigs_game_close();
+    int net_sigs_poll_connect_status();
+    int net_sigs_receive_tcp(char *, int, int *);
     void f4eb210(int, int, int);
-    int f4eb230();
-    int f4eb270();
-    int f4eb290();
-    int f4eb2a0(char *, unsigned int, int);
-    int f4eb2f0(void **);
+    int net_sigs_connection_status();
+    int net_sigs_player_count();
+    int net_sigs_my_player_number();
+    int net_sigs_player_name(char *, unsigned int, int);
+    int net_sigs_end_monitor_thread(void **);
 };
 
 struct Slider {
@@ -2177,16 +2177,16 @@ struct Slider {
     int fx;
     int fy;
     void f4eb680(int, int);
-    void f4eb860(int *);
-    void f4eb910();
-    int f4ec2b0(int, int, int);
+    void ui_slider_bar_set_segment_widths(int *);
+    void ui_slider_bar_compute_edges();
+    int ui_slider_bar_mouse(int, int, int);
     void f4eba40(Surf *, int, int);
     int f4ebdf0(int, int);
-    int f4ebf80(int, int);
-    int f4ec110(int, int);
-    void f4ec1c0(int, int, int);
-    int f4ec440();
-    int f4ec450();
+    int ui_slider_bar_drag_divider(int, int);
+    int ui_slider_bar_hit_divider(int, int);
+    void ui_slider_bar_run_callback(int, int, int);
+    int ui_slider_bar_width();
+    int ui_slider_bar_height();
 };
 
 struct Slots {
@@ -2198,19 +2198,19 @@ struct Slots {
     unsigned char pad4bb4[92];
     int w4c10;
     void f4b4570();
-    int f4b6be0(int, int);
+    int net_assign_leader(int, int);
     void f4b6fc0(int);
-    void f4b7a20();
+    void net_resync_player_setup();
     int f4b8020(int, int);
-    int f4b8fa0(int, int *);
-    int f4b9420(int, int);
+    int net_get_computer_guid(int, int *);
+    int net_post_set_controller_packet(int, int);
     int f4b6030(int);
-    int f4b64d0();
+    int net_close();
     void f4b6bb0(int, int);
     void f4b6f50(int);
     void f4b6f70();
-    void f4b7380(int);
-    int f4b7bf0();
+    void net_clear_player_wait_bit(int);
+    int net_count_players_with_leader();
     void f4b7f90();
     int f4b8e80(int *);
     int f4b9210(int *);
@@ -2218,14 +2218,14 @@ struct Slots {
 };
 
 struct Sn512 {
-    int f4755e0();
-    void f4756c0(int);
+    int display_lock_render_buffer();
+    void display_unlock_render_buffer(int);
 };
 
 struct Snd {
     unsigned char pad000[5044];
     void *i13b4;
-    int f4783d0();
+    int sound_manager_init_directsound();
 };
 
 struct SndEnt {
@@ -2418,7 +2418,7 @@ struct TSprite {
     Entity *garrison;
     int saved_owner;
     int f50c7f0();
-    void * f4102e0(void *);
+    void * army_find_champion_with_brain(void *);
 };
 
 struct Temple {
@@ -2468,15 +2468,15 @@ struct UiObj_4 {
 };
 
 struct UiObj_5 {
-    int f4b80a0(char *, int);
+    int net_set_local_computer_name(char *, int);
 };
 
 struct UiObj_6 {
-    char * f492820(int);
+    char * graphic_get_selection_box(int);
 };
 
 struct UiObj_7 {
-    void f4c1320(int, int, int, int);
+    void army_send_free_prisoners(int, int, int, int);
 };
 
 struct UiObj_8 {
@@ -2506,7 +2506,7 @@ struct W4a4B5278d0 {
 };
 
 struct W4c3B490290 {
-    int f490290(int, int);
+    int dialog_set_position(int, int);
 };
 
 struct W4c4Mg {
@@ -2522,30 +2522,30 @@ extern G2cGuid g_556898;
 extern G2cGuid g_5568a8;
 extern D1Bf g_573264[];
 extern D1Bf g_573288;
-extern Sigs *g_5831dc;
+extern Sigs *sigs_session;
 extern Surf g_583288;
 extern Surf g_5832a8;
-extern G5Win2 *g_583610;
+extern G5Win2 *dialog_focused_item;
 extern G5Win2 *g_583614;
 extern Surf g_5836f8;
 extern Blit *g_583730;
-extern D4Zs g_583eb8;
+extern D4Zs net_xfer_zstream;
 extern Sigs *g_58471c;
 extern D1Bf *g_584aa8;
 extern D1Dd *g_584ab4;
-extern D2Sc *g_58516c[];
-extern LockDDS *g_585170;
+extern D2Sc *win_primary_surface[];
+extern LockDDS *win_back_surface;
 extern Surf_2 *g_585174;
 extern G6Dds *g_585178;
-extern D2Sm2 g_5851cc[];
+extern D2Sm2 win_surface_descs[];
 extern SndEnt g_5854fc[];
-extern D2Sq g_5867c0;
+extern D2Sq smk_player;
 extern Blit g_5a7a14;
 extern Blit g_5a7aa4;
 extern Font_2 *g_5a9dec;
 extern Imp g_5a9e04;
-extern SNet *g_5d1e84;
+extern SNet *network_session;
 extern G5ObjU g_5d20a0;
-extern Reg50 g_5d2ce0;
+extern Reg50 terrain_sprite_type_field_table;
 extern Ui_5d2d10 g_5d2d10;
 extern FP3 g_5d2d68[];

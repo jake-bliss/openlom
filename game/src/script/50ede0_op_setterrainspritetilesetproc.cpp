@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_setterrainspritetilesetproc(GameScript *vm)
 {
-    g_5d2d58 = vm->pop_inline();
+    terrain_sprite_tileset_proc = vm->pop_inline();
 }

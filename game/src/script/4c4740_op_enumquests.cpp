@@ -4,5 +4,5 @@
 void __cdecl op_enumquests(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    ((B4c4060 *)&g_5aeedc)->f4c4060(v.tag, LOM_SVV(v), vm);
+    ((B4c4060 *)&quest_log)->quest_list_enum(v.tag, LOM_SVV(v), vm);
 }

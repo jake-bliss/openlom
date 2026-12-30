@@ -18,8 +18,8 @@ void __cdecl op_uniticonimp(GameScript *vm)
     W4b2List l;
     l.f49dd20(g_574068);
     if (s != 0) {
-        int r = ((W4b2_4923e0 *)g_5a7b50)->f4923e0(s, &l);
-        char *o = ((B492850 *)g_5a7b50)->f492850(r);
+        int r = ((W4b2_4923e0 *)imp_table)->graphic_new_imp(s, &l);
+        char *o = ((B492850 *)imp_table)->graphic_get_imp(r);
         if (o != 0)
             ((W4b2_49ab90 *)o)->f49ab90(1);
         VM_PUSH_LOCALVAL(vm, 1, r);

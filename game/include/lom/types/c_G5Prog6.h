@@ -1,6 +1,6 @@
 #pragma once
 
 struct G5Prog6 {
-    void prog_step_487650(int v) __asm__("__ZN7G5Prog416prog_step_487650Ei");
-    void prog_post_4876c0(int v) __asm__("__ZN7G5Prog616prog_post_4876c0Ei");
+    void progress_bar_step(int v) __asm__("__ZN7G5Prog417progress_bar_stepEi");
+    void progress_bar_report_to_script(int v) __asm__("__ZN7G5Prog629progress_bar_report_to_scriptEi");
 };

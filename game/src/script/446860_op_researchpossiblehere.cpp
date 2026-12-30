@@ -19,10 +19,10 @@ void __cdecl researchpossiblehere_q(GameScript *vm)
         char *c = ((B482ac0 *)g_5aa12c)->f482ac0((*(int *)((char *)(void *)((lom_iptr)(e) | 0) + (256))), 2);
         ScriptValue r;
         if (c != 0 && *(int *)(c + (176)) == 9 && *(int *)(c + (152)) == *(int *)((char *)pp + (5872)) && *(int *)(c + (184)) >= 1) {
-            for (int i = 0; i < *(int *)g_5aee6c; i++) {
+            for (int i = 0; i < *(int *)spell_table; i++) {
                 if (((W4b1_4beef0 *)((char *)pp + (104)))->f4beef0(i))
                     continue;
-                char *q = (char *)((W4b1_4efe80 *)g_5aee6c)->f4efe80(i);
+                char *q = (char *)((W4b1_4efe80 *)spell_table)->f4efe80(i);
                 int k = *(int *)(q + (32));
                 if (k >= 0 && k < 4 && !(*q & 0xc)) {
                     r.tag = 1;

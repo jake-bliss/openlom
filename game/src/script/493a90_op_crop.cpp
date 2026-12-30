@@ -42,10 +42,10 @@ void __cdecl op_crop(GameScript *vm)
             return;
         }
     }
-    if (((W4c3B491C20 *)g_5a7b50)->f491c20(LOM_SLOT(vm)) == 0) {
+    if (((W4c3B491C20 *)imp_table)->graphic_slot_at(LOM_SLOT(vm)) == 0) {
         g->set_error_message(g_55c598);
         return;
     }
-    int n = ((W4c3B4925F0 *)g_5a7b50)->f4925f0(LOM_SLOT(vm), r);
+    int n = ((W4c3B4925F0 *)imp_table)->graphic_new_crop(LOM_SLOT(vm), r);
     do { int _n = (g)->sp; if (_n != 0) { _n--; (g)->sp = _n; lom_cst(8, &((g)->stack[_n].tag),  ((1))); lom_sv_put((g)->stack[_n], (n)); } else { (g)->throw_error(3); } } while (0);
 }

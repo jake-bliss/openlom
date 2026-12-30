@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-extern const double g_54dae8;
+extern const double const_neg_half_double;
 struct Ob4a8c40 {
     char p04[0x18];
     char lom_gap_0[24]; int f1c;
@@ -27,7 +27,7 @@ struct Hd4a8c40 {
     Ob4a8c40 *f4fbf80(int, Ob4a8c40 *) __asm__("__ZN5G10Fk11find_4fbf80EiP5G10Fv");
 };
 struct Ug4a8c40 {
-    void f517a50(int, int) __asm__("__ZN4S51718core_helper_517a50Eii");
+    void f517a50(int, int) __asm__("__ZN4S51722map_view_update_vertexEii");
 };
 extern Ug4a8c40 g_5876d0;
 struct M4a8c40 : Map {
@@ -93,7 +93,7 @@ void M4a8c40::core_helper_4a8c40(int a, int b, Ob4a8c40 *o)
             else if (py >= ch)
                 b = py - ch;
             int cell = b * cw + px;
-            int d = (int)(sqrt((double)(i * i + j * j)) - g_54dae8);
+            int d = (int)(sqrt((double)(i * i + j * j)) - const_neg_half_double);
             if (d <= r0) {
                 a = 0;
                 locs[cell].flags |= bit;
@@ -104,8 +104,8 @@ void M4a8c40::core_helper_4a8c40(int a, int b, Ob4a8c40 *o)
                 if (a < 0)
                     a = 0;
             }
-            if (o->v3c() == g_5a7d90[g_5a7d8c].f0) {
-                int d2 = (int)(sqrt((double)((i - S.dxs) * (i - S.dxs) + (j - S.dys) * (j - S.dys))) - g_54dae8);
+            if (o->v3c() == g_5a7d90[local_player_record_index].f0) {
+                int d2 = (int)(sqrt((double)((i - S.dxs) * (i - S.dxs) + (j - S.dys) * (j - S.dys))) - const_neg_half_double);
                 if (d2 <= r0) {
                     v2 = 0;
                 } else if (R > r0) {
@@ -118,14 +118,14 @@ void M4a8c40::core_helper_4a8c40(int a, int b, Ob4a8c40 *o)
                 if ((locs[cell].flags & bit) && f4c < a)
                     a = lom_cld(8, &(f4c));
                 if (v2 < a) {
-                    Ob4a8c40 *p = ((Hd4a8c40 *)((char *)this + (40)))->f4fbf80(g_5a7d90[g_5a7d8c].f0, 0);
+                    Ob4a8c40 *p = ((Hd4a8c40 *)((char *)this + (40)))->f4fbf80(g_5a7d90[local_player_record_index].f0, 0);
                     while (p != 0 && a > 0) {
                         if (p != o) {
                             int r = p->v38();
                             if (r != 0 && chebyshev(p->f1c, cell) <= r) {
                                 int ex = p->f1c % lw - px;
                                 int ey = p->f1c / lw - b;
-                                int d3 = (int)(sqrt((double)(ex * ex + ey * ey)) - g_54dae8);
+                                int d3 = (int)(sqrt((double)(ex * ex + ey * ey)) - const_neg_half_double);
                                 int R3 = r + f50;
                                 if (d3 <= r) {
                                     v3 = 0;
@@ -140,7 +140,7 @@ void M4a8c40::core_helper_4a8c40(int a, int b, Ob4a8c40 *o)
                                     a = v3;
                             }
                         }
-                        p = ((Hd4a8c40 *)((char *)this + (40)))->f4fbf80(g_5a7d90[g_5a7d8c].f0, p);
+                        p = ((Hd4a8c40 *)((char *)this + (40)))->f4fbf80(g_5a7d90[local_player_record_index].f0, p);
                     }
                     if (cells[cell].vis != a) {
                         cells[cell].vis = (short)a;

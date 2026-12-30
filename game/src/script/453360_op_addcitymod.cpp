@@ -1,17 +1,17 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w2d_p1.h"
 #include "../../include/lom/lp64.h"
-extern int g_5792fc;
+extern int city_mod_memory_bytes;
 struct __attribute__((aligned(8))) B453360 {
     int d[9];
     char lom_gap_0[4]; int f24;
     B453360()
     {
-        g_5792fc += 0x28;
+        city_mod_memory_bytes += 0x28;
         lom_cst(8, &(f24),  (0));
     }
-    ~B453360() { g_5792fc -= 0x28; }
-    void f452fc0(LOM_VPI) __asm__("__ZN9G2dModSrc19city_mod_add_452fc0EP7G2dCity");
+    ~B453360() { city_mod_memory_bytes -= 0x28; }
+    void f452fc0(LOM_VPI) __asm__("__ZN9G2dModSrc12city_mod_addEP7G2dCity");
 };
 void __cdecl op_addcitymod(GameScript *vm)
 {

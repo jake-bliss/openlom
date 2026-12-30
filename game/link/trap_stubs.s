@@ -33,7 +33,7 @@ __ZN9D3B4780e0D1Ev:
   b __Z7op_noopP10GameScript
 .globl __ZN9D3C4780e0C1Ev
 __ZN9D3C4780e0C1Ev:
-  b __Z9g7_4b3290P4G7Z1
+  b __Z15snd_stream_ctorP4G7Z1
 .globl __ZN9D3C4780e0D1Ev
 __ZN9D3C4780e0D1Ev:
   b __Z7op_noopP10GameScript

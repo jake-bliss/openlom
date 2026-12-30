@@ -14,7 +14,7 @@ void G1DS3::art_reapply_all_428720(int a, int b)
         nx = n->next;
         if (n->f10 & 0x1f) {
             G1DDef *d = h427b80(n->id);
-            n->f428190(a, b, G1C(d, unsigned, 0x6c), (int *)G1C(d, lom_iptr, 0x70));
+            n->art_node_run_script(a, b, G1C(d, unsigned, 0x6c), (int *)G1C(d, lom_iptr, 0x70));
         }
     }
 }

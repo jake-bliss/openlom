@@ -8,5 +8,5 @@ void __cdecl op_selectscenario(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4c8d40 *)g_5aa12c)->f4c8d40(id);
+    ((B4c8d40 *)g_5aa12c)->scenario_send_select(id);
 }

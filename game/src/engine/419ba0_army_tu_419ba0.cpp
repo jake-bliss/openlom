@@ -2,10 +2,10 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
 extern Map g_5ae958;
-extern char g_5aeefc[];
+extern char path_step_pool[];
 extern int *g_5ae970;
 struct Wk {
-    int f427930(int) __asm__("__ZN4Bits18army_helper_427930Ei");
+    int f427930(int) __asm__("__ZN4Bits18path_pool_get_stepEi");
 };
 struct ArmyH : ArmyUnit {
     int army_tu_419ba0(int id);
@@ -23,7 +23,7 @@ int ArmyH::army_tu_419ba0(int id)
                     return (id == f548) + 2;
                 if ((PF(e, unsigned char, 96) & 8) != 0)
                     return 2;
-                int s = ((Wk *)&g_5aeefc)->f427930(PF(e, int, 2184));
+                int s = ((Wk *)&path_step_pool)->f427930(PF(e, int, 2184));
                 return 1 + (g_5ae970[s + id * 8] == location);
             }
         } else {

@@ -5,6 +5,6 @@ void __cdecl op_getmultiplayerflag(GameScript *vm)
 {
     ScriptValue v;
     v.tag = 1;
-    v.i = g_5851a0 ? -1 : 0;
+    v.i = net_multiplayer_flag ? -1 : 0;
     vm_push_valarg(vm, v);
 }

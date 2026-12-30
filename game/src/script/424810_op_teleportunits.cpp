@@ -19,6 +19,6 @@ void __cdecl op_teleportunits(GameScript *vm)
     EngUnit *u;
     if (!fetch_unit(vm, &u))
         return;
-    int r = ((B424750_d2 *)u)->f424750(a, b);
+    int r = ((B424750_d2 *)u)->army_teleport_units(a, b);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

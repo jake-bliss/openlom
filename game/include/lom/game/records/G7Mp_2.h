@@ -43,6 +43,6 @@ struct __attribute__((aligned(8))) G7Mp {
     char lom_gap_27[4]; int f2e0;
     int f2e4;
     unsigned char m4[32];
-    void f4b13f0();
-    void f4b1460();
+    void map_path_init();
+    void map_path_free();
 char lom_gap_28[32]; };

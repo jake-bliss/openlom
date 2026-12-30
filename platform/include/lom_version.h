@@ -4,7 +4,7 @@
 #define LOM_VERSION_MAJOR 0
 #define LOM_VERSION_MINOR 1
 #define LOM_VERSION_PATCH 0
-#define LOM_VERSION_TEST 4
+#define LOM_VERSION_TEST 5
 
 #define LOM_STR2(x) #x
 #define LOM_STR(x) LOM_STR2(x)

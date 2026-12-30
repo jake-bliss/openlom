@@ -34,27 +34,25 @@ struct D3Ent481020 {
     char p5c[LOM_SZ(0x538 - 0x5c, 2000)];
     int f538;
     int f50c7f0() __asm__("__ZN1T17tsprite_all_readyEv");
-    int f415610(D3Ent481020 *o) __asm__("__ZN5ArmyH14army_tu_415610EPS_");
-    void f415fd0(D3Ent481020 *o) __asm__("__ZN5ArmyW14army_tu_415fd0EPS_");
-    void f4225a0(D3Ent481020 *o, int k) __asm__("__ZN2Ar22army_enter_site_4225a0EPS_i");
+    int f415610(D3Ent481020 *o) __asm__("__ZN5ArmyH19army_can_merge_withEPS_");
+    void f415fd0(D3Ent481020 *o) __asm__("__ZN5ArmyW10army_mergeEPS_");
+    void f4225a0(D3Ent481020 *o, int k) __asm__("__ZN2Ar15army_enter_siteEPS_i");
     void f4176d0(int a) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
 };
 struct D3Cm2481020 {
-    int f427880(int *p, int k) __asm__("__ZN7G1CRuns7f427880EPii");
+    int path_pool_next_step(int *p, int k) __asm__("__ZN7G1CRuns19path_pool_next_stepEPii");
 };
 extern Map g_5ae958;
-extern D3Cm2481020 g_5aeefc;
-struct D3Pl481020 {
-    char p00[0x64];
-    char lom_gap_0[84]; D3Ent481020 **tab;
+extern D3Cm2481020 path_step_pool;
+struct D3Pl481020 : Map {
     void time_place_unit_481020(D3Ent481020 *e);
 };
 void D3Pl481020::time_place_unit_481020(D3Ent481020 *e)
 {LOM_UNSHIFTED("src/eng/481020_time_place_unit_481020.cpp: view parted type: T:A6@src/eng/41a7d0_army_vslot6_41a7d0.cpp + 0x0 as T:D3Ent481020@src/eng/481020_time_place_unit_481020.cpp");
     int slot = e->f1c;
     int bVar3 = 0;
-    if (tab != 0) {
-        D3Ent481020 *n = ((D3Ent481020 **)tab)[slot * 2];
+    if (locs != 0) {
+        D3Ent481020 *n = ((D3Ent481020 **)locs)[slot * 2];
         while (n != 0) {
             if (bVar3)
                 goto L183;
@@ -114,7 +112,7 @@ void D3Pl481020::time_place_unit_481020(D3Ent481020 *e)
 L183:
     int iv = e->f44;
     if (e->f538 >= 0)
-        iv = g_5aeefc.f427880(&e->f538, 1);
+        iv = path_step_pool.path_pool_next_step(&e->f538, 1);
     iv = g_5ae958.loc_step(e->f1c, iv, e->f54);
     if (iv == e->f1c) {
         e->f4176d0(0);

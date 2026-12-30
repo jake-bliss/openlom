@@ -22,14 +22,14 @@ void __cdecl op_getavecombatunitdata(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    int hi = g_5ae98c;
+    int hi = map_entity_high_index;
     int i = g_5ae998;
     for (; i <= hi; i++) {
-        char *o = ((W4c5T4f6000 *)g_5ae974)->f4f6000(i);
+        char *o = ((W4c5T4f6000 *)map_entity_table)->f4f6000(i);
         if (o != 0 && W4C5F(o, 8) == 0 && W4C5F(o, 144) == x20 && (int)(signed char)o[( 2360 )] == x1c) {
             W4c5S527b *s = (W4c5S527b *)(o + (384));
             int val;
-            if (s->f527e90(LOM_SLOT(vm), &r18) == 0) {
+            if (s->unit_get_attr_total(LOM_SLOT(vm), &r18) == 0) {
                 if (s->f527fa0(LOM_SLOT(vm), &r14) == 0)
                     continue;
                 val = r14 >> 8;

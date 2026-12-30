@@ -22,8 +22,8 @@ void __cdecl op_setproviderbuttontexture(GameScript *vm)
         }
     }
     if (idx >= 0 && idx < 8) {
-        if (g_5d1e84)
-            g_5d1e84->set_provider_tex(idx, val);
+        if (network_session)
+            network_session->set_provider_tex(idx, val);
     } else {
         vm->set_error_message(g_557f6c);
     }

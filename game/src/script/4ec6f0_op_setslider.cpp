@@ -14,7 +14,7 @@ void __cdecl op_setslider(GameScript *vm)
     vm->error_aux = 0;
     if (err != 0)
         return;
-    W4b4Slider *s = ((W4b4Sliders *)g_5a7b50)->f492790(id);
+    W4b4Slider *s = ((W4b4Sliders *)imp_table)->graphic_get_slider(id);
     if (s == 0) {
         vm->set_error_message(g_573064);
         return;
@@ -26,5 +26,5 @@ void __cdecl op_setslider(GameScript *vm)
             return;
         }
     }
-    s->f4eb860(vals);
+    s->ui_slider_bar_set_segment_widths(vals);
 }

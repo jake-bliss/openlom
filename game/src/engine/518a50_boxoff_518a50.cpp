@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,544,548,648,652,656,660,664,668,672,676,131760};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48};
+#include "../../include/lom/maps/offmap13.h"
+
 struct G11Rc {
     int a, b, c, d;
 };
@@ -20,7 +20,7 @@ int G11Gr::boxoff_518a50(int x, int y, G11Rc r)
     if (rows[y][x + 1].s[1] <= r.d && rows[y + 1][x].s[1] >= r.b && rows[y + 1][x + 1].s[0] >= r.a && rows[y][x].s[0] <= r.c)
         return 8;
     for (int i = 0; i < 8; i++) {
-        if (rows[y][x + 1].s[1] + oy[((lom_cm(lom_cv0, lom_cs0, 13, 592 + lom_ix(i) * 4) - 604) / 4)] <= r.d && rows[y + 1][x].s[1] + oy[((lom_cm(lom_cv0, lom_cs0, 13, 592 + lom_ix(i) * 4) - 604) / 4)] >= r.b && rows[y + 1][x + 1].s[0] + ox[((lom_cm(lom_cv0, lom_cs0, 13, 556 + lom_ix(i) * 4) - 568) / 4)] >= r.a && rows[y][x].s[0] + ox[((lom_cm(lom_cv0, lom_cs0, 13, 556 + lom_ix(i) * 4) - 568) / 4)] <= r.c)
+        if (rows[y][x + 1].s[1] + oy[((lom_cm(lom_offmap13_v, lom_offmap13_s, 13, 592 + lom_ix(i) * 4) - 604) / 4)] <= r.d && rows[y + 1][x].s[1] + oy[((lom_cm(lom_offmap13_v, lom_offmap13_s, 13, 592 + lom_ix(i) * 4) - 604) / 4)] >= r.b && rows[y + 1][x + 1].s[0] + ox[((lom_cm(lom_offmap13_v, lom_offmap13_s, 13, 556 + lom_ix(i) * 4) - 568) / 4)] >= r.a && rows[y][x].s[0] + ox[((lom_cm(lom_offmap13_v, lom_offmap13_s, 13, 556 + lom_ix(i) * 4) - 568) / 4)] <= r.c)
             return i;
     }
     return -1;

@@ -13,16 +13,16 @@ void __cdecl op_button(GameScript *vm)
         g->raise_error(0xe);
         return;
     }
-    int t = (*(int **)(g_5a7b50 + (8)))[(((lom_ix((vm_slot) * 2) * 4 - 0) / 8 * 16 + 0) / 4)];
+    int t = (*(int **)(imp_table + (8)))[(((lom_ix((vm_slot) * 2) * 4 - 0) / 8 * 16 + 0) / 4)];
     if (t == 2) {
-        r = ((W4c5B492e10 *)g_5a7b50)->f492e10(LOM_SLOT(vm));
+        r = ((W4c5B492e10 *)imp_table)->graphic_new_button(LOM_SLOT(vm));
     } else if (t == 4) {
         v = ((W2c2VM *)g)->pop_raise_inline();
         if (!script_value_decode(&v, &a, &fx, &fc)) {
             g->throw_error(0xe);
             return;
         }
-        r = ((W4c5B492ee0 *)g_5a7b50)->f492ee0(a, LOM_SLOT(vm));
+        r = ((W4c5B492ee0 *)imp_table)->graphic_new_button_with_icon(a, LOM_SLOT(vm));
     } else if (t == 5) {
         ScriptValue w = ((W2c2VM *)g)->pop_raise_inline();
         char *p = w.s;
@@ -39,9 +39,9 @@ void __cdecl op_button(GameScript *vm)
             g->throw_error(0xe);
             return;
         }
-        r = ((W4c5B492fd0 *)g_5a7b50)->f492fd0(b, p, LOM_SLOT(vm));
+        r = ((W4c5B492fd0 *)imp_table)->f492fd0(b, p, LOM_SLOT(vm));
     } else {
-        g->set_error_message(g_572864);
+        g->set_error_message(msg_bad_arguments);
         return;
     }
     do { int _n = (g)->sp; if (_n != 0) { _n--; (g)->sp = _n; lom_cst(8, &((g)->stack[_n].tag),  ((1))); lom_sv_put((g)->stack[_n], (r)); } else { (g)->throw_error(3); } } while (0);
@@ -57,16 +57,16 @@ void __cdecl op_button(GameScript *vm)
         g->raise_error(0xe);
         return;
     }
-    int t = (*(int **)(g_5a7b50 + 4))[(int)vm * 2];
+    int t = (*(int **)(imp_table + 4))[(int)vm * 2];
     if (t == 2) {
-        r = ((W4c5B492e10 *)g_5a7b50)->f492e10((int)vm);
+        r = ((W4c5B492e10 *)imp_table)->graphic_new_button((int)vm);
     } else if (t == 4) {
         v = ((W2c2VM *)g)->pop_raise_inline();
         if (!script_value_decode(&v, &a, &fx, &fc)) {
             g->throw_error(0xe);
             return;
         }
-        r = ((W4c5B492ee0 *)g_5a7b50)->f492ee0(a, (int)vm);
+        r = ((W4c5B492ee0 *)imp_table)->graphic_new_button_with_icon(a, (int)vm);
     } else if (t == 5) {
         ScriptValue w = ((W2c2VM *)g)->pop_raise_inline();
         int p = w.i;
@@ -83,9 +83,9 @@ void __cdecl op_button(GameScript *vm)
             g->throw_error(0xe);
             return;
         }
-        r = ((W4c5B492fd0 *)g_5a7b50)->f492fd0(b, p, (int)vm);
+        r = ((W4c5B492fd0 *)imp_table)->f492fd0(b, p, (int)vm);
     } else {
-        g->set_error_message(g_572864);
+        g->set_error_message(msg_bad_arguments);
         return;
     }
     VM_PUSH_FIELDS(g, 1, r);

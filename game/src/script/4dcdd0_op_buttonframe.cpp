@@ -32,5 +32,5 @@ void __cdecl op_buttonframe(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    g->push(1, LOM_SVN(((B492940 *)&g_reg_5a7b50)->f492940(e, d, c, b, a, LOM_SLOT(vm))));
+    g->push(1, LOM_SVN(((B492940 *)&g_reg_5a7b50)->graphic_new_button_frame(e, d, c, b, a, LOM_SLOT(vm))));
 }

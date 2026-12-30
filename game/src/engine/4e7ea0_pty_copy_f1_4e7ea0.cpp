@@ -5,9 +5,9 @@
 #endif
 void G9Pg::f4e7ea0()
 {
-    int hi = g_5ae98c;
+    int hi = map_entity_high_index;
     for (int i = g_5ae998; i <= hi; i++) {
-        G9Pg *o = g_5ae974.f4f6000(i);
+        G9Pg *o = map_entity_table.f4f6000(i);
         if (o != 0 && *(int *)((char *)o + (8)) == 0 && *(int *)((char *)o + (144)) == *(int *)((char *)this + (144))) {
             int r = ((G9En *)((char *)o + (384)))->f525fc0();
             int s = *((char *)o + (2360));

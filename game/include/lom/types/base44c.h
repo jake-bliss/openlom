@@ -8,12 +8,12 @@ char lom_gap_0[68]; };
 struct __attribute__((aligned(8))) Bits {
     unsigned char * data;
     int size;
-    void f427950(int *p);
-    void f427880(int *, int);
+    void path_pool_release_path(int *p);
+    void path_pool_next_step(int *, int);
     void set(int i, unsigned char v);  
     int bit3(int i);  
     void f4279a0(int idx);
-    void f427760(int a);
+    void path_pool_alloc(int a);
     Bits();
     ~Bits();
 };

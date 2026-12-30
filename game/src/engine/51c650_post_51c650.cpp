@@ -12,13 +12,13 @@ static inline lom_svpay g11_pay(const lom_tv &t)
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 extern GameState g_5aa12c;
 struct __attribute__((aligned(8))) G11N {
     char pad[0x68];
     char lom_gap_0[60]; int cur;
     int f51d200(int *, int) __asm__("__ZN4D2Ec14ev_call_51d200EP4D2Svi");
-    void f51c6b0() __asm__("__ZN4G11C13inc_6c_51c6b0Ev");
+    void f51c6b0() __asm__("__ZN4G11C16ai_advance_phaseEv");
     void post_51c650();
 };
 void G11N::post_51c650()
@@ -44,8 +44,8 @@ void G11N::post_51c650()
         lom_dbg_tn("Zpost2", lom_ev, 0, 0, 0);
 #endif
         if (lom_ev)
-            g_5a7b78->exec_checked(G11T, G11P, 0);
-        g_5aa12c.player_mark_48a080(cur);
+            game_script_vm->exec_checked(G11T, G11P, 0);
+        g_5aa12c.player_mark_end_turn_pending(cur);
         f51c6b0();
     }
 }

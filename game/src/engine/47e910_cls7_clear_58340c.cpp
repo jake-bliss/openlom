@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-extern long g_58340c;
+extern long follower_free_list_head;
 void __cdecl cls7_clear_58340c()
 {
-    g_58340c = 0;
+    follower_free_list_head = 0;
 }

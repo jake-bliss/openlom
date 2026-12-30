@@ -18,6 +18,6 @@ void __cdecl op_setmaxitems(GameScript *vm)
         vm->set_error_message(g_55c384);
         return;
     }
-    if (!((W4b2_48d5b0 *)d)->f48d5b0(n))
+    if (!((W4b2_48d5b0 *)d)->dialog_allocate_items(n))
         vm->set_error_message(g_55c370);
 }

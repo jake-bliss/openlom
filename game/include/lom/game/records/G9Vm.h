@@ -9,7 +9,7 @@ struct G9Vm {
     char lom_gap_3[12]; int f90;
     char lom_gap_4[4]; char p94[0xa4 - 0x94];
     char lom_gap_5[16]; int fa4;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned tag, int *p) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f4ecc30(int v);
 };

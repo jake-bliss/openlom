@@ -257,7 +257,7 @@ struct G3GMapx {
 };
 
 struct G3MSub4d4c {
-    void f40b620(GameScript *a1, unsigned a2, int a3);
+    void tick_alarm_list_run(GameScript *a1, unsigned a2, int a3);
 };
 
 struct G3MapOr {

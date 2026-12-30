@@ -17,12 +17,12 @@ struct __attribute__((aligned(8))) L5Un {
     char lom_gap_10[4]; char p58[0x5dc - 0x58];
     L5Un() __asm__("__ZN5ArmyCC1Ev");
     ~L5Un() __asm__("__ZN5ArmyCD1Ev");
-    int f4154a0() __asm__("__ZN5ArmyH14army_tu_4154a0Ev");
-    int f415610(L5Un *) __asm__("__ZN5ArmyH14army_tu_415610EPS_");
-    void f415170(L5Un *, unsigned) __asm__("__ZN5ArmyU14army_tu_415170EPS_j");
+    int f4154a0() __asm__("__ZN5ArmyH16army_count_boatsEv");
+    int f415610(L5Un *) __asm__("__ZN5ArmyH19army_can_merge_withEPS_");
+    void f415170(L5Un *, unsigned) __asm__("__ZN5ArmyU22army_copy_masked_unitsEPS_j");
     int f420890(int) __asm__("__ZN4Self14army_tu_420890Ei");
     int f407d50() __asm__("__ZN4G1BT32combat_unit_blocked_flags_407d50Ev");
-    int f4205e0() __asm__("__ZN6ArmySl16army_slot_4205e0Ev");
+    int f4205e0() __asm__("__ZN6ArmySl27army_current_unit_is_rangedEv");
     void f4117f0(int) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
 char lom_gap_11[828]; };
 struct L5Tb {
@@ -33,19 +33,19 @@ struct L5Tb {
 };
 struct L5Mp {
     int f4a6e60(int, int) __asm__("__ZN3Map7find_idEii");
-    int f4a6180(int, int) __asm__("__ZN10MapX4a61809fn_4a6180Eii");
+    int f4a6180(int, int) __asm__("__ZN10MapX4a618017map_loc_at_screenEii");
 };
 struct L5Sl {
     int owner;
     char p04[0x2e8 - 4];
     int state;
-    int f52d140() __asm__("__ZN4G12Z7f52d140Ev");
-    unsigned f52d190() __asm__("__ZN5G12Z57f52d190Ev");
+    int sel_get_current_army_id() __asm__("__ZN4G12Z23sel_get_current_army_idEv");
+    unsigned sel_get_current_unit_mask() __asm__("__ZN5G12Z525sel_get_current_unit_maskEv");
     void f52d400(int) __asm__("__ZN3D2Q14bt_swap_targetEi");
-    void f52c0c0(int, int, int, int, int) __asm__("__ZN4E4Gg17group_move_52c0c0Eiiiii");
-    void f52e480(L5Un *) __asm__("__ZN5G12Z67f52e480EP7G12Un48");
-    void f52e390(L5Un *) __asm__("__ZN5G12Z67f52e390EP7G12Un48");
-    void f52e400(L5Un *) __asm__("__ZN5G12Z67f52e400EP7G12Un48");
+    void f52c0c0(int, int, int, int, int) __asm__("__ZN4E4Gg14sel_group_moveEiiiii");
+    void sel_order_berserk(L5Un *) __asm__("__ZN5G12Z617sel_order_berserkEP7G12Un48");
+    void sel_order_subdue_attack(L5Un *) __asm__("__ZN5G12Z623sel_order_subdue_attackEP7G12Un48");
+    void sel_order_aimed_attack(L5Un *) __asm__("__ZN5G12Z622sel_order_aimed_attackEP7G12Un48");
     void f52e610(L5Un *) __asm__("__ZN5G12Z67f52e610EP7G12Un48");
     void f52e320(L5Un *) __asm__("__ZN5G12Z67f52e320EP7G12Un48");
     void f52e500(L5Un *) __asm__("__ZN5G12Z67f52e500EP7G12Un48");
@@ -55,11 +55,11 @@ struct L5Sl {
 };
 struct L5Gs {
     int a;
-    void f52ec70(L5Un *) __asm__("__ZN7L52ec707f52ec70EPv");
+    void sel_order_join_army(L5Un *) __asm__("__ZN7L52ec7019sel_order_join_armyEPv");
     void f52ece0(short) __asm__("__ZN5G12Z67f52ece0Ei");
-    void f52ed30(short) __asm__("__ZN5G12Z67f52ed30Ei");
-    void f52eb90(L5Un *) __asm__("__ZN5G12Z67f52eb90El");
-    void f52ec00(L5Un *) __asm__("__ZN5G12Z67f52ec00El");
+    void sel_order_move_to(short) __asm__("__ZN5G12Z617sel_order_move_toEi");
+    void sel_order_cast_breath(L5Un *) __asm__("__ZN5G12Z621sel_order_cast_breathEl");
+    void sel_order_spit_web(L5Un *) __asm__("__ZN5G12Z618sel_order_spit_webEl");
 };
 static inline int d5_same(LoB *t, unsigned f, int la, int le)
 {
@@ -70,14 +70,14 @@ static inline int d5_same(LoB *t, unsigned f, int la, int le)
         return 1;
     if (m) {
         if (t->ready == 0)
-            t->f4c6660();
+            t->region_map_label_connectivity();
         if (la >= 0 && le >= 0 && la < t->n && le < t->n)
             return t->eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
         if (t->ready == 0)
-            t->f4c6660();
+            t->region_map_label_connectivity();
         if (la >= 0 && le >= 0 && la < t->n && le < t->n)
             return t->eqc(la, le);
         return 0;
@@ -85,15 +85,15 @@ static inline int d5_same(LoB *t, unsigned f, int la, int le)
     return 0;
 }
 extern int g_573418;
-extern int g_57341c;
-extern char g_5a79e4;
+extern int ui_event_last_mouse_y;
+extern char ui_edge_scroll_dir;
 extern L5Tb g_5aa12c;
 #define L5RT ((G4CUiCall *)((char *)this + 0x2531c))
 #define L5TB ((L5Tb *)((char *)this + 0x25644))
 #define L5MP ((L5Mp *)((char *)this + 0x29e70))
 #define L5LB ((LoB *)((char *)this + 0x2a41c))
 #define L5SL ((L5Sl *)((char *)this + sel * 0x400 + 0x232a8))
-#define L5GS ((L5Gs *)&g_5a7d90[g_5a7d8c])
+#define L5GS ((L5Gs *)&g_5a7d90[local_player_record_index])
 int AppObj::ui_event_5017d0(int msg, int x, int y)
 {
     L5Un lo;
@@ -109,46 +109,46 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
     if (f1b8 == 0 && msg == 0x200) {
         int st = ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->state;
         if (st != 2) {
-            if (st != 3 || (x == g_573418 && y == g_57341c))
+            if (st != 3 || (x == g_573418 && y == ui_event_last_mouse_y))
                 return 0;
             g_573418 = x;
-            g_57341c = y;
+            ui_event_last_mouse_y = y;
             c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
             u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0);
             if (u == 0) {
-                u = ((L5Tb *)((char *)this + (154920)))->f482ac0(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52d140(), 0);
+                u = ((L5Tb *)((char *)this + (154920)))->f482ac0(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_get_current_army_id(), 0);
                 if (u != 0) {
                     int cell = ((L5Mp *)((char *)this + (184536)))->f4a6180(x, y);
                     sm = d5_same(((LoB *)((char *)this + (186456))), u->m54, u->m1c, cell);
-                    ((G4CUiCall *)((char *)this + (153792)))->f472740(sm ? 0x33 : 0x34);
+                    ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(sm ? 0x33 : 0x34);
                     return 0;
                 }
             } else if (u->m48 != ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->owner) {
                 if (u->f407d50() == 0) {
-                    u = ((L5Tb *)((char *)this + (154920)))->f482ac0(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52d140(), 0);
+                    u = ((L5Tb *)((char *)this + (154920)))->f482ac0(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_get_current_army_id(), 0);
                     if (u == 0 || u->f4205e0() == 0)
-                        ((G4CUiCall *)((char *)this + (153792)))->f472740(1);
+                        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(1);
                     else
-                        ((G4CUiCall *)((char *)this + (153792)))->f472740(8);
+                        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(8);
                     return 0;
                 }
-                u = ((L5Tb *)((char *)this + (154920)))->f482ac0(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52d140(), 0);
-                ((G4CUiCall *)((char *)this + (153792)))->f472740(u ? 0x33 : 0x34);
+                u = ((L5Tb *)((char *)this + (154920)))->f482ac0(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_get_current_army_id(), 0);
+                ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(u ? 0x33 : 0x34);
                 return 0;
             }
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(0x2b);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(0x2b);
             return 0;
         }
-        if (x == g_573418 && y == g_57341c)
+        if (x == g_573418 && y == ui_event_last_mouse_y)
             return 0;
         g_573418 = x;
-        g_57341c = y;
+        ui_event_last_mouse_y = y;
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         q = ((L5Tb *)((char *)&g_5aa12c + (29656)))->f4f6000(c);
         cur = 0;
-        u = ((L5Tb *)((char *)this + (154920)))->f485080(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52d140(), 0x2f);
+        u = ((L5Tb *)((char *)this + (154920)))->f485080(((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_get_current_army_id(), 0x2f);
         if (u != 0) {
-            unsigned k = ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52d190();
+            unsigned k = ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_get_current_unit_mask();
             if (k == 0)
                 k = 0xffffffff;
             u->f415170(&lo, k);
@@ -174,7 +174,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
                         goto end4;
                 }
             }
-            ((G4CUiCall *)((char *)this + (153792)))->f472740(r);
+            ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(r);
             goto end4;
         }
         switch (q->m04) {
@@ -250,7 +250,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
         default:
             goto end4;
         }
-        ((G4CUiCall *)((char *)this + (153792)))->f472740(r);
+        ((G4CUiCall *)((char *)this + (153792)))->cursor_set_type(r);
     end4:
         if (have)
             lo.f4117f0(0);
@@ -262,7 +262,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
                 f500bf0(x, y);
                 f5041a0(x, y);
             }
-            if (g_5a79e4 == -1) {
+            if (ui_edge_scroll_dir == -1) {
                 int s2 = ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->state;
                 if (s2 == 3)
                     f500f40(0x200, x, y);
@@ -287,7 +287,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
         u = ((L5Tb *)((char *)this + (154920)))->f482ac0(ent, 7);
         if (u != 0) {
             ent = lom_cld(8, &(u->m44));
-            if (g_rec_5a8078[g_5a7d8c].state != 3)
+            if (g_rec_5a8078[local_player_record_index].state != 3)
                 own = lom_cld(8, &(u->m48));
         }
         f502eb0(0x202, c, ent, own);
@@ -311,7 +311,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
             u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0);
             if (u != 0) {
                 if (u->m48 == L5GS->a) {
-                    L5GS->f52ec70(u);
+                    L5GS->sel_order_join_army(u);
                     f503040(0);
                     return 1;
                 }
@@ -356,7 +356,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0);
         if (u != 0) {
-            ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52e480(u);
+            ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_order_berserk(u);
             f503040(0);
             return 1;
         }
@@ -364,14 +364,14 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
     case 0xf:
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         if (c != -1 && (u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0)) != 0) {
-            L5GS->f52eb90(u);
+            L5GS->sel_order_cast_breath(u);
             f503040(0);
         }
         return 1;
     case 0x10:
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         if (c != -1 && (u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0)) != 0) {
-            L5GS->f52ec00(u);
+            L5GS->sel_order_spit_web(u);
             f503040(0);
         }
         return 1;
@@ -379,7 +379,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0);
         if (u != 0) {
-            ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52e390(u);
+            ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_order_subdue_attack(u);
             f503040(0);
             return 1;
         }
@@ -388,7 +388,7 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0);
         if (u != 0) {
-            ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->f52e400(u);
+            ((L5Sl *)((char *)this + sel * 0x400 + (145468)))->sel_order_aimed_attack(u);
             f503040(0);
             return 1;
         }
@@ -407,14 +407,14 @@ int AppObj::ui_event_5017d0(int msg, int x, int y)
         c = ((L5Mp *)((char *)this + (184536)))->f4a6e60(x, y);
         if (c != -1 && (u = ((L5Tb *)((char *)this + (154920)))->f482ac0(c, 0)) != 0) {
             if (u->m48 == L5GS->a)
-                L5GS->f52ec70(u);
+                L5GS->sel_order_join_army(u);
             return 1;
         }
         c = ((L5Mp *)((char *)this + (184536)))->f4a6180(x, y);
     jn:
         if (c != -1)
     jm:
-            L5GS->f52ed30((short)c);
+            L5GS->sel_order_move_to((short)c);
     plain:
         f503040(0);
         return 1;

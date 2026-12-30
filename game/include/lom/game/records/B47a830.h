@@ -1,4 +1,4 @@
 #pragma once
 struct B47a830 {
-    void f47a830(int) __asm__("__ZN9G4CSndObj7f47a830Ei");
+    void sound_play_ambient_loop(int) __asm__("__ZN9G4CSndObj23sound_play_ambient_loopEi");
 };

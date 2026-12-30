@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
+#include "../../include/lom/maps/offmap21.h"
+
 #include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/uslot.h"
@@ -12,9 +12,9 @@ static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68
 #endif
 extern char g_5aa12c[];
 extern Map g_5ae958;
-extern char g_5ae974[];
-extern char g_5aee6c[];
-extern char g_5ccff4[];
+extern char map_entity_table[];
+extern char spell_table[];
+extern char spell_request_queue[];
 extern char g_5ccffc[];
 #ifdef __LP64__
 #include "../../include/lom/types/script.h"
@@ -59,8 +59,8 @@ struct __attribute__((aligned(8))) E3En {
     char lom_gap_10[20]; unsigned char f78;
     int f420560() __asm__("__ZN4Self14army_tu_420560Ev");
     int f420580() __asm__("__ZN6ArmyQL18army_player_420580Ev");
-    void f4193e0(int) __asm__("__ZN5ArmyH14army_tu_4193e0Ei");
-    void f41efa0(unsigned) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void f4193e0(int) __asm__("__ZN5ArmyH16army_turn_towardEi");
+    void f41efa0(unsigned) __asm__("__ZN5Ent4114army_set_stateEi");
     void f506140() __asm__("__ZN5G11Ai26army_flag29_resolve_506140Ev");
 };
 struct E3Cmb {
@@ -72,7 +72,7 @@ struct E3Ce {
     E3Ct *f4efe80(int) __asm__("__ZN1T12cls4_get_recEi");
 };
 struct E3Ev {
-    void f4a1950(int, int) __asm__("__ZN5G7Tab7f4a1950Eii");
+    void combat_spells_used_add(int, int) __asm__("__ZN5G7Tab22combat_spells_used_addEii");
 };
 struct E3Ord;
 struct E3Pb {
@@ -89,7 +89,7 @@ struct E3Vm {
     char lom_gap_1[20]; int f90;
     char lom_gap_2[4]; char p94[0xa4 - 0x94];
     char lom_gap_3[16]; int fa4;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d09a0(int, lom_svpay, int) __asm__("__ZN10GameScript12exec_checkedEj9lom_svpayi");
     void put(E3Pr e)
     {
@@ -111,9 +111,9 @@ struct __attribute__((aligned(8))) E3Ord {
     E3Pk *f4f1df0() __asm__("__ZN4G10Q20combat_lookup_4f1df0Ev");
     int order_apply_4f20e0();
 };
-extern "C" E3It *__cdecl f427b80(int) __asm__("__Z19art_type_def_427b80i");
-extern E3Vm *g_5a7b78;
-extern int g_5a7d74, g_5a7d78, g_5577c8, g_5aa7d4, g_5aadb0, g_584ca0;
+extern "C" E3It *__cdecl f427b80(int) __asm__("__Z12art_type_defi");
+extern E3Vm *game_script_vm;
+extern int start_magic_proc, g_5a7d78, g_5577c8, combat_attacker_player, combat_defender_player, g_584ca0;
 #ifdef __LP64__
 void lom_battle_panel_redraw(GameScript *vm);
 
@@ -151,14 +151,14 @@ static void lom_rocks_forget_y(GameScript *vm)
 #endif
 int E3Ord::order_apply_4f20e0()
 {LOM_UNSHIFTED("src/eng/4f20e0_order_apply_4f20e0.cpp: view unknown step: V:__ZN5E3Ord18order_apply_4f20e0Ev:t:54550@src/eng/4f20e0_order_apply_4f20e0.cpp + 0x0 as A:__ZN5G12Sl7f529140Ev:t");
-    E3Ct *ct = ((E3Ce *)&g_5aee6c)->f4efe80(id);
+    E3Ct *ct = ((E3Ce *)&spell_table)->f4efe80(id);
     E3Pk *pk = f4f1df0();
     E3En *en = ((E3Cmb *)&g_5aa12c)->f485080(f24, 0x2f);
     if (en == 0 || ct == 0)
         return 0;
 #ifdef __LP64__
     if (lom_fix(FIX_CREATE_ROCKS) && ((int *)ct)[6] == 0)
-        lom_rocks_forget_y((GameScript *)g_5a7b78);
+        lom_rocks_forget_y((GameScript *)game_script_vm);
 #endif
     int *t = (int *)(ArmyA *)en;
     int i = f28;
@@ -223,7 +223,7 @@ int E3Ord::order_apply_4f20e0()
         if (a >= 0) {
             s = a;
         } else if (mp == 0) {
-            Entity *u = ((EntityTable *)&g_5ae974)->get(f10);
+            Entity *u = ((EntityTable *)&map_entity_table)->get(f10);
             if (u == 0)
                 u = ((E3Cmb *)&g_5aa12c)->f482ac0(f08, 3);
             if (u != 0)
@@ -240,10 +240,10 @@ int E3Ord::order_apply_4f20e0()
     en->f60 = lom_cld(8, &(ct->f1c));
     en->f41efa0(ct->f24);
     if (en->f420580()) {
-        if (en->f48 == g_5aa7d4) {
-            ((E3Ev *)&g_5ccffc)->f4a1950(0, id);
-        } else if (en->f48 == g_5aadb0) {
-            ((E3Ev *)&g_5ccffc)->f4a1950(1, id);
+        if (en->f48 == combat_attacker_player) {
+            ((E3Ev *)&g_5ccffc)->combat_spells_used_add(0, id);
+        } else if (en->f48 == combat_defender_player) {
+            ((E3Ev *)&g_5ccffc)->combat_spells_used_add(1, id);
         }
         en->f506140();
         int *o = (int *)((E3Cmb *)&g_5aa12c)->f485080(f0c, 0x2f);
@@ -252,29 +252,29 @@ int E3Ord::order_apply_4f20e0()
             ((unsigned char *)o)[(232)] |= 0x14;
         }
         if (g_5577c8 == en->f48) {
-            E3Vm *vm = g_5a7b78;
+            E3Vm *vm = game_script_vm;
             E3Pr e;
             e.a = 1;
             e.b = lom_cld(8, &(en->f28));
             vm->put(e);
-            vm = g_5a7b78;
+            vm = game_script_vm;
             E3Pr e2;
             e2.a = 1;
             e2.b = lom_cld(8, &(id));
             vm->put(e2);
-            g_5a7b78->f4d09a0(g_5a7d74, LOM_GPAY(g_5a7d78), -2);
+            game_script_vm->f4d09a0(start_magic_proc, LOM_GPAY(g_5a7d78), -2);
         }
     } else if (en->f60 > 0) {
-        ((E3Pb *)&g_5ccff4)->f4ef5b0(this);
+        ((E3Pb *)&spell_request_queue)->f4ef5b0(this);
     }
     int mine = en->f48;
-    int own = *(int *)(g_slotbase + g_5a7d8c * 0x400);
+    int own = *(int *)(g_slotbase + local_player_record_index * 0x400);
     if (mine == own && (en->f30 & 0x20) && g_584ca0 == 0) {
         g_584ae8.ui_state(1);
         g_584ae8.ui_state(0);
     }
 #ifdef __LP64__
-    lom_battle_panel_redraw((GameScript *)g_5a7b78);
+    lom_battle_panel_redraw((GameScript *)game_script_vm);
 #endif
     return 1;
 }

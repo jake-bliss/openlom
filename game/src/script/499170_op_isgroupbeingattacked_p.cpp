@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w2c.h"
-extern char g_55c710[];
+extern char msg_no_player[];
 void __cdecl isgroupbeingattacked(GameScript *vm)
 {
     ScriptValue v = ((W2c2VM *)vm)->pop_raise_inline();
@@ -13,7 +13,7 @@ void __cdecl isgroupbeingattacked(GameScript *vm)
     {
         EngPlayerRec *p = (g_combat_none >= 0 && g_combat_none < 16) ? &g_players[g_combat_none] : 0;
         if (p == 0) {
-            vm->set_error_message(g_55c710);
+            vm->set_error_message(msg_no_player);
         } else {
             char *grp = (char *)p + (5928);
             if (grp != 0 && ((B498830 *)grp)->f498830(id) != 0) {

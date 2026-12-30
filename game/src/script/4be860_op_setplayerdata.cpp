@@ -35,6 +35,6 @@ bad:
             return;
         }
     }
-    if (f4bdce0(g, (int *)&o) && !((B4bde00 *)o)->f4bde00(LOM_SLOT(vm), e, a))
-        g->set_error_message(g_55d8b8);
+    if (f4bdce0(g, (int *)&o) && !((B4bde00 *)o)->player_resource_set(LOM_SLOT(vm), e, a))
+        g->set_error_message(msg_invalid_parameters);
 }

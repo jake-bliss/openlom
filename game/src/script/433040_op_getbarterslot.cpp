@@ -24,10 +24,10 @@ void __cdecl op_getbarterslot(GameScript *vm)
     }
     {
         int a = LOM_SLOT(vm);
-        char *r = ((B432a60 *)g_584cd4)->f432a60(f.b, a);
+        char *r = ((B432a60 *)g_584cd4)->barter_item_for_current_player(f.b, a);
         if (r == 0)
             W4B1_PUSH_RET(g, 0, full);
-        ((W4b1_432c70 *)r)->f432c70(&f.s3, &f.s2, &f.s1, &f.s0);
+        ((W4b1_432c70 *)r)->barter_item_get(&f.s3, &f.s2, &f.s1, &f.s0);
         int res = f432ae0(f.s3, f.s2, f.s1, f.s0);
         W4B1_PUSH_RET(g, res, full);
     }

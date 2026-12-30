@@ -1,4 +1,4 @@
 #pragma once
 struct G8Q5 {
-    char *f52d240() __asm__("__ZN4G12Z7f52d240Ev");
+    char *sel_find_current_army() __asm__("__ZN4G12Z21sel_find_current_armyEv");
 };

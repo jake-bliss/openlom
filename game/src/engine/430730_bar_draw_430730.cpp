@@ -8,7 +8,7 @@
 #endif
 extern int g_58364c;
 extern int g_555f34;
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct __attribute__((aligned(8))) E1PbS {
     int a; char lom_gap_0[4]; int  b; int  c; int  d; int  e;
 };
@@ -23,7 +23,7 @@ struct __attribute__((aligned(8))) E1BR {
     int p0; char lom_gap_0[4]; int  p4; int  p8; int  w; int  h;
 };
 struct E1Sf {
-    void f496340(E1BR *o, int x, int y, int z) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void f496340(E1BR *o, int x, int y, int z) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
     void f495f90(E1PbS *p, int x, int y, int w, int z) __asm__("__ZN4D1Tc9tile_colsEP4D1R5iiii");
     void f4960f0(E1PbS *p, int x, int y, int w, int z) __asm__("__ZN4D1Tw15tile_rows_shiftEP4D1R5iiii");
 };
@@ -50,8 +50,8 @@ void E1Bar::bar_draw(E1Sf *surf, int x, int y)
         lom_iptr p = pay;
         float fp;
         if ((char)t == 6 && (t & 0x100) == 0) {
-            g_5a7b78->exec_value(t, E1_PAY(p));
-            GameScript *g = g_5a7b78;
+            game_script_vm->exec_value(t, E1_PAY(p));
+            GameScript *g = game_script_vm;
             int nn = g->sp;
             if (nn < g->stack_limit) {
                 ScriptValue *st = g->stack;

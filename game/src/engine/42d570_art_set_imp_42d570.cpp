@@ -4,7 +4,7 @@
 #include "../../include/lom/lp64.h"
 void G1DImp::f42d570(G1DImpObj **pp, int id)
 {
-    void *r = (void *)g_5a7b50.f492850(id);
+    void *r = (void *)imp_table.graphic_get_imp(id);
     G1DImpObj **q = pp;
     if (r == 0) {
         if (*q != 0) {
@@ -15,6 +15,6 @@ void G1DImp::f42d570(G1DImpObj **pp, int id)
     } else {
         if (*q == 0)
             *q = new G1DImpObj;
-        (*q)->f49c9d0(LOM_P2I(r));
+        (*q)->imp_player_set_imp(LOM_P2I(r));
     }
 }

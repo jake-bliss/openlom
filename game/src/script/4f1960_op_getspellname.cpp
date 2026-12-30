@@ -9,7 +9,7 @@ void __cdecl op_getspellname(GameScript *vm)
         int f; float g;
         if (!script_value_decode(&a, &x, &f, &g)) { vm->throw_error(0xe); return; }
     }
-    int *e = ((OhcSpTab *)g_5aee6c)->f4efe80(x);
+    int *e = ((OhcSpTab *)spell_table)->f4efe80(x);
     if (e == 0) {
         vm->set_error_message(g_57323c);
         goto empty;

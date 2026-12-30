@@ -18,7 +18,7 @@ void __cdecl op_currentunitsexpense(GameScript *vm)
         g->raise_error(0xe);
         return;
     }
-    char *rec = (idx >= 0 && idx < 16) ? g_5af194 + ((lom_ix(idx * 7556) - 0) / 7556 * 8384 + 0) : 0;
+    char *rec = (idx >= 0 && idx < 16) ? player_table + ((lom_ix(idx * 7556) - 0) / 7556 * 8384 + 0) : 0;
     if (rec == 0)
         return;
     r3 = ((B4be000 *)rec)->f4be000(3, LOM_SLOT(vm));

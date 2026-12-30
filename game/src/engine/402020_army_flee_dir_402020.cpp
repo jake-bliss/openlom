@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 struct TabB : EntityTable {
-    Entity *next_of(Entity *prev, int cls) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei");
+    Entity *next_of(Entity *prev, int cls) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei");
 };
 extern int g_dirs[8];
 void __stdcall army_flee_dir_402020(Entity *a)

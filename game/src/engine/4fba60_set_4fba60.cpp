@@ -22,7 +22,7 @@ int Holder6::vslot12(int a, int m)
         return 1;
     }
     f4f5b30(a);
-    m *= k2c == 0 ? 0 : k2c->f49d8f0();
+    m *= k2c == 0 ? 0 : k2c->imp_player_frame_count();
     lom_cst(8, &(k20),  (m));
     return 1;
 }

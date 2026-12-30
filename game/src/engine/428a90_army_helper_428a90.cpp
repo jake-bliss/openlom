@@ -8,9 +8,9 @@ typedef void *R428;
 #else
 typedef int R428;
 #endif
-struct Rg428 { R428 f491c20(int) __asm__("__ZN8G6ImpArr7f491c20Ei"); };
-extern Rg428 g_5a7b50;
-int *__cdecl f427b80(int) __asm__("__Z19art_type_def_427b80i");
+struct Rg428 { R428 graphic_slot_at(int) __asm__("__ZN8G6ImpArr15graphic_slot_atEi"); };
+extern Rg428 imp_table;
+int *__cdecl f427b80(int) __asm__("__Z12art_type_defi");
 struct Nd428 {
     int a;
     char p04[0xc];
@@ -29,7 +29,7 @@ R428 Ar428::army_helper_428a90()
         if ((n->flags & 0x1f) != 0) {
             int r = G1C(f427b80(n->a), int, 0x7c);
             if (r >= 0) {
-                R428 q = g_5a7b50.f491c20(r);
+                R428 q = imp_table.graphic_slot_at(r);
                 if (q != 0) return q;
             }
         }

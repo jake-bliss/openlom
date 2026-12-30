@@ -2,7 +2,7 @@
 struct __attribute__((aligned(8))) Spr {
     char pad[0xc];
     char lom_gap_0[12]; int f0c;
-    int g() __asm__("__ZN4G6Sw7f49d9a0Ev");
+    int g() __asm__("__ZN4G6Sw21imp_player_step_frameEv");
 };
 struct Holder {
     char pad[0x2c];

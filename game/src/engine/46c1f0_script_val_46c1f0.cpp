@@ -7,13 +7,13 @@ struct __attribute__((aligned(8))) G3SEnt {
     char lom_gap_0[4]; int off;
 };
 struct G3SRes {
-    int f4918f0() __asm__("__ZN6G6ImpQ7f4918f0Ev");
+    int graphic_height() __asm__("__ZN6G6ImpQ14graphic_heightEv");
 };
 struct G3SImp {
-    G3SRes *f491c20(int) __asm__("__ZN8G6ImpArr7f491c20Ei");
+    G3SRes *graphic_slot_at(int) __asm__("__ZN8G6ImpArr15graphic_slot_atEi");
     G3SEnt *f492de0(int) __asm__("__ZN8G6ImpArr7f492de0Ei");
 };
-extern G3SImp g_5a7b50;
+extern G3SImp imp_table;
 struct G3SObj {
     int script_val_46c1f0();
 };
@@ -21,20 +21,20 @@ int G3SObj::script_val_46c1f0()
 {
     if (LOM_CTN(int, 0x34, 84) < 1)
         return 0;
-    G3SRes *r = g_5a7b50.f491c20(LOM_CTN(int, 0x28, 72));
+    G3SRes *r = imp_table.graphic_slot_at(LOM_CTN(int, 0x28, 72));
     if (r == 0)
         return 0;
-    G3SEnt *e = g_5a7b50.f492de0(LOM_CTN(int, 8, 16));
+    G3SEnt *e = imp_table.f492de0(LOM_CTN(int, 8, 16));
     if (e != 0) {
         G3DSv t;
         t.i = ( lom_cld ( 8 , & LOM_CTNW(int, 0x24, 64)) ) ;
         unsigned fl = LOM_CTN(unsigned, 0x20, 56);
         if ((char)fl == 6 && (fl & 0x100) == 0) {
-            g3d_push1(g_5a7b78, LOM_CTN(int, 0x2c, 76));
-            g3d_push1(g_5a7b78, LOM_CTN(int, 0x30, 80));
-            g3d_push1(g_5a7b78, LOM_CTN(int, 0x34, 84));
-            g_5a7b78->f4d05e0(LOM_CTN(unsigned, 0x20, 56), LOM_CTN_PROC24);
-            G3DVm *vm = g_5a7b78;
+            g3d_push1(game_script_vm, LOM_CTN(int, 0x2c, 76));
+            g3d_push1(game_script_vm, LOM_CTN(int, 0x30, 80));
+            g3d_push1(game_script_vm, LOM_CTN(int, 0x34, 84));
+            game_script_vm->f4d05e0(LOM_CTN(unsigned, 0x20, 56), LOM_CTN_PROC24);
+            G3DVm *vm = game_script_vm;
             char tag;
             int val;
             if (vm->sp < PF(vm, int, 172)) {
@@ -66,8 +66,8 @@ int G3SObj::script_val_46c1f0()
             } else
                 val = 0;
             if (val != 0)
-                return r->f4918f0() + e->off;
+                return r->graphic_height() + e->off;
         }
     }
-    return r->f4918f0();
+    return r->graphic_height();
 }

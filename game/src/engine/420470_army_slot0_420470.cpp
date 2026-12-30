@@ -2,7 +2,7 @@
 #include "../../include/lom/game/core/engine.h"
 #ifdef __LP64__
 struct SlotM : Slot4c {
-    int m() __asm__("__ZN5Sl52610obj_526060Ev");
+    int m() __asm__("__ZN5Sl52630unit_get_attack_recovery_ticksEv");
 };
 struct ArmySl : ArmyA {
     int army_slot0_420470();

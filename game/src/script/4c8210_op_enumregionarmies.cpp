@@ -12,6 +12,6 @@ void __cdecl op_enumregionarmies(GameScript *vm)
             return;
         }
     }
-    W4a2B4c57c0 *o = ((W4a2B4c5ec0 *)&g_5aef04)->f4c5ec0(id);
-    o->f4c57c0(a.tag, LOM_SVV(a), vm);
+    W4a2B4c57c0 *o = ((W4a2B4c5ec0 *)&region_map)->region_map_get_region(id);
+    o->map_region_enum_armies(a.tag, LOM_SVV(a), vm);
 }

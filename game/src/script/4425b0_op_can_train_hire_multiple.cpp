@@ -57,11 +57,11 @@ void __cdecl op_can_train_hire_multiple(GameScript *vm)
         if (rb[4] * d + ra[4] * c > t * 0x100)
             ok = 0;
     } else {
-        int t = ((W4c2B4bfdf0 *)pl)->f4bfdf0();
+        int t = ((W4c2B4bfdf0 *)pl)->player_sum_initiates();
         if (t < 0)
             t = 0;
         else
-            t = ((W4c2B4bfdf0 *)pl)->f4bfdf0();
+            t = ((W4c2B4bfdf0 *)pl)->player_sum_initiates();
         if (rb[4] * d + ra[4] * c > t * 0x100)
             ok = 0;
     }

@@ -7,8 +7,8 @@ struct G1DArmyPair {
     int w0; int  w1; int  w2;
     G1DArmyPair();
     ~G1DArmyPair();
-    int f42f3c0(int, int, unsigned *);
-    int f42f430(int, int, int);
-    int f42f480(int, int, int *);
+    int autocalc_count_units_with_fate(int, int, unsigned *);
+    int autocalc_set_unit_fate(int, int, int);
+    int autocalc_get_unit_fate(int, int, int *);
     ArmyC *f42f630(int, int, int, int *, ArmyC *, int);
 };

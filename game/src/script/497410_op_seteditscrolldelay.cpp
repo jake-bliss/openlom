@@ -12,7 +12,7 @@ err:
         vm->throw_error(0xe);
         return;
     }
-    char *o = ((B493360 *)g_5a7b50)->f493360(b);
+    char *o = ((B493360 *)imp_table)->graphic_get_edit_box(b);
     if (o != 0)
         *(int *)(o + (44)) = a;
 }

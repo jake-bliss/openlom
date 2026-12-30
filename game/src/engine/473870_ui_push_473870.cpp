@@ -5,7 +5,7 @@ void G4CUi::f473870(int a)
 {
     if (f40 != 0 && f48 != 0 && f38 == 0 && a != -1) {
         f30 = a;
-        G4CVm *vm = g_5a7b78;
+        G4CVm *vm = game_script_vm;
         G4CSv v;
         v.tag = 1;
         v.i = a;
@@ -21,9 +21,9 @@ void G4CUi::f473870(int a)
             vm->aux = 0;
         }
         if (*(int *)g_5aa08c != 0) {
-            g_5a7b78->f4d05e0(f48, LOM_GPAY(f4c));
+            game_script_vm->f4d05e0(f48, LOM_GPAY(f4c));
             return;
         }
-        g_5a7b78->f4d05e0(f40, LOM_GPAY(f44));
+        game_script_vm->f4d05e0(f40, LOM_GPAY(f44));
     }
 }

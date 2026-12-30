@@ -8,7 +8,7 @@ void __cdecl op_startspellmode(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int *e = ((OhcSpTab *)g_5aee6c)->f4efe80(x);
+    int *e = ((OhcSpTab *)spell_table)->f4efe80(x);
     if (!e) {
         vm->set_error_message(g_5731e8);
         return;

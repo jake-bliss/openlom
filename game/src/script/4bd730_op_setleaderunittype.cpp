@@ -21,6 +21,6 @@ void __cdecl op_setleaderunittype(GameScript *vm)
         vm->set_error_message(g_55d854);
         return;
     }
-    if (((B4bd5b0_d2 *)p)->f4bd5b0(b) == 0)
+    if (((B4bd5b0_d2 *)p)->player_set_leader_unit_type(b) == 0)
         vm->set_error_message(g_55d864);
 }

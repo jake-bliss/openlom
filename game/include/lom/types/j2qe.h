@@ -6,7 +6,7 @@ struct J2Qe {
 };
 
 struct J2Ar : G8Ar {
-    void f4c3f70();
+    void quest_list_clear();
 };
 
 struct __attribute__((aligned(8))) J2Loc {

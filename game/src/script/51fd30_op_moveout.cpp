@@ -13,6 +13,6 @@ void __cdecl op_moveout(GameScript *vm)
     if (!fetch_unit(vm, &u)) return;
     int fc = ((OhdUnit2 *)u)->face;
     int lc = ((OhdUnit2 *)u)->location;
-    int r = ((ArmyUnit *)u)->army_tu_413180(g_state.map.neighbours[((fc - 4) & 7) + lc * 8]);
+    int r = ((ArmyUnit *)u)->army_nearest_free_loc(g_state.map.neighbours[((fc - 4) & 7) + lc * 8]);
     ((OhdUnit2 *)u)->f420b80(r, 0, n, -1, -1, 0);
 }

@@ -4,13 +4,13 @@ struct __attribute__((aligned(8))) G1AR74 {
     unsigned a;
     char lom_gap_0[4]; unsigned flags;
 };
-extern int g_5aa7d4;
+extern int combat_attacker_player;
 struct G1AM74 : Map {
     int map_nearest_loc_407380(int pl);
 };
 int G1AM74::map_nearest_loc_407380(int pl)
 {
-    int mask = (pl != g_5aa7d4) ? 0x800 : 0x400;
+    int mask = (pl != combat_attacker_player) ? 0x800 : 0x400;
     int n = loc_count;
     int bd = 999999;
     int i = 0;

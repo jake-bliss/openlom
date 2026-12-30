@@ -3,7 +3,7 @@
 #include "../../include/lom/game/interface/selection.h"
 #include "../../include/lom/types/army_unit.h"
 #include "../../include/lom/lp64.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 static inline void push_int(GameScript *vm, int p)
 {
     ScriptValue v;
@@ -28,7 +28,7 @@ unsigned G2BSel::f4373e0(G2BSelEnt *ent, unsigned *out)
             if (m == 0)
                 return 0;
             if (m != 0x38000) {
-                G2BSelEnt *o = g_5ae974.f4f6000(ent->id);
+                G2BSelEnt *o = map_entity_table.f4f6000(ent->id);
                 if (o == 0)
                     return 0;
                 switch (o->cls) {
@@ -55,12 +55,12 @@ unsigned G2BSel::f4373e0(G2BSelEnt *ent, unsigned *out)
     } else if (t0 == 1) {
         ArmyUnit *s = g_state.lookup_unit(owner, 0x2f);
         if (s == 0 || s->f420890(ent->f1c)) {
-            push_int(g_5a7b78, owner);
-            push_int(g_5a7b78, PF(this, int, 108));
-            push_int(g_5a7b78, ent->id);
-            { extern unsigned long lom_sv_unbox(unsigned, unsigned) __asm__("_lom_sv_unbox"); g_5a7b78->exec_value(PF(this, unsigned, 92), lom_svpay::from_u64(lom_sv_unbox(PF(this, unsigned, 92), PF(this, int, 96)))); }
+            push_int(game_script_vm, owner);
+            push_int(game_script_vm, PF(this, int, 108));
+            push_int(game_script_vm, ent->id);
+            { extern unsigned long lom_sv_unbox(unsigned, unsigned) __asm__("_lom_sv_unbox"); game_script_vm->exec_value(PF(this, unsigned, 92), lom_svpay::from_u64(lom_sv_unbox(PF(this, unsigned, 92), PF(this, int, 96)))); }
             ScriptValue v;
-            VM_POP_INTO(g_5a7b78, v);
+            VM_POP_INTO(game_script_vm, v);
             switch (v.tag & 0xff) {
             case 1:
                 break;
@@ -71,7 +71,7 @@ unsigned G2BSel::f4373e0(G2BSelEnt *ent, unsigned *out)
                 v.i = (int)*(float *)&v.i;
                 break;
             default:
-                g_5a7b78->throw_error(0xe);
+                game_script_vm->throw_error(0xe);
                 return 0;
             }
             if (v.i != 0) {

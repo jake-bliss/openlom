@@ -19,6 +19,6 @@ void __cdecl op_perceivedbartervalue(GameScript *vm)
             return;
         }
     }
-    int r = ((B434920 *)g_584cd4)->f434920(id, a);
+    int r = ((B434920 *)g_584cd4)->barter_side_perceived_value(id, a);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

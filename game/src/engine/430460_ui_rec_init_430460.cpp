@@ -2,9 +2,9 @@
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
 struct G2Pool430460 {
-    lom_iptr f492760(int id) __asm__("__ZN8G6ImpArr7f492760Ei");
+    lom_iptr graphic_get_doodad(int id) __asm__("__ZN8G6ImpArr18graphic_get_doodadEi");
 };
-extern G2Pool430460 g_5a7b50;
+extern G2Pool430460 imp_table;
 extern int g_5789b8;
 struct G2Src430460 {
     int a, b, c, d, e, f, g, h, i;
@@ -21,9 +21,9 @@ struct G2Rec430460 {
 G2Rec430460 *G2Rec430460::ui_rec_init_430460(G2Src430460 *s)
 {
     g_5789b8 += 0x2c;
-    r0 = g_5a7b50.f492760(s->a);
-    r8 = g_5a7b50.f492760(s->b);
-    rc = g_5a7b50.f492760(s->h);
+    r0 = imp_table.graphic_get_doodad(s->a);
+    r8 = imp_table.graphic_get_doodad(s->b);
+    rc = imp_table.graphic_get_doodad(s->h);
     r10 = s->c;
     r14 = s->d;
     r18 = s->e;

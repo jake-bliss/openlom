@@ -29,12 +29,12 @@ void __cdecl op_grantintelspellknowledge(GameScript *vm)
     int c = LOM_SLOT(vm);
     EngPlayerRec *p = (c >= 0 && c < 16) ? &g_players[c] : 0;
     if (p == 0) {
-        g->set_error_message(g_55c908);
+        g->set_error_message(msg_getplayerintelinfo_no_me);
         return;
     }
     char *q = (f.b >= 0 && f.b < 16) ? (char *)p + ((lom_ix(f.b * 136) - 0) / 136 * 152 + 0) + (3440) : 0;
     if (q == 0) {
-        g->set_error_message(g_55c8e0);
+        g->set_error_message(msg_no_you_player);
         return;
     }
     ((B4bef40_d2 *)(q + (128)))->f4bef40(f.a);

@@ -4,5 +4,5 @@ struct G7ZSl {
     int f2c;
     char lom_gap_1[4]; int n;
     void f4a6850();
-    void f4a6a10(int a);
+    void sprite_zorder_draw_all(int a);
 };

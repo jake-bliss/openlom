@@ -9,7 +9,7 @@ void __cdecl op_emptybarterslot(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    char *p = ((B432a60 *)g_584cd4)->f432a60(id, 0);
+    char *p = ((B432a60 *)g_584cd4)->barter_item_for_current_player(id, 0);
     int i;
     for (i = 0, p += 4; i < 7; i++, p += 6) {
         if (*p == 0) {

@@ -17,12 +17,12 @@ struct G8Arr {
     lom_iptr *data;
     int cnt;
     int cap;
-    G8Arr *f4b9d40();
+    G8Arr *sprite_ref_palette_array_ctor();
     void f4b9d50();
-    int f4b9d60(int n);
-    void f4b9dc0();
-    lom_iptr f4b9e00(int i);
-    int f4b9e20(const char *name);
+    int sprite_ref_palette_array_alloc(int n);
+    void sprite_ref_palette_array_free();
+    lom_iptr sprite_ref_palette_get(int i);
+    int sprite_ref_palette_add(const char *name);
 };
 
 struct G8Ev {
@@ -34,10 +34,10 @@ struct G8Ev {
 };
 
 struct G8Cs {
-    void f4bb030(int *p);
-    G8Cs *f4baa20();
-    void f4baa40();
-    void f4baa70();
+    void ai_plan_attack_analyze_path(int *p);
+    G8Cs *ai_plan_attack_ctor();
+    void ai_plan_attack_dtor();
+    void ai_plan_attack_reset();
 };
 
 struct __attribute__((aligned(8))) G8Pr {
@@ -54,7 +54,7 @@ struct G8Q10 {
 
 struct G8Cx {
     int a0, a4, a8, ac;
-    int f4348c0(int a, int b);
+    int barter_side_market_value(int a, int b);
 };
 
 struct __attribute__((aligned(8))) G8Cm {
@@ -62,7 +62,7 @@ struct __attribute__((aligned(8))) G8Cm {
     int f4bf800(int *out, int k);
     void f4bf760(int p);
     void f4bf4c0(int p, G8Cx *x);
-    int f4bf8d0(int k, int *o);
+    int diplomacy_data_get(int k, int *o);
 };
 
 struct G8Is {

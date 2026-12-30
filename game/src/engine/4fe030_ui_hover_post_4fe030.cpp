@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/files/file_windows.h"
 #include "../../include/lom/lp64.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct E3Pt {
 #ifdef __LP64__
     int x;
@@ -44,8 +44,8 @@ void E3Ui::ui_hover_post_4fe030()
     a = -1;
 done:
     f22ed0 = 1;
-    vm_push_tp(g_5a7b78, 1, a);
-    vm_push_tp(g_5a7b78, 1, id);
-    vm_push_tp(g_5a7b78, 1, mode);
-    g_5a7b78->exec_value(f22eb4, LOM_SVP(f22eb8));
+    vm_push_tp(game_script_vm, 1, a);
+    vm_push_tp(game_script_vm, 1, id);
+    vm_push_tp(game_script_vm, 1, mode);
+    game_script_vm->exec_value(f22eb4, LOM_SVP(f22eb8));
 }

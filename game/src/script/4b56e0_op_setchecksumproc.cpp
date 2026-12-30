@@ -5,6 +5,6 @@
 void __cdecl op_setchecksumproc(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_5843f0.tag = v.tag;
-    LOM_SVW(g_5843f0, LOM_SVV(v));
+    net_checksum_proc.tag = v.tag;
+    LOM_SVW(net_checksum_proc, LOM_SVV(v));
 }

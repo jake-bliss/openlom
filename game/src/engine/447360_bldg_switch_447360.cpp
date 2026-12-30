@@ -26,7 +26,7 @@ void Self::bldg_switch_447360(int a)
         bldg_helper_448a60();
         break;
     case 6:
-        bldg_helper_448c70(a);
+        building_holy_gateway_effect(a);
         break;
     case 7:
         bldg_helper_448e40(a);

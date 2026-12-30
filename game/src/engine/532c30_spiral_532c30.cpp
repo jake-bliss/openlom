@@ -1,9 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/video/events_video.h"
-struct __attribute__((aligned(8))) D2Sp {
-    char p00[0x6c];
-    char lom_gap_0[88]; int f6c;
-    int f70;
+struct __attribute__((aligned(8))) D2Sp : Map {
     int f4a51c0(int x, int y) __asm__("__ZN3Map9loc_indexEii");
     int f532820(int id, int a, int b, int c, int d) __asm__("__lom_abi_cc8a00dc36");
     int spiral_search(int **tab, int rings, int start, int arg);
@@ -11,14 +8,14 @@ struct __attribute__((aligned(8))) D2Sp {
 int D2Sp::spiral_search(int **tab, int rings, int start, int arg)
 {
     int dir = 0;
-    int w = f6c;
+    int w = lw;
     int x = start % w;
     int cnt = 0;
     int best = 0x7ffffffe;
     int bestid = -1;
     int ring = 0;
     int y = start / w;
-    int left = f70 * w;
+    int left = lh * w;
     int step = 1;
     if (left <= 0)
         return -1;

@@ -34,21 +34,21 @@ struct D2Dun {
 struct __attribute__((aligned(8))) D2Dk {
     char pad[0x68];
     char lom_gap_0[60]; int cur;
-    G9Tm *f4c6fb0() __asm__("__ZN4G9Ob7f4c6fb0Ev");
+    G9Tm *region_map_get() __asm__("__ZN4G9Ob14region_map_getEv");
     int f51c100(G9ObCall *o) __asm__("__ZN5G11Ck10chk_51c100EP6G11Obj");
     int chk_diplo_51d580(D2Dun *u);
 };
 int D2Dk::chk_diplo_51d580(D2Dun *u)
 {
     int id = u->f1c;
-    G9Tm *tm = f4c6fb0();
-    G9ObCall *o = (G9ObCall *)tm->f4c5ec0(tm->f4c5e60(id));
+    G9Tm *tm = region_map_get();
+    G9ObCall *o = (G9ObCall *)tm->region_map_get_region(tm->region_map_id_at_cell(id));
     if (f51c100(o) == 0)
         return 1;
     int i = cur;
     if (u->v15() == i)
         return 1;
-    D2Dtb *t = (i >= 0 && i < 16) ? (D2Dtb *)&g_5af194[i] : 0;
+    D2Dtb *t = (i >= 0 && i < 16) ? (D2Dtb *)&player_table[i] : 0;
     if (t == 0) {
         g_584ae8.f5047d0("no player");
         return 0;

@@ -8,7 +8,7 @@ void __cdecl iscityundertreaty_q(GameScript *vm)
     W4b4AI *ai = f51d8e0();
     if (ai == 0) {
         g = vm;
-        msg = g_573e7c;
+        msg = msg_no_ai;
         goto fail;
     }
     g = vm;

@@ -16,6 +16,6 @@ void __cdecl op_setcombatscrollpixels(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (g_rec_5a8078[g_5a7d8c].state == 3)
+    if (g_rec_5a8078[local_player_record_index].state == 3)
         ((B51a860 *)&g_dialog_reg)->f51a860(g_5af138, g_5af13c);
 }

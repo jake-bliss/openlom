@@ -15,7 +15,7 @@ void __cdecl op_splitownership(GameScript *vm)
     }
     EngUnit *u;
     if (fetch_unit(vm, &u)) {
-        if (!((B424990 *)u)->f424990(y, x))
+        if (!((B424990 *)u)->army_split_units_to_player(y, x))
             vm->set_error_message(g_555d38);
     }
 }

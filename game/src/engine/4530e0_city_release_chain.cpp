@@ -4,7 +4,7 @@ struct ChainOwner {
     char p[0x348];
     char lom_gap_0[704]; ChainNode *chain;
 };
-extern ChainNode *g_5792c4;
+extern ChainNode *city_mod_pool;
 void __cdecl city_release_chain(ChainOwner *o)
 {
     if (o != 0) {
@@ -13,8 +13,8 @@ void __cdecl city_release_chain(ChainOwner *o)
             ChainNode *t = h;
             while (t->next != 0)
                 t = t->next;
-            t->next = g_5792c4;
-            g_5792c4 = h;
+            t->next = city_mod_pool;
+            city_mod_pool = h;
         }
         o->chain = 0;
     }

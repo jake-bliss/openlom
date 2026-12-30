@@ -17,11 +17,11 @@ void __cdecl op_setdoodadwidth(GameScript *vm)
             return;
         }
     }
-    W4b3Dood *d = W4B3_DOODS->f492760(id);
+    W4b3Dood *d = W4B3_DOODS->graphic_get_doodad(id);
     if (d == 0) {
-        vm->set_error_message(g_5727cc);
+        vm->set_error_message(msg_no_doodad);
         return;
     }
     d->w = w;
-    d->f495a90();
+    d->doodad_clamp_rect();
 }

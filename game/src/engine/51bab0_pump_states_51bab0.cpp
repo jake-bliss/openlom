@@ -4,7 +4,7 @@
 #ifdef __LP64__
 extern "C" void lom_dbg_tn(const char *, long, long, long, long);
 #endif
-struct __attribute__((aligned(8))) D2PumpB : D2Pump { void thunk_c6b0() __asm__("__Z24static_init_thunk_51c0e0Pv"); };
+struct __attribute__((aligned(8))) D2PumpB : D2Pump { void thunk_c6b0() __asm__("__Z22ai_advance_phase_thunkPv"); };
 void D2Pump::f51bab0(int a)
 {
     unsigned long t0 = GetTickCount();

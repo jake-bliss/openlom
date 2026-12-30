@@ -4,7 +4,7 @@ struct E1RL {
     int p8;
     int pc;
     int *items;
-    void f476f70();
+    void dirty_region_sort();
 };
 struct G10Ev {
     unsigned char pad000[164];
@@ -45,13 +45,13 @@ struct __attribute__((aligned(8))) G12Z8 {
     char lom_gap_1[4]; int f08;
     char lom_gap_2[4]; unsigned char pad00c[548];
     char lom_gap_3[12]; int f230;
-    int f530d00(unsigned char *, int);
+    int script_cipher_descramble(unsigned char *, int);
 };
 struct G1CNodeB {
     int w[16];
     char lom_gap_0[64]; G1CNodeB *next;
     int idx;
-    int f40deb0(int *);
+    int discover_alarm_node_read(int *);
 };
 struct G2BA {
     int cnt;
@@ -107,5 +107,5 @@ struct G4CB5 {
     int e[6][5];
     int f7c;
     int f80;
-    void f47b520();
+    void edit_input_enable();
 };

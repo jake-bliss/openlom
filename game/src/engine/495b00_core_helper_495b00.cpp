@@ -4,7 +4,7 @@ extern "C" __declspec(dllimport) void *__stdcall GetDC(void *);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void *, void *);
 extern "C" __declspec(dllimport) unsigned __stdcall GetSystemPaletteEntries(void *, unsigned, unsigned, S12PalEnt *);
 extern char g_55c698[];
-int __cdecl f4756f0(int hr, const char *s) __asm__("__Z7f4756f0i");
+int __cdecl ddraw_check_result(int hr, const char *s) __asm__("__Z18ddraw_check_resulti");
 #ifdef __LP64__
 void *g_s12_pal;
 #define S12PAL_SLOT (&g_s12_pal)
@@ -34,12 +34,12 @@ int S12Core::go(S12Src *src)
     unsigned char *q = (unsigned char *)this + (901);
     int j;
     for (j = 0x14; j < 0x1ec; q += 4) {
-        f474e70(&r, &g, &b, *(unsigned short *)((*(char **)((char *)(src) + (32))) + j));
+        pixel16_to_rgb(&r, &g, &b, *(unsigned short *)((*(char **)((char *)(src) + (32))) + j));
         j += 2;
         q[-1] = (unsigned char)r;
         q[0] = (unsigned char)g;
         q[1] = (unsigned char)b;
         q[2] = 0x40;
     }
-    return f4756f0(PF(this, S12Dd *, 1888)->CreatePalette(4, ((S12PalEnt *)((char *)this + (860))), (&g_s12_pal), 0), g_55c698) != 0;
+    return ddraw_check_result(PF(this, S12Dd *, 1888)->CreatePalette(4, ((S12PalEnt *)((char *)this + (860))), (&g_s12_pal), 0), g_55c698) != 0;
 }

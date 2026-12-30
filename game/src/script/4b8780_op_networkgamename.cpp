@@ -11,8 +11,8 @@ void __cdecl op_networkgamename(GameScript *vm)
         return;
     }
     lom_iptr r;
-    if (g_5d1e84 != 0)
-        r = ((B4b7bc0 *)g_5d1e84)->f4b7bc0(id);
+    if (network_session != 0)
+        r = ((B4b7bc0 *)network_session)->net_game_name_at(id);
     else
         r = 0;
     if (r == 0) {

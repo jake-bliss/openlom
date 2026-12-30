@@ -8,7 +8,7 @@ void __cdecl static_dtor_49de10(void)
 {
     if ((g_5836cc & 1) == 0) {
         g_5836cc |= 1;
-        g_583648 -= 0x20;
-        g_5836f8.f495590();
+        surface_memory_bytes -= 0x20;
+        g_5836f8.surface_free();
     }
 }

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 struct Q {
-    void c(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void c(int) __asm__("__ZN5Ent4114army_set_stateEi");
 };
 #ifdef __LP64__
 struct G6Spr401730 {

@@ -285,7 +285,7 @@ extern "C" void *memset(void *, int, unsigned) __asm__("_lom_crt_memset");
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -295,17 +295,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -352,7 +352,7 @@ int __cdecl f504f00(int, int);
 extern int g_5cd2f0;
 extern char *g_5cd2f4;
 #include "../records/G5Net.h"
-extern G5Net *g_5d1e84;
+extern G5Net *network_session;
 #include "../records/G5Gs.h"
 #include "../records/G5Res585408.h"
 extern SoundManager g_585408;
@@ -371,7 +371,7 @@ extern int g_5834d8;
 #include "../records/G5NetW.h"
 #include "../records/G5UiMem.h"
 #include "../records/G5Ui.h"
-extern int g_583648;
+extern int surface_memory_bytes;
 #include "../records/G5ResY.h"
 
 #include "../records/G5Reg.h"
@@ -413,28 +413,28 @@ extern int g_583654, g_58364c, g_583650, g_58365c, g_5789b8, g_58362c;
 #include "../records/G6Pay.h"
 #define G6D(n) virtual int __stdcall d##n();
 #include "../records/G6Dds.h"
-int __cdecl f4756f0(int, const char *);
+int __cdecl ddraw_check_result(int, const char *);
 #include "../records/G6Rm.h"
 
 struct G6Pl {
     lom_iptr a0; int w; char lom_gap_0[4]; int  h; char lom_gap_1[4]; int  pitch; lom_iptr x10; int flags;
     G6Dds *z18;
     char *z1c;
-    void f494610();
-    int f494630(G6Pl *src, int *rect);
+    void surface_clear_fields();
+    int surface_set_sub_rect(G6Pl *src, int *rect);
     void f496880(void *q, int a, int b, int c, int d);
-    void f496340(void *q, int a, int b, int c) __asm__("__ZN5D4Pl218pl_blit_key_496340EP4D4Spiih");
+    void f496340(void *q, int a, int b, int c) __asm__("__ZN5D4Pl218surface_blit_keyedEP4D4Spiih");
     void f495640(void *q, int a, int b, int c, int d, int e, int f);
-    int f4952c0(int a, int b, int c);
-    void f495590();
-    void f495080();
-    int f495170(G6Dds *s, lom_iptr tag);
+    int surface_allocate(int a, int b, int c);
+    void surface_free();
+    void surface_unlock();
+    int surface_lock(G6Dds *s, lom_iptr tag);
     void f495370(lom_iptr a);
     G6Pl(G6Dds *s);
     G6Pl(int w, int h);
     G6Pl(G6Dds *s, G6O2 *o, G6O3 *c);
-    G6Pl() { g_583648 += 0x20; f494610(); }
-    ~G6Pl() { g_583648 -= 0x20; f495590(); }
+    G6Pl() { surface_memory_bytes += 0x20; surface_clear_fields(); }
+    ~G6Pl() { surface_memory_bytes -= 0x20; surface_free(); }
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *q) { eng_dbg_free(q, eng_dbg_file, 0x3eb, 0); }
 };
@@ -465,7 +465,7 @@ extern int g_58676c, g_586774, g_5867b0, g_5867a8, g_5867a4, g_5867a0, g_5867b4;
 extern G6Res g_5cd34c;
 
 #include "../records/G6ImpArr.h"
-extern G6ImpArr g_5a7b50;
+extern G6ImpArr imp_table;
 #include "../records/G6C3.h"
 #include "../records/G6Adv_2.h"
 extern "C" void *__cdecl memmove(void *, const void *, unsigned);
@@ -477,7 +477,7 @@ extern unsigned char g_583630;
 #include "../records/G6Tx.h"
 int __stdcall f47f420(char *, int, int, int);
 #include "../records/G6Ui.h"
-extern G6Ui *g_5a7b78;
+extern G6Ui *game_script_vm;
 
 #include "../records/G6Nd.h"
 #include "../records/G6Cr.h"
@@ -490,13 +490,13 @@ extern G6Pm g_5ae958;
 #include "../records/G6Sl.h"
 #include "../records/G6Sa.h"
 extern G6Sa g_5aebd0;
-extern int g_5ae9c4, g_5ae9c8;
+extern int g_5ae9c4, map_height;
 #include "../records/G6Gx.h"
 extern G6Gx g_5aa12c;
 void __cdecl f45a360(int *, int *, char);
 #include "../records/G6Sh.h"
 
-extern G6Pe g_5af194[16];
+extern G6Pe player_table[16];
 #include "../records/G6Xx.h"
 #include "../records/G6Hk.h"
 extern "C" __declspec(dllimport) int __stdcall g_54d284(void *, int, int, int, int);
@@ -520,11 +520,11 @@ extern int g_5aec3c;
 
 #include "../records/G6Gs.h"
 extern int g_58371c;
-extern unsigned g_5853ec, g_5853f0, g_5853f4, g_5853f8, g_5853fc, g_585400;
+extern unsigned pixel_red_shift, g_5853f0, pixel_green_shift, g_5853f8, pixel_blue_shift, g_585400;
 #include "../records/G6Dsc.h"
-extern G6Dd *g_585168;
+extern G6Dd *dd_object;
 extern G6Dsc g_583660;
-extern int g_583720, g_58372c;
+extern int imp_surface_desc_ready, g_58372c;
 extern G6Dds *g_585178;
 extern int g_583724, g_583728;
 
@@ -545,7 +545,7 @@ int __stdcall f53385e(void *p, const char *file, int line, int z);
 
 int __cdecl f4a2380(const char *name, char *buf);
 void *__stdcall eng_dbg_alloc(int, const char *, int, int);
-extern int g_5cc9d4;
+extern int current_player;
 #include "../records/G8Q5.h"
 #include "../records/G8Q6.h"
 #include "../records/G8Q7.h"
@@ -573,7 +573,7 @@ int __cdecl f53a090(char *buf, const char *fmt, ...);
 #include "../records/G8Gst.h"
 #include "../records/G8Bt.h"
 
-void __stdcall f4bebc0(int a, int b, int c, int d);
+void __stdcall player_send_set_data(int a, int b, int c, int d);
 extern "C" int f539660(const void *, int, int, void *);
 extern "C" int f5397f0(void *, int, int, void *);
 #include "../records/G8Tb.h"
@@ -581,10 +581,10 @@ extern "C" int f5397f0(void *, int, int, void *);
 
 #include "../records/G8Sl.h"
 #include "../records/G8Rv.h"
-void __stdcall f4c03b0(int a, const char *s);
-int __stdcall f4c1320(int a, int b, int c, char d);
-int __stdcall f4c19b0(int a, int b);
-int __stdcall f4c1b40(int a, int b);
+void __stdcall player_send_set_name(int a, const char *s);
+int __stdcall army_send_free_prisoners(int a, int b, int c, char d);
+int __stdcall army_send_stealth_mode(int a, int b);
+int __stdcall army_send_prisoner_and_escort(int a, int b);
 #pragma pack(push, 1)
 #include "../../types/g8pn.h"
 #pragma pack(pop)
@@ -611,8 +611,8 @@ extern char g_579274[];
 extern int g_584610[], g_584690[];
 #include "../records/G9Pg.h"
 #include "../records/G9Cb.h"
-extern G9Cb g_5ae974;
-extern int g_5ae98c, g_5ae998;
+extern G9Cb map_entity_table;
+extern int map_entity_high_index, g_5ae998;
 int __stdcall f4e7250(int key);
 int __stdcall f4e72b0(int key);
 
@@ -624,7 +624,7 @@ int __stdcall f4e72b0(int key);
 #include "../records/G9Ez.h"
 #include "../records/G9Ct.h"
 extern int g_5af0d8;
-extern G9Ce *g_5ae9ac;
+extern G9Ce *map_cells;
 
 extern int g_55d978[], g_55d998[], g_55d9b8[], g_55d9d8[];
 int __stdcall f4c6160(int a, int b);
@@ -633,7 +633,7 @@ extern char g_55da0c[];
 extern char g_55d9f8[];
 
 #include "../records/G9St.h"
-void __stdcall f4c8d40(int v);
+void __stdcall scenario_send_select(int v);
 extern "C" __declspec(dllimport) int __stdcall SendDlgItemMessageA(void *h, int id, unsigned msg, unsigned w, int l);
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(void *h, unsigned msg, unsigned w, int l);
 extern "C" __declspec(dllimport) int __stdcall PostMessageA(void *h, unsigned msg, unsigned w, int l);
@@ -644,13 +644,13 @@ extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void *h);
 extern "C" __declspec(dllimport) void *__stdcall CreateDialogParamA(void *inst, const char *name, void *parent, void *proc, int init);
 extern char g_55dae0[];
 extern int g_584d58;
-int __stdcall f4c9320(void *h, unsigned msg, unsigned w, int l);
+int __stdcall script_console_dlg_proc(void *h, unsigned msg, unsigned w, int l);
 char *f4c9920(void);
 #include "../records/G9Rs.h"
 #include "../records/G9Ui.h"
 
 int f4c98c0(void);
-extern char g_5572ec[], g_556168[], g_55db00[], g_55dae8[], g_55d4bc[];
+extern char str_fopen_rb[], str_mode_wb[], script_window_overwrite_prompt[], script_window_save_title[], g_55d4bc[];
 extern "C" void *f539610(const char *path, const char *mode);
 extern "C" int f53b3e0(const char *s, void *fp);
 
@@ -666,17 +666,17 @@ struct G9Sx {
     char pa80[0xa90 - 0xa80];
     int mem;
     G9Sx *f4d2160(lom_iptr a, lom_iptr b);
-    void f4d2180(lom_iptr a, lom_iptr b) __asm__("__ZN4E3Sx14sx_init_4d2180EP5E3EntS1_");
-    void f4d2ec0(G9Nm *n);
-    void f4d2f40(G9Val *out, char *s);
+    void f4d2180(lom_iptr a, lom_iptr b) __asm__("__ZN4E3Sx14script_vm_initEP5E3EntS1_");
+    void script_vm_free_name_tree(G9Nm *n);
+    void script_vm_make_string_literal(G9Val *out, char *s);
     char *f4d3110(int len) __asm__("__ZN10GameScript5allocEi");
     int f4d4310(int c, int v);
     char *f4d5ca0(lom_iptr a, int b, int *line, int *col) __asm__("__ZN4D4Sd22script_dbg_find_4d5ca0EPiiS0_S0_");
-    void f4d3f20(const char *path);
+    void script_dump_error_call_stack(const char *path);
     char *f4d1a80(unsigned a, int b, int c);
-    void f4d4060();
-    void f4d5aa0(G9Val *out, int n);
-    void f4d41c0(char *msg);
+    void script_show_error();
+    void script_vm_new_array(G9Val *out, int n);
+    void script_raise_error_message(char *msg);
     void f4d05e0(G9V2 v) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
 extern "C" int f539580(void *fp, const char *fmt, ...);
@@ -714,23 +714,23 @@ typedef int (__cdecl *G9FII)(int, int);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 extern "C" __declspec(dllimport) int __stdcall IsIconic(void *);
 typedef int (__cdecl *G9F7)(int, void *, void *, void *, int, int, void *);
-extern int g_572d34[4];
+extern int ni_ip_template[4];
 int f4eb3e0();
 typedef int (__cdecl *G9F1)(int);
 typedef int (__cdecl *G9F2)(char *, int);
 typedef int (__cdecl *G9F3)(void *, int, int);
 struct G9Ni;
 extern G9Ni *g_58471c;
-extern void *g_584718;
+extern void *ni_ack_event;
 #include "../../types/g9ni.h"
 
 #include "../records/G9Lo.h"
 
 #include "../records/G9Cx.h"
 #include "../records/G9Cy.h"
-void __stdcall f4ed0d0(int a, int idx, int c, int d);
+void __stdcall net_send_add_sprite_unit(int a, int idx, int c, int d);
 void __stdcall f4ecdd0(int *p);
-void __stdcall f4ecdf0(int a, int b, int c, int d, int *e) __asm__("__Z20sprite_attach_4ecdf0iiiiPi");
+void __stdcall f4ecdf0(int a, int b, int c, int d, int *e) __asm__("__Z27map_sprite_add_unit_to_armyiiiiPi");
 
 #include "../records/G9Sp.h"
 #include "../records/G9Sr.h"
@@ -766,7 +766,7 @@ struct G9Fr {
 };
 #include "../records/G9Cr.h"
 extern G9Cr g_5d3818;
-extern int g_584600, g_584604;
+extern int gs_checksum_enabled, script_checksum;
 extern "C" int f5394d0(void *fp);
 extern int g_583650, g_584728;
 
@@ -788,5 +788,5 @@ struct G9Cv {
     char lom_gap_2[4]; char p4f8c[0x5068 - 0x4f8c];
     char lom_gap_3[36]; G9Pl pl[16];
     G9Tm *tm() { return (G9Tm *)(( LOM_VIEW_map_terrain_3609 )); }
-    void f4c8760();
+    void map_region_update_ownership();
 };

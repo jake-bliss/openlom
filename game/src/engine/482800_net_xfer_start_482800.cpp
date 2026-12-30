@@ -2,7 +2,7 @@
 #include "../../include/lom/game/net/net_ui.h"
 #include "../../include/lom/direct.h"
 extern char g_5cd358[];
-struct G5XferN { void f4b9610(char *s) __asm__("__ZN4D4Xf21net_xfer_chunk_4b9610El"); };
+struct G5XferN { void f4b9610(char *s) __asm__("__ZN4D4Xf22net_xfer_receive_chunkEl"); };
 struct G5Gs11 : GameState { void net_xfer_start_482800(char *s); };
 void G5Gs11::net_xfer_start_482800(char *s)
 {

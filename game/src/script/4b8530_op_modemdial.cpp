@@ -18,8 +18,8 @@ void __cdecl op_modemdial(GameScript *vm)
         s = a.s;
     }
     if (s) {
-        if (g_5d1e84)
-            r = g_5d1e84->modem_dial(s);
+        if (network_session)
+            r = network_session->modem_dial(s);
         else
             r = 0;
     }

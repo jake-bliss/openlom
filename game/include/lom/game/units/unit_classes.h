@@ -35,7 +35,7 @@ struct BldgUnit;
 
 #include "../../types/player.h"
 
-#define LOM_GSTATE_483BE0_SYM __asm__("__ZN5G5GsG24map_remove_entity_483be0EP4G5VE")
+#define LOM_GSTATE_483BE0_SYM __asm__("__ZN5G5GsG17map_delete_entityEP4G5VE")
 #include "../../types/game_state.h"
 
 extern GameState g_state;                        
@@ -59,9 +59,9 @@ extern MapGuard g_map_guard;
 extern ResMgr g_res;                             
 extern LocObs g_locobs;                          
                              
-extern int g_5788c0;                             
+extern int next_artifact_id;                             
 extern Rec1k g_rec_5a8078[];                     
-extern int g_5d3340;                             
+extern int next_object_uid;                             
 extern int g_5d3344;                             
 #define ENG_FREE(p) do { if ((p) != 0) eng_dbg_free((p), eng_dbg_file, 0x3f6, 0); } while (0)
 
@@ -111,7 +111,7 @@ struct Cls50;
 
 #pragma once
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #include "../../types/script.h"
 
 typedef void (__cdecl *ScriptOp)(GameScript *vm);
@@ -392,7 +392,7 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;
 
 extern "C" void *memset(void *, int, unsigned);
 #pragma intrinsic(memset)
@@ -409,26 +409,26 @@ extern "C" double sqrt(double);
 struct __attribute__((aligned(8))) S12Sub2 {
     char p[0xc];
     char lom_gap_0[12]; int f0c;
-    int f49d8f0() __asm__("__ZN4G6Sw7f49d8f0Ev");
-    void f49da80(int) __asm__("__ZN4G6Sw7f49da80Ei");
-    void f49d9a0() __asm__("__ZN4G6Sw7f49d9a0Ev");
+    int imp_player_frame_count() __asm__("__ZN4G6Sw22imp_player_frame_countEv");
+    void imp_player_set_sequence(int) __asm__("__ZN4G6Sw23imp_player_set_sequenceEi");
+    void imp_player_step_frame() __asm__("__ZN4G6Sw21imp_player_step_frameEv");
     void f49cd80(int, int, int, int, int) __asm__("__ZN4E2Ip15imp_draw_49cd80Ejjiii");
 };
 #include "../records/S12Pl.h"
 struct S12Tsp : Entity {
     int f50c1c0(int a, int b, int c);
-    S12Sub *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    S12Sub *map_get() __asm__("__ZN4G9Ct7map_getEv");
     void f4166d0(int, int) __asm__("__ZN5Ar41614army_tu_4166d0Eii");
     void f4f6890(int, int, int) __asm__("__ZN4Cls46vslot5Eiii");
     int f50c7f0() __asm__("__ZN1T17tsprite_all_readyEv");
     int f50c980() __asm__("__ZN7T50c98014tsprite_50c980Ev");
-    int f50f790() __asm__("__ZN7T50f79014tsprite_50f790Ev");
+    int f50f790() __asm__("__ZN7T50f79023tsprite_is_great_templeEv");
 };
 #include "../records/S12City.h"
 
 #include "../../types/rgb6.h"
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -438,17 +438,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -466,19 +466,19 @@ extern ResMgrB9 g_584ae8;
 Entity *__cdecl f47cbd0();
 
 #include "../records/TableB9.h"
-extern char g_5ccd70[0xb4];
-extern char g_5cce24[0xb4];
+extern char combat_attacker_unit_outcomes[0xb4];
+extern char combat_defender_unit_outcomes[0xb4];
 
 #include "../records/MapB9.h"
 #include "../records/SlotQ.h"
 #include "../records/VmQ.h"
-extern int g_5a7d84;
+extern int generic_event_proc;
 extern int g_5a7d88;
 extern int g_5aa18c;
 int __cdecl f504f00(int, int);
 #include "../records/BldB9.h"
-extern int g_5a7d0c;
-extern int g_5a7d10;
+extern int political_attitude_change_proc;
+extern int political_attitude_change_proc_value;
 #include "../records/OwnQ.h"
 #include "../records/EntR.h"
 #include "../records/TdB9.h"
@@ -498,9 +498,9 @@ struct CityQ;
 #include "../records/Elem10.h"
 #include "../records/TdAlloc.h"
 #include "../../types/building_out.h"
-extern unsigned g_5d2f30;
-extern int g_5d2f34;
-int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
+extern unsigned unit_cost_proc;
+extern int unit_cost_proc_payload;
+int __cdecl unit_get_build_cost(int a, int b, EntId *e, Out5 *o);
 
 #include "../../types/bldg_req.h"
 #include "../records/MapQ.h"
@@ -514,8 +514,8 @@ int __cdecl f5225b0(int a, int b, EntId *e, Out5 *o);
 #include "../records/H7Obj.h"
 struct P7Obj {
     void f4b0960(int) __asm__("__ZN7T4b096018cls7_helper_4b0960Ei");
-    void f4b02c0(int) __asm__("__ZN6G7Tr3b7f4b02c0Ej");
-    void f4b0310(int) __asm__("__ZN6G7Tr3b7f4b0310Ei");
+    void mount_sprites_set_action(int) __asm__("__ZN6G7Tr3b24mount_sprites_set_actionEj");
+    void mount_sprites_set_facing(int) __asm__("__ZN6G7Tr3b24mount_sprites_set_facingEi");
 };
 struct Q7Obj {
     void f42dbb0(int) __asm__("__ZN4Self18cls7_helper_42dbb0Ei");
@@ -529,7 +529,7 @@ struct Cls4T {
 };
 #include "../records/MapM7.h"
 #include "../records/C7Q.h"
-extern int g_583560;
+extern int net_tick;
 extern int g_55b0d0[];
 extern int g_55b0f0[];
 
@@ -541,5 +541,5 @@ extern int g_5787cc;
 struct ArmyRd;
 
 #include "../../types/obj_slot16.h"
-extern unsigned g_5d2d00;
-extern int g_5d2d04;
+extern unsigned map_terrain_sprite_delta_proc;
+extern int tsprite_delta_proc_data;

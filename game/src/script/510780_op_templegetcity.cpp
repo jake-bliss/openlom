@@ -14,7 +14,7 @@ void __cdecl op_templegetcity(GameScript *vm)
     if (t) {
         int a;
         if (t->f50f7b0(&a)) {
-            int c = g_5ae974.f452a50(a);
+            int c = map_entity_table.f452a50(a);
             if (c != -1) {
                 Entity *city = g_state.find(c, 3);
                 if (city && t->get_link() == city->get_link()) {

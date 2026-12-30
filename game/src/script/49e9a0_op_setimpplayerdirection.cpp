@@ -26,9 +26,9 @@ void __cdecl op_setimpplayerdirection(GameScript *vm)
             return;
         }
     }
-    W4b2Imp *p = ((W4b2_492880 *)g_5a7b50)->f492880(id);
+    W4b2Imp *p = ((W4b2_492880 *)imp_table)->graphic_get_imp_player(id);
     if (p == 0) {
-        vm->set_error_message(g_55c8cc);
+        vm->set_error_message(msg_impplayer_not_found);
         return;
     }
     ((W4b2ImpX *)p)->f49dc60(b, a);

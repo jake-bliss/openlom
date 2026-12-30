@@ -15,10 +15,10 @@ void __cdecl op_windowswaitcursorsleep(GameScript *vm)
         return;
     }
     if (ms >= 0 && ms <= 0x7530) {
-        ((W4a2B474a60 *)g_5a9e04)->f474a60(buf);
-        ((W4a2B474a60 *)g_5a9e04)->f474af0();
+        ((W4a2B474a60 *)g_5a9e04)->cursor_save_state(buf);
+        ((W4a2B474a60 *)g_5a9e04)->cursor_show_wait();
         Sleep(ms);
-        ((W4a2B474a60 *)g_5a9e04)->f474a90(buf);
+        ((W4a2B474a60 *)g_5a9e04)->cursor_restore_state(buf);
         return;
     }
     vm->set_error_message(g_5586a4);

@@ -28,7 +28,7 @@ void __cdecl op_addmissiletype(GameScript *vm)
             ScriptValue c = vm->pop_inline();
             m.v1 = c;
             if ((c.tag & 0xff) != 0) {
-                int r = ((OhMisTab *)&g_5cd2f8)->f4af4d0(&m.v1);
+                int r = ((OhMisTab *)&spell_missile_type_table)->f4af4d0(&m.v1);
                 VM_PUSH_LOCALVAL(vm, 1, r);
                 if (r < 0)
                     vm->set_error_message(g_55ccd4);

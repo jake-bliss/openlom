@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/script/ops_w2c.h"
 #include "../../include/lom/lp64.h"
-struct B435a10 { void f435a10(GameScript *vm, int n, unsigned tag, lom_svpay p) __asm__("__ZN9G2aBarter7f435a10EP5G2aVmij9lom_svpay"); };
+struct B435a10 { void barter_enum_spells(GameScript *vm, int n, unsigned tag, lom_svpay p) __asm__("__ZN9G2aBarter18barter_enum_spellsEP5G2aVmij9lom_svpay"); };
 void __cdecl op_enumspellsinbarter(GameScript *vm)
 {
     ScriptValue a = vm->pop_inline();
@@ -12,6 +12,6 @@ void __cdecl op_enumspellsinbarter(GameScript *vm)
             vm->throw_error(0xe);
             return;
         }
-        ((B435a10 *)g_584cd4)->f435a10(vm, n, a.tag, LOM_SVV(a));
+        ((B435a10 *)g_584cd4)->barter_enum_spells(vm, n, a.tag, LOM_SVV(a));
     }
 }

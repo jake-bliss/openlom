@@ -24,12 +24,12 @@ void __cdecl op_enumplayerknownspells(GameScript *vm)
         if (script_value_decode(&v, LOM_SLOT_ADDR(vm), (int *)&f1, &f2)) {
             EngPlayerRec *p = (LOM_SLOT(vm) >= 0 && LOM_SLOT(vm) < 16) ? &g_players[LOM_SLOT(vm)] : 0;
             if (p == 0) {
-                g->set_error_message(g_55c908);
+                g->set_error_message(msg_getplayerintelinfo_no_me);
                 return;
             }
             char *q = (c >= 0 && c < 16) ? (char *)p + (3440) + ((lom_ix(c * 136) - 0) / 136 * 152 + 0) : 0;
             if (q == 0) {
-                g->set_error_message(g_55c8e0);
+                g->set_error_message(msg_no_you_player);
                 return;
             }
             ((W4c4B4bf000 *)(q + (128)))->f4bf000(g, t, pl);

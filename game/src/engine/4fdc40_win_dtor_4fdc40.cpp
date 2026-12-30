@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/files/file_windows.h"
 extern "C" void __stdcall e3_free(void *, const char *, int, int) __asm__("_lom_storm_SMemFree");
-extern int g_583648, g_583650;
+extern int surface_memory_bytes, g_583650;
 struct E3A427de0 { char b[4]; ~E3A427de0() __asm__("__ZN9G1CArtTabD1Ev"); };
 struct E3A43c160 { char b[4]; ~E3A43c160() __asm__("__lom_thisret___Z17file_thunk_43c160Pv"); };
 struct E3A43d1d0 { char b[4]; ~E3A43d1d0() __asm__("__lom_thisret___Z17bldg_thunk_43d1d0Pv"); };
@@ -21,7 +21,7 @@ struct __attribute__((aligned(8))) E3A51bc30 { char b[4]; ~E3A51bc30() __asm__("
 struct E3A5240a0 { char b[4]; ~E3A5240a0() __asm__("__lom_thisret___Z24static_init_thunk_5240a0Pv"); };
 struct __attribute__((aligned(8))) E3A530ef0 { char b[4]; ~E3A530ef0() __asm__("__lom_thisret___ZN5E4Th216smk_thunk_530ef0Ev"); };
 struct E3AR { char b[4]; ~E3AR(); };
-struct __attribute__((aligned(8))) E3Cl { char b[0x20]; void f495590() __asm__("__ZN4G6Pl7f495590Ev"); ~E3Cl() { g_583648 = g_583648 - 0x20; f495590(); }
+struct __attribute__((aligned(8))) E3Cl { char b[0x20]; void surface_free() __asm__("__ZN4G6Pl12surface_freeEv"); ~E3Cl() { surface_memory_bytes = surface_memory_bytes - 0x20; surface_free(); }
 #ifdef __LP64__
                     
 #endif
@@ -33,7 +33,7 @@ struct E3Em { int x; ~E3Em() { g_583650 = g_583650 - 0x10; } };
 struct E3El { char b[0x400]; ~E3El() __asm__("__lom_thisret___ZN5G10Tm12thunk_4fdc30Ev"); };
 struct E3Ob { char b[4]; ~E3Ob() __asm__("__lom_thisret___ZN4D4Sx18sx_free_all_4d2c80Ev"); static void operator delete(void *p) { f53385e(p, eng_dbg_file, 0x3eb, 0); } };
 struct E3Dl { ~E3Dl() { f1ac = f1ac - 0x202cc; f519980(); } virtual void scalar_dtor_slot(unsigned lom_fl) { this->~E3Dl(); if (lom_fl & 1) lom_free_this(this); }
-  char p04[0x1ac - 4]; int f1ac; char pb0[0x284 - 0x1b0]; char lom_gap_0[8]; E3Cl inner; void f519980() __asm__("__ZN5G11Fg16free_grid_519980Ev"); };
+  char p04[0x1ac - 4]; int f1ac; char pb0[0x284 - 0x1b0]; char lom_gap_0[8]; E3Cl inner; void f519980() __asm__("__ZN5G11Fg25map_view_free_vertex_gridEv"); };
 struct E3Wd {
   ~E3Wd();
   char p110[0x110];

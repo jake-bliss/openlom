@@ -1,4 +1,4 @@
 #pragma once
 struct J2Sd {
-    int f519a10() __asm__("__ZN4D2Gr7f519a10Ev");
+    int map_view_alloc_vertex_grid() __asm__("__ZN4D2Gr26map_view_alloc_vertex_gridEv");
 };

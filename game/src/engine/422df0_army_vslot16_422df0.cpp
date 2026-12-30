@@ -33,7 +33,7 @@ int ArmyC::vslot16(int *p)
     int i, k, r;
     ((ArmyUnit *)this)->vslot16_call_3(p);
     r = 0;
-    if (((ArmyUnit *)this)->f4c1cf0())
+    if (((ArmyUnit *)this)->army_is_prisoner())
         return 0;
     for (i = 0; i < unit_count; i++) {
         if (((Q *)&slots[i])->a(id, i, t)) {

@@ -41,7 +41,7 @@ void __cdecl op_editbox(GameScript *vm)
         g->raise_error(0xe);
         return;
     }
-    g->push(1, LOM_SVN(((B493420 *)&g_reg_5a7b50)->f493420(e, d, s, c, b, a, LOM_SLOT(vm))));
+    g->push(1, LOM_SVN(((B493420 *)&g_reg_5a7b50)->graphic_new_edit_box(e, d, s, c, b, a, LOM_SLOT(vm))));
     return;
 err:
     g->throw_error(0xe);

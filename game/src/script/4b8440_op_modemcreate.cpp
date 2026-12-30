@@ -18,8 +18,8 @@ void __cdecl op_modemcreate(GameScript *vm)
         s = a.s;
     }
     if (s) {
-        if (g_5d1e84)
-            r = g_5d1e84->modem_create(s);
+        if (network_session)
+            r = network_session->modem_create(s);
         else
             r = 0;
     }

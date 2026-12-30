@@ -12,9 +12,9 @@ void __cdecl op_setterrainspriteprocid(GameScript *vm)
     }
     v = vm->pop_inline();
     switch (v.tag & 0xff) {
-    case 1: ((B4ed190 *)g_5ae958)->f4ed190(v.i, a); return;
-    case 2: ((B4ed190 *)g_5ae958)->f4ed190(v.i >> 8, a); return;
-    case 4: ((B4ed190 *)g_5ae958)->f4ed190((int)v.f, a); return;
+    case 1: ((B4ed190 *)g_5ae958)->map_sprite_set_proc_id(v.i, a); return;
+    case 2: ((B4ed190 *)g_5ae958)->map_sprite_set_proc_id(v.i >> 8, a); return;
+    case 4: ((B4ed190 *)g_5ae958)->map_sprite_set_proc_id((int)v.f, a); return;
     }
 err:
     vm->throw_error(0xe);

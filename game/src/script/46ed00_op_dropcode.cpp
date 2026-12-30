@@ -3,6 +3,6 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_dropcode(GameScript *vm)
 {
-    int x = g_583120;
+    int x = container_drag_state;
     VM_PUSH_LOCALVAL(vm, 1, x);
 }

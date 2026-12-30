@@ -13,13 +13,13 @@ void __cdecl op_testvisit(GameScript *vm)
     char *line = f.line;
     char *buf = f.buf;
     if (fetch_unit(vm, &u)) {
-        int rows = g_5ae9c8;
+        int rows = map_height;
         int cols = g_5ae9c4;
         int n = rows * cols;
         if (g_5d3830.cap != n)
             g_5d3830.f531b20(n);
         unsigned long t0 = GetTickCount();
-        void *fp = w4c6f539610(g_57447c, g_556168);
+        void *fp = w4c6f539610(g_57447c, str_mode_wb);
         int i = 0;
         if (n > 0) {
             int off = 0;

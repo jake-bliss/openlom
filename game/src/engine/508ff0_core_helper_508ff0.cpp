@@ -3,7 +3,7 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/game/core/engine.h"
 extern char g_573740[];
 extern char g_573764[];
-extern char g_557900[];
+extern char msg_out_of_memory[];
 int S12Tab::go(int val, int idx, S12Vec8 *v)
 {
     S12TabEnt rec;
@@ -35,7 +35,7 @@ int S12Tab::go(int val, int idx, S12Vec8 *v)
         ents[i].count = 1;
         ents[i].data = (int *)eng_dbg_alloc(4, eng_dbg_file, 0x3fa, 0);
         if (ents[i].data == 0) {
-            g_584ae8.f5047d0(g_557900);
+            g_584ae8.f5047d0(msg_out_of_memory);
             return 0;
         }
         ents[i].data[0] = val;
@@ -46,7 +46,7 @@ int S12Tab::go(int val, int idx, S12Vec8 *v)
     int *old = ents[i].data;
     ents[i].data = (int *)eng_dbg_alloc(ents[i].count * 4 + 4, eng_dbg_file, 0x3fa, 0);
     if (ents[i].data == 0) {
-        g_584ae8.f5047d0(g_557900);
+        g_584ae8.f5047d0(msg_out_of_memory);
         return 0;
     }
     int k;

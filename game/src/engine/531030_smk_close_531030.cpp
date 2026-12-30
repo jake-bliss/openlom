@@ -19,8 +19,8 @@ struct D2Cm {
 };
 extern "C" __declspec(dllimport) int __stdcall h54d364(SmkArg h);
 extern void __cdecl f53bce0(void *p);
-extern D2Cm *g_58516c;
-extern SurfArg g_585170;
+extern D2Cm *win_primary_surface;
+extern SurfArg win_back_surface;
 extern D2Cm *g_58517c;
 struct D2Sk {
     SmkArg h;
@@ -45,7 +45,7 @@ void D2Sk::smk_close()
         f4 = 0;
         f224 = 1;
         if (v > -1) {
-            D2Vm *vm = g_5a7b78;
+            D2Vm *vm = game_script_vm;
             D2Sv pv;
             pv.tag = 1;
             pv.i = v;
@@ -60,12 +60,12 @@ void D2Sk::smk_close()
                 vm->err = 0;
                 vm->aux = 0;
             }
-            g_5a7b78->f4d05e0(f228, f22c);
+            game_script_vm->f4d05e0(f228, f22c);
         }
         if (f224 == 0) {
-            ((ResMgr *)&g_584ae8)->paint_504b80();
-            ((ResMgr *)&g_584ae8)->paint_504c30();
-            g_58516c->m7(0, 0, g_585170, 0, 0);
+            ((ResMgr *)&g_584ae8)->view_clear_render_buffer();
+            ((ResMgr *)&g_584ae8)->view_clear_back_buffer();
+            win_primary_surface->m7(0, 0, win_back_surface, 0, 0);
             if (g_58517c != 0) {
                 g_58517c->m2();
                 g_58517c = 0;

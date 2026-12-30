@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
-static const int lom_cs0[] = {0,4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80};
+#include "../../include/lom/maps/offmap21.h"
+
 #include "../../include/lom/game/core/containers.h"
 #include "../../include/lom/uslot.h"
 #include "../../include/lom/lp64.h"
@@ -13,8 +13,8 @@ struct __attribute__((aligned(8))) G10Q {
     lom_iptr combat_lookup_4f1df0();
 };
 #ifdef __LP64__
-extern "C" lom_iptr lom_428bf0(void *, int) __asm__("__ZN6G1DS1122art_find_by_key_428bf0Ei");
-extern "C" lom_iptr lom_4298a0(void *, int, int *, int *) __asm__("__ZN7G1DTab224art_find_in_table_4298a0EiPiS0_");
+extern "C" lom_iptr lom_428bf0(void *, int) __asm__("__ZN6G1DS1124art_list_find_by_key_altEi");
+extern "C" lom_iptr lom_4298a0(void *, int, int *, int *) __asm__("__ZN7G1DTab219world_find_artifactEiPiS0_");
 #endif
 lom_iptr G10Q::combat_lookup_4f1df0()
 {

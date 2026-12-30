@@ -4,9 +4,9 @@ void __cdecl op_getlosingarmy(GameScript *vm)
 {
     int s = ((B50b9d0 *)g_5aa12c)->f50b9d0();
     int r;
-    if (s == ((W2bV3c *)g_5aa78c)->s15())
+    if (s == ((W2bV3c *)combat_attacker_army)->s15())
         r = -6;
-    else if (s == ((W2bV3c *)g_5aad68)->s15())
+    else if (s == ((W2bV3c *)combat_defender_army)->s15())
         r = -7;
     else {
         VM_PUSH_LOCALVAL(vm, 1, -1);

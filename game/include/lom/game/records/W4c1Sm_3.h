@@ -1,16 +1,16 @@
 struct W4c1Sm {
     void f52e9e0();
     void f52ea30();
-    void f52ea80();
-    void f52eaf0();
-    void f52eb40();
+    void sel_order_detect_thief();
+    void sel_order_surrender();
+    void sel_order_rally();
     void f52ed80();
     void f52ee90();
     void f52efa0();
     void f52f240();
     void f52f4e0();
-    void f52fcf0();
-    void f52fd60();
+    void sel_use_left_artifact();
+    void sel_use_right_artifact();
     void f52fdc0();
     void f52fe20();
     void f52fe80();

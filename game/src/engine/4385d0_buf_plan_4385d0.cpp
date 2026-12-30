@@ -16,17 +16,17 @@ int G2BQ::f4385d0(int need, int arg2, unsigned flags)
         f4387a0(arg2);
         return 1;
     }
-    a.f438370();
-    b.f438370();
+    a.ai_cand_list_sort();
+    b.ai_cand_list_sort();
     sum = 0;
     for (i = 0; i < 3; i++) {
-        e = a.f4383b0();
+        e = a.ai_cand_list_take_next();
         if (!e)
             break;
         sum += e[2];
     }
     for (i = 0; i < 9; i++) {
-        e = b.f4383b0();
+        e = b.ai_cand_list_take_next();
         if (!e)
             break;
         sum += e[2];
@@ -42,7 +42,7 @@ int G2BQ::f4385d0(int need, int arg2, unsigned flags)
         bq = 0;
         bi = -1;
         for (i = 0; i < a.f48; i++) {
-            e = a.f438390(i);
+            e = a.ai_cand_list_selected_get(i);
             if (sum - e[2] >= need && (!best || e[3] > best[3] || (e[3] == best[3] && e[2] < best[2]))) {
                 bi = i;
                 bq = &a;
@@ -50,7 +50,7 @@ int G2BQ::f4385d0(int need, int arg2, unsigned flags)
             }
         }
         for (i = 0; i < b.f48; i++) {
-            e = b.f438390(i);
+            e = b.ai_cand_list_selected_get(i);
             if (sum - e[2] >= need && (!best || e[3] > best[3] || (e[3] == best[3] && e[2] < best[2]))) {
                 bi = i;
                 bq = &b;

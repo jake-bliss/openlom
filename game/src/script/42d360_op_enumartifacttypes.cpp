@@ -16,5 +16,5 @@ void __cdecl op_enumartifacttypes(GameScript *vm)
         v.tag = 0;
     }
     if ((char)v.tag == 6 && !(v.tag & 0x100))
-        ((B427d70 *)g_5cd340)->f427d70(vm, v.tag, LOM_SVV(v));
+        ((B427d70 *)g_5cd340)->art_type_table_enum(vm, v.tag, LOM_SVV(v));
 }

@@ -27,9 +27,9 @@ void __cdecl op_setunitfate(GameScript *vm)
     }
     int r;
     if (c == -13)
-        r = ((B42f430 *)g_5adc50)->f42f430(0, id, a);
+        r = ((B42f430 *)g_5adc50)->autocalc_set_unit_fate(0, id, a);
     else if (c == -14)
-        r = ((B42f430 *)g_5adc50)->f42f430(1, id, a);
+        r = ((B42f430 *)g_5adc50)->autocalc_set_unit_fate(1, id, a);
     else {
         vm->set_error_message(g_555f08);
         return;

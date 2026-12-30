@@ -49,7 +49,7 @@ void __cdecl op_additem(GameScript *vm)
             vm->set_error_message(g_55c384);
             return;
         }
-        int r = ((W4c3B48D970 *)o)->f48d970(c3, c2, c1, c.tag, LOM_SVQ(c), b.tag, LOM_SVQ(b), a.tag, LOM_SVQ(a));
+        int r = ((W4c3B48D970 *)o)->dialog_add_item(c3, c2, c1, c.tag, LOM_SVQ(c), b.tag, LOM_SVQ(b), a.tag, LOM_SVQ(a));
         if (r < 0) {
             if (r == -1)
                 vm->set_error_message(g_55c4fc);

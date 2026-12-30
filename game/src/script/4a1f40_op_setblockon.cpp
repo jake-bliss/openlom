@@ -52,7 +52,7 @@ void __cdecl op_setblockon(GameScript *vm)
             return;
         }
     }
-    char *base = (char *)g_5a8084 + (g_5a7d8c << 10);
+    char *base = (char *)g_5a8084 + (local_player_record_index << 10);
     *(int *)(base + z * 4 + 4) = y;
     *(int *)(base + z * 4 + 0x10) = x;
 }

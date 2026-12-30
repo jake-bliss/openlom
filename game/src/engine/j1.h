@@ -5,11 +5,11 @@
 struct J1FormTab {
     void *base;
     int count;
-    void f41fa40();
+    void formation_table_dtor();
 };
 
 struct J1Gs453ac0 {
-    void f453ac0();
+    void view_city_to_world();
 };
 
 struct __attribute__((aligned(8))) J1HelpRec {
@@ -29,11 +29,11 @@ struct J1NetClr {
     void f4b4ba0() __asm__("__Z15net_mask_4b4ba0P4G7Bb");
 };
 struct J1Gs4841b0 {
-    int f4841b0();
+    int send_computers_assigned_packet();
 };
 
 struct J1Surf4717a0 {
-    void f4717a0();
+    void tracked_surface_dtor();
 };
 
 extern "C" int sprintf(char *, const char *, ...);
@@ -70,7 +70,7 @@ struct J1VirtUnits {
     char p34[0x48 - 0x34];
     int f48, unit_count, f50, f54;
     char a58[0x2a0];
-    void f44c8f0();
+    void virtual_army_save_default();
     void f44d560();
 };
 
@@ -165,26 +165,26 @@ struct J1Sigs2 {
     void f470e00();
     void f470fe0();
     void f4712e0(int, int);
-    int f471300(int);
+    int snet_session_get_resource_a(int);
     void f471310(int, int);
-    int f471330(int);
-    void f470f70(unsigned char *m);
-    int f471010(unsigned char *m);
-    void f470210();
+    int snet_session_get_resource_b(int);
+    void snet_session_log_unprocessed_message(unsigned char *m);
+    int snet_session_receive_message(unsigned char *m);
+    void snet_session_destroy_library();
     void f471250();
-    int f470010(int);
+    int snet_session_join_listed_game(int);
     void f470090(int);
     int f46ff80(int);
     void f470110(char *, int, char *);
     void f46fc50(const char *);
-    void f470e30();
+    void snet_session_refresh_players();
     int f46fe60(int);
     int f470b20(int *, int);
-    int f46f760(unsigned char *m);
+    int sigs_session_receive_message(unsigned char *m);
     int f470c40(int);
-    int f471070(char *, int);
-    int f46f7c0(unsigned char *p, int n);
-    int f46f3f0();
+    int snet_session_send_message(char *, int);
+    int sigs_session_send_message(unsigned char *p, int n);
+    int sigs_session_open();
 };
 
 struct J1Dbg {
@@ -194,17 +194,17 @@ struct J1SessBase {
     void f4b7930() __asm__("__ZN3G8N7f4b7930Ev");
     void f4b8b90() __asm__("__ZN3G8N7f4b8b90Ev");
     void f4b7f90() __asm__("__ZN4G8Cn7f4b7f90Ev");
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
     void f4b7b90(int) __asm__("__ZN3G8N7f4b7b90Ei");
-    int f4b7c80(char *) __asm__("__ZN3G8N7f4b7c80EPKc");
+    int net_add_game_name(char *) __asm__("__ZN3G8N17net_add_game_nameEPKc");
     void f4b8b80() __asm__("__ZN3G8N7f4b8b80Ev");
     void f4b69a0(const char *, unsigned long, int) __asm__("__Z9g7_4b69a0iii");
-    void f4b7d40() __asm__("__ZN3G8N7f4b7d40Ev");
-    void f4b7e20() __asm__("__ZN4G8Cq15net_pump_4b7e20Ev");
+    void net_interface_cleanup() __asm__("__ZN3G8N21net_interface_cleanupEv");
+    void f4b7e20() __asm__("__ZN4G8Cq16net_pump_receiveEv");
 };
 
 struct J1Sn5047e0 {
-    void f5047e0(lom_iptr, lom_iptr, int) __asm__("__ZN5G10Sn13msgbox_5047e0EPKcS1_j");
+    void f5047e0(lom_iptr, lom_iptr, int) __asm__("__ZN5G10Sn15win_message_boxEPKcS1_j");
 };
 struct J1VDel {
     ~J1VDel(); virtual void scalar_dtor_slot(unsigned);
@@ -215,8 +215,8 @@ struct J1Obj4718b0 {
     int f174;
     unsigned f178;
     void f4718b0();
-    void f4718d0(int);
-    void f472720() __asm__("__ZN5G4CUi7f472720Ev");
+    void cursor_set_visible(int);
+    void cursor_redraw() __asm__("__ZN5G4CUi13cursor_redrawEv");
 };
 
 struct J1Rect {
@@ -227,7 +227,7 @@ struct __attribute__((aligned(8))) J1Wnd471540 {
     char lom_gap_0[32]; int has;
     int p24;
     int x; int  y; int  w; int  h;
-    J1Rect f471540();
+    J1Rect widget_get_rect();
 };
 
 struct J1Slot46cf70 {
@@ -250,19 +250,19 @@ struct J1Req46cf70 {
 struct J1Tab46cf70 {
     int p0;
     J1Slot46cf70 *slots;
-    int f46cf70(int idx, J1Req46cf70 *rq);
+    int container_slot_accepts_item(int idx, J1Req46cf70 *rq);
 };
 
 struct J1Ni4eb170 {
-    int f4eb170(char *, int, int *) __asm__("__ZN4G9Ni7f4eb170EPciPi");
+    int net_sigs_receive_tcp(char *, int, int *) __asm__("__ZN4G9Ni20net_sigs_receive_tcpEPciPi");
 };
 
 struct J1Pool492760 {
-    int f492760(int) __asm__("__ZN8G6ImpArr7f492760Ei");
+    int graphic_get_doodad(int) __asm__("__ZN8G6ImpArr18graphic_get_doodadEi");
 };
 
 struct J1ResMgr5047e0 {
-    char *f505f10() __asm__("__Z16cksum_str_505f10v");
+    char *f505f10() __asm__("__Z19net_checksum_stringv");
 };
 
 extern "C" void __stdcall f53385e(void *, const char *, int, int);
@@ -270,8 +270,8 @@ template <int N> struct J1Sd {
     char p[N];
     ~J1Sd()
     {
-        g_583648 -= 0x20;
-        ((Surf *)this)->f495590();
+        surface_memory_bytes -= 0x20;
+        ((Surf *)this)->surface_free();
     }
 };
 struct J1BaseDt {
@@ -280,7 +280,7 @@ struct J1BaseDt {
     ~J1BaseDt()
     {
         if (f10)
-            f53385e(f10, g_555130, 0x3f6, 0);
+            f53385e(f10, str_storm_h_path_lomse, 0x3f6, 0);
         f10 = 0;
         f0 = 0;
         f4 = 0;
@@ -317,7 +317,7 @@ struct J1Tmp14 {
         e = h;
     }
     ~J1Tmp14() { g_58364c -= 0x14; }
-    void f495a90() __asm__("__ZN5G6Pl47f495a90Ev");
+    void doodad_clamp_rect() __asm__("__ZN5G6Pl417doodad_clamp_rectEv");
 };
 #ifdef __LP64__
 extern "C" void lom_screen_lock(void *pl);
@@ -331,8 +331,8 @@ struct __attribute__((aligned(8))) J1Lock {
 #endif
     ~J1Lock()
     {
-        g_583648 -= 0x20;
-        ((Surf *)this)->f495590();
+        surface_memory_bytes -= 0x20;
+        ((Surf *)this)->surface_free();
     }
 char lom_gap_0[32]; };
 struct __attribute__((aligned(8))) J1Obj471490 {
@@ -364,7 +364,7 @@ struct __attribute__((aligned(8))) J1Obj471340 {
     char lom_gap_2[4]; char p0c[0x14];
 #endif
     char lom_gap_3[20]; int f20; int  f24; int  f28; int  f2c; int  f30; int  f34;
-    void f4952c0(int, int, int) __asm__("__ZN4G6Pl7f4952c0Eiii");
+    void surface_allocate(int, int, int) __asm__("__ZN4G6Pl16surface_allocateEiii");
     void f495db0(void *, int, int) __asm__("__ZN5E2Pl37pl_blitEP4E2Spii");
     void f471340(J1Rect r);
 };
@@ -380,9 +380,9 @@ struct J1TabD {
     char lom_gap_0[24]; int f28; int  f2c; int  f30; int  f34; int  f38;
     int f3c; int  f40; int  f44;
     int f48;
-    int f46cd20(int idx, int a, int b);
-    int f46d210(J1Req46cf70 *rq, int idx);
-    int f46d030(J1Req46cf70 *rq, int idx);
+    int container_slot_press(int idx, int a, int b);
+    int container_drop_place_item(J1Req46cf70 *rq, int idx);
+    int container_drop_swap_item(J1Req46cf70 *rq, int idx);
     void f46d3c0(J1Req46cf70 *rq, int idx, int add) __asm__("__ZN7G4dsCtn6execrcEPiii");
 };
 
@@ -403,17 +403,17 @@ struct J1Sf20 {
     Surf s;
     J1Sf20()
     {
-        g_583648 += 0x20;
-        s.f494610();
+        surface_memory_bytes += 0x20;
+        s.surface_clear_fields();
     }
     ~J1Sf20()
     {
-        g_583648 -= 0x20;
-        s.f495590();
+        surface_memory_bytes -= 0x20;
+        s.surface_free();
     }
 };
 struct J1Rm474e70 {
-    void f474e70(int *, int *, int *, unsigned short) __asm__("__ZN6G4CPix7f474e70EPjS0_S0_j");
+    void pixel16_to_rgb(int *, int *, int *, unsigned short) __asm__("__ZN6G4CPix14pixel16_to_rgbEPjS0_S0_j");
 };
 struct J1Vq {
     char p00[0x50];
@@ -426,7 +426,7 @@ struct J1Vq {
     char lom_gap_3[16]; int aux;
     char lom_gap_4[4]; char pa8[0xa78 - 0xa8];
     char lom_gap_5[840]; int fa78;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned, lom_svpay) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
     void f404ab0(int) __asm__("__ZN10GameScript11raise_errorEi");
 };
@@ -442,7 +442,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" int __stdcall f5338b8(int, void *, int);
 extern int g_583260;
 struct J1Net7890 {
-    J1SessEnt *f4b7890(int) __asm__("__ZN3G8N7f4b7890Ei");
+    J1SessEnt *net_computer_slot_by_id(int) __asm__("__ZN3G8N23net_computer_slot_by_idEi");
 };
 extern "C" void __cdecl f46ea10(void *, void *) __asm__("__Z1fPiS_");
 
@@ -454,9 +454,9 @@ struct J1Pool492de0 {
 };
 
 struct J1Nd46f7c0 {
-    int f4eb230() __asm__("__ZN4G9Ni7f4eb230Ev");
+    int net_sigs_connection_status() __asm__("__ZN4G9Ni26net_sigs_connection_statusEv");
     int f4eb210(int, void *, int) __asm__("__ZN4G9Ni7f4eb210Eiii");
-    int f4eb080() __asm__("__ZN4G9Ni7f4eb080Ev");
+    int net_sigs_unload() __asm__("__ZN4G9Ni15net_sigs_unloadEv");
     void f4eacf0() __asm__("__ZN4G9Ni7f4eacf0Ev");
 };
 struct J1Rs46f7c0 {
@@ -474,14 +474,14 @@ struct __attribute__((aligned(8))) J1Ni46f3f0 {
     char p[0x78];
     J1Ni46f3f0 *f4eab10();
     int f4eab70(void *, char *, char *, const char *) __asm__("__ZN4G9Ni7f4eab70EPviii");
-    void f4eb110() __asm__("__ZN4G9Ni7f4eb110Ev");
-    int f4eb080() __asm__("__ZN4G9Ni7f4eb080Ev");
+    void net_sigs_game_close() __asm__("__ZN4G9Ni19net_sigs_game_closeEv");
+    int net_sigs_unload() __asm__("__ZN4G9Ni15net_sigs_unloadEv");
     void f4eacf0() __asm__("__ZN4G9Ni7f4eacf0Ev");
-    int f4eb230() __asm__("__ZN4G9Ni7f4eb230Ev");
-    int f4eb290() __asm__("__ZN4G9Ni7f4eb290Ev");
-    int f4eb270() __asm__("__ZN4G9Ni7f4eb270Ev");
+    int net_sigs_connection_status() __asm__("__ZN4G9Ni26net_sigs_connection_statusEv");
+    int net_sigs_my_player_number() __asm__("__ZN4G9Ni25net_sigs_my_player_numberEv");
+    int net_sigs_player_count() __asm__("__ZN4G9Ni21net_sigs_player_countEv");
     int f4eb280() __asm__("__ZN4G9Ni7f4eb280Ev");
-    int f4eb2a0(char *, int, int) __asm__("__ZN4G9Ni7f4eb2a0EPcji");
+    int net_sigs_player_name(char *, int, int) __asm__("__ZN4G9Ni20net_sigs_player_nameEPcji");
 char lom_gap_0[96]; };
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *, char *, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall J1Imp54d098(char *);

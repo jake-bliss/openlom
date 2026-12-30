@@ -44,8 +44,8 @@ struct D2Sm {
     int surf;
     int pad[17];
 };
-extern D2Sc *g_58516c[];
-extern D2Sm g_5851cc[];
+extern D2Sc *win_primary_surface[];
+extern D2Sm win_surface_descs[];
 struct D2Sq {
     int *h;
     int f04;
@@ -56,12 +56,12 @@ struct D2Sq {
 void D2Sq::smk_blit(int mode, int x, int y)
 {
     unsigned char *p = buf;
-    g_58516c[mode]->m25(0, g_5851cc[mode].rect, 1, 0);
+    win_primary_surface[mode]->m25(0, win_surface_descs[mode].rect, 1, 0);
 #ifdef __LP64__
     void *s;
-    __builtin_memcpy(&s, g_5851cc[mode].pad, sizeof s);
+    __builtin_memcpy(&s, win_surface_descs[mode].pad, sizeof s);
 #else
-    int s = g_5851cc[mode].surf;
+    int s = win_surface_descs[mode].surf;
 #endif
     int w = (LOM_UNSHIFTED("src/eng/5319b0_smk_blit_5319b0.cpp:65: []: object of unknown layout"), h[1]);
     int skip = 0x280 - w;
@@ -76,5 +76,5 @@ void D2Sq::smk_blit(int mode, int x, int y)
         }
         d += skip;
     }
-    g_58516c[mode]->m32(s);
+    win_primary_surface[mode]->m32(s);
 }

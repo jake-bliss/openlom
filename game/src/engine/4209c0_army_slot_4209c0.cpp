@@ -9,7 +9,7 @@ struct ArmySl : ArmyA {
 };
 int ArmySl::army_slot_4209c0()
 {
-    return ((SlotM *)&slots[cur])->m2();
+    return ((SlotM *)&slots[f50])->m2();
 }
 #else
 struct SlotM : Slot4c {

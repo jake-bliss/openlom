@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,68,72};
-static const int lom_cs0[] = {0,4,8};
+#include "../../include/lom/maps/offmap3.h"
+
 #include "../../include/lom/game/script/ops_w4c5.h"
 #include "../../include/lom/lp64.h"
 extern "C" void *__cdecl memset(void *, int, unsigned);
@@ -48,7 +48,7 @@ void __cdecl op_slider(GameScript *vm)
                 return;
             }
             if (-1 < L.cnt) {
-                int *p = L.b + ((lom_cm(lom_cv0, lom_cs0, 3, 40 + lom_ix(L.cnt) * 4) - 40) / 4);
+                int *p = L.b + ((lom_cm(lom_offmap3_v, lom_offmap3_s, 3, 40 + lom_ix(L.cnt) * 4) - 40) / 4);
                 int k = L.cnt;
                 do {
                     v = g->pop();
@@ -58,7 +58,7 @@ void __cdecl op_slider(GameScript *vm)
                     p--;
                 } while (-1 < k);
                 if (-1 < L.cnt) {
-                    p = L.a + ((lom_cm(lom_cv0, lom_cs0, 3, 16 + lom_ix(L.cnt) * 4) - 16) / 4);
+                    p = L.a + ((lom_cm(lom_offmap3_v, lom_offmap3_s, 3, 16 + lom_ix(L.cnt) * 4) - 16) / 4);
                     k = L.cnt;
                     do {
                         v = g->pop();
@@ -81,7 +81,7 @@ void __cdecl op_slider(GameScript *vm)
                     g->raise_error(0xe);
                     return;
                 }
-                int r = ((W4c5B492100 *)g_5a7b50)->f492100(L.o);
+                int r = ((W4c5B492100 *)imp_table)->graphic_new_slider(L.o);
                 ((W4c5B4ecc30 *)g)->f4ecc30(r);
                 return;
             }

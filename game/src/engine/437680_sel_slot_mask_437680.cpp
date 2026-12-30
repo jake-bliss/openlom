@@ -17,7 +17,7 @@ unsigned G2BSel::f437680(G2BSelArmy *a)
     for (int i = 0; i < a->n; i++) {
         unsigned bit = 1 << i;
         if (!(flags & 0x100)) {
-            if (a->slots[i].f525f10())
+            if (a->slots[i].unit_is_leader())
                 bit = 0;
         }
         if (want >= 0) {

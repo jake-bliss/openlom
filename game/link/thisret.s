@@ -135,7 +135,7 @@ __lom_thisret___Z17file_thunk_491af0Pv:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __Z17file_thunk_491af0Pv
+  bl __Z24graphic_table_free_thunkPv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -171,7 +171,7 @@ __lom_thisret___Z18dec_counter_489950v:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __Z18dec_counter_489950v
+  bl __Z18counter_5788c8_decv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -225,7 +225,7 @@ __lom_thisret___Z19render_thunk_491670Pv:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __Z19render_thunk_491670Pv
+  bl __Z26graphic_slot_release_thunkPv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -423,7 +423,7 @@ __lom_thisret___Z9g7_4b3290P4G7Z1:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __Z9g7_4b3290P4G7Z1
+  bl __Z15snd_stream_ctorP4G7Z1
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -531,7 +531,7 @@ __lom_thisret___ZN12J1Surf4717a07f4717a0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN12J1Surf4717a07f4717a0Ev
+  bl __ZN12J1Surf4717a020tracked_surface_dtorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -603,7 +603,7 @@ __lom_thisret___ZN4D4Sx18sx_free_all_4d2c80Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4D4Sx18sx_free_all_4d2c80Ev
+  bl __ZN4D4Sx18script_vm_free_allEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -621,7 +621,7 @@ __lom_thisret___ZN4E3Rd16file_read_4fe720EPKcjPcii:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4E3Rd16file_read_4fe720EPKcjPcii
+  bl __ZN4E3Rd15file_read_wholeEPKcjPcii
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -747,7 +747,7 @@ __lom_thisret___ZN4G1BT21time_list_free_40b3f0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G1BT21time_list_free_40b3f0Ev
+  bl __ZN4G1BT20tick_alarm_list_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -765,7 +765,7 @@ __lom_thisret___ZN4G1BT21time_list_free_40be50Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G1BT21time_list_free_40be50Ev
+  bl __ZN4G1BT20turn_alarm_list_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -783,7 +783,7 @@ __lom_thisret___ZN4G1BT21time_list_free_40c7b0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G1BT21time_list_free_40c7b0Ev
+  bl __ZN4G1BT21event_alarm_list_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -801,7 +801,7 @@ __lom_thisret___ZN4G1BT21time_list_init_40b3d0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G1BT21time_list_init_40b3d0Ev
+  bl __ZN4G1BT20tick_alarm_list_initEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -819,7 +819,7 @@ __lom_thisret___ZN4G1BT21time_list_init_40c7a0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G1BT21time_list_init_40c7a0Ev
+  bl __ZN4G1BT21event_alarm_list_initEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -945,7 +945,7 @@ __lom_thisret___ZN4G6Pl7f495590Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G6Pl7f495590Ev
+  bl __ZN4G6Pl12surface_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -963,7 +963,7 @@ __lom_thisret___ZN4G7El7f4a3080Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G7El7f4a3080Ev
+  bl __ZN4G7El9bolt_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1017,7 +1017,7 @@ __lom_thisret___ZN4G7Sl7f4a2ba0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G7Sl7f4a2ba0Ev
+  bl __ZN4G7Sl14lightning_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1035,7 +1035,7 @@ __lom_thisret___ZN4G7T27f4b1bb0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G7T27f4b1bb0Ev
+  bl __ZN4G7T216net_options_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1053,7 +1053,7 @@ __lom_thisret___ZN4G8Ar7f4c3c80Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Ar7f4c3c80Ev
+  bl __ZN4G8Ar21quest_list_dtor_thunkEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1071,7 +1071,7 @@ __lom_thisret___ZN4G8Bm7f4c4af0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Bm7f4c4af0Ev
+  bl __ZN4G8Bm15ring_queue_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1089,7 +1089,7 @@ __lom_thisret___ZN4G8Bm7f4c4b00Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Bm7f4c4b00Ev
+  bl __ZN4G8Bm21ring_queue_dtor_thunkEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1161,7 +1161,7 @@ __lom_thisret___ZN4G8Pa7f4c3990Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Pa7f4c3990Ev
+  bl __ZN4G8Pa14ptr_array_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1179,7 +1179,7 @@ __lom_thisret___ZN4G8Pa7f4c39a0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Pa7f4c39a0Ev
+  bl __ZN4G8Pa20ptr_array_free_thunkEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1197,7 +1197,7 @@ __lom_thisret___ZN4G8Qb7f4c3ba0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Qb7f4c3ba0Ev
+  bl __ZN4G8Qb16quest_state_initEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1215,7 +1215,7 @@ __lom_thisret___ZN4G8Qb7f4c3bb0Eic:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G8Qb7f4c3bb0Eic
+  bl __ZN4G8Qb15quest_state_setEic
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1287,7 +1287,7 @@ __lom_thisret___ZN4G9Fl7f4c8f80Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G9Fl7f4c8f80Ev
+  bl __ZN4G9Fl19scenario_flags_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1305,7 +1305,7 @@ __lom_thisret___ZN4G9Lt7f4e9d00EPS_:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G9Lt7f4e9d00EPS_
+  bl __ZN4G9Lt21ui_selection_box_copyEPS_
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1377,7 +1377,7 @@ __lom_thisret___ZN4G9Ob7f4c5200Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G9Ob7f4c5200Ev
+  bl __ZN4G9Ob15map_region_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1395,7 +1395,7 @@ __lom_thisret___ZN4G9Ob7f4c5210Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN4G9Ob7f4c5210Ev
+  bl __ZN4G9Ob21map_region_dtor_thunkEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1431,7 +1431,7 @@ __lom_thisret___ZN5BldgJ14bldg_tu_43be40Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5BldgJ14bldg_tu_43be40Ev
+  bl __ZN5BldgJ18building_info_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1485,7 +1485,7 @@ __lom_thisret___ZN5E4Th312thunk_531a70Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5E4Th312thunk_531a70Ev
+  bl __ZN5E4Th319map_pathfinder_dtorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1503,7 +1503,7 @@ __lom_thisret___ZN5G10Fi14free_if_4fe9c0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G10Fi14free_if_4fe9c0Ev
+  bl __ZN5G10Fi16file_buffer_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1647,7 +1647,7 @@ __lom_thisret___ZN5G12Ob7f526bf0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G12Ob7f526bf0Ev
+  bl __ZN5G12Ob16unit_effect_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1665,7 +1665,7 @@ __lom_thisret___ZN5G12Ob7f526c10Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G12Ob7f526c10Ev
+  bl __ZN5G12Ob16unit_effect_dtorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1701,7 +1701,7 @@ __lom_thisret___ZN5G12St7f526e40Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G12St7f526e40Ev
+  bl __ZN5G12St14unit_slot_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1719,7 +1719,7 @@ __lom_thisret___ZN5G12St7f526e90Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G12St7f526e90Ev
+  bl __ZN5G12St14unit_slot_dtorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1755,7 +1755,7 @@ __lom_thisret___ZN5G12Z97f531a60Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G12Z97f531a60Ev
+  bl __ZN5G12Z919map_pathfinder_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1881,7 +1881,7 @@ __lom_thisret___ZN5G7S127f4b0a10Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G7S127f4b0a10Ev
+  bl __ZN5G7S1215mount_type_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1917,7 +1917,7 @@ __lom_thisret___ZN5G8Arr7f4b9d40Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN5G8Arr7f4b9d40Ev
+  bl __ZN5G8Arr29sprite_ref_palette_array_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -1989,7 +1989,7 @@ __lom_thisret___ZN6G11Rs215res_init_508ab0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN6G11Rs215res_init_508ab0Ev
+  bl __ZN6G11Rs212tileset_ctorEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -2097,7 +2097,7 @@ __lom_thisret___ZN7G5Prog217prog_close_4875f0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN7G5Prog217prog_close_4875f0Ev
+  bl __ZN7G5Prog218progress_bar_closeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -2115,7 +2115,7 @@ __lom_thisret___ZN7T49aba016army_ctor_49aba0Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN7T49aba016army_ctor_49aba0Ev
+  bl __ZN7T49aba08imp_initEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -2133,7 +2133,7 @@ __lom_thisret___ZN8G1CListA7f40d580Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN8G1CListA7f40d580Ev
+  bl __ZN8G1CListA20move_alarm_list_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -2151,7 +2151,7 @@ __lom_thisret___ZN8G1CListB7f40e040Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN8G1CListB7f40e040Ev
+  bl __ZN8G1CListB24discover_alarm_list_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0
@@ -2169,7 +2169,7 @@ __lom_thisret___ZN8G1CListC7f40ef60Ev:
   .cfi_offset 29, -32
   mov x29, sp
   str x0, [sp, #16]
-  bl __ZN8G1CListC7f40ef60Ev
+  bl __ZN8G1CListC24champion_brain_list_freeEv
   ldr x0, [sp, #16]
   ldp x29, x30, [sp], #32
   .cfi_def_cfa_offset 0

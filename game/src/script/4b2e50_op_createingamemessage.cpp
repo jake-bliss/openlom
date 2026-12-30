@@ -9,5 +9,5 @@ void __cdecl op_createingamemessage(GameScript *vm)
         return;
     }
     if (g_5aa710 == 0)
-        ((B4b28b0 *)g_5aa12c)->f4b28b0(a);
+        ((B4b28b0 *)g_5aa12c)->ui_create_ingame_message_box(a);
 }

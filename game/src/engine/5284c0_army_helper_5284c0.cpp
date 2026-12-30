@@ -6,7 +6,7 @@ struct Nd {
 };
 struct Self {
     
-    char *tt() __asm__("__ZN5G12Sl7f5291e0Ev");
+    char *tt() __asm__("__ZN5G12Sl21unit_get_figure_groupEv");
     void army_helper_5284c0(int *a, int *b, int *c, int *d);
 };
 struct Tt {

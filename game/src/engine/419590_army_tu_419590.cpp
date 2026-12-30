@@ -8,7 +8,7 @@ extern M g_5ae958;
 struct Self {
     int army_tu_419590(int a, int b, int c, int *o1, int *o2);
     int d(int, int) __asm__("__ZN4Self14army_tu_4208d0Eii");
-    M *g() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    M *g() __asm__("__ZN4G9Ct7map_getEv");
 };
 int Self::army_tu_419590(int a, int b, int c, int *o1, int *o2)
 {

@@ -1,4 +1,4 @@
 struct GsQ : GameState {
-    int f44ffd0(ReqF *q);
+    int net_handle_hire_unit(ReqF *q);
     int f480130(int, int, int, int, int, int, int, int *, int *, int, int);
 };

@@ -1,6 +1,6 @@
 extern "C" int f539660(const void *, int, int, void *);
 extern "C" int f5397f0(void *, int, int, void *);
-extern int g_55b1b0;
+extern int save_version;
 namespace g2dr_ns { extern int g_5aa12c; }
 using namespace g2dr_ns;
 struct G2dNode {
@@ -8,8 +8,8 @@ struct G2dNode {
     G2dNode *next;
     G2dNode();
     ~G2dNode();
-    int f526c20(void *fp);
-    int f526d10(void *fp);
+    int unit_effect_load(void *fp);
+    int unit_effect_save(void *fp);
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };

@@ -1,9 +1,9 @@
 #pragma once
 struct G7Pq {
     int f4b3680(char *name);
-    int f4b3620(char *name, int slot);
-    void f4b3d20();
-    void f4b3cb0(int a);
+    int snd_play_file_on_slot(char *name, int slot);
+    void snd_start_mood_music();
+    void snd_set_mood_level(int a);
     void f4b3a40();
-    void f4b3ac0();
+    void snd_build_mood_track_name();
 };

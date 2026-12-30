@@ -15,6 +15,6 @@ void __cdecl op_removefrombarter(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int r = ((B435770 *)g_584cd4)->f435770(b, a);
+    int r = ((B435770 *)g_584cd4)->barter_remove_item(b, a);
     VM_PUSH_LOCALVAL(vm, 1, r ? -1 : 0);
 }

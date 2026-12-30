@@ -3,7 +3,7 @@ extern "C" void *memcpy(void *, const void *, decltype(sizeof 0));
 #include "../../include/lom/game/script/ops_h_c.h"
 void __cdecl op_addspelleffect(GameScript *vm)
 {
-    OhcFx s = *(OhcFx *)g_584c1c;
+    OhcFx s = *(OhcFx *)spell_cast_data;
     int x, y;
     {
         ScriptValue a = ((OhcVM *)vm)->pop_raise_inline();

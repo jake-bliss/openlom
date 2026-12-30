@@ -1,6 +1,6 @@
 # The netplay files use the C++ library, so they are built as ordinary 64-bit Windows objects and share only fixed-width types with the game.
 set(lom_net_objects)
-foreach(name lom_netplay lom_netmenu lom_net_rtc)
+foreach(name lom_netplay lom_net_hello lom_net_state lom_net_scripts lom_netmenu lom_net_rtc)
   set(object ${CMAKE_BINARY_DIR}/${name}.native.obj)
   add_custom_command(OUTPUT ${object}
     COMMAND ${LOM_LLVM_MINGW}/bin/x86_64-w64-mingw32-clang++ -c -O2 -std=gnu++17 -fsigned-char -ffp-contract=off -DLOM_RTC=1 -DRTC_STATIC

@@ -8,5 +8,5 @@ void __cdecl op_dirtyrecttestflags(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    g_5d2098 = x;
+    dirty_rect_test_flags = x;
 }

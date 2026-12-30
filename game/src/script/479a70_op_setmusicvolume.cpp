@@ -15,5 +15,5 @@ void __cdecl op_setmusicvolume(GameScript *vm)
     int a = (100 - id) * 25;
     if (a > 0)
         a = -a;
-    ((B479a00 *)&g_585408)->f479a00(a);
+    ((B479a00 *)&g_585408)->music_set_volume(a);
 }

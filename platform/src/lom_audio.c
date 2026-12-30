@@ -561,6 +561,10 @@ int lom_audio_open_ex(uint32_t rate, uint16_t channels, unsigned flags)
             st = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &sp, stream_cb, NULL);
             if (!st) SDL_QuitSubSystem(SDL_INIT_AUDIO);
         }
+#ifdef SDL_PLATFORM_WINDOWS
+        if (st) lom_log(LOM_LOG_INFO, "audio driver %s", SDL_GetCurrentAudioDriver());
+        else lom_log(LOM_LOG_WARN, "audio did not open: %s", SDL_GetError());
+#endif
         if (!st) {
             SDL_LockMutex(A.m);
             A.open = false;

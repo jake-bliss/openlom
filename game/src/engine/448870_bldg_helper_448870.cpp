@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 extern GameState g_5aa12c;
 struct VM2 {
     void run(unsigned, int *) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
@@ -23,7 +23,7 @@ struct Self {
     void bldg_helper_448870();
 };
 void Self::bldg_helper_448870()
-{LOM_UNSHIFTED("src/eng/4473e0_bldg_tu_4473e0.cpp: view parted type: V:__ZN4Self18bldg_helper_448870Ev:self:52448@src/eng/448870_bldg_helper_448870.cpp + 0x0 as T:Entity@src/eng/4473e0_bldg_tu_4473e0.cpp"); LOM_UNSHIFTED("src/eng/4476c0_bldg_tu_4476c0.cpp: view parted type: V:__ZN4Self18bldg_helper_448870Ev:self:52448@src/eng/448870_bldg_helper_448870.cpp + 0x0 as T:Entity@src/eng/4476c0_bldg_tu_4476c0.cpp"); LOM_UNSHIFTED("src/eng/449b10_ent_apply_action_449b10.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN4Self18bldg_helper_448870Ev:self:52448@src/eng/448870_bldg_helper_448870.cpp");
+{LOM_UNSHIFTED("src/eng/4473e0_bldg_tu_4473e0.cpp: view parted type: V:__ZN4Self18bldg_helper_448870Ev:self:52448@src/eng/448870_bldg_helper_448870.cpp + 0x0 as T:Entity@src/eng/4473e0_bldg_tu_4473e0.cpp"); LOM_UNSHIFTED("src/eng/4476c0_bldg_tu_4476c0.cpp: view parted type: V:__ZN4Self18bldg_helper_448870Ev:self:52448@src/eng/448870_bldg_helper_448870.cpp + 0x0 as T:Entity@src/eng/4476c0_bldg_tu_4476c0.cpp"); LOM_UNSHIFTED("src/eng/449b10_net_handle_do_special_building.cpp: view parted flow: T:E1Sv@src/eng/453ad0_load_state_453ad0.cpp + 0x0 as V:__ZN4Self18bldg_helper_448870Ev:self:52448@src/eng/448870_bldg_helper_448870.cpp");
     char *self = (char *)this;
     char *g = PF(self, char *, 144);
     int n;
@@ -40,13 +40,13 @@ void Self::bldg_helper_448870()
                 o = 0;
             else
                 o = g_5cd2ec.d + ((lom_ix(k * 1000) - 0) / 1000 * 1104 + 0);
-            if (o != 0 && PF(o, int, 56) == 4 && ((G12Sl *)BH_ROW(g, n, off))->f52b0e0(4) == 0 && PF(&g_5aa12c, char, 144) != 0) {
-                ((G12Sl *)BH_ROW(PF(self, char *, 144), n, off))->f52b090(4, 1);
-                { GameScript *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, (int)PF(self, short, 170)); }
-                { GameScript *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, BH_ID(PF(self, char *, 144))); }
-                { GameScript *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, n); }
-                { GameScript *vm = g_5a7b78; VM_PUSH_LOCALVAL(vm, 1, 0); }
-                ((VM2 *)g_5a7b78)->run(g_5aa12c.f5c, g_5aa12c.f60);
+            if (o != 0 && PF(o, int, 56) == 4 && ((G12Sl *)BH_ROW(g, n, off))->unit_get_special_effect(4) == 0 && PF(&g_5aa12c, char, 144) != 0) {
+                ((G12Sl *)BH_ROW(PF(self, char *, 144), n, off))->unit_set_special_effect(4, 1);
+                { GameScript *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, (int)PF(self, short, 170)); }
+                { GameScript *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, BH_ID(PF(self, char *, 144))); }
+                { GameScript *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, n); }
+                { GameScript *vm = game_script_vm; VM_PUSH_LOCALVAL(vm, 1, 0); }
+                ((VM2 *)game_script_vm)->run(g_5aa12c.f5c, g_5aa12c.f60);
             }
             BH_F0C(PF(self, char *, 144), n, off) = 0;
             g = PF(self, char *, 144);

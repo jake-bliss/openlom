@@ -28,7 +28,7 @@ void __cdecl op_fileexists(GameScript *vm)
     if (fix >= 0)
         ok = fix;
     else if (s != 0) {
-        void *f = W4a4_539610(s, g_5572ec);
+        void *f = W4a4_539610(s, str_fopen_rb);
         if (f != 0) {
             ok = 1;
             eng_free(f);

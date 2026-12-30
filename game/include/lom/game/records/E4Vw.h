@@ -13,11 +13,11 @@ struct E4Vw {
     char lom_gap_0[40]; void **f202ac;
     char p202b0[0x202c8 - 0x202b0];
     int f202c8;
-    int f518b20(E4Rc r) __asm__("__ZN5G11Gr12count_518b20E5G11Rc");
+    int f518b20(E4Rc r) __asm__("__ZN5G11Gr28map_view_count_visible_tilesE5G11Rc");
     int f518540(int a) __asm__("__ZN5G11Dv10div_518540Ei");
-    void f518c50(E4Rc r1, E4Rc r2, int z) __asm__("__ZN4E4Vv17view_tiles_518c50E4E4RqS0_i");
+    void f518c50(E4Rc r1, E4Rc r2, int z) __asm__("__ZN4E4Vv19map_view_draw_tilesE4E4RqS0_i");
     void f5192b0(E4Rc r) __asm__("__lom_abi_63daab13a4");
     int f5192d0(char k);
-    int f5190d0(struct E4Rl *rl);
+    int view_blit_dirty_rects(struct E4Rl *rl);
     int f519480(int mode);
 };

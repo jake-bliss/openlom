@@ -46,11 +46,11 @@ struct B4111d0 {
 };
 
 struct B4237d0 {
-    void f4237d0(int a);
+    void army_teleport(int a);
 };
 
 struct B424990 {
-    int f424990(int a, int b);
+    int army_split_units_to_player(int a, int b);
 };
 
 struct B44d560 {
@@ -58,8 +58,8 @@ struct B44d560 {
 };
 
 struct B453ac0 {
-    void f453ac0(int a0);
-    void f453ac0();   
+    void view_city_to_world(int a0);
+    void view_city_to_world();   
 };
 
 struct B456330_d2 {
@@ -91,7 +91,7 @@ struct B4c5ca0 {
 };
 
 struct B4c8d40 {
-    void f4c8d40(int);
+    void scenario_send_select(int);
 };
 
 struct B4e3a70 {
@@ -121,8 +121,8 @@ struct Bits_2 {
     int f4beef0(int k);
     int f4bef40(int);
     int f4befb0(int i);
-    int f4bf0a0(void *fp);
-    int f4bf100(void *fp);
+    int bitset_write(void *fp);
+    int bitset_read(void *fp);
     void f4bf000(GameScript *, unsigned int, int *);
 };
 
@@ -224,30 +224,30 @@ struct Cq421 {
     int f1b4;
     int f1b8;
     char cs[24];
-    void f4c5aa0();
-    void f4c5af0();
-    void f4c5c00();
-    unsigned f4c5e60(int i);
-    unsigned int f4c5e90(int, int);
-    G9Sc * f4c5ec0(int);
-    int f4c5ef0(int w, int h);
-    int f4c5f90(int, int, int, int);
+    void region_map_reset();
+    void region_map_clear_all_tallies();
+    void region_map_free();
+    unsigned region_map_id_at_cell(int i);
+    unsigned int region_map_id_at_xy(int, int);
+    G9Sc * region_map_get_region(int);
+    int region_map_alloc(int w, int h);
+    int region_map_mark_border_line(int, int, int, int);
     int f4c60f0(int pos, int dir);
-    int f4c61c0(int pos, int dir);
-    int f4c6230();
-    void f4c6270();
-    int f4c62a0(int *q, char tag);
-    int f4c63c0(int pos, short tag);
-    int f4c64e0(int pos, short tag);
-    void f4c6660();
-    int f4c7390(void *fp);
-    void f4c8cf0();
+    int region_map_wrapped_neighbor(int pos, int dir);
+    int region_map_alloc_work_queue();
+    void region_map_free_work_queue();
+    int region_map_flood_region_id(int *q, char tag);
+    int region_map_flood_land_label(int pos, short tag);
+    int region_map_flood_water_label(int pos, short tag);
+    void region_map_label_connectivity();
+    int region_map_write(void *fp);
+    void region_map_clear_cells();
     unsigned int f4c5ca0(int, int);
 };
 
 struct Ctls {
-    char * f493330(int);
-    char * f493360(int);
+    char * graphic_get_button(int);
+    char * graphic_get_edit_box(int);
 };
 
 struct Ctn {
@@ -296,7 +296,7 @@ struct D2Fe {
 };
 
 struct D2Gp {
-    int f4abdc0(int a, int b);
+    int map_loc_in_player_sight(int a, int b);
 };
 
 struct __attribute__((aligned(8))) D2Or {
@@ -349,8 +349,8 @@ struct Dood2 {
     int c;
     int d;
     int e;
-    int f495a40();
-    void f495a90();
+    int doodad_is_valid();
+    void doodad_clamp_rect();
 };
 
 struct E2Cl2 {
@@ -373,7 +373,7 @@ struct __attribute__((aligned(8))) E2Cm {
     void f4bf640(int a);
     void f4bf760(int p);
     int f4bf800(int *out, int k);
-    int f4bf8d0(int k, int *o);
+    int diplomacy_data_get(int k, int *o);
 };
 
 struct G10Bt {
@@ -394,7 +394,7 @@ struct G10Fq {
     int b;
     unsigned char pad270[8];
     void f4fe590();
-    void f504fb0(int, int);
+    void save_trim_temp_log(int, int);
     char * f505110(int, int);
 };
 
@@ -490,7 +490,7 @@ struct G11Ch {
     char lom_gap_11[100]; unsigned char rec[76];
     char lom_gap_12[44]; unsigned char pad110[1064];
     char lom_gap_13[616]; int w538;
-    G11Nd * f4102e0(int *);
+    G11Nd * army_find_champion_with_brain(int *);
     int f419460();
     int f51c170();
 };
@@ -512,8 +512,8 @@ struct G11Ck {
     int fd4;
     int fd8;
     int fdc;
-    Cq421 * f4c6fb0();
-    void f51b8b0();
+    Cq421 * region_map_get();
+    void ai_resize_region_data();
     G11Ch * f51bd00(G11Ch *);
     D5It * f51bd40(int, D5It *);
     int f51c100(G11Obj *o);
@@ -558,61 +558,61 @@ struct G11Gr3 {
     int f15d4;
     int f15d8;
     unsigned char pad15dc[1676];
-    void f42d4f0();
+    void fx_set_free();
     void f4bb0c0(int a);
     void f4bb0e0(int a);
     void f4bb140(LOM_VPI a);
     void f4bb160(int a);
     void f4bb180();
     void f4bb460();
-    int f4bb560();
+    int player_is_local();
     int f4bb5a0();
     int f4bb660();
     void f4bb770();
-    int f4bb7b0(int, int, int, int);
+    int player_set_flag_imp(int, int, int, int);
     void f4bbe50();
-    void f4bbf20(int a);
+    void player_set_controller(int a);
     void f4bbf80(int a, int b, int c);
     void f4bc910();
-    int f4bc950(int a, int b);
-    void f4bc970(GameScript *, int, lom_svpay);
-    void f4bca80();
+    int player_set_bar_imps(int a, int b);
+    void player_enum_historic_events(GameScript *, int, lom_svpay);
+    void player_free_historic_events();
     void f4bcb00();
     void f4bcb20();
     void f4bcb40(LOM_VPI a);
-    int f4bcb60(int i);
-    int f4bcb90(int i);
+    int player_get_contact_count(int i);
+    int player_inc_contact_count(int i);
     int f4bd210(LOM_VPI);
-    int f4bd5b0(int i);
+    int player_set_leader_unit_type(int i);
     void f4bdad0(int *p);
-    int * f4bdca0(int i, int kind);
-    int f4bddd0(int, int, int *);
-    int f4bde00(int, int, int);
-    int f4bded0();
-    int f4bdf10();
-    int f4bdf60(int k);
-    int f4be0c0(int k);
+    int * player_resource_ptr(int i, int kind);
+    int player_resource_get(int, int, int *);
+    int player_resource_set(int, int, int);
+    int player_count_parties();
+    int player_count_units();
+    int player_unit_upkeep(int k);
+    int player_net_income(int k);
     int f4be140(int);
     void f4bee00();
     int f4bfd00(int a);
     int f4bfd10(int a);
     int f4bfd20(int a);
     int f4bfd30(int);
-    int f4c0020(int *o);
-    int f4c0110(int k);
-    void f4c0780(GameScript *, unsigned int, int *);
-    int f4c08c0(int u, int idx);
+    int player_highest_keep_level(int *o);
+    int player_controls_faith(int k);
+    void player_enum_heirs(GameScript *, unsigned int, int *);
+    int player_set_heir_as_leader(int u, int idx);
     void f4c1060(int *d);
     void f4c10e0();
     void f506e30();
     int f508150();
-    int f5119b0();
+    int pal_build_default_light_table();
     int f512240(int);
     int f5122a0(int);
     unsigned char * f523350(int s);
     void f4bbb70(int *, int *);
     void f4bde30();
-    int f4bfdf0();
+    int player_sum_initiates();
     int f512300(int, int);
 };
 
@@ -630,13 +630,13 @@ struct G11HA {
     int f60;
     void f49f200();
     G11HA * f49f230();
-    int f49f240(void *fp);
-    int f49f2a0(void *fp);
-    int f49f300(int a);
-    void f49f320(int i, int d, int lim);
-    void f49f370(int i, int x, int lim);
+    int player_intel_read(void *fp);
+    int player_intel_write(void *fp);
+    int player_intel_get(int a);
+    void player_intel_add_clamped(int i, int d, int lim);
+    void player_intel_set_clamped(int i, int x, int lim);
     void f49f3c0(int lim);
-    void f49f410(int a);
+    void player_intel_raise_to_floor(int a);
 };
 
 struct G11Hd_3 {
@@ -679,7 +679,7 @@ struct G11N {
     void f51f440(D2Fp *p);
     void f51f4f0(int c);
     void f51fe70(D2Cmd *c);
-    Cq421 * f4c6fb0();
+    Cq421 * region_map_get();
     void f51cd20(int);
     int f51d580(int *);
 };
@@ -746,10 +746,10 @@ struct G12Tl {
     G12Tl * f4ef2c0();
     void f4ef2d0();
     void f4ef2e0();
-    int f4ef4f0(G9Pk *src, int a, int b);
+    int spell_queue_add_request(G9Pk *src, int a, int b);
     int f4ef5b0(G9Pk *src);
     void f530ac0();
-    void f4ef4f0(char *, ScriptValue);   
+    void spell_queue_add_request(char *, ScriptValue);   
 };
 
 struct G12Z11 {
@@ -760,7 +760,7 @@ struct G12Z11 {
     int f10;
     int f14;
     int f18;
-    void f530540(char c);
+    void sel_clear_combat_group(char c);
     int f5305b0(int);
 };
 
@@ -898,23 +898,23 @@ struct G3USub {
     int w;
     int h;
     int id;
-    int f493840(Surf *src, int px, int py, int a4, int a5);
-    int f493960(int *r, int px, int py);
-    int f493a00(int *r, int px, int py) __asm__("__ZN4G6Sc7f493a00EPiii");
+    int crop_draw(Surf *src, int px, int py, int a4, int a5);
+    int crop_clipped_bounds(int *r, int px, int py);
+    int crop_rect(int *r, int px, int py) __asm__("__ZN4G6Sc9crop_rectEPiii");
     unsigned f493a70();
 };
 
 struct G4CBq {
-    int f47b570(unsigned int, int, int);
-    int f47b6d0();
-    int f47b7b0(int a);
+    int edit_input_handle_mouse(unsigned int, int, int);
+    int edit_input_gesture_code();
+    int edit_input_get_data(int a);
 };
 
 struct __attribute__((aligned(8))) G4CE {
     int a[52];
     G4CE * f47a730();
     void f47a770();
-    void f47ac30(int a);
+    void ambient_list_add(int a);
 char lom_gap_0[16]; };
 
 struct __attribute__((aligned(8))) G4CSf {
@@ -923,10 +923,10 @@ struct __attribute__((aligned(8))) G4CSf {
     int f1370;
     unsigned char pad1374[64];
     char lom_gap_1[20]; int f13b4;
-    void f479a00(int a);
-    void f479b40(int v);
-    void f479c30(int v);
-    void f479d10(int a);
+    void music_set_volume(int a);
+    void sound_set_effects_volume(int v);
+    void sound_set_speech_volume(int v);
+    void sound_set_ambient_volume(int a);
 };
 
 struct G5Arr {
@@ -935,14 +935,14 @@ struct G5Arr {
     int cnt;
     G5E12 *p;
     int fl;
-    int f486b80(int n);
-    int f486c50(int);
-    void f49a220();
-    int f49a270(int cnt);
-    int f49a340(G6Hk *k);
-    void f49a3e0(int a);
-    int f49a410(G6Hk *out, int key);
-    int f49a470(int key);
+    int help_panels_allocate(int n);
+    int help_panels_add(int);
+    void hotkey_table_free();
+    int hotkey_table_alloc(int cnt);
+    int hotkey_table_add(G6Hk *k);
+    void hotkey_table_remove(int a);
+    int hotkey_table_get(G6Hk *out, int key);
+    int hotkey_table_run_key(int key);
 };
 
 struct G5Gs84 {
@@ -986,7 +986,7 @@ struct G5Tab2 {
 struct __attribute__((aligned(8))) G6Sh {
     unsigned char pad00[632];
     char lom_gap_0[232]; unsigned char sa[84];
-    int f498cb0(void *, int);
+    int formation_add(void *, int);
 char lom_gap_1[84]; };
 
 struct G6Tx {
@@ -1006,30 +1006,30 @@ struct G6Tx {
     int a2c;
     int a30;
     int a34;
-    void f497770(Surf *o, int a, int b);
-    int f4978f0();
-    int f497940();
-    void f497a00();
-    void f497a20();
-    void f497ac0(int on);
-    int f497d80(int v);
-    int f497dc0();
-    int f497dd0();
-    int f497e00();
-    int f498110();
+    void edit_box_draw(Surf *o, int a, int b);
+    int edit_box_text_overflows();
+    int edit_box_line_count();
+    void edit_box_save_text();
+    void edit_box_restore_text();
+    void edit_box_set_focused(int on);
+    int edit_box_set_start_line(int v);
+    int edit_box_start_line();
+    int edit_box_scroll_down();
+    int edit_box_scroll_up();
+    int edit_box_visible_lines();
 };
 
 struct __attribute__((aligned(8))) G6Xx {
     unsigned char pad00[72];
     char lom_gap_0[72]; int idx;
-    void f498e70(int *a, int *b, char *c, char *d);
+    void army_get_group_info(int *a, int *b, char *c, char *d);
 };
 
 struct __attribute__((aligned(8))) G7Gs {
     unsigned char base_GameState[143564];
-    void f49fb50(GameScript *vm, unsigned tag, lom_svpay p);
-    int f4a1a30();
-    int f4a1ad0(char *pkt);
+    void script_enum_real_players(GameScript *vm, unsigned tag, lom_svpay p);
+    int combat_spells_used_send();
+    int combat_spells_used_apply_packet(char *pkt);
 char lom_gap_0[25380]; };
 
 struct G7Ks {
@@ -1043,11 +1043,11 @@ struct G7Ks {
 };
 
 struct G7Lv3 {
-    void f4b1c20(char, char, int);
+    void net_option_set_value(char, char, int);
 };
 
 struct G7Nm {
-    void f4b3620(char *s, int f);
+    void snd_play_file_on_slot(char *s, int f);
 };
 
 struct G7Pr {
@@ -1073,17 +1073,17 @@ struct G8Ar {
     int cap;
     int cnt;
     G8Qe *data;
-    void f4c3c80();
-    void f4c3c90();
+    void quest_list_dtor_thunk();
+    void quest_list_free();
     int f4c3ce0(int n);
-    void f4c3db0(int *s);
-    int f4c3ea0(int v);
-    int * f4c3ed0(int i);
-    int f4c3ef0(int, char);
-    int f4c3f20(int i);
-    int f4c3fa0(void *fp);
-    int f4c4010(void *fp);
-    void f4c4060(int, lom_svpay, GameScript *);
+    void quest_list_push(int *s);
+    int quest_list_find(int v);
+    int * quest_list_at(int i);
+    int quest_list_set_status(int, char);
+    int quest_list_remove(int i);
+    int quest_list_read(void *fp);
+    int quest_list_write(void *fp);
+    void quest_list_enum(int, lom_svpay, GameScript *);
 };
 
 struct G8Ax {
@@ -1092,7 +1092,7 @@ struct G8Ax {
     int cnt;
     G8Qe *data;
     int f4c3de0(int, char);
-    void f4c3db0(int *);
+    void quest_list_push(int *);
 };
 
 struct G8Gc {
@@ -1103,10 +1103,10 @@ struct G8Pa {
     int cap;
     char lom_gap_0[4]; int cnt;
     int *data;
-    G8Pa * f4c3990();
-    void f4c39a0();
-    void f4c39b0();
-    int * f4c3b00(int i);
+    G8Pa * ptr_array_ctor();
+    void ptr_array_free_thunk();
+    void ptr_array_free();
+    int * ptr_array_at(int i);
     int f4c3b20(int a);
     int f4c3b60(int i);
 };
@@ -1115,14 +1115,14 @@ struct G8Qb {
     int a;
     char b;
     unsigned char pad05[3];
-    G8Qb * f4c3ba0();
-    G8Qb * f4c3bb0(int x, char y);
-    void f4c3bd0(char y);
-    char f4c3be0();
+    G8Qb * quest_state_init();
+    G8Qb * quest_state_set(int x, char y);
+    void quest_state_set_status(char y);
+    char quest_state_get_status();
 };
 
 struct G9Cy {
-    int f4ed190(int, int);
+    int map_sprite_set_proc_id(int, int);
 };
 
 struct G9Jo {
@@ -1138,11 +1138,11 @@ struct __attribute__((aligned(8))) G9Sc {
     int v3[16];
     int v4[16];
     int w198;
-    void f4c5340();
-    void f4c5370(char *e);
+    void map_region_clear_strengths();
+    void map_region_add_army_strength(char *e);
     void f4c5490(int i);
-    void f4c57c0(unsigned int, int *, GameScript *);
-    void f4c57e0(unsigned int, int *, GameScript *);
+    void map_region_enum_armies(unsigned int, int *, GameScript *);
+    void map_region_enum_cities(unsigned int, int *, GameScript *);
 };
 
 struct G9Sq {
@@ -1278,8 +1278,8 @@ struct GameScript {
     void f4d2180(int a, int b);
     int release_value(unsigned int, lom_svpay);  
     int free_block(void *block);   
-    void f4d2ec0(G9Nm *n);
-    void f4d2f40(G9Val *out, char *s);
+    void script_vm_free_name_tree(G9Nm *n);
+    void script_vm_make_string_literal(G9Val *out, char *s);
     void * alloc(int);  
     int tag_eq(int, int);  
     ScriptDictEntry * dict_find(ScriptDict *d, unsigned tag, lom_iptr key);   
@@ -1292,17 +1292,17 @@ struct GameScript {
     void exec_dict_end(unsigned tag, lom_svpay payload);   
     void impl_seterrorproc();   
     void impl_geterrorproc();   
-    void f4d3f20(const char *path);
-    void f4d4060();
-    void set_error_message(char *msg) __asm__("__ZN4G9Sx7f4d41c0EPc");
-    void script_report_4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void script_dump_error_call_stack(const char *path);
+    void script_show_error();
+    void set_error_message(char *msg) __asm__("__ZN4G9Sx26script_raise_error_messageEPc");
+    void script_report_current_error() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     int tag_text(int c, int v);   
     void report();   
     void run_string(const char *);  
     int f4d4a10(unsigned *key);
-    void f4d4b10(G9Sw *out, unsigned *key);
+    void script_lex_next_token(G9Sw *out, unsigned *key);
     void f4d57c0(D4Val v);
-    void f4d5aa0(G9Val *out, int n);
+    void script_vm_new_array(G9Val *out, int n);
     void f4d5c10(const char *);
     void f4d5c70(int);
     char * f4d5ca0(int *, int, int *, int *);
@@ -1358,17 +1358,17 @@ struct Game_2 {
 struct Group {
     unsigned char pad00[1508];
     unsigned char bk[160];
-    void f498480(G6It *key, int *pb, int *pp, char *p5, char *p4);
-    int f498500(G6It *item, int idx);
-    int f498630(G6It *key);
-    void f4986b0();
-    int f498720(int a);
-    int f498770(int, int, lom_svpay, GameScript *);
+    void lst_find_member(G6It *key, int *pb, int *pp, char *p5, char *p4);
+    int lst_add_to_group(G6It *item, int idx);
+    int lst_remove_member(G6It *key);
+    void lst_clear_groups();
+    int lst_group_formation_done(int a);
+    int lst_enum_group_armies(int, int, lom_svpay, GameScript *);
     int f498830(int a);
     int f498880(int idx);
     int f498aa0(int b, int a);
-    int f4988d0(int);
-    int f498900(int, int, int, int, unsigned int);
+    int lst_group_army_count(int);
+    int lst_group_into_formation(int, int, int, int, unsigned int);
 };
 
 struct HelpPanels {
@@ -1376,8 +1376,8 @@ struct HelpPanels {
 };
 
 struct Hook {
-    int f4a44f0(void *, int);
-    int f4a4510(void *, int);
+    int lightning_set_data(void *, int);
+    int lightning_get_data(void *, int);
 };
 
 struct LfVM : GameScript {
@@ -1389,22 +1389,22 @@ struct ListA {
     NodeA_2 *pool;
     int cnt;
     int mode;
-    void f40d580();
-    int f40d5f0(NodeA_2 *src, int at);
-    int f40d660(int id);
-    NodeA_2 * f40d6e0();
+    void move_alarm_list_free();
+    int move_alarm_list_insert(NodeA_2 *src, int at);
+    int move_alarm_list_cancel(int id);
+    NodeA_2 * move_alarm_node_alloc();
     void f40d760(void *);
     void f40d770(GameScript *vm, int v);
-    int f40d8f0(int *fp);
-    int f40d9f0(int *fp);
-    void f40e040();
-    int f40e0b0(G1CNodeB *src, int at);
-    int f40e120(int id);
-    G1CNodeB * f40e1a0();
+    int move_alarm_list_load(int *fp);
+    int move_alarm_list_save(int *fp);
+    void discover_alarm_list_free();
+    int discover_alarm_list_insert(G1CNodeB *src, int at);
+    int discover_alarm_list_cancel(int id);
+    G1CNodeB * discover_alarm_node_alloc();
     void f40e220();
     void f40e250(void *param, int id);
-    int f40e3e0(int *fp);
-    int f40e4e0(int *fp);
+    int discover_alarm_list_load(int *fp);
+    int discover_alarm_list_save(int *fp);
 };
 
 struct Mis {
@@ -1431,7 +1431,7 @@ struct Mount {
     int a24;
     int a28;
     int a2c;
-    Mount * f4b0a10();
+    Mount * mount_type_ctor();
 };
 
 struct Mp2 {
@@ -1442,16 +1442,16 @@ struct Mp2 {
 struct Mus {
     G7Ifc *s;
     void *fp;
-    void f4b32c0();
-    int f4b3320(char *name);
-    int f4b3580(char *name, int a);
+    void snd_stream_close();
+    int snd_stream_open_wav(char *name);
+    int snd_stream_start_file(char *name, int a);
 };
 
 struct Net_3 {
     int f4b4970();
     void f4b6520(int);
     void f4b6f50(int);
-    void f4b7410(int a, int b, int c);
+    void net_send_file_compressed(int a, int b, int c);
     char * f4b9570(int, int);
     void * m(int, int);
 };
@@ -1461,11 +1461,11 @@ struct Net_4 {
     SNet *o;
     int f4b30;
     int f4b4560();
-    void f4b45f0();
-    int f4b6200(int a);
-    int f4b64d0();
-    void f4b6af0(int a);
-    int f4b7bf0();
+    void net_clear_messages();
+    int net_open(int a);
+    int net_close();
+    void net_request_leader(int a);
+    int net_count_players_with_leader();
 };
 
 struct Obj {
@@ -1499,41 +1499,41 @@ struct W4c1Sm {
     unsigned char pad04[740];
     int f2e8;
     int f52c8a0();
-    void f52c930();
-    void f52c990();
-    void f52ccf0();
-    void f52cd50();
-    int f52d040(void *);
-    int f52d090(void *);
-    int * f52d240();
-    int f52dda0(S12Tsp *a);
+    void sel_next_army();
+    void sel_previous_army();
+    void sel_next_city();
+    void sel_previous_city();
+    int sel_save_to_file(void *);
+    int sel_load_from_file(void *);
+    int * sel_find_current_army();
+    int sel_add_army(S12Tsp *a);
     void f52e9e0();
     void f52ea30();
-    void f52ea80();
-    void f52eaf0();
-    void f52eb40();
+    void sel_order_detect_thief();
+    void sel_order_surrender();
+    void sel_order_rally();
     void f52ed80();
     void f52ee90();
     void f52efa0();
     void f52f240();
     void f52f4e0();
-    void f52fcf0();
-    void f52fd60();
+    void sel_use_left_artifact();
+    void sel_use_right_artifact();
     void f52fdc0();
     void f52fe20();
     void f52fe80();
     void f52fee0();
-    int f530200(int **pp, int *pi);
+    int sel_get_army_and_unit(int **pp, int *pi);
     void f530390();
     int f530420();
-    int f52d0e0();
-    int f52d140();
+    int sel_get_current_city_id();
+    int sel_get_current_army_id();
     int f52d1d0();
 };
 
 struct Rec : W4c1Sm {
     int f52b6f0(int, unsigned int);
-    void f52bc40();
+    void selection_clear();
     EntR * f52be20();
     void f52c9f0();
     void f52cb40();
@@ -1577,11 +1577,11 @@ struct Scr {
     void f4c97c0();
     void f4c97d0();
     int f4c9810();
-    int f4c9830(void *inst, void *parent);
-    void f4c9900();
-    void f4c9930();
-    void f4c9970();
-    int f4c9990(const char *);
+    int script_window_open(void *inst, void *parent);
+    void script_window_destroy();
+    void script_window_hide();
+    void script_window_clear_list();
+    int script_window_save_list(const char *);
 };
 
 struct ScriptWin {
@@ -1594,21 +1594,21 @@ struct Sel {
     int f2e8;
     unsigned char pad2ec[276];
     int f52c720(int v);
-    int f52d0e0();
-    int f52d110();
-    int f52d140();
+    int sel_get_current_city_id();
+    int sel_get_current_building_id();
+    int sel_get_current_army_id();
     int f52d160();
-    int f52d190();
+    int sel_get_current_unit_mask();
     int f52d1d0();
     int f52d6f0(int v);
     void f530500();
     void f52b6f0(int, int);
-    int * f52d240();
+    int * sel_find_current_army();
     void f530390();
 };
 
 struct Sliders {
-    int * f492790(int);
+    int * graphic_get_slider(int);
 };
 
 struct SlotR {
@@ -1619,13 +1619,13 @@ struct SlotR {
     int x1c;
     int key;
     unsigned char pad24[40];
-    void f526ea0();
-    int f529200(int a, int b);
+    void unit_slot_release();
+    int unit_slot_init(int a, int b);
 };
 
 struct SlotS {
     int w[19];
-    int f527820(int def);
+    int unit_permanent_polymorph(int def);
     struct G1CLinkT * f529140();
     int f52b110();
     int f52b210();
@@ -1648,7 +1648,7 @@ struct Vec {
     int cap;
     int cnt;
     int *data;
-    int f478070(int);
+    int sound_queue_add(int);
 };
 
 struct VmObj {
@@ -1678,27 +1678,27 @@ struct VmObj_13 {
 };
 
 struct VmObj_14 {
-    int f4bfdf0();
+    int player_sum_initiates();
 };
 
 struct VmObj_15 {
-    int * f4927c0(int);
+    int * graphic_get_bargraph(int);
 };
 
 struct VmObj_16 {
-    int f4988d0(int a);
+    int lst_group_army_count(int a);
 };
 
 struct VmObj_17 {
-    char * f4927f0(int);
+    char * graphic_get_container(int);
 };
 
 struct VmObj_18 {
-    int * f4928e0(int);
+    int * graphic_get_remap(int);
 };
 
 struct VmObj_19 {
-    void f498900(int a, int b, int c, int d, int e);
+    void lst_group_into_formation(int a, int b, int c, int d, int e);
 };
 
 struct VmObj_2 {
@@ -1741,11 +1741,11 @@ struct VmObj_9 {
 struct W2Ar {
     int f521ed0();
     int f521fc0();
-    int f525f10();
-    int f525f20();
-    void f525f80(int a);
-    int f527860();
-    int f5278b0();
+    int unit_is_leader();
+    int unit_is_heir();
+    void unit_set_heir_flag(int a);
+    int unit_is_polymorphed();
+    int unit_get_original_type();
 };
 
 struct W2Wrap {
@@ -1758,7 +1758,7 @@ struct W3a3MemStat {
 };
 
 struct W4a1B4841b0 {
-    void f4841b0();
+    void send_computers_assigned_packet();
 };
 
 struct W4a2WC {
@@ -1768,11 +1768,11 @@ struct W4a2WC {
 };
 
 struct W4a3B44c8f0 {
-    void f44c8f0();
+    void virtual_army_save_default();
 };
 
 struct W4a3B4c6ad0 {
-    void f4c6ad0();
+    void region_map_auto_assign_regions();
 };
 
 struct W4b1_40f070 {
@@ -1803,11 +1803,11 @@ struct W4c2Pf {
     int a;
     int b;
     int c;
-    int f4b02a0();
+    int mount_sprites_any();
 };
 
 struct W4c4B4a2da0 {
-    void f4a2da0(W4c4Lt *p);
+    void lightning_add_bolt(W4c4Lt *p);
 };
 
 struct __attribute__((aligned(8))) W4c4Rp {
@@ -1832,12 +1832,12 @@ struct W4c5B4ea470 {
 
 struct W4c5U420970 {
     int f420970();
-    int f426a10();
+    int army_turns_to_destination();
 };
 
 struct __attribute__((aligned(8))) W4c6Lo {
     unsigned char base_LocObs[444];
-    int f4acea0(int a, int b);
+    int map_same_region(int a, int b);
     int f521c70(int a, int b);
 char lom_gap_0[36]; };
 
@@ -1845,7 +1845,7 @@ struct W4c6Lr {
     void f529e40(int r, int idx, int *a, int *b);
 };
 
-extern OffPair g_5564b8[];
+extern OffPair satellite_child_offsets[];
 extern OffPair g_5564d0[];
 extern W3a3MemStat g_55e7f0[39];
 extern W3a3MemStat g_55e928[39];
@@ -1858,7 +1858,7 @@ extern ScriptValue g_578a60;
 extern ScriptValue g_578a68;
 extern ScriptValue g_578a70;
 extern ScriptValue g_578a78;
-extern ScriptValue g_578f58;
+extern ScriptValue building_delta_proc;
 extern ScriptValue g_579068;
 extern ScriptValue g_579070;
 extern ScriptValue g_579078;
@@ -1866,20 +1866,20 @@ extern ScriptValue g_5792a8;
 extern ScriptValue g_579350;
 extern ScriptValue g_579360;
 extern W4a2WC g_583270;
-extern Hook *g_583898;
+extern Hook *lightning_current;
 extern ScriptValue g_5843e8;
-extern ScriptValue g_5843f0;
-extern ScriptValue g_5843f8;
+extern ScriptValue net_checksum_proc;
+extern ScriptValue net_game_select_callback;
 extern ScriptValue g_584400;
-extern ScriptValue g_584408;
-extern ScriptValue g_584410;
-extern ScriptValue g_584428;
-extern ScriptValue g_584430;
+extern ScriptValue scenario_name_proc;
+extern ScriptValue exit_message_proc;
+extern ScriptValue assign_leader_callback;
+extern ScriptValue open_wait_net_dialog_proc;
 extern ScriptValue g_584438;
 extern ScriptValue g_584488;
-extern ScriptValue g_5844c0;
+extern ScriptValue negative_resources_proc;
 extern GameScript *g_5845ec;
-extern ScriptValue g_584730;
+extern ScriptValue terrain_sprite_brain_proc;
 extern ResMgr g_584ae8;
 extern ScriptValue g_584c98;
 extern ScriptWin g_584d60;
@@ -1887,43 +1887,43 @@ extern Dev *g_58517c;
 extern ScriptValue g_5869e8;
 extern ScriptValue g_5a799c;
 extern ScriptValue g_5a79a4;
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 extern ScriptValue g_5a7b8c;
 extern ScriptValue g_5a7b94;
 extern ScriptValue g_5a7b9c;
 extern ScriptValue g_5a7ba4;
 extern ScriptValue g_5a7bac;
-extern ScriptValue g_5a7bc4[45];
-extern ScriptValue g_5a7bcc;
-extern ScriptValue g_5a7be4;
-extern ScriptValue g_5a7bec;
-extern ScriptValue g_5a7bf4;
-extern ScriptValue g_5a7bfc;
-extern ScriptValue g_5a7c3c;
+extern ScriptValue script_user_procs[45];
+extern ScriptValue select_army_proc;
+extern ScriptValue new_location_proc;
+extern ScriptValue script_select_city_proc;
+extern ScriptValue army_changed_proc;
+extern ScriptValue script_select_village_proc;
+extern ScriptValue barter_proc;
 extern ScriptValue g_5a7c44;
 extern ScriptValue g_5a7c5c;
 extern ScriptValue g_5a7c64;
-extern ScriptValue g_5a7c6c;
-extern ScriptValue g_5a7c7c;
+extern ScriptValue script_attack_proc;
+extern ScriptValue scrolling_percent_nonthief_proc;
 extern ScriptValue g_5a7c84;
 extern ScriptValue g_5a7c8c;
 extern ScriptValue g_5a7c94;
 extern ScriptValue g_5a7c9c;
-extern ScriptValue g_5a7ca4;
-extern ScriptValue g_5a7cac;
-extern ScriptValue g_5a7cb4;
-extern ScriptValue g_5a7cbc;
-extern ScriptValue g_5a7cc4;
-extern ScriptValue g_5a7ccc;
+extern ScriptValue combat_percent_thief_detecting_proc;
+extern ScriptValue script_knockout_prisoner_proc;
+extern ScriptValue script_execute_prisoner_proc;
+extern ScriptValue script_interrogate_prisoner_proc;
+extern ScriptValue script_torture_prisoner_proc;
+extern ScriptValue script_free_prisoner_proc;
 extern ScriptValue g_5a7cd4;
-extern ScriptValue g_5a7cdc;
-extern ScriptValue g_5a7ce4;
-extern ScriptValue g_5a7cec;
-extern ScriptValue g_5a7cf4;
-extern ScriptValue g_5a7d04;
-extern ScriptValue g_5a7d0c;
+extern ScriptValue army_thief_resolve_proc;
+extern ScriptValue thief_notification_proc;
+extern ScriptValue knockout_prisoner_callback;
+extern ScriptValue reset_unit_modifiers_proc;
+extern ScriptValue army_free_prisoner_pol_effect_proc;
+extern ScriptValue political_attitude_change_proc;
 extern ScriptValue g_5a7d14;
-extern ScriptValue g_5a7d1c;
+extern ScriptValue custom_play_proc;
 extern ScriptValue g_5a7d24;
 extern ScriptValue g_5a7d2c;
 extern ScriptValue g_5a7d34;
@@ -1931,11 +1931,11 @@ extern ScriptValue g_5a7d44;
 extern ScriptValue g_5a7d4c;
 extern ScriptValue g_5a7d54;
 extern ScriptValue g_5a7d5c;
-extern ScriptValue g_5a7d64;
+extern ScriptValue finish_combat_proc;
 extern ScriptValue g_5a7d6c;
-extern ScriptValue g_5a7d74;
-extern ScriptValue g_5a7d7c;
-extern ScriptValue g_5a7d84;
+extern ScriptValue start_magic_proc;
+extern ScriptValue combat_mouse_track_proc;
+extern ScriptValue generic_event_proc;
 extern ScriptValue g_5a9e44;
 extern ScriptValue g_5a9e4c;
 extern ScriptValue g_5aa120;
@@ -1945,14 +1945,14 @@ extern ScriptValue g_5aa168;
 extern ScriptValue g_5aa170;
 extern ScriptValue g_5aa178;
 extern ScriptValue g_5aa180;
-extern ScriptValue g_5aa188;
+extern ScriptValue special_building_proc;
 extern ScriptValue g_5aa190;
 extern ScriptValue g_5aa198;
 extern ScriptValue g_5aa1a0;
 extern ScriptValue g_5aa1a8;
 extern ScriptValue g_5aa1b0;
 extern ScriptValue g_5aa1bc;
-extern ScriptValue g_5aa1c4;
+extern ScriptValue enter_exit_progress_filename_proc;
 extern HelpPanels g_5aa1f0;
 extern ScriptValue g_5aa1fc;
 extern ScriptValue g_5aa204;
@@ -1980,8 +1980,8 @@ extern VmObj_3 *g_5aee88;
 extern VmObj_5 *g_5aee9c;
 extern ListA g_5aeeb0;
 extern ListA g_5aeec0;
-extern QuestLog g_5aeedc;
-extern ScriptValue g_5aeee8;
+extern QuestLog quest_log;
+extern ScriptValue quest_reset_proc;
 extern ScriptValue g_5af0ec;
 extern ScriptValue g_5af158;
 extern ScriptValue g_5af16c;
@@ -1993,25 +1993,25 @@ extern ScriptValue g_5cca90;
 extern ScriptValue g_5cca98;
 extern ScriptValue g_5ccaa0;
 extern ScriptValue g_5ccaa8;
-extern CS3 g_5ccd70[15];
-extern CS3 g_5cce24[15];
+extern CS3 combat_attacker_unit_outcomes[15];
+extern CS3 combat_defender_unit_outcomes[15];
 extern ScriptValue g_5cd190;
 extern Net_3 g_5cd358;
 extern G10Stk *g_5d1f6c;
-extern ScriptValue g_5d2cb0;
+extern ScriptValue army_stealth_ticks_proc;
 extern ScriptValue g_5d2cc8;
 extern ScriptValue g_5d2cd0;
 extern ScriptValue g_5d2cf0;
-extern ScriptValue g_5d2cf8;
-extern ScriptValue g_5d2d00;
-extern ScriptValue g_5d2d08;
-extern ScriptValue g_5d2d40;
-extern ScriptValue g_5d2d48;
-extern ScriptValue g_5d2d50;
-extern ScriptValue g_5d2d58;
-extern ScriptValue g_5d2f30;
-extern ScriptValue g_5d2f38;
-extern ScriptValue g_5d2f40;
-extern ScriptValue g_5d2f48;
-extern ScriptValue g_5d3810;
-extern G12Tl g_5d3820;
+extern ScriptValue terrain_sprite_mapfile_proc;
+extern ScriptValue map_terrain_sprite_delta_proc;
+extern ScriptValue terrain_sprite_setup_proc;
+extern ScriptValue terrain_sprite_owner_change_proc;
+extern ScriptValue terrain_sprite_barter_value_proc;
+extern ScriptValue dungeon_army_instantiate_proc;
+extern ScriptValue terrain_sprite_tileset_proc;
+extern ScriptValue unit_cost_proc;
+extern ScriptValue unit_barter_value_proc;
+extern ScriptValue unit_maintenance_proc;
+extern ScriptValue unit_level_range_proc;
+extern ScriptValue infect_proc;
+extern G12Tl enum_files_list;

@@ -27,9 +27,9 @@ void E4Cu::f5041a0(int a, int b)
             e->fl |= 2;
         }
         if (e->kind == 7)
-            g_5ae974.f5040d0(e);
+            map_entity_table.f5040d0(e);
         if (e->kind == 0)
-            g_5ae974.f504140(e);
+            map_entity_table.f504140(e);
     }
     if (cur != 0) {
         if (*(int *)((char *)this + sel * 0x400 + (146212)) == 3) {
@@ -45,8 +45,8 @@ void E4Cu::f5041a0(int a, int b)
             cur->fl |= 2;
         }
         if (cur->kind == 7)
-            g_5ae974.f5040d0(cur);
+            map_entity_table.f5040d0(cur);
         if (cur->kind == 0)
-            g_5ae974.f504140(cur);
+            map_entity_table.f504140(cur);
     }
 }

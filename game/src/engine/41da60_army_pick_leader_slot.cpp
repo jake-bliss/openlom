@@ -2,8 +2,8 @@
 #include "../../include/lom/game/core/engine.h"
 struct Sl {
     int id;
-    int f415470() __asm__("__ZN5ArmyH14army_tu_415470Ev");
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
+    int f415470() __asm__("__ZN5ArmyH17unit_slot_is_boatEv");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
     int f525fc0() __asm__("__ZN5G12Sl7f525fc0Ev");
 };
 struct __attribute__((aligned(8))) Ent {
@@ -22,44 +22,44 @@ struct ArmyH : ArmyA {
 void ArmyH::army_pick_leader_slot()
 {
     int i;
-    lom_cst(8, &(PF(this, int, 160)),  (-1));
+    lom_cst(8, &(this->f50),  (-1));
     for (i = 0; i < this->unit_count; i++) {
         if (((Ent *)((char *)this + (384)))[i].id >= 0 && ((Sl *)&((Ent *)((char *)this + (384)))[i])->f415470() != 0) {
-            lom_cst(8, &(PF(this, int, 160)),  (i));
+            lom_cst(8, &(this->f50),  (i));
             break;
         }
     }
-    if (this->cur < 0) {
+    if (this->f50 < 0) {
         for (i = 0; i < this->unit_count; i++) {
-            if (((Sl *)&((Ent *)((char *)this + (384)))[i])->f525f10() != 0) {
-                lom_cst(8, &(PF(this, int, 160)),  (i));
+            if (((Sl *)&((Ent *)((char *)this + (384)))[i])->unit_is_leader() != 0) {
+                lom_cst(8, &(this->f50),  (i));
                 break;
             }
         }
-        if (this->cur < 0) {
+        if (this->f50 < 0) {
             int best;
             for (i = 0; i < this->unit_count; i++) {
-                if (((Sl *)&((Ent *)((char *)this + ( 384 )))[i])->f525fc0() >= 0 && (this->cur < 0 || ((Ent *)((char *)this + ( 384 )))[i].x > best)) {
-                    lom_cst(8, &(PF(this, int, 160)),  (i));
+                if (((Sl *)&((Ent *)((char *)this + ( 384 )))[i])->f525fc0() >= 0 && (this->f50 < 0 || ((Ent *)((char *)this + ( 384 )))[i].x > best)) {
+                    lom_cst(8, &(this->f50),  (i));
                     best = ((Ent *)((char *)this + (384)))[i].x;
                 }
             }
         }
     }
-    if (this->cur < 0) {
+    if (this->f50 < 0) {
         int best;
         int j;
         for (j = 0; j < this->unit_count; j++) {
-            if (this->cur < 0 || ((Ent *)((char *)this + ( 384 )))[j].x > best) {
-                lom_cst(8, &(PF(this, int, 160)),  (j));
+            if (this->f50 < 0 || ((Ent *)((char *)this + ( 384 )))[j].x > best) {
+                lom_cst(8, &(this->f50),  (j));
                 best = ((Ent *)((char *)this + (384)))[j].x;
             }
         }
-        if (this->cur < 0) {
+        if (this->f50 < 0) {
             Tc tab[15];
             int n = 0;
             int top = 1;
-            lom_cst(8, &(PF(this, int, 160)),  (0));
+            lom_cst(8, &(this->f50),  (0));
             for (i = 0; i < ((volatile int *)this)[(38)]; i++) {
                 int k;
                 for (k = 0; k < n; k++)
@@ -73,7 +73,7 @@ void ArmyH::army_pick_leader_slot()
                     int c = ++tab[k].cnt;
                     if (c > top) {
                         top = c;
-                        lom_cst(8, &(PF(this, int, 160)),  (i));
+                        lom_cst(8, &(this->f50),  (i));
                     }
                 }
             }

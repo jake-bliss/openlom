@@ -17,7 +17,7 @@ void __cdecl op_getbuttonframepageinfo(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    int *obj = ((B492db0_d2 *)g_5a7b50)->f492db0(a);
+    int *obj = ((B492db0_d2 *)imp_table)->graphic_get_button_frame(a);
     if (!obj) {
         vm->set_error_message(g_572850);
         return;

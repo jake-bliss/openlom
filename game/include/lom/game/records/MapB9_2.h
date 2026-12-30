@@ -37,7 +37,7 @@ struct MapB9 {
     char lom_gap_7[32]; char pmap_tail[1852];   
 
     int f4131a0(int a1, int a2, int a3, int a4);
-    int f4edbb0(int a1);
+    int map_loc_occupied_by_army(int a1);
     int near_free(int a1, unsigned a2);
     int go(int a1, unsigned a2, int a3, int a4);
 char lom_gap_8[388]; };

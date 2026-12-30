@@ -18,5 +18,5 @@ struct TdAlloc {
     Elem10 *f154;
     void free_all();
     void f5095a0();
-    int f508c70(int ntiles, int nslots, int nrecs);
+    int tileset_alloc(int ntiles, int nslots, int nrecs);
 };

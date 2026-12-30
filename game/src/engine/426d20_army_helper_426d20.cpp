@@ -1,10 +1,10 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/types/army_unit.h"
-extern char g_5aeefc[];
+extern char path_step_pool[];
 extern int *g_5ae970;
 struct Wk {
-    int f427880(int *, int) __asm__("__ZN7G1CRuns7f427880EPii");
+    int path_pool_next_step(int *, int) __asm__("__ZN7G1CRuns19path_pool_next_stepEPii");
     void f4279a0(int) __asm__("__ZN3Buf18army_helper_4279a0Ei");
 };
 struct ArmyH : ArmyUnit {
@@ -22,14 +22,14 @@ int ArmyH::army_helper_426d20()
     }
     int pos = f538;
     int cur = pos;
-    Wk *w = (Wk *)&g_5aeefc;
-    int step = w->f427880(&cur, 0);
+    Wk *w = (Wk *)&path_step_pool;
+    int step = w->path_pool_next_step(&cur, 0);
     int v = g_5ae970[step + location * 8];
     if (step != 8) {
     top:
         if (cur >= 0) {
             pos = cur;
-            step = w->f427880(&cur, 0);
+            step = w->path_pool_next_step(&cur, 0);
             v = g_5ae970[step + v * 8];
             if (v != t->location && step != 8)
                 goto top;

@@ -12,11 +12,11 @@ void __cdecl any_en_route_q(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    W4b3Ent *e = ((W4b3_4f6000 *)g_5ae974)->f4f6000(LOM_SLOT(vm));
+    W4b3Ent *e = ((W4b3_4f6000 *)map_entity_table)->f4f6000(LOM_SLOT(vm));
     if (e == 0) {
-        g->set_error_message(g_572584);
+        g->set_error_message(msg_no_sprite);
     } else {
-        for (W4b3Ent *o = ((W4b3_4fbe60 *)g_5ae974)->f4fbe60(0, 0); o; o = ((W4b3_4fbe60 *)g_5ae974)->f4fbe60(o, 0)) {
+        for (W4b3Ent *o = ((W4b3_4fbe60 *)map_entity_table)->f4fbe60(0, 0); o; o = ((W4b3_4fbe60 *)map_entity_table)->f4fbe60(o, 0)) {
             if (o->f28 != LOM_SLOT(vm) && o->f548 == e->f1c) {
                 VM_PUSH_LOCALVAL(g, 1, -1);
                 return;

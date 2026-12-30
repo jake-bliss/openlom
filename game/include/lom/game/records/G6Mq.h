@@ -9,6 +9,6 @@ struct G6Mq {
     char lom_gap_3[12]; int a90;
     char lom_gap_4[4]; char p94[0xa4 - 0x94];
     char lom_gap_5[16]; int aa4;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(int a, lom_svpay b) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };

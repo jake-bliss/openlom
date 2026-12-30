@@ -5,6 +5,6 @@
 void __cdecl op_setassignleadercallback(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_584428.tag = v.tag;
-    LOM_SVW(g_584428, LOM_SVV(v));
+    assign_leader_callback.tag = v.tag;
+    LOM_SVW(assign_leader_callback, LOM_SVV(v));
 }

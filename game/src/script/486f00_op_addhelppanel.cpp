@@ -8,5 +8,5 @@ void __cdecl op_addhelppanel(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B486c50 *)&g_5aa1f0)->f486c50(x);
+    ((B486c50 *)&g_5aa1f0)->help_panels_add(x);
 }

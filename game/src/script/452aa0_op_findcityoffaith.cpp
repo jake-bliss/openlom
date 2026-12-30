@@ -8,5 +8,5 @@ void __cdecl op_findcityoffaith(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    OG_PUSH_INT(vm, g_5ae974.f452a50(a));
+    OG_PUSH_INT(vm, map_entity_table.f452a50(a));
 }

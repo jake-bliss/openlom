@@ -8,5 +8,5 @@ void __cdecl op_setmaxlightningbolts(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B4a2c40 *)g_584ca8)->f4a2c40(a);
+    ((B4a2c40 *)g_584ca8)->lightning_alloc_bolts(a);
 }

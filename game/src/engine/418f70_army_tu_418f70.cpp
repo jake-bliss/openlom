@@ -5,15 +5,15 @@ extern Map g_5ae958;
 struct R1m {
     int state;
     char pad[0x3fc];
-    int f52d140() __asm__("__ZN4G12Z7f52d140Ev");
+    int sel_get_current_army_id() __asm__("__ZN4G12Z23sel_get_current_army_idEv");
     void f52b6f0(int, int) __asm__("__ZN4E4Ms18mark_select_52b6f0Eij");
 };
 struct MpZ {
-    Map *f4c6fc0() __asm__("__ZN4G9Ct7f4c6fc0Ev");
+    Map *map_get() __asm__("__ZN4G9Ct7map_getEv");
 };
 struct ArmyX : ArmyUnit {
     int f420560() __asm__("__ZN4Self14army_tu_420560Ev");
-    int f415fd0(ArmyX *) __asm__("__ZN5ArmyW14army_tu_415fd0EPS_");
+    int f415fd0(ArmyX *) __asm__("__ZN5ArmyW10army_mergeEPS_");
     void f4176d0(int) __asm__("__ZN7A4176d014army_tu_4176d0Ei");
     int f418f30() __asm__("__ZN5ArmyP23army_player_flag_418f30Ev");
 };
@@ -24,10 +24,10 @@ struct GS4 : GameState {
 int GS4::army_tu_418f70(ArmyX *e, int loc)
 {
     int flag = 1;
-    int a3 = ((MpZ *)e)->f4c6fc0()->loc_find_id_of_class(loc, 3);
-    int a0 = ((MpZ *)e)->f4c6fc0()->loc_find_id_of_class(loc, 0);
-    int a1 = ((MpZ *)e)->f4c6fc0()->loc_find_id_of_class(loc, 1);
-    int a2 = ((MpZ *)e)->f4c6fc0()->loc_find_id_of_class(loc, 2);
+    int a3 = ((MpZ *)e)->map_get()->loc_find_id_of_class(loc, 3);
+    int a0 = ((MpZ *)e)->map_get()->loc_find_id_of_class(loc, 0);
+    int a1 = ((MpZ *)e)->map_get()->loc_find_id_of_class(loc, 1);
+    int a2 = ((MpZ *)e)->map_get()->loc_find_id_of_class(loc, 2);
     if (e->f548 != loc)
         return 0;
     if (e->f420560() && e->owner != PF(this, int, 166400))
@@ -36,14 +36,14 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
     Entity *f2 = find(a2, 2);
     ArmyX *f0 = (ArmyX *)find(a0, 0);
     Entity *f1 = find(a1, 1);
-    int k = g_5a7d8c;
+    int k = local_player_record_index;
     if (f0 && e->id != f0->id) {
         switch (g_rec_5a8078[k].state) {
         case 2:
         case 5:
         case 6:
             if (e->owner == f0->owner) {
-                int same = ((R1m *)g_5a7d90)[k].f52d140() == e->id;
+                int same = ((R1m *)g_5a7d90)[k].sel_get_current_army_id() == e->id;
                 if (e->f415fd0(f0)) {
                     if (same)
                         ((R1m *)g_5a7d90)[k].f52b6f0(f0->id, 0);
@@ -92,7 +92,7 @@ int GS4::army_tu_418f70(ArmyX *e, int loc)
             return 1;
         if (!(out & 0xa00000))
             return 1;
-        k = g_5a7d8c;
+        k = local_player_record_index;
     }
     if (f3) {
         st = g_rec_5a8078[k].state;

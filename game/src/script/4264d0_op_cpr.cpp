@@ -18,10 +18,10 @@ void __cdecl op_cpr(GameScript *vm)
                 if (*(int *)(LOM_P2I(u) + off + 0xc8) < 1)
                     *(int *)(LOM_P2I(u) + off + 0xc8) = 1;
 #endif
-                if (((W4a4B525f10 *)(LOM_P2I(u) + ( ( lom_ix ( off ) - 0 ) / 76 * 120 + 0 ) + ( 384 )))->f525f10() != 0 && g_rec_5a8078[g_5a7d8c].state == 3) {
-                    if (W4A4_I(u, 144) == g_5aa7d4)
+                if (((W4a4B525f10 *)(LOM_P2I(u) + ( ( lom_ix ( off ) - 0 ) / 76 * 120 + 0 ) + ( 384 )))->unit_is_leader() != 0 && g_rec_5a8078[local_player_record_index].state == 3) {
+                    if (W4A4_I(u, 144) == combat_attacker_player)
                         g_5ae8a4 = 0;
-                    else if (W4A4_I(u, 144) == g_5aadb0)
+                    else if (W4A4_I(u, 144) == combat_defender_player)
                         g_5ae8a8 = 0;
                 }
                 i++;

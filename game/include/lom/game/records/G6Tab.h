@@ -3,10 +3,10 @@ struct G6Tab {
     G6Hk *v;
     int fl;
     G6Tab();
-    void f49a220();
-    int f49a270(int cnt);
-    int f49a340(G6Hk *k);
-    void f49a3e0(int key);
-    int f49a410(G6Hk *out, int key);
-    int f49a470(int key);
+    void hotkey_table_free();
+    int hotkey_table_alloc(int cnt);
+    int hotkey_table_add(G6Hk *k);
+    void hotkey_table_remove(int key);
+    int hotkey_table_get(G6Hk *out, int key);
+    int hotkey_table_run_key(int key);
 };

@@ -1,8 +1,0 @@
-#include "../../include/lom/unit.h"
-#include "../../include/lom/game/interface/ui_sound.h"
-int G4CUi::f471900()
-{
-    if (f188 != 0 && f18c + f4 - 2 < f194 && f190 + f8 - 2 < f198)
-        return 1;
-    return 0;
-}

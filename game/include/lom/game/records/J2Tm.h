@@ -1,5 +1,5 @@
 #pragma once
 struct J2Tm : E2Tm {
-    int f4c61c0(int pos, int dir) __asm__("__ZN4G9Tm7f4c61c0Eii");
-    void f4c6ad0();
+    int region_map_wrapped_neighbor(int pos, int dir) __asm__("__ZN4G9Tm27region_map_wrapped_neighborEii");
+    void region_map_auto_assign_regions();
 };

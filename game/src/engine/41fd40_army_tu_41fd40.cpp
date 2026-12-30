@@ -8,7 +8,7 @@ int Self::army_tu_41fd40()
 {
     int i, min = 999, out;
     for (i = 0; i < unit_count; i++) {
-        ((G12Sl *)&slots[i])->f527e90(0x2e, &out);
+        ((G12Sl *)&slots[i])->unit_get_attr_total(0x2e, &out);
         if (min >= out)
             min = out;
     }

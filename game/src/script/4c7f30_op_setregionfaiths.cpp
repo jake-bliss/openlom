@@ -15,7 +15,7 @@ void __cdecl op_setregionfaiths(GameScript *vm)
         if (!script_value_decode(&a, &id, &fx, &f))
             goto bad;
     }
-    r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->f4c5ec0(id);
+    r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->region_map_get_region(id);
     b = vm_pop_raise(g);
     {
         int fx2;
@@ -29,7 +29,7 @@ void __cdecl op_setregionfaiths(GameScript *vm)
         VM_POP_INTO(g, b);
         if (!vmc_dec_int_v(b, &x))
             goto bad;
-        r->f4c5310(x, 1);
+        r->map_region_set_faith(x, 1);
     }
     return;
 bad:

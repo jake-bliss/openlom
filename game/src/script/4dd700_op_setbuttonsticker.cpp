@@ -20,12 +20,12 @@ void __cdecl op_setbuttonsticker(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    W4b3Btn *p = W4B3_CTLS->f493330(LOM_SLOT(vm));
+    W4b3Btn *p = W4B3_CTLS->graphic_get_button(LOM_SLOT(vm));
     if (p == 0) {
         g->set_error_message(g_572874);
         return;
     }
-    void *d = W4B3_DOODS->f492760(st);
+    void *d = W4B3_DOODS->graphic_get_doodad(st);
     lom_cst(8, &(p->f8),  (0));
     p->f4 = d;
 }

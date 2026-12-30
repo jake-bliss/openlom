@@ -4,7 +4,7 @@
 struct OgBp {
 };
 void __cdecl canaffordbuilding_q(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/445120_op_canaffordbuilding.cpp: view parted flow: V:__Z19canaffordbuilding_qP10GameScript:b:58897@src/vm/445120_op_canaffordbuilding.cpp + 0x0 as T:T44ede0@src/eng/44ede0_city_tu_44ede0.cpp"); LOM_UNSHIFTED("src/vm/445120_op_canaffordbuilding.cpp: view parted flow: V:__Z19canaffordbuilding_qP10GameScript:city:58267@src/vm/445120_op_canaffordbuilding.cpp + 0x0 as T:B13@src/eng/43e910_bldg_tu_43e910.cpp");
+{LOM_UNSHIFTED("src/vm/445120_op_canaffordbuilding.cpp: view parted flow: V:__Z19canaffordbuilding_qP10GameScript:b:58897@src/vm/445120_op_canaffordbuilding.cpp + 0x0 as T:T44ede0@src/eng/44ede0_city_check_building_cost.cpp"); LOM_UNSHIFTED("src/vm/445120_op_canaffordbuilding.cpp: view parted flow: V:__Z19canaffordbuilding_qP10GameScript:city:58267@src/vm/445120_op_canaffordbuilding.cpp + 0x0 as T:B13@src/eng/43e910_building_enum_possible.cpp");
     int a, adj, c, id;
     lom_iptr t;
     {
@@ -33,7 +33,7 @@ void __cdecl canaffordbuilding_q(GameScript *vm)
             if (adj < 0)
                 adj = *(short *)((char *)city + (170));
             Entity *l = city->get_link();
-            if (city->bldg_tu_445830(&t, adj, c, a, l) != 0) {
+            if (city->building_check_build_cost(&t, adj, c, a, l) != 0) {
                 vm->push(1, LOM_SVN(-1));
                 return;
             }
@@ -42,13 +42,13 @@ void __cdecl canaffordbuilding_q(GameScript *vm)
             if (sp != 0) {
                 int x;
                 if (((OgSp *)sp)->f50f7b0(&x) != 0) {
-                    int k = g_5ae974.f452a50(x);
+                    int k = map_entity_table.f452a50(x);
                     if (k != -1) {
                         Entity *b = g_state.find(k, 3);
                         if (b != 0 && sp->get_link() == b->get_link()) {
                             lom_iptr t2 = 0;
                             Entity *l = b->get_link();
-                            if (b->city_tu_44ede0(&t2, c, a, l) != 0) {
+                            if (b->city_check_building_cost(&t2, c, a, l) != 0) {
                                 VM_PUSH_LOCALVAL(vm, 1, -1);
                                 return;
                             }

@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-struct G3BTbl { Entity *f4fbe60(Entity *, int) __asm__("__ZN5G10Fl11find_4fbe60EP5G10Fei"); };
+struct G3BTbl { Entity *f4fbe60(Entity *, int) __asm__("__ZN5G10Fl26entity_table_next_of_classEP5G10Fei"); };
 struct __attribute__((aligned(8))) G3BGs {
     char p0[0x4848];
     char lom_gap_0[11152]; G3BTbl tbl;

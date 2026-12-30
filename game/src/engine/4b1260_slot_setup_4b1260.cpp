@@ -12,7 +12,7 @@ int G7Zz::f4b1260(int *p, int x, int y)
         a.f4117f0(0);
         return 0;
     }
-    if (f4b1490(&ar, p) == 0) {
+    if (army_compute_path(&ar, p) == 0) {
         a.f4117f0(0);
         return 0;
     }

@@ -3,8 +3,8 @@
 #include "../../include/lom/types/terrain_sprite.h"
 #ifdef __LP64__
 #include "../../include/lom/lp64.h"
-extern short g_5cd1c0;
-extern int g_5cca70, g_5cca74, g_5ccab0, g_5ccab4, g_5ccab8, g_5cd1f0;
+extern short combat_proc_id;
+extern int g_5cca70, g_5cca74, current_combat_terrain_sprite_type, combat_terrain_sprite_proc_id, g_5ccab8, g_5cd1f0;
 extern short g_5cd1ac;
 extern unsigned short g_5cd198;
 struct E12 {
@@ -20,10 +20,10 @@ extern Rec g_5cca70r;
 struct Bx2 { lom_iptr a0, a4; };
 #endif
 struct Self : TerrainSprite {
-    void s5c5d0() __asm__("__ZN4Self17tsprite_tu_50c5d0Ev");
+    void s5c5d0() __asm__("__ZN4Self22tsprite_run_setup_procEv");
     int s5c7f0() __asm__("__ZN1T17tsprite_all_readyEv");
-    lom_uptr s5c500() __asm__("__ZN4Self17tsprite_tu_50c500Ev");
-    lom_uptr s5c430() __asm__("__ZN4Self17tsprite_tu_50c430Ev");
+    lom_uptr s5c500() __asm__("__ZN4Self22tsprite_query_map_fileEv");
+    lom_uptr s5c430() __asm__("__ZN4Self26tsprite_query_tileset_nameEv");
     void tsprite_tu_50ca30(int z);
 };
 void Self::tsprite_tu_50ca30(int z)
@@ -55,7 +55,7 @@ void Self::tsprite_tu_50ca30(int z)
             } while (i < cnt);
         }
     }
-    g_5cd1c0 = (short)self->f54;
+    combat_proc_id = (short)self->f54;
     s5c5d0();
     if (s5c7f0() != 0)
         g_5cca70r.c();
@@ -66,8 +66,8 @@ void Self::tsprite_tu_50ca30(int z)
     g_5cca70 = s5c500();
     g_5cca74 = s5c430();
 #endif
-    g_5ccab0 = ( lom_cld ( 8 , & self->f48 ));
-    g_5ccab4 = self->f54;
+    current_combat_terrain_sprite_type = ( lom_cld ( 8 , & self->f48 ));
+    combat_terrain_sprite_proc_id = self->f54;
     g_5aa12c.clear_pairs_488640();
     g_5cd1ac = (short)self->f54;
     int i = 0;
@@ -91,8 +91,8 @@ void Self::tsprite_tu_50ca30(int z)
     self->f54 = sv;
 }
 #else
-extern short g_5cd1c0;
-extern int g_5cca70, g_5cca74, g_5ccab0, g_5ccab4, g_5ccab8, g_5cd1f0;
+extern short combat_proc_id;
+extern int g_5cca70, g_5cca74, current_combat_terrain_sprite_type, combat_terrain_sprite_proc_id, g_5ccab8, g_5cd1f0;
 extern short g_5cd1ac;
 extern unsigned short g_5cd198;
 struct E12 {
@@ -136,14 +136,14 @@ void Self::tsprite_tu_50ca30(int z)
             } while (i < cnt);
         }
     }
-    g_5cd1c0 = (short)PF(self, int, 0x54);
+    combat_proc_id = (short)PF(self, int, 0x54);
     s5c5d0();
     if (s5c7f0() != 0)
         g_5cca70r.c();
     g_5cca70 = s5c500();
     g_5cca74 = s5c430();
-    g_5ccab0 = PF(self, int, 0x48);
-    g_5ccab4 = PF(self, int, 0x54);
+    current_combat_terrain_sprite_type = PF(self, int, 0x48);
+    combat_terrain_sprite_proc_id = PF(self, int, 0x54);
     g_5aa12c.a();
     g_5cd1ac = (short)PF(self, int, 0x54);
     int i = 0;

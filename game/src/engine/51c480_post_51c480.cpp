@@ -9,10 +9,10 @@ static inline lom_svpay g11_pay(const lom_tv &t)
     return p;
 }
 #endif
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct G11N {
     int f51d200(int *, int) __asm__("__ZN4D2Ec14ev_call_51d200EP4D2Svi");
-    void f51c6b0() __asm__("__ZN4G11C13inc_6c_51c6b0Ev");
+    void f51c6b0() __asm__("__ZN4G11C16ai_advance_phaseEv");
     void post_51c480();
 };
 void G11N::post_51c480()
@@ -29,6 +29,6 @@ void G11N::post_51c480()
 #define G11P LOM_SVI32(b[1])
 #endif
     if (f51d200(G11B, 14))
-        g_5a7b78->exec_checked(G11T, G11P, 0);
+        game_script_vm->exec_checked(G11T, G11P, 0);
     f51c6b0();
 }

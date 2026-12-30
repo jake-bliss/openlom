@@ -18,14 +18,14 @@ struct D1DpLobby {
     virtual int __stdcall conn(int app, void *data, unsigned long *size);
 };
 extern int __stdcall d1_533846(int a, D1DpLobby **out, int b, int c, int d);
-extern char *g_5832d8;
+extern char *lobby_connection_string;
 int __cdecl dp_conn_name_477dd0(char **out)
 {
     D1DpLobby *lb;
     unsigned long size;
     int ok = 1;
-    if (g_5832d8 != 0)
-        eng_dbg_free(g_5832d8, eng_dbg_file, 0x3eb, 0);
+    if (lobby_connection_string != 0)
+        eng_dbg_free(lobby_connection_string, eng_dbg_file, 0x3eb, 0);
     if (d1_533846(0, &lb, 0, 0, 0) < 0)
         return 0;
     if (lb->conn(0, 0, &size) != (int)0x8877001e) {
@@ -44,9 +44,9 @@ int __cdecl dp_conn_name_477dd0(char **out)
         char *s = *(char **)(*(char **)(mem + 8) + (80));
         if (s != 0) {
             unsigned n = strlen(s) + 1;
-            g_5832d8 = (char *)eng_dbg_alloc(n, eng_dbg_file, 0x3fa, 0);
-            strcpy(g_5832d8, *(char **)(*(char **)(mem + 8) + (80)));
-            *out = g_5832d8;
+            lobby_connection_string = (char *)eng_dbg_alloc(n, eng_dbg_file, 0x3fa, 0);
+            strcpy(lobby_connection_string, *(char **)(*(char **)(mem + 8) + (80)));
+            *out = lobby_connection_string;
         }
     }
     lb->rel();

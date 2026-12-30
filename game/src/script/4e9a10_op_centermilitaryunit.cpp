@@ -9,8 +9,8 @@ void __cdecl op_centermilitaryunit(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int owner = g_5a7d90[g_5a7d8c].f0;
-    if (owner == g_5aa7d4 || owner == g_5aadb0) {
+    int owner = g_5a7d90[local_player_record_index].f0;
+    if (owner == combat_attacker_player || owner == combat_defender_player) {
         int r = ((W4a3B406a80 *)g_5ae958)->f406a80(owner, a);
         ((W4a3B51ab30 *)g_5876d0)->f51ab30(r % g_5ae9c4, r / g_5ae9c4, 0x140, 0xc0);
         ((W4a3B504b80 *)&g_584ae8)->f504b80();

@@ -9,7 +9,7 @@ void __cdecl op_castbreath(GameScript *vm)
         W4A4_PUSHRET(vm, 0);
     } else if (!fetch_unit(vm, &b)) {
         W4A4_PUSHRET(vm, 0);
-    } else if (((W4a4B52b1d0 *)((char *)b + (384)))->f52b1d0() == 0) {
+    } else if (((W4a4B52b1d0 *)((char *)b + (384)))->unit_can_cast_breath() == 0) {
         W4A4_PUSHRET(vm, 0);
     } else {
         ((W4a4B409c00 *)&g_state)->f409c00(LOM_P2I(b), LOM_P2I(a));

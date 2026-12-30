@@ -17,12 +17,12 @@ void __cdecl op_numplayerarmiesingroup(GameScript *vm)
     }
     EngPlayerRec *p = (x >= 0 && x < 16) ? &g_players[x] : 0;
     if (p == 0) {
-        vm->set_error_message(g_55c710);
+        vm->set_error_message(msg_no_player);
         return;
     }
     char *q = (char *)p + (5928);
     if (q == 0)
         return;
-    int r = ((B4988d0_d2 *)q)->f4988d0(T.y);
+    int r = ((B4988d0_d2 *)q)->lst_group_army_count(T.y);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

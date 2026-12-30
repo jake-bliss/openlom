@@ -5,7 +5,7 @@ void __cdecl op_enuminvaders(GameScript *vm)
 {
     W4b4AI *ai = f51d8e0();
     if (ai == 0) {
-        vm->set_error_message(g_573e7c);
+        vm->set_error_message(msg_no_ai);
         return;
     }
     ScriptValue p = vm->pop_inline();

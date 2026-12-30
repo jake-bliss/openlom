@@ -9,7 +9,7 @@ void __cdecl op_savebmp(GameScript *vm)
         return;
     ScriptValue b = vm_pop_raise(vm);
     if (script_value_decode(&b, &id, &fx, &f)) {
-        W4b3Page *p = W4B3_PAGES->f491ec0(id);
+        W4b3Page *p = W4B3_PAGES->graphic_get_page(id);
         if (p == 0) {
             vm->set_error_message(g_5726cc);
             VM_PUSH_LOCALVAL(vm, 1, 0);

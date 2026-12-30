@@ -10,7 +10,7 @@ void __cdecl op_isplayerdefendingcity(GameScript *vm)
     case 4: x = (int)v.f; break;
     default: vm->raise_error(0xe); return;
     }
-    if (g_5aadb0 == x && g_583100 == 2) {
+    if (combat_defender_player == x && g_583100 == 2) {
         VM_PUSH_LOCALVAL(vm, 1, -1);
     } else {
         VM_PUSH_LOCALVAL(vm, 1, 0);

@@ -1,7 +1,7 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
 #include "../../include/lom/lp64.h"
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 struct __attribute__((aligned(8))) G11Ob {
     char pad[0x28];
     char lom_gap_0[40]; int w28;
@@ -35,7 +35,7 @@ void G11N::post_51c4c0(G11Ob *o)
         ScriptValue t;
         t.tag = 1;
         t.i = lom_cld(8, &(o->w28));
-        GameScript *vm = g_5a7b78;
+        GameScript *vm = game_script_vm;
         int c = vm->sp;
         if (c) {
             c--;
@@ -44,10 +44,10 @@ void G11N::post_51c4c0(G11Ob *o)
             s[c] = t;
         } else {
             vm->error_code = 3;
-            vm->script_report_4d4550();
+            vm->script_report_current_error();
             vm->error_code = 0;
             vm->error_aux = 0;
         }
-        g_5a7b78->exec_checked(G11T, G11P, -1);
+        game_script_vm->exec_checked(G11T, G11P, -1);
     }
 }

@@ -12,7 +12,7 @@ struct __attribute__((aligned(8))) D2Et {
 };
 int __stdcall ent_id(int a, int b)
 {
-    D2Et *e = (D2Et *)g_5ae974.f4f6000(((Map *)&g_5ae958)->find_id(a, b));
+    D2Et *e = (D2Et *)map_entity_table.f4f6000(((Map *)&g_5ae958)->find_id(a, b));
     if (e != 0) {
         switch (e->kind) {
         case 1:
@@ -27,5 +27,5 @@ int __stdcall ent_id(int a, int b)
         }
         }
     }
-    return e != 0 ? e->f1c : ((Map *)&g_5ae958)->fn_4a6180(a, b);
+    return e != 0 ? e->f1c : ((Map *)&g_5ae958)->map_loc_at_screen(a, b);
 }

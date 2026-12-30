@@ -15,7 +15,7 @@ struct G6Adv {
     unsigned char pad034[8];
     void *pal;
     void f49cc80(int *);
-    int * f49d360();
+    int * imp_player_get_surface();
     int f49e700(int, int);
 };
 struct G6Dds {
@@ -58,12 +58,12 @@ struct G7Bb {
     SNet *field4b2c;
     char field4b30[156];
     unsigned w4bcc;
-    void f4b4c20(int, int);
+    void net_post_checksum_packet(int, int);
 };
 struct __attribute__((aligned(8))) G7GsB {
     unsigned char base000[143564];
-    int f4b2310();
+    int net_send_options_packet();
     int f4b7b10(int, int);
-    void f4b7b50(int, int);
-    void f4c03b0(int, char *);
+    void net_post_assign_leader_packet(int, int);
+    void player_send_set_name(int, char *);
 char lom_gap_0[25380]; };

@@ -36,7 +36,7 @@ void __cdecl op_setplayerflagimp(GameScript *vm)
     }
     p = (LOM_SLOT(vm) >= 0 && LOM_SLOT(vm) < 16) ? &g_players[LOM_SLOT(vm)] : 0;
     if (p)
-        ((B4bb7b0 *)p)->f4bb7b0(t.tag, LOM_SVQ(t), b, a);
+        ((B4bb7b0 *)p)->player_set_flag_imp(t.tag, LOM_SVQ(t), b, a);
     else
         g->set_error_message(g_55d75c);
 }

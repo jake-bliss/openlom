@@ -25,7 +25,7 @@ struct __attribute__((aligned(8))) T401160 {
     char lom_gap_2[4]; unsigned f30;
     void f41dbd0(int, int, int) __asm__("__ZN4Self14army_tu_41dbd0Eiii");
     void f41dc10(int) __asm__("__ZN4Self14army_tu_41dc10Ei");
-    void f41efa0(int) __asm__("__ZN5Ent4121army_set_state_41efa0Ei");
+    void f41efa0(int) __asm__("__ZN5Ent4114army_set_stateEi");
     void f421590() __asm__("__ZN4Self14army_tu_421590Ev");
     int f40a9a0() __asm__("__ZN5ArmyH18cls9_helper_40a9a0Ev");
 #ifdef __LP64__
@@ -34,12 +34,12 @@ struct __attribute__((aligned(8))) T401160 {
     void cls9_helper_401160(unsigned a);
 #endif
 };
-extern GameScript *g_5a7b78;
+extern GameScript *game_script_vm;
 extern int g_5a7d54, g_5a7d58;
 extern Prm401160 *g_583ac0;
-extern T401160 *g_5787ac;
-extern ArmyUnit *g_5787b0;
-extern int g_584c1c[30];
+extern T401160 *attacking_entity;
+extern ArmyUnit *attack_target_entity;
+extern int spell_cast_data[30];
 #ifdef __LP64__
 void T401160::cls9_helper_401160(void *lom_a)
 {
@@ -59,37 +59,37 @@ void T401160::cls9_helper_401160(unsigned a)
     g_583ac0 = p;
     ArmyUnit *o = g_state.find_unit(p->f50, 0);
     if (p->f84 >= 0) {
-        g_584c1c[0] = -1;
-        g_584c1c[(2)] = -1;
-        g_584c1c[(4)] = -1;
-        g_584c1c[(6)] = -1;
-        g_584c1c[(8)] = -1;
-        g_584c1c[(10)] = -1;
-        g_584c1c[(12)] = -1;
-        g_584c1c[(14)] = -1;
-        g_584c1c[(16)] = -1;
-        g_584c1c[(18)] = -1;
-        g_584c1c[(20)] = -1;
-        g_584c1c[(22)] = -1;
-        g_584c1c[(24)] = -1;
-        g_584c1c[(26)] = -1;
-        g_584c1c[(28)] = -1;
-        g_584c1c[0] = p->f84;
-        g_584c1c[(18)] = p->f50;
-        g_584c1c[(20)] = p->f54;
-        g_584c1c[(6)] = p->f5c;
-        g_584c1c[(10)] = p->f60;
+        spell_cast_data[0] = -1;
+        spell_cast_data[(2)] = -1;
+        spell_cast_data[(4)] = -1;
+        spell_cast_data[(6)] = -1;
+        spell_cast_data[(8)] = -1;
+        spell_cast_data[(10)] = -1;
+        spell_cast_data[(12)] = -1;
+        spell_cast_data[(14)] = -1;
+        spell_cast_data[(16)] = -1;
+        spell_cast_data[(18)] = -1;
+        spell_cast_data[(20)] = -1;
+        spell_cast_data[(22)] = -1;
+        spell_cast_data[(24)] = -1;
+        spell_cast_data[(26)] = -1;
+        spell_cast_data[(28)] = -1;
+        spell_cast_data[0] = p->f84;
+        spell_cast_data[(18)] = p->f50;
+        spell_cast_data[(20)] = p->f54;
+        spell_cast_data[(6)] = p->f5c;
+        spell_cast_data[(10)] = p->f60;
     }
     a = 0;
-    g_5787ac = this;
-    g_5787b0 = o;
+    attacking_entity = this;
+    attack_target_entity = o;
     if ((f30 & 0x10000c00) == 0) {
-        GameScript *vm = g_5a7b78;
+        GameScript *vm = game_script_vm;
         VM_PUSH_LOCALVAL(vm, 1, p->f50);
-        vm = g_5a7b78;
+        vm = game_script_vm;
         VM_PUSH_LOCALVAL(vm, 1, f28);
-        g_5a7b78->exec_checked(g_5a7d54, LOM_GPAY(g_5a7d58), -1);
-        vm = g_5a7b78;
+        game_script_vm->exec_checked(g_5a7d54, LOM_GPAY(g_5a7d58), -1);
+        vm = game_script_vm;
         ScriptValue sv = vm->pop_inline();
         int of;
         float ff;
@@ -104,11 +104,11 @@ void T401160::cls9_helper_401160(unsigned a)
         f41efa0(6);
     if (o != 0)
         o->f78 |= 1;
-    if (g_5787ac != 0)
+    if (attacking_entity != 0)
         o->f78 |= 4;
     if ((~f30 & 0x100) != 0 && f40a9a0() != 0)
-        ((Sub401160 *)((char *)this + (200)))->f40a9d0(this, g_5787b0);
+        ((Sub401160 *)((char *)this + (200)))->f40a9d0(this, attack_target_entity);
     g_583ac0 = 0;
-    g_5787b0 = 0;
-    g_5787ac = 0;
+    attack_target_entity = 0;
+    attacking_entity = 0;
 }

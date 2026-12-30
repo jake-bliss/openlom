@@ -13,7 +13,7 @@ struct E3Pq {
     char lom_gap_1[20]; int q90;
     char lom_gap_2[4]; char p94[0x10];
     char lom_gap_3[16]; int qa4;
-    void f4d4550() __asm__("__ZN4E3Gs20script_report_4d4550Ev");
+    void f4d4550() __asm__("__ZN4E3Gs27script_report_current_errorEv");
     void f4d05e0(unsigned, int *) __asm__("__ZN10GameScript13exec_value_svE11ScriptValue");
 };
 struct E3Un {
@@ -36,31 +36,31 @@ struct E3Un {
     char p54c[0x5dc - 0x54c];
     E3Un() __asm__("__ZN5ArmyCC1Ev");
     ~E3Un() __asm__("__ZN5ArmyCD1Ev");
-    int f415610(E3Un *) __asm__("__ZN5ArmyH14army_tu_415610EPS_");
-    int f415770(E3Un *) __asm__("__ZN5ArmyH14army_tu_415770EPS_");
-    void f415170(E3Un *, unsigned) __asm__("__ZN5ArmyU14army_tu_415170EPS_j");
+    int f415610(E3Un *) __asm__("__ZN5ArmyH19army_can_merge_withEPS_");
+    int f415770(E3Un *) __asm__("__ZN5ArmyH25army_merge_refusal_reasonEPS_");
+    void f415170(E3Un *, unsigned) __asm__("__ZN5ArmyU22army_copy_masked_unitsEPS_j");
     int f420620() __asm__("__ZN6ArmySl17army_slot0_420620Ev");
     int f458170() __asm__("__Z16gate_state_not_7v");
     unsigned f407d80() __asm__("__ZN4G1BT22army_flag_bit11_407d80Ev");
-    int f4c1cf0() __asm__("__ZN5G8Ent7f4c1cf0Ev");
-    void f41ed80(int) __asm__("__ZN7A41ed8014army_tu_41ed80Ei");
+    int army_is_prisoner() __asm__("__ZN5G8Ent16army_is_prisonerEv");
+    void f41ed80(int) __asm__("__ZN7A41ed8016army_play_speechEi");
     void f4117f0(int) __asm__("__ZN5ArmyH14army_tu_4117f0Ej");
 char lom_gap_9[64]; };
 struct E3Sl {
     char p[0x400];
-    E3Un *f52d240() __asm__("__ZN4G12Z7f52d240Ev");
-    unsigned f52d190() __asm__("__ZN5G12Z57f52d190Ev");
-    void f52d290(int) __asm__("__ZN5G12Bt7f52d290Ei");
-    void f52d320(int) __asm__("__ZN5G12Bt7f52d320Ei");
-    void f52d390(int) __asm__("__ZN5G12Bt7f52d390Ei");
+    E3Un *sel_find_current_army() __asm__("__ZN4G12Z21sel_find_current_armyEv");
+    unsigned sel_get_current_unit_mask() __asm__("__ZN5G12Z525sel_get_current_unit_maskEv");
+    void sel_select_city(int) __asm__("__ZN5G12Bt15sel_select_cityEi");
+    void sel_select_building(int) __asm__("__ZN5G12Bt19sel_select_buildingEi");
+    void sel_select_terrain_sprite(int) __asm__("__ZN5G12Bt25sel_select_terrain_spriteEi");
     int f52b640(int) __asm__("__ZN5G12Bt7f52b640Ei");
     void f530440(E3Un *) __asm__("__lom_abi_1c91550b59");
-    void f52c0c0(int, int, int, int, int) __asm__("__ZN4E4Gg17group_move_52c0c0Eiiiii");
+    void f52c0c0(int, int, int, int, int) __asm__("__ZN4E4Gg14sel_group_moveEiiiii");
 };
 struct E3Tb { E3Un *f482ac0(int, int) __asm__("__ZN9GameState4findEii"); E3Un *f485080(int, int) __asm__("__ZN9GameState11lookup_armyEii"); void f487e80(int, int) __asm__("__lom_abi_a23f9b20f4"); void f487dc0(int, int) __asm__("__lom_abi_d38bb25248"); };
-struct E3Mp { int f4a6e60(int, int) __asm__("__ZN3Map7find_idEii"); int f4a6180(int, int) __asm__("__ZN10MapX4a61809fn_4a6180Eii"); };
+struct E3Mp { int f4a6e60(int, int) __asm__("__ZN3Map7find_idEii"); int f4a6180(int, int) __asm__("__ZN10MapX4a618017map_loc_at_screenEii"); };
 struct E3Ob { void f4ba870() __asm__("__ZN4G8Ev7f4ba870Ev"); };
-struct E3G { void f473930() __asm__("__ZN5G4CUi7f473930Ev"); };
+struct E3G { void tooltip_hide() __asm__("__ZN5G4CUi12tooltip_hideEv"); };
 struct E3Sg { int a; char p[0x3fc]; void f530390() __asm__("__ZN4G12Z7f530390Ev"); };
 struct E3Sc {
     char p0[0x23090];
@@ -83,7 +83,7 @@ struct E3Sc {
     void click_503250(int a, int b, int c);
 };
 extern E3Tb g_5aa12c;
-extern int g_5a7d8c;
+extern int local_player_record_index;
 extern int g_5aec24;
 extern E3Ob g_5a9ddc;
 extern E3G g_5a9e04;
@@ -93,7 +93,7 @@ void E3Sc::click_503250(int a, int b, int c)
     E3Un *x, *c1, *c2, *c3, *o, *cur;
     int id;
     int have = 0;
-    g_5a9e04.f473930();
+    g_5a9e04.tooltip_hide();
     id = m29e70.f4a6e60(a, b);
     E3Un *u1 = g_5aa12c.f482ac0(id, 1);
     g_5aec24 = -1;
@@ -106,9 +106,9 @@ void E3Sc::click_503250(int a, int b, int c)
     c2 = tb->f482ac0(id, 2);
     c3 = tb->f482ac0(id, 3);
     c1 = tb->f482ac0(id, 1);
-    cur = o = m232a8[m232a4].f52d240();
+    cur = o = m232a8[m232a4].sel_find_current_army();
     if (o) {
-        unsigned k = m232a8[m232a4].f52d190();
+        unsigned k = m232a8[m232a4].sel_get_current_unit_mask();
         if (k == 0) k = 0xffffffff;
         o->f415170(&lo, k);
         cur = &lo;
@@ -116,14 +116,14 @@ void E3Sc::click_503250(int a, int b, int c)
     }
     if (x == 0) {
         if (c3 != 0) {
-            if (cur == 0) { m232a8[m232a4].f52d290(id); goto done; }
+            if (cur == 0) { m232a8[m232a4].sel_select_city(id); goto done; }
             if (c3->m1c == cur->m1c && (cur->m30 & 8)) { g_5aa12c.f487dc0(cur->m28, id); goto done; }
             if (c3->m1c != cur->m548 || !(cur->m30 & 8)) goto emit;
             goto pick;
         }
         if (c2 == 0) {
             if (c1 != 0) {
-                if (cur == 0) { m232a8[m232a4].f52d390(id); goto done; }
+                if (cur == 0) { m232a8[m232a4].sel_select_terrain_sprite(id); goto done; }
                 c2 = c1;
                 goto chk;
             }
@@ -135,7 +135,7 @@ void E3Sc::click_503250(int a, int b, int c)
             if (r == cur->m548 && (cur->m30 & 8)) goto pick;
             goto emit;
         }
-        if (cur == 0) { m232a8[m232a4].f52d320(id); goto done; }
+        if (cur == 0) { m232a8[m232a4].sel_select_building(id); goto done; }
     chk:
         if (c2->m1c == cur->m1c && (cur->m30 & 8)) { g_5aa12c.f487dc0(cur->m28, id); goto done; }
         if (c2->m1c == cur->m548 && (cur->m30 & 8)) goto pick;
@@ -146,24 +146,24 @@ void E3Sc::click_503250(int a, int b, int c)
     if (x->f420620() && x->f458170()) { m252e0 = -1; goto done; }
     if (x == cur || x == o) {
         if ((c2 == 0 || !(c2->m30 & 2)) && (c3 == 0 || !(c3->m30 & 2)) && (c1 == 0 || !(c1->m30 & 2))) {
-            if (x->f407d80() == 0 && x->f4c1cf0() == 0) x->f41ed80(0x17);
+            if (x->f407d80() == 0 && x->army_is_prisoner() == 0) x->f41ed80(0x17);
             m23090->f4d05e0(m25714, m25718);
         } else {
             ((E3Ar *)&g_584ae8)->f503040(1);
-            ((E3Sg *)&g_5a7d90[g_5a7d8c])->f530390();
+            ((E3Sg *)&g_5a7d90[local_player_record_index])->f530390();
             ((E3Ar *)&g_584ae8)->f503040(0);
         }
         goto done;
     }
     if (cur == 0) {
         if (m232a8[m232a4].f52b640(id)) {
-            if (x->f407d80() == 0 && x->f4c1cf0() == 0) x->f41ed80(0x17);
+            if (x->f407d80() == 0 && x->army_is_prisoner() == 0) x->f41ed80(0x17);
             m23090->f4d05e0(m25714, m25718);
             g_5a9ddc.f4ba870();
         }
         goto done;
     }
-    if (cur->f415610(x) == 0 && x->m48 == ((E3Sg *)&g_5a7d90[g_5a7d8c])->a) {
+    if (cur->f415610(x) == 0 && x->m48 == ((E3Sg *)&g_5a7d90[local_player_record_index])->a) {
         int t = cur->f415770(x);
         E3Pq *q = m23090;
         if (q->q54 == 0) {

@@ -2,5 +2,5 @@
 #include "../../include/lom/game/script/ops_f.h"
 void __cdecl op_getinfectproc(GameScript *vm)
 {
-    vm_push_valarg(vm, g_5d3810);
+    vm_push_valarg(vm, infect_proc);
 }

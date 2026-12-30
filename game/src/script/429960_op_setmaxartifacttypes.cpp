@@ -8,6 +8,6 @@ void __cdecl op_setmaxartifacttypes(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B427c20 *)g_5cd340)->f427c20(a))
+    if (!((B427c20 *)g_5cd340)->art_type_table_alloc(a))
         vm->set_error_message(g_555dcc);
 }

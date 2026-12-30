@@ -49,26 +49,26 @@ add_executable(lomse
   link/thisret.s
   link/vtables.s
   ../platform/src/state/lom_state_names.cpp
-  src/engine/401000_game_free_obj_401000.cpp
+  src/engine/401000_free_engine_block.cpp
   src/engine/401020_army_helper_401020.cpp
-  src/engine/4010d0_army_init_4010d0.cpp
+  src/engine/4010d0_army_reset_order_to_idle.cpp
   src/engine/401100_army_helper_401100.cpp
   src/engine/401120_army_helper_401120.cpp
   src/engine/401160_cls9_helper_401160.cpp
-  src/engine/401570_army_dispatch_401570.cpp
+  src/engine/401570_army_dispatch_order.cpp
   src/engine/401730_army_helper_401730.cpp
-  src/engine/401760_army_helper_401760.cpp
-  src/engine/4017b0_army_helper_4017b0.cpp
-  src/engine/401810_army_best_target_401810.cpp
+  src/engine/401760_army_find_nearest_enemy_around.cpp
+  src/engine/4017b0_army_nearest_enemy_visit.cpp
+  src/engine/401810_army_find_best_enemy_by_score.cpp
   src/engine/4019f0_army_attack_gate_4019f0.cpp
   src/engine/401a60_army_helper_401a60.cpp
   src/engine/401d20_army_chase_401d20.cpp
   src/engine/401f50_army_helper_401f50.cpp
-  src/engine/401fd0_army_helper_401fd0.cpp
+  src/engine/401fd0_army_face_order_target.cpp
   src/engine/402020_army_flee_dir_402020.cpp
   src/engine/402140_army_helper_402140.cpp
-  src/engine/402150_army_helper_402150.cpp
-  src/engine/402200_army_helper_402200.cpp
+  src/engine/402150_army_find_adjacent_enemy.cpp
+  src/engine/402200_army_count_neighbours_at.cpp
   src/engine/4022c0_army_helper_4022c0.cpp
   src/engine/402330_army_helper_402330.cpp
   src/engine/402740_army_approach_402740.cpp
@@ -80,240 +80,240 @@ add_executable(lomse
   src/engine/403380_army_helper_403380.cpp
   src/engine/403390_army_helper_403390.cpp
   src/engine/403640_army_melee_403640.cpp
-  src/engine/403780_army_nearest_enemy_403780.cpp
+  src/engine/403780_army_find_attacker_of.cpp
   src/engine/403880_army_helper_403880.cpp
   src/engine/403920_army_pursue_403920.cpp
   src/engine/403a90_army_strike_403a90.cpp
-  src/engine/403c30_army_helper_403c30.cpp
+  src/engine/403c30_army_end_order_and_hold_here.cpp
   src/engine/403c50_army_dispatch_target_403c50.cpp
   src/engine/403d30_army_hold_403d30.cpp
   src/engine/403e10_army_helper_403e10.cpp
   src/engine/403eb0_army_helper_403eb0.cpp
-  src/engine/403f50_army_helper_403f50.cpp
-  src/engine/404000_army_step_404000.cpp
+  src/engine/403f50_army_order_move_to_dest.cpp
+  src/engine/404000_army_order_move_and_face.cpp
   src/engine/4040e0_army_arrive_4040e0.cpp
-  src/engine/4041e0_army_next_leg_4041e0.cpp
+  src/engine/4041e0_army_path_next_leg.cpp
   src/engine/4042b0_army_helper_4042b0.cpp
-  src/engine/404370_army_helper_404370.cpp
+  src/engine/404370_army_order_follow_route.cpp
   src/engine/404410_army_patrol_404410.cpp
   src/engine/404520_army_helper_404520.cpp
-  src/engine/4045a0_army_approach_step_4045a0.cpp
+  src/engine/4045a0_army_attack_target_if_in_range.cpp
   src/engine/4046f0_army_engage_step_4046f0.cpp
   src/engine/404830_fn_404830.cpp
   src/engine/404ae0_army_react_404ae0.cpp
   src/engine/404d00_army_helper_404d00.cpp
-  src/engine/404d50_army_set_cmd_move_404d50.cpp
+  src/engine/404d50_army_command_move_to.cpp
   src/engine/404da0_army_set_cmd_move_blk_404da0.cpp
-  src/engine/404e30_army_cmd_xy_404e30.cpp
+  src/engine/404e30_army_command_safe_move_xy.cpp
   src/engine/404e60_army_cmd_attack_msg_404e60.cpp
   src/engine/404ee0_army_cmd_join_404ee0.cpp
-  src/engine/404f60_army_cmd_set_move_404f60.cpp
-  src/engine/404f90_army_cmd_attack_404f90.cpp
+  src/engine/404f60_army_command_set_move_arg.cpp
+  src/engine/404f90_army_command_attack.cpp
   src/engine/405020_army_cmd_30_405020.cpp
-  src/engine/405070_cls4_helper_405070.cpp
-  src/engine/4050e0_army_cmd_15_4050e0.cpp
-  src/engine/405130_army_cmd_attack_siege_405130.cpp
-  src/engine/4051f0_army_cmd_6_4051f0.cpp
-  src/engine/405260_spell_post_packet_405260.cpp
+  src/engine/405070_spell_send_cast_command.cpp
+  src/engine/4050e0_army_command_berserk.cpp
+  src/engine/405130_army_command_aimed_attack.cpp
+  src/engine/4051f0_army_command_subdue.cpp
+  src/engine/405260_spell_send_magic_attack.cpp
   src/engine/4052d0_army_post_command_4052d0.cpp
-  src/engine/405440_army_apply_command_405440.cpp
+  src/engine/405440_army_apply_command.cpp
   src/engine/4057d0_army_pick_ally_4057d0.cpp
-  src/engine/4058e0_army_load_order_4058e0.cpp
-  src/engine/405a00_army_flag1_405a00.cpp
+  src/engine/4058e0_army_load_order_from_command.cpp
+  src/engine/405a00_army_order_is_damaging_target.cpp
   src/engine/405a10_army_flag_loc_405a10.cpp
   src/engine/405a30_army_flag_loc2_405a30.cpp
   src/engine/405fe0_map_check_405fe0.cpp
   src/engine/406000_map_mask_406000.cpp
-  src/engine/406020_army_flag1_find_406020.cpp
-  src/engine/406050_army_nearest_enemy_406050.cpp
-  src/engine/406140_army_nearest_owner_406140.cpp
-  src/engine/4061f0_army_nearest_excl_4061f0.cpp
-  src/engine/4062c0_army_threatened_4062c0.cpp
-  src/engine/406380_army_threatened2_406380.cpp
-  src/engine/406460_army_threat_count_406460.cpp
-  src/engine/406510_map_collect_near_406510.cpp
-  src/engine/406610_map_collect_owner_406610.cpp
-  src/engine/4066e0_map_sum_slots_4066e0.cpp
-  src/engine/406810_map_compare_owners_406810.cpp
-  src/engine/406a30_map_count_owner_406a30.cpp
-  src/engine/406a80_map_centroid_406a80.cpp
+  src/engine/406020_army_is_damaging_target.cpp
+  src/engine/406050_army_get_nearest_enemy.cpp
+  src/engine/406140_army_get_nearest_enemy_at_loc.cpp
+  src/engine/4061f0_army_get_nearest_enemy_at_loc_excluding.cpp
+  src/engine/4062c0_army_is_being_attacked.cpp
+  src/engine/406380_army_is_group_in_fight.cpp
+  src/engine/406460_army_count_attackers.cpp
+  src/engine/406510_map_enum_armies_in_radius.cpp
+  src/engine/406610_map_enum_player_armies.cpp
+  src/engine/4066e0_player_armies_strength.cpp
+  src/engine/406810_player_armies_strength_compare.cpp
+  src/engine/406a30_player_count_armies.cpp
+  src/engine/406a80_player_armies_center_loc.cpp
   src/engine/406b50_map_centroid_flag_406b50.cpp
-  src/engine/406c00_map_collect_player_406c00.cpp
-  src/engine/406d30_map_best_owner_406d30.cpp
-  src/engine/406e10_map_avg_owner_406e10.cpp
-  src/engine/406ee0_map_min_owner_406ee0.cpp
-  src/engine/406fc0_map_min_owner2_406fc0.cpp
-  src/engine/4070a0_map_max_owner_4070a0.cpp
-  src/engine/407160_map_best_owner3_407160.cpp
+  src/engine/406c00_player_enum_armies_not_in_use.cpp
+  src/engine/406d30_player_fastest_free_army.cpp
+  src/engine/406e10_player_armies_average_speed.cpp
+  src/engine/406ee0_player_slowest_free_army.cpp
+  src/engine/406fc0_player_cheapest_free_army.cpp
+  src/engine/4070a0_player_strongest_army.cpp
+  src/engine/407160_player_longest_missile_army.cpp
   src/engine/407270_map_find_slot_407270.cpp
-  src/engine/4072f0_army_nearest_loc_4072f0.cpp
+  src/engine/4072f0_army_nearest_retreat_loc.cpp
   src/engine/407380_map_nearest_loc_407380.cpp
   src/engine/4073f0_army_helper_4073f0.cpp
-  src/engine/407480_army_path_set_407480.cpp
-  src/engine/4074b0_army_helper_4074b0.cpp
-  src/engine/407500_army_path_current_407500.cpp
-  src/engine/407550_map_post_move_packet_407550.cpp
-  src/engine/407620_army_post_packet_407620.cpp
+  src/engine/407480_army_path_set_points.cpp
+  src/engine/4074b0_army_path_next_point.cpp
+  src/engine/407500_army_path_current_point.cpp
+  src/engine/407550_army_send_distract_to_loc.cpp
+  src/engine/407620_army_send_distract_army_xy.cpp
   src/engine/4076f0_army_post_packet2_4076f0.cpp
-  src/engine/4077b0_army_post_path_4077b0.cpp
-  src/engine/407860_combat_set_cmd_17_407860.cpp
-  src/engine/4078c0_combat_set_cmd_14_4078c0.cpp
+  src/engine/4077b0_army_send_waypoints_attack.cpp
+  src/engine/407860_army_command_flee.cpp
+  src/engine/4078c0_army_command_surrender.cpp
   src/engine/407900_combat_rally_group_407900.cpp
   src/engine/407a10_army_find_ally_407a10.cpp
   src/engine/407ba0_diplomacy_flag_bit25_407ba0.cpp
   src/engine/407bb0_spells_slot_query_a_407bb0.cpp
-  src/engine/407be0_army_slot_query_b_407be0.cpp
-  src/engine/407c10_diplomacy_post_msg_17_407c10.cpp
+  src/engine/407be0_army_slot_can_spit_web.cpp
+  src/engine/407c10_army_send_rally_command.cpp
   src/engine/407c70_combat_set_cmd_1a_407c70.cpp
-  src/engine/407cc0_diplomacy_set_mode_407cc0.cpp
-  src/engine/407cf0_combat_set_cmd_3_407cf0.cpp
+  src/engine/407cc0_army_set_stealth_mode.cpp
+  src/engine/407cf0_army_command_safe_attack.cpp
   src/engine/407d50_combat_unit_blocked_flags_407d50.cpp
-  src/engine/407d60_army_flag_bit10_407d60.cpp
+  src/engine/407d60_army_is_retreated.cpp
   src/engine/407d70_army_flag_bit28_407d70.cpp
   src/engine/407d80_army_flag_bit11_407d80.cpp
   src/engine/407d90_army_collect_group_407d90.cpp
   src/engine/407e80_army_alert_allies_407e80.cpp
-  src/engine/407fd0_army_helper_407fd0.cpp
+  src/engine/407fd0_army_step_toward.cpp
   src/engine/4087b0_army_helper_4087b0.cpp
   src/engine/408870_army_attack_step_408870.cpp
   src/engine/408a60_army_try_shoot_408a60.cpp
   src/engine/4094d0_army_helper_4094d0.cpp
-  src/engine/409550_combat_avg_unit_stat_409550.cpp
-  src/engine/409840_combat_densest_unit_409840.cpp
+  src/engine/409550_player_average_missile_range.cpp
+  src/engine/409840_player_densest_army.cpp
   src/engine/409b90_army_helper_409b90.cpp
   src/engine/409bc0_army_helper_409bc0.cpp
-  src/engine/409c00_spells_set_cmd_18_409c00.cpp
-  src/engine/409c50_script_set_cmd_19_409c50.cpp
+  src/engine/409c00_army_command_cast_breath.cpp
+  src/engine/409c50_army_command_spit_web.cpp
   src/engine/409ca0_army_pick_ally_409ca0.cpp
-  src/engine/409f70_combat_neighbour_cell_409f70.cpp
-  src/engine/40a0e0_combat_pick_target_dir_40a0e0.cpp
-  src/engine/40a840_army_helper_40a840.cpp
-  src/engine/40a8b0_army_helper_40a8b0.cpp
+  src/engine/409f70_combat_cone_cell.cpp
+  src/engine/40a0e0_combat_best_cone_target.cpp
+  src/engine/40a840_army_is_in_cone.cpp
+  src/engine/40a8b0_army_find_cone_dir.cpp
   src/engine/40a970_city_slot_is_type22_40a970.cpp
   src/engine/40a9a0_cls9_helper_40a9a0.cpp
   src/engine/40a9d0_cls9_helper_40a9d0.cpp
-  src/engine/40ae20_combat_cmd_class_40ae20.cpp
-  src/engine/40aeb0_diplomacy_post_msg_45_40aeb0.cpp
-  src/engine/40af20_combat_replay_cmd_40af20.cpp
-  src/engine/40afc0_time_flush_cmds_40afc0.cpp
+  src/engine/40ae20_army_command_argument_class.cpp
+  src/engine/40aeb0_net_send_command_batch.cpp
+  src/engine/40af20_army_apply_command_batch.cpp
+  src/engine/40afc0_army_flush_pending_commands.cpp
   src/engine/40b0b0_time_push_frame_40b0b0.cpp
   src/engine/40b0d0_time_pop_frame_40b0d0.cpp
-  src/engine/40b0e0_time_restore_stack_40b0e0.cpp
-  src/engine/40b180_time_write_stack_40b180.cpp
-  src/engine/40b2b0_time_node_read_40b2b0.cpp
-  src/engine/40b3d0_time_list_init_40b3d0.cpp
-  src/engine/40b3f0_time_list_free_40b3f0.cpp
-  src/engine/40b460_time_list_insert_40b460.cpp
-  src/engine/40b4d0_time_list_remove_40b4d0.cpp
-  src/engine/40b550_time_list_alloc_40b550.cpp
-  src/engine/40b5d0_time_list_recycle_40b5d0.cpp
-  src/engine/40b5e0_time_list_clear_40b5e0.cpp
-  src/engine/40b620_time_list_run_40b620.cpp
-  src/engine/40b6d0_time_list_load_40b6d0.cpp
-  src/engine/40b7d0_time_list_save_40b7d0.cpp
+  src/engine/40b0e0_tick_alarm_node_fire.cpp
+  src/engine/40b180_tick_alarm_node_write.cpp
+  src/engine/40b2b0_tick_alarm_node_read.cpp
+  src/engine/40b3d0_tick_alarm_list_init.cpp
+  src/engine/40b3f0_tick_alarm_list_free.cpp
+  src/engine/40b460_tick_alarm_list_insert.cpp
+  src/engine/40b4d0_tick_alarm_list_cancel.cpp
+  src/engine/40b550_tick_alarm_node_alloc.cpp
+  src/engine/40b5d0_tick_alarm_node_recycle.cpp
+  src/engine/40b5e0_tick_alarm_list_clear.cpp
+  src/engine/40b620_tick_alarm_list_run.cpp
+  src/engine/40b6d0_tick_alarm_list_load.cpp
+  src/engine/40b7d0_tick_alarm_list_save.cpp
   src/engine/40bb10_time_node_ctor_40bb10.cpp
   src/engine/40bb30_time_node_dtor_40bb30.cpp
-  src/engine/40bb40_time_node_fire_40bb40.cpp
-  src/engine/40bbe0_time_node_write_40bbe0.cpp
-  src/engine/40bd10_time_node_read_40bd10.cpp
-  src/engine/40be50_time_list_free_40be50.cpp
-  src/engine/40bec0_time_list_insert_40bec0.cpp
-  src/engine/40bf30_time_list_remove_40bf30.cpp
-  src/engine/40bfb0_time_list_alloc_40bfb0.cpp
-  src/engine/40c030_time_list_recycle_40c030.cpp
-  src/engine/40c040_time_list_clear_40c040.cpp
-  src/engine/40c080_time_list_run_40c080.cpp
-  src/engine/40c130_time_list_load_40c130.cpp
-  src/engine/40c230_time_list_save_40c230.cpp
+  src/engine/40bb40_turn_alarm_node_fire.cpp
+  src/engine/40bbe0_turn_alarm_node_write.cpp
+  src/engine/40bd10_turn_alarm_node_read.cpp
+  src/engine/40be50_turn_alarm_list_free.cpp
+  src/engine/40bec0_turn_alarm_list_insert.cpp
+  src/engine/40bf30_turn_alarm_list_cancel.cpp
+  src/engine/40bfb0_turn_alarm_node_alloc.cpp
+  src/engine/40c030_turn_alarm_node_recycle.cpp
+  src/engine/40c040_turn_alarm_list_clear.cpp
+  src/engine/40c080_turn_alarm_list_run.cpp
+  src/engine/40c130_turn_alarm_list_load.cpp
+  src/engine/40c230_turn_alarm_list_save.cpp
   src/engine/40c580_time_node_ctor_40c580.cpp
   src/engine/40c5a0_time_node_dtor_40c5a0.cpp
-  src/engine/40c5b0_army_helper_40c5b0.cpp
-  src/engine/40c650_time_node_write_40c650.cpp
-  src/engine/40c700_time_node_read_40c700.cpp
-  src/engine/40c7a0_time_list_init_40c7a0.cpp
-  src/engine/40c7b0_time_list_free_40c7b0.cpp
-  src/engine/40c820_time_list_post_40c820.cpp
-  src/engine/40c900_time_node_notify_40c900.cpp
+  src/engine/40c5b0_event_alarm_node_fire.cpp
+  src/engine/40c650_event_alarm_node_write.cpp
+  src/engine/40c700_event_alarm_node_read.cpp
+  src/engine/40c7a0_event_alarm_list_init.cpp
+  src/engine/40c7b0_event_alarm_list_free.cpp
+  src/engine/40c820_event_alarm_list_insert.cpp
+  src/engine/40c900_event_alarm_broadcast.cpp
   src/engine/40c940_time_node_post_40c940.cpp
-  src/engine/40c9c0_time_list_remove_40c9c0.cpp
-  src/engine/40ca40_time_list_find_40ca40.cpp
-  src/engine/40ca70_time_list_alloc_40ca70.cpp
-  src/engine/40caf0_time_list_recycle_40caf0.cpp
-  src/engine/40cb00_time_list_clear_40cb00.cpp
-  src/engine/40cb30_list_tu_40cb30.cpp
-  src/engine/40cbf0_time_list_load_40cbf0.cpp
-  src/engine/40ccf0_time_list_save_40ccf0.cpp
+  src/engine/40c9c0_event_alarm_list_cancel.cpp
+  src/engine/40ca40_event_alarm_list_find_by_key.cpp
+  src/engine/40ca70_event_alarm_node_alloc.cpp
+  src/engine/40caf0_event_alarm_node_recycle.cpp
+  src/engine/40cb00_event_alarm_list_clear.cpp
+  src/engine/40cb30_event_alarm_list_fire_key.cpp
+  src/engine/40cbf0_event_alarm_list_load.cpp
+  src/engine/40ccf0_event_alarm_list_save.cpp
   src/engine/40d2e0_army_node_ctor_40d2e0.cpp
   src/engine/40d300_army_node_dtor_40d300.cpp
-  src/engine/40d310_army_helper_40d310.cpp
-  src/engine/40d3b0_army_node_write_40d3b0.cpp
-  src/engine/40d4a0_tu_40d4a0.cpp
-  src/engine/40d580_tu_40d580.cpp
-  src/engine/40d5f0_tu_40d5f0.cpp
-  src/engine/40d660_tu_40d660.cpp
-  src/engine/40d6e0_tu_40d6e0.cpp
+  src/engine/40d310_move_alarm_node_fire.cpp
+  src/engine/40d3b0_move_alarm_node_write.cpp
+  src/engine/40d4a0_move_alarm_node_read.cpp
+  src/engine/40d580_move_alarm_list_free.cpp
+  src/engine/40d5f0_move_alarm_list_insert.cpp
+  src/engine/40d660_move_alarm_list_cancel.cpp
+  src/engine/40d6e0_move_alarm_node_alloc.cpp
   src/engine/40d760_tu_40d760.cpp
   src/engine/40d770_fn_40d770.cpp
-  src/engine/40d8f0_tu_40d8f0.cpp
-  src/engine/40d9f0_tu_40d9f0.cpp
+  src/engine/40d8f0_move_alarm_list_load.cpp
+  src/engine/40d9f0_move_alarm_list_save.cpp
   src/engine/40dcd0_tu_40dcd0.cpp
   src/engine/40dcf0_tu_40dcf0.cpp
-  src/engine/40dd00_army_helper_40dd00.cpp
-  src/engine/40dda0_tu_40dda0.cpp
-  src/engine/40deb0_tu_40deb0.cpp
+  src/engine/40dd00_discover_alarm_node_fire.cpp
+  src/engine/40dda0_discover_alarm_node_write.cpp
+  src/engine/40deb0_discover_alarm_node_read.cpp
   src/engine/40dfb0_tu_40dfb0.cpp
-  src/engine/40e040_tu_40e040.cpp
-  src/engine/40e0b0_tu_40e0b0.cpp
-  src/engine/40e120_tu_40e120.cpp
-  src/engine/40e1a0_tu_40e1a0.cpp
+  src/engine/40e040_discover_alarm_list_free.cpp
+  src/engine/40e0b0_discover_alarm_list_insert.cpp
+  src/engine/40e120_discover_alarm_list_cancel.cpp
+  src/engine/40e1a0_discover_alarm_node_alloc.cpp
   src/engine/40e220_tu_40e220.cpp
   src/engine/40e250_fn_40e250.cpp
-  src/engine/40e3e0_tu_40e3e0.cpp
-  src/engine/40e4e0_tu_40e4e0.cpp
+  src/engine/40e3e0_discover_alarm_list_load.cpp
+  src/engine/40e4e0_discover_alarm_list_save.cpp
   src/engine/40eb30_tu_40eb30.cpp
   src/engine/40eb60_tu_40eb60.cpp
-  src/engine/40eb70_tu_40eb70.cpp
-  src/engine/40ec50_tu_40ec50.cpp
-  src/engine/40ed80_tu_40ed80.cpp
-  src/engine/40eec0_tu_40eec0.cpp
-  src/engine/40ef60_tu_40ef60.cpp
-  src/engine/40efd0_tu_40efd0.cpp
-  src/engine/40f070_tu_40f070.cpp
-  src/engine/40f0b0_tu_40f0b0.cpp
-  src/engine/40f140_tu_40f140.cpp
+  src/engine/40eb70_champion_brain_run.cpp
+  src/engine/40ec50_champion_brain_write.cpp
+  src/engine/40ed80_champion_brain_read.cpp
+  src/engine/40eec0_champion_brain_locate_owner.cpp
+  src/engine/40ef60_champion_brain_list_free.cpp
+  src/engine/40efd0_champion_brain_list_set.cpp
+  src/engine/40f070_champion_brain_send.cpp
+  src/engine/40f0b0_champion_brain_receive.cpp
+  src/engine/40f140_champion_brain_list_remove.cpp
   src/engine/40f1c0_tu_40f1c0.cpp
-  src/engine/40f220_tu_40f220.cpp
-  src/engine/40f3a0_tu_40f3a0.cpp
-  src/engine/40f420_tu_40f420.cpp
-  src/engine/40f430_tu_40f430.cpp
+  src/engine/40f220_champion_brain_list_enum_matching.cpp
+  src/engine/40f3a0_champion_brain_alloc.cpp
+  src/engine/40f420_champion_brain_recycle.cpp
+  src/engine/40f430_champion_brain_list_clear.cpp
   src/engine/40f460_tu_40f460.cpp
-  src/engine/40f4e0_tu_40f4e0.cpp
-  src/engine/40f500_tu_40f500.cpp
-  src/engine/40f600_tu_40f600.cpp
-  src/engine/4102e0_tu_4102e0.cpp
+  src/engine/40f4e0_champion_brain_list_find.cpp
+  src/engine/40f500_champion_brain_list_load.cpp
+  src/engine/40f600_champion_brain_list_save.cpp
+  src/engine/4102e0_army_find_champion_with_brain.cpp
   src/engine/410b40_tu_410b40.cpp
   src/engine/410b50_tu_410b50.cpp
   src/engine/410b60_tu_410b60.cpp
   src/engine/410b70_tu_410b70.cpp
-  src/engine/410b80_tu_410b80.cpp
-  src/engine/410b90_tu_410b90.cpp
+  src/engine/410b80_static_init_tick_alarm_list_atexit.cpp
+  src/engine/410b90_static_dtor_tick_alarm_list.cpp
   src/engine/410ba0_tu_410ba0.cpp
   src/engine/410bb0_tu_410bb0.cpp
   src/engine/410c10_tu_410c10.cpp
   src/engine/410c20_tu_410c20.cpp
   src/engine/410c30_tu_410c30.cpp
   src/engine/410c40_tu_410c40.cpp
-  src/engine/410c50_tu_410c50.cpp
-  src/engine/410c60_tu_410c60.cpp
+  src/engine/410c50_static_init_turn_alarm_list_atexit.cpp
+  src/engine/410c60_static_dtor_turn_alarm_list.cpp
   src/engine/410c70_tu_410c70.cpp
   src/engine/410c80_tu_410c80.cpp
-  src/engine/410cf0_tu_410cf0.cpp
-  src/engine/410d10_tu_410d10.cpp
-  src/engine/410d30_tu_410d30.cpp
-  src/engine/410d50_tu_410d50.cpp
-  src/engine/4111d0_tu_4111d0.cpp
-  src/engine/411220_tu_411220.cpp
-  src/engine/411520_army_init_411520.cpp
+  src/engine/410cf0_script_set_current_tick_alarm_data.cpp
+  src/engine/410d10_script_get_current_tick_alarm_data.cpp
+  src/engine/410d30_script_set_current_turn_alarm_data.cpp
+  src/engine/410d50_script_get_current_turn_alarm_data.cpp
+  src/engine/4111d0_callback_message_send.cpp
+  src/engine/411220_callback_message_receive.cpp
+  src/engine/411520_army_init_fields.cpp
   src/engine/411610_army_ctor.cpp
   src/engine/4116b0_army_tu_4116b0.cpp
   src/engine/411760_army_tu_411760.cpp
@@ -324,10 +324,10 @@ add_executable(lomse
   src/engine/411b50_army_tu_411b50.cpp
   src/engine/411ba0_army_tu_411ba0.cpp
   src/engine/412090_army_write_412090.cpp
-  src/engine/4122a0_army_tu_4122a0.cpp
+  src/engine/4122a0_army_read.cpp
   src/engine/412590_army_read_412590.cpp
-  src/engine/413180_army_tu_413180.cpp
-  src/engine/4131a0_army_tu_4131a0.cpp
+  src/engine/413180_army_nearest_free_loc.cpp
+  src/engine/4131a0_map_find_free_loc_spiral.cpp
   src/engine/413500_army_tu_413500.cpp
   src/engine/413530_army_tu_413530.cpp
   src/engine/413550_army_tu_413550.cpp
@@ -336,34 +336,34 @@ add_executable(lomse
   src/engine/4142e0_army_turn_4142e0.cpp
   src/engine/414430_army_tu_414430.cpp
   src/engine/414b10_army_vslot10_414b10.cpp
-  src/engine/414b80_army_tu_414b80.cpp
+  src/engine/414b80_army_any_boat_in_mask.cpp
   src/engine/414be0_army_tu_414be0.cpp
   src/engine/414c40_army_tu_414c40.cpp
   src/engine/414ca0_army_tu_414ca0.cpp
   src/engine/414d00_army_tu_414d00.cpp
-  src/engine/414e50_army_tu_414e50.cpp
-  src/engine/415170_army_tu_415170.cpp
-  src/engine/415430_army_tu_415430.cpp
-  src/engine/415470_army_tu_415470.cpp
-  src/engine/4154a0_army_tu_4154a0.cpp
+  src/engine/414e50_army_split_units.cpp
+  src/engine/415170_army_copy_masked_units.cpp
+  src/engine/415430_army_count_champions.cpp
+  src/engine/415470_unit_slot_is_boat.cpp
+  src/engine/4154a0_army_count_boats.cpp
   src/engine/4154e0_army_tu_4154e0.cpp
   src/engine/4155c0_army_tu_4155c0.cpp
-  src/engine/415610_army_tu_415610.cpp
-  src/engine/415770_army_tu_415770.cpp
-  src/engine/415940_army_tu_415940.cpp
-  src/engine/415a60_army_tu_415a60.cpp
+  src/engine/415610_army_can_merge_with.cpp
+  src/engine/415770_army_merge_refusal_reason.cpp
+  src/engine/415940_army_merge_into.cpp
+  src/engine/415a60_army_give_items_to_champion.cpp
   src/engine/415b10_army_tu_415b10.cpp
-  src/engine/415c20_army_tu_415c20.cpp
-  src/engine/415e90_army_tu_415e90.cpp
-  src/engine/415fd0_army_tu_415fd0.cpp
-  src/engine/4163a0_army_tu_4163a0.cpp
+  src/engine/415c20_army_sort_slots.cpp
+  src/engine/415e90_army_can_add_unit.cpp
+  src/engine/415fd0_army_merge.cpp
+  src/engine/4163a0_army_append_slot.cpp
   src/engine/416400_army_tu_416400.cpp
-  src/engine/416450_army_tu_416450.cpp
-  src/engine/4164e0_army_tu_4164e0.cpp
+  src/engine/416450_army_insert_slot.cpp
+  src/engine/4164e0_army_remove_slot.cpp
   src/engine/4165d0_army_vslot17_4165d0.cpp
   src/engine/4166d0_army_tu_4166d0.cpp
   src/engine/416a30_army_tu_416a30.cpp
-  src/engine/416a70_army_is_current_416a70.cpp
+  src/engine/416a70_army_owned_by_current_player.cpp
   src/engine/416a90_army_vslot5_416a90.cpp
   src/engine/4176d0_army_tu_4176d0.cpp
   src/engine/417800_army_tu_417800.cpp
@@ -372,21 +372,21 @@ add_executable(lomse
   src/engine/418f10_army_copy_base_418f10.cpp
   src/engine/418f30_army_player_flag_418f30.cpp
   src/engine/418f70_army_tu_418f70.cpp
-  src/engine/4192c0_army_tu_4192c0.cpp
-  src/engine/419360_army_tu_419360.cpp
-  src/engine/4193e0_army_tu_4193e0.cpp
+  src/engine/4192c0_army_min_movement_left.cpp
+  src/engine/419360_army_spend_movement.cpp
+  src/engine/4193e0_army_turn_toward.cpp
   src/engine/419440_army_slot_flag_419440.cpp
   src/engine/419460_army_flag_419460.cpp
   src/engine/419490_army_tu_419490.cpp
   src/engine/419520_army_tu_419520.cpp
   src/engine/419590_army_tu_419590.cpp
-  src/engine/419640_army_tu_419640.cpp
+  src/engine/419640_army_sidestep_blocker.cpp
   src/engine/419ae0_army_vslot11_419ae0.cpp
   src/engine/419af0_army_tu_419af0.cpp
   src/engine/419ba0_army_tu_419ba0.cpp
   src/engine/419cd0_army_dtor_419cd0.cpp
-  src/engine/419d00_army_copy_419d00.cpp
-  src/engine/419f30_army_tu_419f30.cpp
+  src/engine/419d00_army_copy_snapshot.cpp
+  src/engine/419f30_army_move_tick.cpp
   src/engine/41a7d0_army_vslot6_41a7d0.cpp
   src/engine/41ae30_army_tu_41ae30.cpp
   src/engine/41ae90_army_tu_41ae90.cpp
@@ -398,17 +398,17 @@ add_executable(lomse
   src/engine/41be00_army_tail_41be00.cpp
   src/engine/41be10_army_tu_41be10.cpp
   src/engine/41be20_army_guard_41be20.cpp
-  src/engine/41c490_army_tu_41c490.cpp
+  src/engine/41c490_army_data_set_send.cpp
   src/engine/41c510_army_tu_41c510.cpp
-  src/engine/41ca40_army_tu_41ca40.cpp
+  src/engine/41ca40_unit_data_set_send.cpp
   src/engine/41cad0_army_tu_41cad0.cpp
-  src/engine/41cb60_army_tu_41cb60.cpp
-  src/engine/41cdf0_army_tu_41cdf0.cpp
-  src/engine/41cf40_army_tu_41cf40.cpp
+  src/engine/41cb60_army_get_castable_spells.cpp
+  src/engine/41cdf0_army_can_cast_spell.cpp
+  src/engine/41cf40_army_spell_cast_cost.cpp
   src/engine/41cff0_fn_41cff0.cpp
-  src/engine/41d220_army_tu_41d220.cpp
-  src/engine/41d2f0_army_tu_41d2f0.cpp
-  src/engine/41d5f0_army_tu_41d5f0.cpp
+  src/engine/41d220_army_set_facing.cpp
+  src/engine/41d2f0_army_set_owner.cpp
+  src/engine/41d5f0_script_set_army_data.cpp
   src/engine/41da00_army_reset_41da00.cpp
   src/engine/41da20_army_slot_41da20.cpp
   src/engine/41da40_army_tu_41da40.cpp
@@ -417,38 +417,38 @@ add_executable(lomse
   src/engine/41dc10_army_tu_41dc10.cpp
   src/engine/41dc40_army_tu_41dc40.cpp
   src/engine/41dcc0_fn_41dcc0.cpp
-  src/engine/41de50_army_tu_41de50.cpp
+  src/engine/41de50_script_set_unit_data.cpp
   src/engine/41e0d0_army_tu_41e0d0.cpp
-  src/engine/41e170_army_tu_41e170.cpp
+  src/engine/41e170_army_remove_units_mask.cpp
   src/engine/41e1b0_army_tu_41e1b0.cpp
-  src/engine/41e200_army_tu_41e200.cpp
+  src/engine/41e200_army_dismiss_unit_send.cpp
   src/engine/41e250_army_tu_41e250.cpp
   src/engine/41e310_army_tu_41e310.cpp
   src/engine/41e380_army_tu_41e380.cpp
   src/engine/41e420_army_apply_slot_moves.cpp
-  src/engine/41e7f0_army_tu_41e7f0.cpp
-  src/engine/41ea40_army_tu_41ea40.cpp
+  src/engine/41e7f0_army_stop_send.cpp
+  src/engine/41ea40_unit_kill_send.cpp
   src/engine/41ea80_army_tu_41ea80.cpp
-  src/engine/41eb70_army_tu_41eb70.cpp
-  src/engine/41ebb0_army_tu_41ebb0.cpp
-  src/engine/41ecf0_army_tu_41ecf0.cpp
-  src/engine/41ed80_army_tu_41ed80.cpp
+  src/engine/41eb70_army_anim_send.cpp
+  src/engine/41ebb0_army_start_state_effects.cpp
+  src/engine/41ecf0_unit_pick_speech_sound.cpp
+  src/engine/41ed80_army_play_speech.cpp
   src/engine/41ee00_army_tu_41ee00.cpp
-  src/engine/41efa0_army_set_state_41efa0.cpp
+  src/engine/41efa0_army_set_state.cpp
   src/engine/41f810_army_tu_41f810.cpp
-  src/engine/41f980_army_get_4c_41f980.cpp
+  src/engine/41f980_army_get_unit_count.cpp
   src/engine/41f990_army_tu_41f990.cpp
   src/engine/41f9d0_army_tu_41f9d0.cpp
   src/engine/41f9e0_army_tail_41f9e0.cpp
   src/engine/41f9f0_army_tu_41f9f0.cpp
   src/engine/41fa00_army_guard_41fa00.cpp
-  src/engine/41fa20_army_tu_41fa20.cpp
-  src/engine/41fa40_formtab_free_41fa40.cpp
-  src/engine/41fa50_army_tu_41fa50.cpp
-  src/engine/41fac0_army_tu_41fac0.cpp
-  src/engine/41faf0_army_tri_41faf0.cpp
+  src/engine/41fa20_formation_table_ctor.cpp
+  src/engine/41fa40_formation_table_dtor.cpp
+  src/engine/41fa50_formation_table_alloc.cpp
+  src/engine/41fac0_formation_table_free.cpp
+  src/engine/41faf0_formation_table_get.cpp
   src/engine/41fd40_army_tu_41fd40.cpp
-  src/engine/41fda0_army_tu_41fda0.cpp
+  src/engine/41fda0_army_center_view.cpp
   src/engine/41fde0_fn_41fde0.cpp
   src/engine/41ffb0_fn_41ffb0.cpp
   src/engine/420190_army_reset_state.cpp
@@ -459,102 +459,102 @@ add_executable(lomse
   src/engine/420460_army_get_link_420460.cpp
   src/engine/420470_army_slot0_420470.cpp
   src/engine/420480_army_slot0_420480.cpp
-  src/engine/420490_army_tu_420490.cpp
+  src/engine/420490_army_visibility_for_current_player.cpp
   src/engine/420560_army_tu_420560.cpp
   src/engine/420580_army_player_420580.cpp
-  src/engine/4205e0_army_slot_4205e0.cpp
-  src/engine/420600_army_slot_420600.cpp
+  src/engine/4205e0_army_current_unit_is_ranged.cpp
+  src/engine/420600_army_current_unit_range.cpp
   src/engine/420620_army_slot0_420620.cpp
   src/engine/420630_army_eval_strength.cpp
-  src/engine/4207b0_army_tu_4207b0.cpp
+  src/engine/4207b0_army_masked_movement_mask.cpp
   src/engine/420890_army_tu_420890.cpp
   src/engine/4208d0_army_tu_4208d0.cpp
-  src/engine/420910_army_tu_420910.cpp
-  src/engine/420970_army_tu_420970.cpp
+  src/engine/420910_army_can_step_dir.cpp
+  src/engine/420970_army_can_move_any_direction.cpp
   src/engine/4209c0_army_slot_4209c0.cpp
   src/engine/4209e0_army_best_score.cpp
-  src/engine/420b80_army_tu_420b80.cpp
+  src/engine/420b80_army_order_long_move.cpp
   src/engine/421020_fn_421020.cpp
-  src/engine/421180_army_tu_421180.cpp
+  src/engine/421180_army_begin_step.cpp
   src/engine/421590_army_tu_421590.cpp
   src/engine/4215b0_army_vslot2_4215b0.cpp
   src/engine/421610_army_vslot1_421610.cpp
   src/engine/421670_army_vslot18_421670.cpp
   src/engine/421700_army_vslot3_421700.cpp
   src/engine/4217e0_army_vslot13_4217e0.cpp
-  src/engine/421840_army_tu_421840.cpp
-  src/engine/421880_army_tu_421880.cpp
+  src/engine/421840_army_speed.cpp
+  src/engine/421880_army_partial_strength.cpp
   src/engine/421940_army_tu_421940.cpp
-  src/engine/421960_army_tu_421960.cpp
-  src/engine/4219a0_army_tu_4219a0.cpp
-  src/engine/4219e0_unit_render_4219e0.cpp
+  src/engine/421960_army_total_value.cpp
+  src/engine/4219a0_army_average_health_percent.cpp
+  src/engine/4219e0_unit_draw_snapshot.cpp
   src/engine/4223b0_army_tu_4223b0.cpp
   src/engine/4223f0_army_tu_4223f0.cpp
-  src/engine/4225a0_army_enter_site_4225a0.cpp
+  src/engine/4225a0_army_enter_site.cpp
   src/engine/422d90_army_tu_422d90.cpp
   src/engine/422df0_army_vslot16_422df0.cpp
-  src/engine/422e90_tu_422e90.cpp
-  src/engine/422fa0_army_swap_groups_422fa0.cpp
+  src/engine/422e90_army_swap_units.cpp
+  src/engine/422fa0_army_swap_commander_groups.cpp
   src/engine/423320_army_move_into_group_423320.cpp
-  src/engine/4235e0_tu_4235e0.cpp
-  src/engine/4237d0_tu_4237d0.cpp
-  src/engine/423ff0_tu_423ff0.cpp
+  src/engine/4235e0_army_unit_count_castable_spells.cpp
+  src/engine/4237d0_army_teleport.cpp
+  src/engine/423ff0_army_unit_military_units_remaining.cpp
   src/engine/424580_tu_424580.cpp
-  src/engine/4245a0_tu_4245a0.cpp
-  src/engine/424750_tu_424750.cpp
-  src/engine/424990_tu_424990.cpp
-  src/engine/424ce0_tu_424ce0.cpp
-  src/engine/424d30_tu_424d30.cpp
-  src/engine/424d80_tu_424d80.cpp
-  src/engine/424dd0_tu_424dd0.cpp
-  src/engine/424e20_tu_424e20.cpp
-  src/engine/424e80_tu_424e80.cpp
-  src/engine/424ee0_tu_424ee0.cpp
-  src/engine/424f40_tu_424f40.cpp
-  src/engine/426590_tu_426590.cpp
-  src/engine/426a10_tu_426a10.cpp
+  src/engine/4245a0_army_exit_site.cpp
+  src/engine/424750_army_teleport_units.cpp
+  src/engine/424990_army_split_units_to_player.cpp
+  src/engine/424ce0_army_unit_current_combat_attack_spell.cpp
+  src/engine/424d30_army_unit_current_combat_defend_spell.cpp
+  src/engine/424d80_army_unit_current_terra_spell.cpp
+  src/engine/424dd0_army_unit_current_general_spell.cpp
+  src/engine/424e20_army_unit_enum_combat_attack_spells.cpp
+  src/engine/424e80_army_unit_enum_combat_defend_spells.cpp
+  src/engine/424ee0_army_unit_enum_terra_spells.cpp
+  src/engine/424f40_army_unit_enum_general_spells.cpp
+  src/engine/426590_army_restore_health.cpp
+  src/engine/426a10_army_turns_to_destination.cpp
   src/engine/426b40_tu_426b40.cpp
   src/engine/426d20_army_helper_426d20.cpp
-  src/engine/427130_army_slot_query_427130.cpp
+  src/engine/427130_army_unit_has_special_effect.cpp
   src/engine/427440_army_equip_best_427440.cpp
-  src/engine/4275c0_army_send_pkt28_4275c0.cpp
+  src/engine/4275c0_net_send_transform_to_unique_unit.cpp
   src/engine/427610_army_equip_by_id_427610.cpp
-  src/engine/427720_army_slot_query2_427720.cpp
+  src/engine/427720_army_unit_can_transfer_artifacts.cpp
   src/engine/427750_runs_dtor_427750.cpp
-  src/engine/427760_runs_init_427760.cpp
-  src/engine/4277b0_runs_release_4277b0.cpp
-  src/engine/4277e0_runs_find_free_4277e0.cpp
-  src/engine/427820_runs_store_427820.cpp
-  src/engine/427880_runs_next_427880.cpp
-  src/engine/4278d0_army_helper_4278d0.cpp
-  src/engine/427900_army_helper_427900.cpp
-  src/engine/427930_army_helper_427930.cpp
-  src/engine/427950_runs_free_run_427950.cpp
+  src/engine/427760_path_pool_alloc.cpp
+  src/engine/4277b0_path_pool_free.cpp
+  src/engine/4277e0_path_pool_find_free_run.cpp
+  src/engine/427820_path_pool_store.cpp
+  src/engine/427880_path_pool_next_step.cpp
+  src/engine/4278d0_path_pool_is_last_step.cpp
+  src/engine/427900_path_pool_set_step.cpp
+  src/engine/427930_path_pool_get_step.cpp
+  src/engine/427950_path_pool_release_path.cpp
   src/engine/4279a0_army_helper_4279a0.cpp
-  src/engine/4279d0_army_helper_4279d0.cpp
-  src/engine/427a40_army_helper_427a40.cpp
-  src/engine/427ac0_art_pool_static_init_427ac0.cpp
-  src/engine/427ad0_art_pool_static_ctor_427ad0.cpp
-  src/engine/427ae0_art_pool_atexit_427ae0.cpp
-  src/engine/427af0_art_pool_static_dtor_427af0.cpp
+  src/engine/4279d0_path_pool_save_path.cpp
+  src/engine/427a40_path_pool_load_path.cpp
+  src/engine/427ac0_art_pool_static_init.cpp
+  src/engine/427ad0_art_pool_static_ctor.cpp
+  src/engine/427ae0_art_pool_atexit.cpp
+  src/engine/427af0_art_pool_static_dtor.cpp
   src/engine/427b50_art_node_ctor_427b50.cpp
-  src/engine/427b80_art_type_def_427b80.cpp
+  src/engine/427b80_art_type_def.cpp
   src/engine/427b90_art_rec_ctor_427b90.cpp
-  src/engine/427c20_art_tab_alloc_427c20.cpp
-  src/engine/427d10_art_tab_get_427d10.cpp
-  src/engine/427d30_art_tab_add_427d30.cpp
-  src/engine/427d70_art_tab_run_each_427d70.cpp
+  src/engine/427c20_art_type_table_alloc.cpp
+  src/engine/427d10_art_type_table_get.cpp
+  src/engine/427d30_art_type_table_add.cpp
+  src/engine/427d70_art_type_table_enum.cpp
   src/engine/427de0_art_tab_dtor_427de0.cpp
-  src/engine/427df0_art_tab_free_427df0.cpp
-  src/engine/427e40_art_rec_eval_427e40.cpp
-  src/engine/427f00_army_helper_427f00.cpp
-  src/engine/427fa0_army_helper_427fa0.cpp
-  src/engine/428080_art_add_node_428080.cpp
-  src/engine/428110_art_remove_node_428110.cpp
-  src/engine/428170_art_push_node_428170.cpp
-  src/engine/428190_art_node_exec_428190.cpp
-  src/engine/428210_art_can_equip_428210.cpp
-  src/engine/4282a0_art_toggle_slot_4282a0.cpp
+  src/engine/427df0_art_type_table_free.cpp
+  src/engine/427e40_art_type_current_value.cpp
+  src/engine/427f00_art_node_save.cpp
+  src/engine/427fa0_art_node_load.cpp
+  src/engine/428080_art_list_create_artifact.cpp
+  src/engine/428110_art_list_remove_artifact.cpp
+  src/engine/428170_art_list_push_node.cpp
+  src/engine/428190_art_node_run_script.cpp
+  src/engine/428210_art_list_can_wield.cpp
+  src/engine/4282a0_art_list_set_wielded.cpp
   src/engine/4285b0_art_free_4285b0.cpp
   src/engine/4285d0_army_helper_4285d0.cpp
   src/engine/428630_army_helper_428630.cpp
@@ -563,17 +563,17 @@ add_executable(lomse
   src/engine/428720_art_reapply_all_428720.cpp
   src/engine/4287c0_art_has_type_4287c0.cpp
   src/engine/428810_army_helper_428810.cpp
-  src/engine/428840_art_find_by_key_428840.cpp
-  src/engine/428860_art_run_script_all_428860.cpp
-  src/engine/4288e0_art_push_record_4288e0.cpp
-  src/engine/428a30_art_run_script_plain_428a30.cpp
+  src/engine/428840_art_list_find_by_key.cpp
+  src/engine/428860_army_enum_artifacts_won.cpp
+  src/engine/4288e0_army_add_artifact_to_won_list.cpp
+  src/engine/428a30_art_list_enum_unit_artifacts.cpp
   src/engine/428a90_army_helper_428a90.cpp
-  src/engine/428ad0_art_run_script_active_428ad0.cpp
-  src/engine/428b40_art_run_script_flag10_428b40.cpp
-  src/engine/428ba0_art_run_script_each_428ba0.cpp
-  src/engine/428bf0_art_find_by_key_428bf0.cpp
-  src/engine/428c10_art_find_selected_428c10.cpp
-  src/engine/428c40_art_find_slot2_428c40.cpp
+  src/engine/428ad0_art_list_enum_wielded.cpp
+  src/engine/428b40_art_list_enum_invisible.cpp
+  src/engine/428ba0_art_list_enum_all.cpp
+  src/engine/428bf0_art_list_find_by_key_alt.cpp
+  src/engine/428c10_art_list_find_left_hand.cpp
+  src/engine/428c40_art_list_find_right_hand.cpp
   src/engine/428c60_misc_static_init_428c60.cpp
   src/engine/428c70_misc_static_ctor_428c70.cpp
   src/engine/428c80_misc_atexit_428c80.cpp
@@ -590,52 +590,52 @@ add_executable(lomse
   src/engine/428e80_misc_clear_428e80.cpp
   src/engine/428e90_misc_static_init_428e90.cpp
   src/engine/428ea0_misc_init_table_428ea0.cpp
-  src/engine/428f00_art_call_6220_a_428f00.cpp
-  src/engine/428f20_art_call_61e0_a_428f20.cpp
-  src/engine/428f40_art_call_6220_b_428f40.cpp
-  src/engine/428f70_art_call_61e0_b_428f70.cpp
-  src/engine/428fc0_art_pop_type_428fc0.cpp
-  src/engine/429090_art_post_packet_1c_429090.cpp
+  src/engine/428f00_art_type_set_field.cpp
+  src/engine/428f20_art_type_get_field.cpp
+  src/engine/428f40_art_node_set_field.cpp
+  src/engine/428f70_art_node_get_field.cpp
+  src/engine/428fc0_art_pop_type.cpp
+  src/engine/429090_net_send_transfer_artifact.cpp
   src/engine/429110_art_post_packet_1d_429110.cpp
-  src/engine/429150_army_transfer_art_429150.cpp
-  src/engine/4291a0_army_transfer_art_slot_4291a0.cpp
-  src/engine/429380_army_transfer_art_by_id_429380.cpp
-  src/engine/429560_art_find_in_army_429560.cpp
+  src/engine/429150_army_transfer_artifact.cpp
+  src/engine/4291a0_army_transfer_artifact_between_units.cpp
+  src/engine/429380_army_transfer_artifact_and_wield.cpp
+  src/engine/429560_army_find_artifact_in_units.cpp
   src/engine/4295d0_army_transfer_art_dispatch_4295d0.cpp
   src/engine/429620_art_vm_query_429620.cpp
-  src/engine/4297b0_art_post_packet_1e_4297b0.cpp
+  src/engine/4297b0_net_send_wield_artifact.cpp
   src/engine/429810_art_toggle_checked_429810.cpp
-  src/engine/4298a0_art_find_in_table_4298a0.cpp
-  src/engine/4298c0_art_find_in_table_4298c0.cpp
+  src/engine/4298a0_world_find_artifact.cpp
+  src/engine/4298c0_world_find_artifact_in_entities.cpp
   src/engine/42aec0_art_find_by_id_42aec0.cpp
-  src/engine/42c1c0_art_notify_all_42c1c0.cpp
-  src/engine/42c210_art_notify_all_42c210.cpp
-  src/engine/42c260_art_notify_army_42c260.cpp
-  src/engine/42c290_art_notify_army_42c290.cpp
+  src/engine/42c1c0_art_list_run_attack_modifiers.cpp
+  src/engine/42c210_art_list_run_defend_modifiers.cpp
+  src/engine/42c260_army_run_artifact_attack_modifiers.cpp
+  src/engine/42c290_army_run_artifact_defend_modifiers.cpp
   src/engine/42c300_art_apply_effect_42c300.cpp
-  src/engine/42c460_art_usable_by_slot_42c460.cpp
-  src/engine/42c500_art_can_use_42c500.cpp
-  src/engine/42c650_art_count_nonfixed_42c650.cpp
-  src/engine/42c680_art_count_free_42c680.cpp
+  src/engine/42c460_art_unit_can_wield.cpp
+  src/engine/42c500_art_unit_can_use_spell.cpp
+  src/engine/42c650_art_list_count_transferable.cpp
+  src/engine/42c680_art_list_count_unwielded.cpp
   src/engine/42d410_art_flag4_42d410.cpp
   src/engine/42d430_misc_sub_80_42d430.cpp
-  src/engine/42d440_art_alloc_node_42d440.cpp
+  src/engine/42d440_art_pool_alloc_node.cpp
   src/engine/42d4c0_art_clear_42d4c0.cpp
   src/engine/42d4e0_art_clear_tail_42d4e0.cpp
-  src/engine/42d4f0_art_free_imps_42d4f0.cpp
+  src/engine/42d4f0_fx_set_free.cpp
   src/engine/42d540_cls9_helper_42d540.cpp
   src/engine/42d570_art_set_imp_42d570.cpp
-  src/engine/42d620_art_set_action_42d620.cpp
-  src/engine/42d6b0_art_start_imp_42d6b0.cpp
-  src/engine/42d720_art_stop_imp_42d720.cpp
-  src/engine/42d750_art_init_imp_42d750.cpp
+  src/engine/42d620_fx_set_set_action.cpp
+  src/engine/42d6b0_fx_play_start_sound.cpp
+  src/engine/42d720_fx_set_stop_sound.cpp
+  src/engine/42d750_fx_set_init.cpp
   src/engine/42d800_army_helper_42d800.cpp
   src/engine/42d850_cls7_helper_42d850.cpp
   src/engine/42d8a0_army_helper_42d8a0.cpp
   src/engine/42d910_army_helper_42d910.cpp
   src/engine/42d980_army_helper_42d980.cpp
   src/engine/42d9f0_army_helper_42d9f0.cpp
-  src/engine/42da60_army_helper_42da60.cpp
+  src/engine/42da60_fx_set_intersects_rect.cpp
   src/engine/42dbb0_cls7_helper_42dbb0.cpp
   src/engine/42dc60_cls7_helper_42dc60.cpp
   src/engine/42dcc0_spell_init_42dcc0.cpp
@@ -643,21 +643,21 @@ add_executable(lomse
   src/engine/42dd70_spell_bind_all_42dd70.cpp
   src/engine/42ddf0_spell_bind_all_42ddf0.cpp
   src/engine/42de70_spell_bind_all_42de70.cpp
-  src/engine/42dee0_spell_bind_imp_42dee0.cpp
-  src/engine/42dff0_spell_free_all_42dff0.cpp
-  src/engine/42e040_spell_free_imp_42e040.cpp
-  src/engine/42e080_spell_alloc_42e080.cpp
-  src/engine/42e130_spell_get_42e130.cpp
-  src/engine/42e160_spell_add_42e160.cpp
-  src/engine/42e1b0_spell_free_all_tab_42e1b0.cpp
+  src/engine/42dee0_aura_type_load_image.cpp
+  src/engine/42dff0_aura_type_free_images.cpp
+  src/engine/42e040_aura_type_free_image.cpp
+  src/engine/42e080_aura_type_table_alloc.cpp
+  src/engine/42e130_aura_type_table_get.cpp
+  src/engine/42e160_aura_type_table_add.cpp
+  src/engine/42e1b0_aura_type_table_free_images.cpp
   src/engine/42e4c0_army_pair_ctor_42e4c0.cpp
   src/engine/42e530_army_pair_dtor_42e530.cpp
-  src/engine/42e5a0_combat_snapshot_pair_42e5a0.cpp
-  src/engine/42f120_army_pair_restore_42f120.cpp
-  src/engine/42f3c0_army_pair_mask_42f3c0.cpp
-  src/engine/42f430_army_pair_set_42f430.cpp
-  src/engine/42f480_army_pair_get_42f480.cpp
-  src/engine/42f4d0_army_pair_query_42f4d0.cpp
+  src/engine/42e5a0_autocalc_run.cpp
+  src/engine/42f120_autocalc_test_run.cpp
+  src/engine/42f3c0_autocalc_count_units_with_fate.cpp
+  src/engine/42f430_autocalc_set_unit_fate.cpp
+  src/engine/42f480_autocalc_get_unit_fate.cpp
+  src/engine/42f4d0_autocalc_should_run.cpp
   src/engine/42f630_army_pair_detach_42f630.cpp
   src/engine/430460_ui_rec_init_430460.cpp
   src/engine/4304e0_szholder_width_4304e0.cpp
@@ -665,59 +665,59 @@ add_executable(lomse
   src/engine/430500_army_helper_430500.cpp
   src/engine/430560_vmpoll_430560.cpp
   src/engine/430730_bar_draw_430730.cpp
-  src/engine/430a40_ui_rec_set_field_430a40.cpp
+  src/engine/430a40_bargraph_set_field.cpp
   src/engine/431160_ui_find_first_active_431160.cpp
-  src/engine/4311a0_barter_apply_army_4311a0.cpp
+  src/engine/4311a0_barter_apply_unit_transfers.cpp
   src/engine/431310_trade_apply_431310.cpp
   src/engine/4317f0_barter_pick_army_4317f0.cpp
-  src/engine/431a10_barter_notify_ui_431a10.cpp
+  src/engine/431a10_barter_send_state.cpp
   src/engine/431a60_trade_net_431a60.cpp
-  src/engine/4321b0_barter_is_active_4321b0.cpp
-  src/engine/4321d0_barter_set_state1_4321d0.cpp
-  src/engine/432200_barter_set_state4_432200.cpp
-  src/engine/432230_barter_set_state5_432230.cpp
-  src/engine/432260_barter_set_state2_432260.cpp
-  src/engine/4322b0_barter_set_state3_4322b0.cpp
-  src/engine/432310_barter_set_state6_432310.cpp
-  src/engine/432360_barter_session_start_432360.cpp
-  src/engine/432430_barter_cancel_432430.cpp
+  src/engine/4321b0_barter_is_active.cpp
+  src/engine/4321d0_barter_set_state_propose.cpp
+  src/engine/432200_barter_set_state_accept.cpp
+  src/engine/432230_barter_set_state_not_interested.cpp
+  src/engine/432260_barter_set_state_renegotiate.cpp
+  src/engine/4322b0_barter_set_state_cancel_renegotiate.cpp
+  src/engine/432310_barter_set_state_attack.cpp
+  src/engine/432360_barter_session_start.cpp
+  src/engine/432430_barter_session_cancel.cpp
   src/engine/4324c0_barter_clear_4324c0.cpp
-  src/engine/432a60_barter_item_cur_432a60.cpp
-  src/engine/432a90_barter_item_slot_432a90.cpp
-  src/engine/432ae0_barter_pack_item_432ae0.cpp
-  src/engine/432b30_barter_unpack_item_432b30.cpp
+  src/engine/432a60_barter_item_for_current_player.cpp
+  src/engine/432a90_barter_item_slot.cpp
+  src/engine/432ae0_barter_pack_item.cpp
+  src/engine/432b30_barter_unpack_item.cpp
   src/engine/432bc0_barter_item_value_432bc0.cpp
-  src/engine/432be0_barter_item_validate_432be0.cpp
-  src/engine/432c70_barter_item_describe_432c70.cpp
-  src/engine/432d40_barter_item_set_432d40.cpp
-  src/engine/433690_barter_side_total_433690.cpp
+  src/engine/432be0_barter_item_revalidate_unit.cpp
+  src/engine/432c70_barter_item_get.cpp
+  src/engine/432d40_barter_item_set.cpp
+  src/engine/433690_barter_available_amount.cpp
   src/engine/4339d0_barter_side_value_4339d0.cpp
   src/engine/434100_item_dispatch_434100.cpp
-  src/engine/4344a0_barter_item_eval_4344a0.cpp
-  src/engine/434680_barter_item_value_434680.cpp
-  src/engine/4348c0_barter_sum_side_4348c0.cpp
-  src/engine/434920_barter_sum_side2_434920.cpp
-  src/engine/435010_barter_balance_435010.cpp
-  src/engine/435480_barter_other_side_435480.cpp
-  src/engine/435670_barter_item_apply_435670.cpp
-  src/engine/435770_barter_remove_item_435770.cpp
-  src/engine/435890_barter_run_items_nonempty_435890.cpp
-  src/engine/435960_barter_run_items_type7_435960.cpp
-  src/engine/435a10_barter_run_items_type6_435a10.cpp
-  src/engine/435ac0_barter_run_items_type10_435ac0.cpp
-  src/engine/435b70_barter_run_items_type5_435b70.cpp
-  src/engine/435c70_barter_run_items_type8_435c70.cpp
-  src/engine/435d20_barter_run_items_type9_435d20.cpp
-  src/engine/435dd0_barter_run_items_type11_435dd0.cpp
-  src/engine/435e80_barter_find_item_435e80.cpp
+  src/engine/4344a0_barter_item_perceived_value.cpp
+  src/engine/434680_barter_item_market_value.cpp
+  src/engine/4348c0_barter_side_market_value.cpp
+  src/engine/434920_barter_side_perceived_value.cpp
+  src/engine/435010_barter_adjust_to_ratio.cpp
+  src/engine/435480_barter_passive_player.cpp
+  src/engine/435670_barter_add_item.cpp
+  src/engine/435770_barter_remove_item.cpp
+  src/engine/435890_barter_enum_items.cpp
+  src/engine/435960_barter_enum_artifacts.cpp
+  src/engine/435a10_barter_enum_spells.cpp
+  src/engine/435ac0_barter_enum_armies.cpp
+  src/engine/435b70_barter_enum_units.cpp
+  src/engine/435c70_barter_enum_cities.cpp
+  src/engine/435d20_barter_enum_buildings.cpp
+  src/engine/435dd0_barter_enum_terrain_sprites.cpp
+  src/engine/435e80_barter_item_quantity.cpp
   src/engine/436b50_ui_slot_is_first_valid_436b50.cpp
   src/engine/436bb0_ui_reset_then_set_436bb0.cpp
-  src/engine/436bd0_barter_slot_ok_436bd0.cpp
+  src/engine/436bd0_barter_unit_is_tradable.cpp
   src/engine/4371e0_net_ctor_4371e0.cpp
   src/engine/437260_net_dtor_437260.cpp
   src/engine/4372e0_net_reset_4372e0.cpp
-  src/engine/437310_net_send_437310.cpp
-  src/engine/437380_net_send_437380.cpp
+  src/engine/437310_ai_add_best_eta_attack_request.cpp
+  src/engine/437380_ai_add_closest_army_request.cpp
   src/engine/4373e0_sel_try_ent_4373e0.cpp
   src/engine/437680_sel_slot_mask_437680.cpp
   src/engine/437760_sel_build_list_437760.cpp
@@ -730,25 +730,25 @@ add_executable(lomse
   src/engine/438100_buf_clear_438100.cpp
   src/engine/438120_buf_ctor_438120.cpp
   src/engine/438140_buf_dtor_438140.cpp
-  src/engine/438150_buf_free_438150.cpp
-  src/engine/438180_buf_alloc_438180.cpp
-  src/engine/4381d0_buf_reset_4381d0.cpp
-  src/engine/4381f0_buf_push_4381f0.cpp
+  src/engine/438150_ai_cand_list_free.cpp
+  src/engine/438180_ai_cand_list_alloc.cpp
+  src/engine/4381d0_ai_group_lists_reset.cpp
+  src/engine/4381f0_ai_cand_list_push.cpp
   src/engine/438230_buf_fill_438230.cpp
-  src/engine/438350_buf_cmp_438350.cpp
-  src/engine/438370_buf_sort_438370.cpp
-  src/engine/438390_buf_get_438390.cpp
-  src/engine/4383b0_buf_take_next_4383b0.cpp
+  src/engine/438350_ai_cand_compare.cpp
+  src/engine/438370_ai_cand_list_sort.cpp
+  src/engine/438390_ai_cand_list_selected_get.cpp
+  src/engine/4383b0_ai_cand_list_take_next.cpp
   src/engine/4383f0_buf_take_best_4383f0.cpp
   src/engine/4384c0_buf_reinsert_4384c0.cpp
   src/engine/4385d0_buf_plan_4385d0.cpp
   src/engine/4387a0_buf_flush_cmds_4387a0.cpp
-  src/engine/438950_gfx_blit_pal16_438950.cpp
-  src/engine/43aaa0_gfx_blit_key16_43aaa0.cpp
+  src/engine/438950_gfx_blit_pal16.cpp
+  src/engine/43aaa0_gfx_blit_key16.cpp
   src/engine/43abd0_surf_blend_43abd0.cpp
-  src/engine/43b500_bmp_write_43b500.cpp
-  src/engine/43b7b0_surf_save_bmp_43b7b0.cpp
-  src/engine/43b8d0_bldg_helper_43b8d0.cpp
+  src/engine/43b500_bmp_write.cpp
+  src/engine/43b7b0_surf_save_bmp.cpp
+  src/engine/43b8d0_building_init_fields.cpp
   src/engine/43b930_bldg_ctor.cpp
   src/engine/43b990_bldg_tu_43b990.cpp
   src/engine/43ba50_bldg_tu_43ba50.cpp
@@ -758,94 +758,94 @@ add_executable(lomse
   src/engine/43bcd0_bldg_vslot4_43bcd0.cpp
   src/engine/43bda0_bldg_vslot6_43bda0.cpp
   src/engine/43bdc0_bldg_vslot11_43bdc0.cpp
-  src/engine/43be20_bldg_tu_43be20.cpp
-  src/engine/43be40_bldg_tu_43be40.cpp
+  src/engine/43be20_building_get_info.cpp
+  src/engine/43be40_building_info_ctor.cpp
   src/engine/43be80_bldg_tu_43be80.cpp
-  src/engine/43bf60_bldg_tu_43bf60.cpp
+  src/engine/43bf60_building_info_free_image.cpp
   src/engine/43bfa0_fn_43bfa0.cpp
   src/engine/43c160_file_thunk_43c160.cpp
-  src/engine/43c170_bldg_tu_43c170.cpp
-  src/engine/43c1c0_bldg_tu_43c1c0.cpp
-  src/engine/43c2b0_bldg_tu_43c2b0.cpp
-  src/engine/43c2e0_bldg_tu_43c2e0.cpp
-  src/engine/43c310_bldg_tu_43c310.cpp
+  src/engine/43c170_building_info_list_clear.cpp
+  src/engine/43c1c0_building_info_list_alloc.cpp
+  src/engine/43c2b0_building_info_list_get.cpp
+  src/engine/43c2e0_building_info_list_free_images.cpp
+  src/engine/43c310_building_info_list_find.cpp
   src/engine/43c360_bldg_tu_43c360.cpp
-  src/engine/43c390_bldg_tu_43c390.cpp
-  src/engine/43c430_bldg_tu_43c430.cpp
-  src/engine/43c480_bldg_tu_43c480.cpp
+  src/engine/43c390_building_info_list_add_entry.cpp
+  src/engine/43c430_building_info_list_append.cpp
+  src/engine/43c480_net_send_add_building.cpp
   src/engine/43c4e0_bldg_tu_43c4e0.cpp
   src/engine/43c500_bldg_tu_43c500.cpp
   src/engine/43d000_bldg_save_43d000.cpp
   src/engine/43d0a0_bldg_tu_43d0a0.cpp
   src/engine/43d1a0_bldg_place_43d1a0.cpp
   src/engine/43d1d0_bldg_thunk_43d1d0.cpp
-  src/engine/43d1e0_bldg_tu_43d1e0.cpp
-  src/engine/43d230_bldg_tu_43d230.cpp
-  src/engine/43d300_bldg_tu_43d300.cpp
-  src/engine/43d360_bldg_add_43d360.cpp
+  src/engine/43d1e0_building_requirements_clear.cpp
+  src/engine/43d230_building_requirements_alloc.cpp
+  src/engine/43d300_building_requirements_find.cpp
+  src/engine/43d360_building_requirements_set.cpp
   src/engine/43d490_bldg_link_43d490.cpp
-  src/engine/43d520_bldg_tu_43d520.cpp
+  src/engine/43d520_army_split_by_mask.cpp
   src/engine/43d6f0_bldg_clear_43d6f0.cpp
   src/engine/43d720_bldg_get_link_43d720.cpp
   src/engine/43d730_fn_43d730.cpp
   src/engine/43d8e0_bldg_thunk_43d8e0.cpp
   src/engine/43d8f0_bldg_tu_43d8f0.cpp
-  src/engine/43d900_bldg_tu_43d900.cpp
+  src/engine/43d900_building_record_static_init.cpp
   src/engine/43d910_bldg_tu_43d910.cpp
-  src/engine/43d920_bldg_atexit_43d920.cpp
+  src/engine/43d920_building_record_register_atexit.cpp
   src/engine/43d930_bldg_tu_43d930.cpp
   src/engine/43d940_bldg_thunk_43d940.cpp
   src/engine/43d950_bldg_tu_43d950.cpp
-  src/engine/43da60_bldg_chk_43da60.cpp
-  src/engine/43db60_bldg_chk2_43db60.cpp
+  src/engine/43da60_op_building_get_data_field.cpp
+  src/engine/43db60_building_set_data_field.cpp
   src/engine/43dbb0_bldg_get78_43dbb0.cpp
   src/engine/43dbd0_bldg_get7c_43dbd0.cpp
-  src/engine/43dbf0_bldg_tu_43dbf0.cpp
+  src/engine/43dbf0_net_send_destroy_building.cpp
   src/engine/43dc30_bldg_tu_43dc30.cpp
-  src/engine/43dcf0_bldg_unlink_43dcf0.cpp
-  src/engine/43dd50_bldg_rm_43dd50.cpp
-  src/engine/43dd80_bldg_findcity_43dd80.cpp
-  src/engine/43dde0_bldg_findcity2_43dde0.cpp
+  src/engine/43dcf0_net_handle_destroy_building.cpp
+  src/engine/43dd50_building_destroy_with_annexes.cpp
+  src/engine/43dd80_building_find_child.cpp
+  src/engine/43dde0_building_find_child_of_type.cpp
   src/engine/43de50_bldg_get_f80.cpp
   src/engine/43de60_bldg_is_kind13.cpp
-  src/engine/43de70_bldg_fwd48_43de70.cpp
-  src/engine/43de80_bldg_findcity3_43de80.cpp
+  src/engine/43de70_building_split_stationed_army.cpp
+  src/engine/43de80_building_find_child_of_type_alt.cpp
   src/engine/43e680_bldg_site_pos.cpp
-  src/engine/43e7b0_bldg_walk_43e7b0.cpp
-  src/engine/43e820_bldg_tu_43e820.cpp
-  src/engine/43e910_bldg_tu_43e910.cpp
-  src/engine/43eff0_bldg_tu_43eff0.cpp
+  src/engine/43e7b0_building_get_city.cpp
+  src/engine/43e820_building_check_upgrade_cost.cpp
+  src/engine/43e910_building_enum_possible.cpp
+  src/engine/43eff0_building_construct_or_upgrade.cpp
   src/engine/43f4e0_bldg_set_43f4e0.cpp
-  src/engine/440c00_bldg_tu_440c00.cpp
-  src/engine/440c80_bldg_native_440c80.cpp
-  src/engine/440e90_bldg_tu_440e90.cpp
+  src/engine/440c00_net_send_set_building_data.cpp
+  src/engine/440c80_net_handle_set_building_data.cpp
+  src/engine/440e90_building_barter_value.cpp
   src/engine/441000_bldg_vslot16_441000.cpp
-  src/engine/441350_bldg_tu_441350.cpp
-  src/engine/4414a0_bldg_chk_4414a0.cpp
-  src/engine/441570_misc_tu_441570.cpp
-  src/engine/4416d0_bldg_scan_4416d0.cpp
-  src/engine/441790_bldg_scan_441790.cpp
-  src/engine/441830_bldg_scan_441830.cpp
+  src/engine/441350_building_check_hire_cost.cpp
+  src/engine/4414a0_building_get_hire_cost_info.cpp
+  src/engine/441570_unit_type_get_maintenance_cost.cpp
+  src/engine/4416d0_building_enum_possible_units.cpp
+  src/engine/441790_building_enum_possible_mercenaries.cpp
+  src/engine/441830_building_enum_possible_trainees.cpp
   src/engine/4418d0_bldg_val_4418d0.cpp
-  src/engine/443280_bldg_chain_443280.cpp
-  src/engine/4435c0_bldg_act_4435c0.cpp
+  src/engine/443280_building_is_controlled_annex.cpp
+  src/engine/4435c0_building_hire_unit.cpp
   src/engine/443dc0_bldg_thunk_443dc0.cpp
   src/engine/443dd0_bldg_clear_579060.cpp
   src/engine/443de0_bldg_tu_443de0.cpp
   src/engine/443df0_bldg_fwd_43be40.cpp
-  src/engine/443e00_bldg_atexit_443e00.cpp
+  src/engine/443e00_building_info_register_atexit.cpp
   src/engine/443e10_bldg_sub_579088.cpp
   src/engine/443e20_bldg_thunk_443e20.cpp
   src/engine/443e30_bldg_init_579120.cpp
-  src/engine/443eb0_bldg_chk_443eb0.cpp
-  src/engine/443ed0_bldg_chk_443ed0.cpp
-  src/engine/443ef0_bldg_tu_443ef0.cpp
-  src/engine/4442d0_bldg_tu_4442d0.cpp
-  src/engine/445830_bldg_tu_445830.cpp
-  src/engine/446580_bldg_setowner_446580.cpp
+  src/engine/443eb0_building_info_set_data_field.cpp
+  src/engine/443ed0_building_info_get_data_field.cpp
+  src/engine/443ef0_building_info_pop_lookup_args.cpp
+  src/engine/4442d0_building_requirement_pop_lookup_args.cpp
+  src/engine/445830_building_check_build_cost.cpp
+  src/engine/446580_building_annexes_set_owner.cpp
   src/engine/446610_bldg_tu_446610.cpp
   src/engine/446be0_bldg_tu_446be0.cpp
-  src/engine/446d50_bldg_tu_446d50.cpp
+  src/engine/446d50_building_get_max_training_exp.cpp
   src/engine/446e90_bldg_get44_446e90.cpp
   src/engine/447360_bldg_switch_447360.cpp
   src/engine/4473e0_bldg_tu_4473e0.cpp
@@ -855,11 +855,11 @@ add_executable(lomse
   src/engine/448550_bldg_sub_579084.cpp
   src/engine/448560_bldg_sub_579088b.cpp
   src/engine/448570_bldg_vslot19.cpp
-  src/engine/448590_bldg_dtor_448590.cpp
+  src/engine/448590_building_scalar_dtor.cpp
   src/engine/4485c0_bldg_helper_4485c0.cpp
   src/engine/448870_bldg_helper_448870.cpp
   src/engine/448a60_bldg_helper_448a60.cpp
-  src/engine/448c70_bldg_helper_448c70.cpp
+  src/engine/448c70_building_holy_gateway_effect.cpp
   src/engine/448e40_bldg_helper_448e40.cpp
   src/engine/448f50_grp_split_dead_448f50.cpp
   src/engine/449060_unit_group_status5_449060.cpp
@@ -870,35 +870,35 @@ add_executable(lomse
   src/engine/4496d0_unit_group_status3_4496d0.cpp
   src/engine/449790_unit_group_status2_449790.cpp
   src/engine/449840_unit_group_status_449840.cpp
-  src/engine/4498d0_unit_cmd_allowed_4498d0.cpp
-  src/engine/449ab0_msg_send_ent_449ab0.cpp
-  src/engine/449b10_ent_apply_action_449b10.cpp
+  src/engine/4498d0_army_can_benefit_from_building.cpp
+  src/engine/449ab0_net_send_do_special_building.cpp
+  src/engine/449b10_net_handle_do_special_building.cpp
   src/engine/449f70_net_ctor_449f70.cpp
-  src/engine/449fd0_net_dtor_449fd0.cpp
-  src/engine/44a000_net_dtor_body_44a000.cpp
+  src/engine/449fd0_netsession_scalar_dtor.cpp
+  src/engine/44a000_netsession_dtor.cpp
   src/engine/44a010_net_vslot_44a010.cpp
-  src/engine/44a030_net_set_host_44a030.cpp
-  src/engine/44a050_net_find_tcp_44a050.cpp
-  src/engine/44a100_net_close_44a100.cpp
-  src/engine/44a160_net_create_player_44a160.cpp
+  src/engine/44a030_netsession_set_host_name.cpp
+  src/engine/44a050_netsession_select_tcp_provider.cpp
+  src/engine/44a100_netsession_close.cpp
+  src/engine/44a160_netsession_create_player_host.cpp
   src/engine/44a2f0_net_create_player_lobby_44a2f0.cpp
-  src/engine/44a460_net_create_lobby_44a460.cpp
-  src/engine/44a7c0_net_enum_sp_cb_44a7c0.cpp
-  src/engine/44a7f0_net_enum_providers_44a7f0.cpp
+  src/engine/44a460_netsession_lobby_connect.cpp
+  src/engine/44a7c0_netsession_enum_provider_callback.cpp
+  src/engine/44a7f0_netsession_enum_providers.cpp
   src/engine/44a820_net_add_provider_44a820.cpp
   src/engine/44a840_net_add_session_44a840.cpp
   src/engine/44a910_net_wait_event_44a910.cpp
-  src/engine/44a920_net_no_session_44a920.cpp
-  src/engine/44a930_net_cleanup_44a930.cpp
-  src/engine/44aa20_net_hresult_name_44aa20.cpp
-  src/engine/44ab50_net_enum_games_cb_44ab50.cpp
-  src/engine/44abc0_net_select_provider_44abc0.cpp
-  src/engine/44ac70_net_enum_players_cb_44ac70.cpp
-  src/engine/44acd0_net_get_computers_44acd0.cpp
-  src/engine/44af90_net_log_unhandled_44af90.cpp
-  src/engine/44b0a0_net_enum_sessions_44b0a0.cpp
-  src/engine/44b130_net_receive_44b130.cpp
-  src/engine/44b210_net_send_44b210.cpp
+  src/engine/44a920_netsession_is_disconnected.cpp
+  src/engine/44a930_netsession_cleanup.cpp
+  src/engine/44aa20_netsession_error_name.cpp
+  src/engine/44ab50_netsession_enum_games_callback.cpp
+  src/engine/44abc0_netsession_select_provider.cpp
+  src/engine/44ac70_netsession_enum_players_callback.cpp
+  src/engine/44acd0_netsession_get_network_computers.cpp
+  src/engine/44af90_netsession_log_unhandled_message.cpp
+  src/engine/44b0a0_netsession_enum_sessions.cpp
+  src/engine/44b130_netsession_receive_message.cpp
+  src/engine/44b210_netsession_send_message.cpp
   src/engine/44b440_army_thunk_44b440.cpp
   src/engine/44b450_army_stub_ret0_44b450.cpp
   src/engine/44b460_army_stub_105_44b460.cpp
@@ -928,19 +928,19 @@ add_executable(lomse
   src/engine/44bdb0_army_sub_f14_44bdb0.cpp
   src/engine/44bdd0_army_set_f14.cpp
   src/engine/44c0c0_army_find_by_id_44c0c0.cpp
-  src/engine/44c120_army_find_by_name_44c120.cpp
-  src/engine/44c430_pool_alloc_node_44c430.cpp
+  src/engine/44c120_army_find_unit_by_name.cpp
+  src/engine/44c430_unit_modifier_pool_alloc_node.cpp
   src/engine/44c4b0_army_list_init_44c4b0.cpp
-  src/engine/44c510_army_save_virtual_44c510.cpp
-  src/engine/44c630_army_load_virtual_44c630.cpp
-  src/engine/44c7d0_army_load_default_44c7d0.cpp
-  src/engine/44c8f0_army_save_default_44c8f0.cpp
+  src/engine/44c510_virtual_army_save.cpp
+  src/engine/44c630_virtual_army_load.cpp
+  src/engine/44c7d0_virtual_army_load_default.cpp
+  src/engine/44c8f0_virtual_army_save_default.cpp
   src/engine/44d560_virtunits_map_44d560.cpp
   src/engine/44e700_city_tu_44e700.cpp
   src/engine/44e850_city_ctor.cpp
   src/engine/44e8c0_city_tu_44e8c0.cpp
   src/engine/44e9d0_city_tu_44e9d0.cpp
-  src/engine/44ea50_city_tu_44ea50.cpp
+  src/engine/44ea50_city_annexes_set_owner.cpp
   src/engine/44eb60_bldg_max_44eb60.cpp
   src/engine/44eb90_city_get_link.cpp
   src/engine/44eba0_bldg_clrflag_44eba0.cpp
@@ -948,28 +948,28 @@ add_executable(lomse
   src/engine/44ec80_city_rank.cpp
   src/engine/44eca0_bldg_fwd2_44eca0.cpp
   src/engine/44ecc0_bldg_fwd1_44ecc0.cpp
-  src/engine/44ecd0_bldg_fwd4_44ecd0.cpp
+  src/engine/44ecd0_net_handle_add_capitol.cpp
   src/engine/44ecf0_city_tu_44ecf0.cpp
-  src/engine/44ede0_city_tu_44ede0.cpp
-  src/engine/44ee90_city_tu_44ee90.cpp
+  src/engine/44ede0_city_check_building_cost.cpp
+  src/engine/44ee90_city_set_building_level.cpp
   src/engine/44f180_city_ret1_8.cpp
-  src/engine/44f1c0_city_tu_44f1c0.cpp
-  src/engine/44f230_city_tu_44f230.cpp
-  src/engine/44f280_city_tu_44f280.cpp
-  src/engine/44f2a0_city_tu_44f2a0.cpp
-  src/engine/44f440_city_tu_44f440.cpp
-  src/engine/44f4a0_city_tu_44f4a0.cpp
-  src/engine/44f4e0_city_tu_44f4e0.cpp
+  src/engine/44f1c0_net_send_set_city_building.cpp
+  src/engine/44f230_net_send_set_city_building_data.cpp
+  src/engine/44f280_net_handle_set_city_building.cpp
+  src/engine/44f2a0_world_give_building.cpp
+  src/engine/44f440_net_handle_set_city_building_data.cpp
+  src/engine/44f4a0_net_send_destroy_city.cpp
+  src/engine/44f4e0_net_handle_destroy_city.cpp
   src/engine/44f510_city_tu_44f510.cpp
-  src/engine/44ffd0_city_tu_44ffd0.cpp
-  src/engine/450430_city_tu_450430.cpp
+  src/engine/44ffd0_net_handle_hire_unit.cpp
+  src/engine/450430_net_send_hire_unit.cpp
   src/engine/450490_city_tu_450490.cpp
   src/engine/450530_city_vslot19_450530.cpp
-  src/engine/450800_city_tu_450800.cpp
-  src/engine/451150_city_tu_451150.cpp
-  src/engine/4511a0_city_tu_4511a0.cpp
-  src/engine/4511f0_city_tu_4511f0.cpp
-  src/engine/4512b0_city_tu_4512b0.cpp
+  src/engine/450800_city_set_data_field.cpp
+  src/engine/451150_net_send_set_city_name.cpp
+  src/engine/4511a0_net_handle_set_city_name.cpp
+  src/engine/4511f0_net_send_set_city_data.cpp
+  src/engine/4512b0_net_handle_set_city_data.cpp
   src/engine/451340_city_vslot13_451340.cpp
   src/engine/451370_city_vslot5_451370.cpp
   src/engine/451500_city_on_place_451500.cpp
@@ -978,56 +978,56 @@ add_executable(lomse
   src/engine/4516a0_city_tu_4516a0.cpp
   src/engine/4517a0_city_read_4517a0.cpp
   src/engine/4517e0_city_tu_4517e0.cpp
-  src/engine/451820_city_tu_451820.cpp
-  src/engine/4518d0_core_helper_4518d0.cpp
+  src/engine/451820_entity_list_next_city_of_player.cpp
+  src/engine/4518d0_entity_list_previous_city_of_player.cpp
   src/engine/451970_city_tu_451970.cpp
   src/engine/451ba0_city_set_6c.cpp
   src/engine/451bc0_city_get_6c.cpp
   src/engine/451bd0_city_clear_6c.cpp
-  src/engine/451d30_city_tu_451d30.cpp
+  src/engine/451d30_city_set_building_initiates.cpp
   src/engine/451da0_city_slot_fe0.cpp
-  src/engine/451dc0_city_tu_451dc0.cpp
+  src/engine/451dc0_net_send_set_city_initiates.cpp
   src/engine/451e10_city_tu_451e10.cpp
   src/engine/452310_city_vslot16_452310.cpp
-  src/engine/452410_city_tu_452410.cpp
-  src/engine/4526a0_city_tu_4526a0.cpp
+  src/engine/452410_city_enum_possible_buildings.cpp
+  src/engine/4526a0_city_enum_child_buildings.cpp
   src/engine/452a50_city_tu_452a50.cpp
-  src/engine/452c20_city_dtor_452c20.cpp
+  src/engine/452c20_city_scalar_dtor.cpp
   src/engine/452c50_mod_pool_static_452c50.cpp
-  src/engine/452ce0_city_helper_452ce0.cpp
-  src/engine/452d80_city_helper_452d80.cpp
-  src/engine/452e20_misc_tu_452e20.cpp
-  src/engine/452f30_city_helper_452f30.cpp
-  src/engine/452fc0_city_mod_add_452fc0.cpp
-  src/engine/453010_city_mod_apply_453010.cpp
-  src/engine/453070_city_mod_remove_453070.cpp
+  src/engine/452ce0_city_mod_read.cpp
+  src/engine/452d80_city_mod_write.cpp
+  src/engine/452e20_city_mod_list_read.cpp
+  src/engine/452f30_city_mod_list_write.cpp
+  src/engine/452fc0_city_mod_add.cpp
+  src/engine/453010_city_mod_enum.cpp
+  src/engine/453070_city_mod_remove.cpp
   src/engine/4530e0_city_release_chain.cpp
   src/engine/453120_city_unref_chain.cpp
-  src/engine/453190_city_mod_sum_453190.cpp
+  src/engine/453190_city_mod_sum.cpp
   src/engine/4531f0_city_cnt_static_4531f0.cpp
   src/engine/453240_city_tbl_static_453240.cpp
   src/engine/4532f0_city_q_static_4532f0.cpp
   src/engine/453a50_city_mod_pool_alloc_453a50.cpp
   src/engine/453ab0_game_cmd_453ab0.cpp
-  src/engine/453ac0_game_thunk_453ac0.cpp
+  src/engine/453ac0_view_city_to_world.cpp
   src/engine/453ad0_load_state_453ad0.cpp
-  src/engine/454030_core_helper_454030.cpp
-  src/engine/454200_fn_454200.cpp
-  src/engine/454410_game_camera_set_454410.cpp
-  src/engine/454480_hud_setup_454480.cpp
+  src/engine/454030_surface_draw_clipped_line.cpp
+  src/engine/454200_view_draw_tile_outline.cpp
+  src/engine/454410_view_faith_select_cleanup.cpp
+  src/engine/454480_view_faith_select_setup.cpp
   src/engine/4546e0_spell_slot_init_4546e0.cpp
   src/engine/454700_spell_tab_ctor_454700.cpp
-  src/engine/454780_spell_tab_append_454780.cpp
-  src/engine/4547d0_spell_find_by_id_4547d0.cpp
+  src/engine/454780_faith_selection_list_append.cpp
+  src/engine/4547d0_faith_selection_find_by_id.cpp
   src/engine/454ec0_spell_ent_lookup_454ec0.cpp
   src/engine/454fc0_ids_collect_454fc0.cpp
   src/engine/4550e0_spell_tbl_lookup_4550e0.cpp
   src/engine/455100_spell_slot_ctor_455100.cpp
   src/engine/455170_spell_slot_reset_455170.cpp
-  src/engine/4551a0_spell_dir_4551a0.cpp
-  src/engine/4551f0_spell_set_bytes_4551f0.cpp
-  src/engine/455210_spell_set_pair_455210.cpp
-  src/engine/455270_spell_set_ints_455270.cpp
+  src/engine/4551a0_city_battle_wall_direction.cpp
+  src/engine/4551f0_city_battle_set_wall_bytes.cpp
+  src/engine/455210_city_battle_set_wall_pieces.cpp
+  src/engine/455270_city_battle_set_gate_pieces.cpp
   src/engine/455290_spell_set_idx3_455290.cpp
   src/engine/4552b0_spell_slot_has_ent_4552b0.cpp
   src/engine/455320_ent_refresh5_455320.cpp
@@ -1047,25 +1047,25 @@ add_executable(lomse
   src/engine/455d70_map_neighbour_avg_455d70.cpp
   src/engine/455e50_map_cell_set_dir_455e50.cpp
   src/engine/455ef0_map_cell_flags_455ef0.cpp
-  src/engine/455f70_wall_touch_455f70.cpp
-  src/engine/456370_map_update_rows_456370.cpp
+  src/engine/455f70_city_battle_place_wall.cpp
+  src/engine/456370_city_battle_block_vertical_cells.cpp
   src/engine/4563b0_map_loc_make_terrain.cpp
   src/engine/456460_loc_set_terrain_100000.cpp
   src/engine/456490_loc_set_terrain_1c0000.cpp
-  src/engine/4564b0_spawn_unit_4564b0.cpp
+  src/engine/4564b0_city_battle_place_gate.cpp
   src/engine/456670_cell_mask_edit_456670.cpp
   src/engine/456e70_touch_cells_456e70.cpp
   src/engine/456fe0_touch_cells2_456fe0.cpp
   src/engine/457150_combat_step_457150.cpp
-  src/engine/457660_gate_open_457660.cpp
-  src/engine/457970_place_check_457970.cpp
+  src/engine/457660_city_gate_open.cpp
+  src/engine/457970_city_gate_close.cpp
   src/engine/457b00_army_helper_457b00.cpp
   src/engine/457b60_grid_flag_457b60.cpp
   src/engine/458170_gate_state_not_7.cpp
   src/engine/459c40_map_loc_or_flags.cpp
   src/engine/45a080_bugkey_setup.cpp
   src/engine/45a090_cursor_reset_579458.cpp
-  src/engine/45a0a0_register_atexit_45a0b0.cpp
+  src/engine/45a0a0_bugkey_object_register_atexit.cpp
   src/engine/45a0b0_bugkeyenable_579458.cpp
   src/engine/45a0c0_cursor_init.cpp
   src/engine/45a0e0_set_pair_40.cpp
@@ -1075,9 +1075,9 @@ add_executable(lomse
   src/engine/45a1c0_hex_step_offset.cpp
   src/engine/45a260_army_helper_45a260.cpp
   src/engine/45a360_dir_rotate_pair.cpp
-  src/engine/45a410_screen_to_grid_45a410.cpp
+  src/engine/45a410_view_relative_to_actual.cpp
   src/engine/45a620_grid_to_cell_45a620.cpp
-  src/engine/45a830_grid_to_screen_45a830.cpp
+  src/engine/45a830_view_actual_to_relative.cpp
   src/engine/45aa30_map_rotate_45aa30.cpp
   src/engine/45ac40_team_for_current.cpp
   src/engine/45ac60_team_of_army.cpp
@@ -1090,18 +1090,18 @@ add_executable(lomse
   src/engine/45c9e0_combat_reload_45c9e0.cpp
   src/engine/45cdd0_combat_send_state_msg.cpp
   src/engine/45cea0_combat_pair_entities.cpp
-  src/engine/45cf70_combat_begin_msg_45cf70.cpp
+  src/engine/45cf70_combat_on_setup_message.cpp
   src/engine/45d090_rec_copy_45d090.cpp
-  src/engine/45d2e0_combat_setup_45d2e0.cpp
+  src/engine/45d2e0_combat_setup_battle.cpp
   src/engine/460440_unit_scan_spells_460440.cpp
   src/engine/4604f0_player_slot_register_4604f0.cpp
   src/engine/4605b0_scenario_start_4605b0.cpp
-  src/engine/460de0_send_msg_41_460de0.cpp
-  src/engine/460e40_send_msg_41_460e40.cpp
+  src/engine/460de0_send_go_countdown_message.cpp
+  src/engine/460e40_send_player_go_message.cpp
   src/engine/460eb0_player_mask_update_460eb0.cpp
   src/engine/460fb0_players_active_mask.cpp
   src/engine/461020_player_mask_message.cpp
-  src/engine/461a00_combat_tick_461a00.cpp
+  src/engine/461a00_combat_tick.cpp
   src/engine/461ec0_sync_first_live_unit.cpp
   src/engine/462be0_overlay_resume_522080.cpp
   src/engine/462c60_triple_init_462c60.cpp
@@ -1113,30 +1113,30 @@ add_executable(lomse
   src/engine/462de0_list_init_462de0.cpp
   src/engine/462e10_list_reset_462e10.cpp
   src/engine/462e50_net_tick_462e50.cpp
-  src/engine/462fd0_save_load_int_462fd0.cpp
-  src/engine/462ff0_save_int_462ff0.cpp
+  src/engine/462fd0_save_load_int_field.cpp
+  src/engine/462ff0_save_write_int_field.cpp
   src/engine/463010_list_rebind_id.cpp
   src/engine/463080_list_find_id2.cpp
   src/engine/4630e0_list_find_id.cpp
-  src/engine/4675b0_flag_script_4675b0.cpp
+  src/engine/4675b0_script_enum_army_actions.cpp
   src/engine/467840_squad_mixed_state.cpp
   src/engine/4678a0_count_units_4205e0.cpp
-  src/engine/468320_mark_rect_468320.cpp
-  src/engine/468410_view_cone_468410.cpp
+  src/engine/468320_map_mark_retreat_rect.cpp
+  src/engine/468410_map_mark_retreat_arc.cpp
   src/engine/468df0_unit_class_468df0.cpp
-  src/engine/468f70_best_target_468f70.cpp
-  src/engine/469070_unit_set_mode_469070.cpp
+  src/engine/468f70_army_find_best_missile_target.cpp
+  src/engine/469070_army_auto_aim_missile.cpp
   src/engine/469a40_light_ctor_469a40.cpp
   src/engine/469ae0_light_offset_pos.cpp
-  src/engine/469b10_project_pt_469b10.cpp
+  src/engine/469b10_camera_project_point.cpp
   src/engine/469bf0_light_mul_matrices.cpp
-  src/engine/469c50_light_rot2_469c50.cpp
+  src/engine/469c50_camera_set_orientation.cpp
   src/engine/469cd0_light_set_rect_8.cpp
   src/engine/469d00_light_set_global3.cpp
   src/engine/469d30_light_set_dir_normalized.cpp
-  src/engine/469d80_light_rot_x_469d80.cpp
-  src/engine/469e00_light_rot_469e00.cpp
-  src/engine/469e80_light_rot_469e80.cpp
+  src/engine/469d80_camera_set_rotation_x.cpp
+  src/engine/469e00_camera_set_rotation_y.cpp
+  src/engine/469e80_camera_set_rotation_z.cpp
   src/engine/469f00_light_set_all_469f00.cpp
   src/engine/469f40_light_set_rect_18.cpp
   src/engine/469f70_light_load_preset_a.cpp
@@ -1148,29 +1148,29 @@ add_executable(lomse
   src/engine/46b870_struct_init_46b870.cpp
   src/engine/46b8b0_copy_ctor_46b8b0.cpp
   src/engine/46ba20_pool_sub_10.cpp
-  src/engine/46ba30_pool_free_46ba30.cpp
+  src/engine/46ba30_container_slot_array_free.cpp
   src/engine/46ba80_pool_sub_54_tail.cpp
   src/engine/46ba90_imp_lookup_c.cpp
   src/engine/46bab0_imp_lookup_10.cpp
-  src/engine/46bad0_script_draw_slots_46bad0.cpp
+  src/engine/46bad0_container_draw_slots.cpp
   src/engine/46bfc0_script_str_46bfc0.cpp
   src/engine/46c1f0_script_val_46c1f0.cpp
-  src/engine/46c3f0_script_draw_46c3f0.cpp
+  src/engine/46c3f0_ui_text_item_draw.cpp
   src/engine/46c6e0_set_mode2_call_46d210.cpp
-  src/engine/46c700_mouse_event_46c700.cpp
+  src/engine/46c700_container_mouse_event.cpp
   src/engine/46c9d0_last_valid_slot.cpp
   src/engine/46ca20_count_slots_mask.cpp
   src/engine/46ca50_has_flagged_slot_ahead.cpp
-  src/engine/46cab0_find_slot_46cab0.cpp
+  src/engine/46cab0_container_find_drop_slot.cpp
   src/engine/46cca0_ctn_hit_46cca0.cpp
-  src/engine/46cd20_tab_click_46cd20.cpp
-  src/engine/46cf70_slots_fits_46cf70.cpp
+  src/engine/46cd20_container_slot_press.cpp
+  src/engine/46cf70_container_slot_accepts_item.cpp
   src/engine/46cfd0_ctn_compact_46cfd0.cpp
-  src/engine/46d030_tab_swap_46d030.cpp
-  src/engine/46d210_tab_place_46d210.cpp
+  src/engine/46d030_container_drop_swap_item.cpp
+  src/engine/46d210_container_drop_place_item.cpp
   src/engine/46d3c0_ctn_execrc_46d3c0.cpp
   src/engine/46da20_slot_release_46da20.cpp
-  src/engine/46da60_ctn_setfield_46da60.cpp
+  src/engine/46da60_container_set_data.cpp
   src/engine/46dff0_ctn_mark_46dff0.cpp
   src/engine/46e040_ctn_active_bits_46e040.cpp
   src/engine/46e080_ctn_probe_46e080.cpp
@@ -1182,11 +1182,11 @@ add_executable(lomse
   src/engine/46f360_sigs_shutdown_46f360.cpp
   src/engine/46f3b0_sigs_vslot1_46f3b0.cpp
   src/engine/46f3e0_sigs_vslot19_46f3e0.cpp
-  src/engine/46f3f0_sigs2_open_46f3f0.cpp
+  src/engine/46f3f0_sigs_session_open.cpp
   src/engine/46f730_sigs_vslot17_46f730.cpp
   src/engine/46f750_sigs_vslot15_46f750.cpp
-  src/engine/46f760_sigs2_recv_46f760.cpp
-  src/engine/46f7c0_sigs2_send_46f7c0.cpp
+  src/engine/46f760_sigs_session_receive_message.cpp
+  src/engine/46f7c0_sigs_session_send_message.cpp
   src/engine/46faa0_sigs_vslot2_46faa0.cpp
   src/engine/46fad0_sigs_vslot7_46fad0.cpp
   src/engine/46fae0_sigs_slot11_46fae0.cpp
@@ -1201,187 +1201,187 @@ add_executable(lomse
   src/engine/46fe60_sigs2_enum_46fe60.cpp
   src/engine/46ff30_sigs2_query_start_46ff30.cpp
   src/engine/46ff80_sigs2_find_join_46ff80.cpp
-  src/engine/470010_sigs2_join_470010.cpp
+  src/engine/470010_snet_session_join_listed_game.cpp
   src/engine/470090_sigs2_joined_470090.cpp
   src/engine/470110_sigs2_set_name_470110.cpp
   src/engine/4701c0_sigs2_set_cb_4701c0.cpp
   src/engine/4701f0_sigs2_failed_4701f0.cpp
-  src/engine/470210_sigs2_destroy_470210.cpp
-  src/engine/470240_snet_errname_470240.cpp
+  src/engine/470210_snet_session_destroy_library.cpp
+  src/engine/470240_snet_error_name.cpp
   src/engine/470420_net_cb_v10_470420.cpp
   src/engine/470450_net_cb_v11_470450.cpp
-  src/engine/470480_net_cb_player_join_470480.cpp
-  src/engine/4704a0_net_cb_player_leave_4704a0.cpp
+  src/engine/470480_snet_on_player_join.cpp
+  src/engine/4704a0_snet_on_player_leave.cpp
   src/engine/4704d0_pal_4704d0.cpp
   src/engine/470b20_sigs2_pick_470b20.cpp
-  src/engine/470bb0_dp_cb_true_470bb0.cpp
-  src/engine/470bc0_net_cb_create_470bc0.cpp
-  src/engine/470be0_dp_cb_true_470be0.cpp
-  src/engine/470bf0_dp_cb_true_470bf0.cpp
+  src/engine/470bb0_snet_callback_true7.cpp
+  src/engine/470bc0_snet_callback_create_game.cpp
+  src/engine/470be0_snet_callback_true8.cpp
+  src/engine/470bf0_snet_callback_true4.cpp
   src/engine/470c00_cb_log_470c00.cpp
-  src/engine/470c20_dp_cb_true_470c20.cpp
-  src/engine/470c30_dp_cb_false_470c30.cpp
+  src/engine/470c20_snet_callback_true3.cpp
+  src/engine/470c30_snet_callback_false5.cpp
   src/engine/470c40_sigs2_c40_470c40.cpp
   src/engine/470e00_sigs2_poll_cb_470e00.cpp
-  src/engine/470e30_sigs2_enum_470e30.cpp
-  src/engine/470f70_sigs2_log_msg_470f70.cpp
+  src/engine/470e30_snet_session_refresh_players.cpp
+  src/engine/470f70_snet_session_log_unprocessed_message.cpp
   src/engine/470fe0_sigs2_refresh_470fe0.cpp
-  src/engine/471010_sigs2_recv_471010.cpp
-  src/engine/471070_sigs2_send_471070.cpp
+  src/engine/471010_snet_session_receive_message.cpp
+  src/engine/471070_snet_session_send_message.cpp
   src/engine/471250_sigs2_arm_471250.cpp
   src/engine/4712b0_sigs2_sys_info_4712b0.cpp
   src/engine/4712e0_sigs2_set_a3cc_4712e0.cpp
-  src/engine/471300_sigs2_get_a3cc_471300.cpp
+  src/engine/471300_snet_session_get_resource_a.cpp
   src/engine/471310_sigs2_set_a3ec_471310.cpp
-  src/engine/471330_sigs2_get_a3ec_471330.cpp
+  src/engine/471330_snet_session_get_resource_b.cpp
   src/engine/471340_obj_set_clip_471340.cpp
   src/engine/471490_obj_blit_471490.cpp
-  src/engine/471540_wnd_get_rect_471540.cpp
+  src/engine/471540_widget_get_rect.cpp
   src/engine/471590_ctor_471590.cpp
-  src/engine/4717a0_surf_dtor_4717a0.cpp
+  src/engine/4717a0_tracked_surface_dtor.cpp
   src/engine/4717b0_dt_4717b0.cpp
   src/engine/4718b0_obj_free170_4718b0.cpp
-  src/engine/4718d0_obj_set_flag_4718d0.cpp
-  src/engine/471900_ui_fits_471900.cpp
+  src/engine/4718d0_cursor_set_visible.cpp
+  src/engine/471900_cursor_drag_box_active.cpp
   src/engine/471950_ui_frame_471950.cpp
-  src/engine/472260_ui_boxes_472260.cpp
-  src/engine/4722d0_ui_set_pos_4722d0.cpp
+  src/engine/472260_cursor_overlay_erase.cpp
+  src/engine/4722d0_cursor_set_position.cpp
   src/engine/4726d0_ui_buf_reset_4726d0.cpp
   src/engine/472700_ui_set_472700.cpp
-  src/engine/472720_ui_redraw_472720.cpp
-  src/engine/472740_ui_set_cursor_472740.cpp
-  src/engine/4727b0_ui_attach_imp_4727b0.cpp
-  src/engine/472ac0_ui_mark_472ac0.cpp
-  src/engine/472b10_ui_release_472b10.cpp
+  src/engine/472720_cursor_redraw.cpp
+  src/engine/472740_cursor_set_type.cpp
+  src/engine/4727b0_cursor_load_imp.cpp
+  src/engine/472ac0_drag_box_start.cpp
+  src/engine/472b10_drag_box_stop.cpp
   src/engine/472b80_ui_drag_472b80.cpp
-  src/engine/472bf0_ui_addr_472bf0.cpp
+  src/engine/472bf0_drag_box_rect_pointer.cpp
   src/engine/472df0_kind_code_472df0.cpp
-  src/engine/472f90_tip_place_472f90.cpp
-  src/engine/473510_tip_layout_473510.cpp
-  src/engine/473790_ui_set_pending_473790.cpp
+  src/engine/472f90_tooltip_compute_position.cpp
+  src/engine/473510_tooltip_build_surface.cpp
+  src/engine/473790_tooltip_set_pending.cpp
   src/engine/473870_ui_push_473870.cpp
-  src/engine/473930_ui_state3_473930.cpp
-  src/engine/473990_ui_state0_473990.cpp
-  src/engine/4739e0_ui_tick_4739e0.cpp
-  src/engine/473a40_ui_set_rect_473a40.cpp
-  src/engine/4747d0_ui_move_cursor_4747d0.cpp
-  src/engine/474a60_ui_get_cursor_474a60.cpp
-  src/engine/474a90_ui_set_cursor2_474a90.cpp
-  src/engine/474ad0_ui_show_cursor_474ad0.cpp
-  src/engine/474af0_ui_arrow_cursor_474af0.cpp
+  src/engine/473930_tooltip_hide.cpp
+  src/engine/473990_tooltip_reset.cpp
+  src/engine/4739e0_tooltip_tick.cpp
+  src/engine/473a40_tooltip_set_borders.cpp
+  src/engine/4747d0_cursor_warp.cpp
+  src/engine/474a60_cursor_save_state.cpp
+  src/engine/474a90_cursor_restore_state.cpp
+  src/engine/474ad0_cursor_show_system.cpp
+  src/engine/474af0_cursor_show_wait.cpp
   src/engine/474de0_vec4_ctor_474de0.cpp
   src/engine/474e00_vec4_copy_474e00.cpp
   src/engine/474e40_rec9_init_474e40.cpp
-  src/engine/474e70_pix_unpack_474e70.cpp
-  src/engine/474ee0_pix_pack_474ee0.cpp
-  src/engine/474f30_pix_detect_474f30.cpp
-  src/engine/4750b0_gfx_make_surface_4750b0.cpp
-  src/engine/4751e0_gfx_init_4751e0.cpp
-  src/engine/475360_gfx_vcall_475360.cpp
-  src/engine/475370_gfx_free_475370.cpp
-  src/engine/4753d0_gfx_4753d0.cpp
-  src/engine/4754c0_gfx_lock_4754c0.cpp
-  src/engine/475580_lighting_475580.cpp
-  src/engine/4755a0_gfx_unlock_4755a0.cpp
-  src/engine/4755e0_gfx_lock_4755e0.cpp
-  src/engine/4756a0_lighting_4756a0.cpp
-  src/engine/4756c0_gfx_unlock_4756c0.cpp
-  src/engine/4756f0_check_4756f0.cpp
-  src/engine/475710_ddraw_error_string_475710.cpp
-  src/engine/476010_clip_476010.cpp
-  src/engine/476270_clip_add_476270.cpp
-  src/engine/476980_ui_blit_476980.cpp
-  src/engine/476c20_gfx_flush_dirty_476c20.cpp
-  src/engine/476e10_rects_copy_476e10.cpp
-  src/engine/476f70_sort_476f70.cpp
-  src/engine/476f90_clear_476f90.cpp
+  src/engine/474e70_pixel16_to_rgb.cpp
+  src/engine/474ee0_rgb_to_pixel16.cpp
+  src/engine/474f30_display_detect_pixel_format.cpp
+  src/engine/4750b0_display_create_offscreen_surface.cpp
+  src/engine/4751e0_display_init_directdraw.cpp
+  src/engine/475360_display_restore_primary.cpp
+  src/engine/475370_display_shutdown.cpp
+  src/engine/4753d0_display_present_back_buffer.cpp
+  src/engine/4754c0_display_lock_back_buffer.cpp
+  src/engine/475580_tracked_static_surface_a_dtor.cpp
+  src/engine/4755a0_display_unlock_back_buffer.cpp
+  src/engine/4755e0_display_lock_render_buffer.cpp
+  src/engine/4756a0_tracked_static_surface_b_dtor.cpp
+  src/engine/4756c0_display_unlock_render_buffer.cpp
+  src/engine/4756f0_ddraw_check_result.cpp
+  src/engine/475710_ddraw_error_string.cpp
+  src/engine/476010_dirty_region_add_rect.cpp
+  src/engine/476270_dirty_region_merge_rect.cpp
+  src/engine/476980_display_blit_dirty_rects.cpp
+  src/engine/476c20_display_flush_dirty.cpp
+  src/engine/476e10_dirty_region_copy.cpp
+  src/engine/476f70_dirty_region_sort.cpp
+  src/engine/476f90_dirty_region_clear_fields.cpp
   src/engine/476fb0_clip_476fb0.cpp
   src/engine/477010_clip_sub_477010.cpp
-  src/engine/477910_rl_477910.cpp
+  src/engine/477910_dirty_region_draw_outlines.cpp
   src/engine/4779b0_rect_menu_4779b0.cpp
-  src/engine/477c10_rl_477c10.cpp
+  src/engine/477c10_dirty_region_remove_at.cpp
   src/engine/477c70_launch_dpstub_477c70.cpp
   src/engine/477dd0_dp_conn_name_477dd0.cpp
   src/engine/477f20_t3_477f20.cpp
   src/engine/477f40_t3_477f40.cpp
-  src/engine/477f50_t3_477f50.cpp
-  src/engine/477fa0_t3_alloc_477fa0.cpp
-  src/engine/478070_vec_478070.cpp
-  src/engine/4780e0_mgr_ctor_4780e0.cpp
+  src/engine/477f50_sound_queue_free_entries.cpp
+  src/engine/477fa0_sound_queue_alloc.cpp
+  src/engine/478070_sound_queue_add.cpp
+  src/engine/4780e0_sound_manager_ctor.cpp
   src/engine/478320_snd_478320.cpp
-  src/engine/4783d0_snd_4783d0.cpp
-  src/engine/478410_snd_478410.cpp
-  src/engine/4784f0_s2_4784f0.cpp
-  src/engine/478570_snd_load_478570.cpp
+  src/engine/4783d0_sound_manager_init_directsound.cpp
+  src/engine/478410_sound_manager_shutdown.cpp
+  src/engine/4784f0_sound_find_free_channel.cpp
+  src/engine/478570_sound_load_wav_buffer.cpp
   src/engine/478900_t3_478900.cpp
   src/engine/478910_t3_478910.cpp
-  src/engine/478920_snd_478920.cpp
+  src/engine/478920_sound_stop_owner_channels.cpp
   src/engine/478990_army_helper_478990.cpp
-  src/engine/478a20_snd_478a20.cpp
-  src/engine/478a70_snd_alloc_c_478a70.cpp
-  src/engine/478b80_snd_478b80.cpp
+  src/engine/478a20_sound_stop_all_channels.cpp
+  src/engine/478a70_sound_load_dynamic.cpp
+  src/engine/478b80_sound_load_static.cpp
   src/engine/478c00_snd_play_478c00.cpp
-  src/engine/478ec0_dserr_478ec0.cpp
-  src/engine/478f60_snd_478f60.cpp
-  src/engine/478fb0_slots_478fb0.cpp
-  src/engine/478ff0_snd_478ff0.cpp
-  src/engine/479050_slot_479050.cpp
-  src/engine/4794b0_snd_4794b0.cpp
-  src/engine/479640_snd_479640.cpp
-  src/engine/479a00_snd_479a00.cpp
-  src/engine/479b40_sf_479b40.cpp
-  src/engine/479c30_sf_479c30.cpp
-  src/engine/479d10_snd_479d10.cpp
+  src/engine/478ec0_sound_log_directsound_error.cpp
+  src/engine/478f60_sound_subtract_buffer_bytes.cpp
+  src/engine/478fb0_sound_release_static_slots.cpp
+  src/engine/478ff0_sound_release_idle_dynamic_slots.cpp
+  src/engine/479050_sound_release_slot.cpp
+  src/engine/4794b0_sound_play_smart.cpp
+  src/engine/479640_music_fade_out.cpp
+  src/engine/479a00_music_set_volume.cpp
+  src/engine/479b40_sound_set_effects_volume.cpp
+  src/engine/479c30_sound_set_speech_volume.cpp
+  src/engine/479d10_sound_set_ambient_volume.cpp
   src/engine/47a730_e_47a730.cpp
   src/engine/47a770_e_47a770.cpp
-  src/engine/47a7b0_snd_47a7b0.cpp
-  src/engine/47a830_snd_47a830.cpp
-  src/engine/47a8b0_snd_rand_pan_47a8b0.cpp
-  src/engine/47ac30_e_47ac30.cpp
-  src/engine/47aea0_a_47aea0.cpp
-  src/engine/47aed0_snd_47aed0.cpp
-  src/engine/47af50_map_dominant_terrain_47af50.cpp
+  src/engine/47a7b0_sound_stop_ambient_loop.cpp
+  src/engine/47a830_sound_play_ambient_loop.cpp
+  src/engine/47a8b0_sound_play_ambient_effect_random_pan.cpp
+  src/engine/47ac30_ambient_list_add.cpp
+  src/engine/47aea0_sound_set_terrain_ambience.cpp
+  src/engine/47aed0_sound_ambient_tick.cpp
+  src/engine/47af50_map_update_terrain_ambience.cpp
   src/engine/47b490_b_47b490.cpp
-  src/engine/47b4b0_bb_47b4b0.cpp
+  src/engine/47b4b0_edit_mode_set.cpp
   src/engine/47b500_b0_47b500.cpp
-  src/engine/47b520_b5_47b520.cpp
-  src/engine/47b560_b6_47b560.cpp
-  src/engine/47b570_rn_47b570.cpp
-  src/engine/47b6d0_rn_47b6d0.cpp
-  src/engine/47b7b0_rn_47b7b0.cpp
+  src/engine/47b520_edit_input_enable.cpp
+  src/engine/47b560_edit_input_disable.cpp
+  src/engine/47b570_edit_input_handle_mouse.cpp
+  src/engine/47b6d0_edit_input_gesture_code.cpp
+  src/engine/47b7b0_edit_input_get_data.cpp
   src/engine/47b920_mouse_capture_47b920.cpp
   src/engine/47bd20_lq_47bd20.cpp
   src/engine/47bd80_lq_47bd80.cpp
-  src/engine/47be20_l2_47be20.cpp
-  src/engine/47be80_lq_47be80.cpp
-  src/engine/47bf30_l1_47bf30.cpp
-  src/engine/47bf70_l2_47bf70.cpp
-  src/engine/47bfb0_l1_47bfb0.cpp
-  src/engine/47bfe0_l2_47bfe0.cpp
-  src/engine/47c010_l2_47c010.cpp
-  src/engine/47c040_army_place_47c040.cpp
+  src/engine/47be20_path_job_queues_init.cpp
+  src/engine/47be80_path_job_submit_request.cpp
+  src/engine/47bf30_path_job_has_request.cpp
+  src/engine/47bf70_path_job_has_result.cpp
+  src/engine/47bfb0_path_job_pop_request.cpp
+  src/engine/47bfe0_path_job_push_result.cpp
+  src/engine/47c010_path_job_pop_result.cpp
+  src/engine/47c040_path_worker_compute_move.cpp
   src/engine/47c280_lq_47c280.cpp
   src/engine/47c350_tail_47c350.cpp
   src/engine/47c370_path_47c370.cpp
-  src/engine/47c4b0_l2_47c4b0.cpp
-  src/engine/47c520_l3_47c520.cpp
+  src/engine/47c4b0_path_job_queues_drain.cpp
+  src/engine/47c520_path_worker_start_thread.cpp
   src/engine/47c570_pk_47c570.cpp
   src/engine/47c610_com_47c610.cpp
-  src/engine/47c6e0_com_47c6e0.cpp
-  src/engine/47c7e0_l3_47c7e0.cpp
-  src/engine/47c800_th_47c800.cpp
+  src/engine/47c6e0_path_request_submit.cpp
+  src/engine/47c7e0_path_job_take_result.cpp
+  src/engine/47c800_path_worker_thread.cpp
   src/engine/47c8b0_com_47c8b0.cpp
   src/engine/47ca20_cls7_init.cpp
   src/engine/47ca70_cls7_ctor.cpp
   src/engine/47cb00_cls7_tu_47cb00.cpp
   src/engine/47cb50_cls7_tu_47cb50.cpp
-  src/engine/47cbd0_cls7_tu_47cbd0.cpp
-  src/engine/47cc00_cls7_tu_47cc00.cpp
-  src/engine/47cc50_cls7_tu_47cc50.cpp
+  src/engine/47cbd0_follower_pool_alloc.cpp
+  src/engine/47cc00_follower_create.cpp
+  src/engine/47cc50_follower_pool_release.cpp
   src/engine/47cc70_cls7_tu_47cc70.cpp
   src/engine/47ccd0_cls7_write_47ccd0.cpp
   src/engine/47cda0_cls7_read_47cda0.cpp
-  src/engine/47cdd0_cls7_tu_47cdd0.cpp
+  src/engine/47cdd0_follower_load_fields.cpp
   src/engine/47cea0_cls7_vslot10_47cea0.cpp
   src/engine/47ced0_cls7_tu_47ced0.cpp
   src/engine/47d1a0_cls7_on_place_47d1a0.cpp
@@ -1390,7 +1390,7 @@ add_executable(lomse
   src/engine/47d630_cls7_tu_47d630.cpp
   src/engine/47d680_cls7_nonnull.cpp
   src/engine/47d690_cls7_vslot11_47d690.cpp
-  src/engine/47d8a0_cls7_tu_47d8a0.cpp
+  src/engine/47d8a0_follower_turn_toward_facing.cpp
   src/engine/47d900_cls7_vslot6_47d900.cpp
   src/engine/47e100_cls7_vslot1_47e100.cpp
   src/engine/47e170_cls7_vslot2_47e170.cpp
@@ -1401,81 +1401,81 @@ add_executable(lomse
   src/engine/47e570_cls7_vslot13_47e570.cpp
   src/engine/47e900_cls7_tu_47e900.cpp
   src/engine/47e910_cls7_clear_58340c.cpp
-  src/engine/47e920_cls7_tu_47e920.cpp
-  src/engine/47e930_cls7_tu_47e930.cpp
+  src/engine/47e920_follower_pool_register_atexit.cpp
+  src/engine/47e930_follower_pool_destroy.cpp
   src/engine/47e980_cls7_ret1.cpp
-  src/engine/47e990_cls7_dtor_47e990.cpp
-  src/engine/47e9c0_cls7_helper_47e9c0.cpp
+  src/engine/47e990_follower_scalar_dtor.cpp
+  src/engine/47e9c0_follower_pool_take.cpp
   src/engine/47ea50_t_ctor_47ea50.cpp
   src/engine/47eb20_t_47eb20.cpp
-  src/engine/47eb90_sprite_bbox_47eb90.cpp
-  src/engine/47edc0_fnt_47edc0.cpp
-  src/engine/47ee90_fnt_47ee90.cpp
-  src/engine/47ef30_t_47ef30.cpp
-  src/engine/47efd0_pal_nearest_47efd0.cpp
+  src/engine/47eb90_font_measure_glyph.cpp
+  src/engine/47edc0_font_collect_letters.cpp
+  src/engine/47ee90_font_line_break_length.cpp
+  src/engine/47ef30_font_text_width.cpp
+  src/engine/47efd0_font_surface_nearest_color.cpp
   src/engine/47f0a0_font_draw_47f0a0.cpp
-  src/engine/47f230_text_wrap_47f230.cpp
-  src/engine/47f420_ui_text_fits_47f420.cpp
+  src/engine/47f230_font_draw_wrapped_text.cpp
+  src/engine/47f420_font_text_fits_height.cpp
   src/engine/47f4e0_ui_rec_init_47f4e0.cpp
   src/engine/47f510_ui_counter_dec_47f510.cpp
   src/engine/47f520_game_state_ctor_47f520.cpp
   src/engine/47fa40_dtor_47fa40.cpp
   src/engine/47fd20_game_reset_subs_47fd20.cpp
   src/engine/47fde0_net_post_pkt24_47fde0.cpp
-  src/engine/47fe30_net_post_pkt23_47fe30.cpp
-  src/engine/47fe80_net_post_pkt02_47fe80.cpp
-  src/engine/47fed0_net_post_pkt03_47fed0.cpp
-  src/engine/47ff70_net_post_pkt04_47ff70.cpp
-  src/engine/47ffc0_net_post_pkt05_47ffc0.cpp
-  src/engine/480010_net_post_pkt06_480010.cpp
+  src/engine/47fe30_send_paint_elevation_packet.cpp
+  src/engine/47fe80_send_set_terrain_packet.cpp
+  src/engine/47fed0_send_add_unit_packet.cpp
+  src/engine/47ff70_send_switch_units_packet.cpp
+  src/engine/47ffc0_send_switch_commanders_packet.cpp
+  src/engine/480010_send_set_unit_commander_packet.cpp
   src/engine/480060_net_post_pkt18_480060.cpp
-  src/engine/4800a0_net_post_pkt20_4800a0.cpp
-  src/engine/480130_army_add_480130.cpp
-  src/engine/4805b0_net_recv_dispatch_4805b0.cpp
+  src/engine/4800a0_send_request_game_packet.cpp
+  src/engine/480130_army_add_unit_at.cpp
+  src/engine/4805b0_net_on_add_unit.cpp
   src/engine/480620_net_recv_army_cmd_480620.cpp
   src/engine/480650_net_recv_army_cmd_480650.cpp
   src/engine/480680_net_recv_army_cmd_480680.cpp
-  src/engine/4806b0_net_move_request_4806b0.cpp
-  src/engine/480850_net_pack_nibbles_480850.cpp
+  src/engine/4806b0_send_move_army_packet.cpp
+  src/engine/480850_send_move_packet_packed.cpp
   src/engine/4808e0_unit_sync_4808e0.cpp
-  src/engine/480f10_net_recv_stop_army_480f10.cpp
-  src/engine/480f50_net_recv_end_turn_480f50.cpp
-  src/engine/480f70_net_end_turn_480f70.cpp
+  src/engine/480f10_net_on_stop_army.cpp
+  src/engine/480f50_net_on_end_turn.cpp
+  src/engine/480f70_turn_end_for_player.cpp
   src/engine/481020_time_place_unit_481020.cpp
   src/engine/481240_time_scan_481240.cpp
-  src/engine/481290_time_next_live_player_481290.cpp
+  src/engine/481290_turn_advance_to_next_player.cpp
   src/engine/481510_time_next_player_481510.cpp
-  src/engine/481590_time_get_slot_481590.cpp
-  src/engine/4815b0_time_set_slot_4815b0.cpp
+  src/engine/481590_line_of_sight_setting_get.cpp
+  src/engine/4815b0_line_of_sight_setting_set.cpp
   src/engine/481610_time_set_view_481610.cpp
-  src/engine/481800_time_reset_slots_481800.cpp
-  src/engine/481820_game_init_slots_481820.cpp
-  src/engine/4819c0_net_post_pkt42_4819c0.cpp
+  src/engine/481800_players_init_records.cpp
+  src/engine/481820_game_new_init_players.cpp
+  src/engine/4819c0_send_tick_time_packet.cpp
   src/engine/481a10_time_set_tick_481a10.cpp
   src/engine/481a30_end_turn_slots_481a30.cpp
   src/engine/481b40_all_ready_481b40.cpp
   src/engine/481c20_net_chk_pair_481c20.cpp
   src/engine/481e40_chk_event_481e40.cpp
-  src/engine/481f10_time_stamp_481f10.cpp
+  src/engine/481f10_turn_timer_start.cpp
   src/engine/481f40_time_accum_481f40.cpp
   src/engine/481f80_net_can_act_481f80.cpp
-  src/engine/482020_time_left_banner_482020.cpp
+  src/engine/482020_turn_timer_update_and_banner.cpp
   src/engine/482180_time_players_idle_482180.cpp
   src/engine/482230_main_tick_482230.cpp
   src/engine/482760_time_wait_turn_482760.cpp
   src/engine/482800_net_xfer_start_482800.cpp
   src/engine/482830_net_xfer_cmd_482830.cpp
-  src/engine/4828d0_net_xfer_done_4828d0.cpp
+  src/engine/4828d0_net_on_transfer_complete.cpp
   src/engine/4829b0_net_set_player_4829b0.cpp
   src/engine/482a20_net_set_ready_482a20.cpp
   src/engine/482ac0_state_find.cpp
   src/engine/482af0_save_game_482af0.cpp
-  src/engine/483010_file_open_hdr_483010.cpp
-  src/engine/483120_load_game_483120.cpp
-  src/engine/4839a0_file_write_hdr_4839a0.cpp
-  src/engine/483a10_file_read_hdr_483a10.cpp
-  src/engine/483ba0_time_phase_gate_483ba0.cpp
-  src/engine/483be0_map_remove_entity_483be0.cpp
+  src/engine/483010_save_file_read_header_only.cpp
+  src/engine/483120_load_game_from_file.cpp
+  src/engine/4839a0_save_header_write.cpp
+  src/engine/483a10_save_header_read.cpp
+  src/engine/483ba0_game_view_switch_if_not_combat.cpp
+  src/engine/483be0_map_delete_entity.cpp
   src/engine/483c50_net_player_stat_483c50.cpp
   src/engine/483c90_net_player_set_483c90.cpp
   src/engine/483cd0_net_xfer_clear_483cd0.cpp
@@ -1486,54 +1486,54 @@ add_executable(lomse
   src/engine/483f30_net_xfer_ack_483f30.cpp
   src/engine/483fe0_net_post_pkt61_483fe0.cpp
   src/engine/484030_net_xfer_cancel_484030.cpp
-  src/engine/484050_net_post_pkt60_484050.cpp
+  src/engine/484050_send_autoplay_packet.cpp
   src/engine/484090_net_all_ready_484090.cpp
-  src/engine/484140_net_post_pkt4c_484140.cpp
-  src/engine/4841b0_net_post_pkt51_4841b0.cpp
-  src/engine/484220_net_post_pkt52_484220.cpp
+  src/engine/484140_send_start_game_seed_packet.cpp
+  src/engine/4841b0_send_computers_assigned_packet.cpp
+  src/engine/484220_send_game_started_packet.cpp
   src/engine/4842b0_net_reset_turn_4842b0.cpp
   src/engine/484360_net_apply_turn_484360.cpp
   src/engine/4843b0_net_xfer_set_4843b0.cpp
   src/engine/4843d0_net_begin_turn_4843d0.cpp
-  src/engine/4849a0_net_set_name_4849a0.cpp
-  src/engine/484a20_net_set_name2_484a20.cpp
-  src/engine/484aa0_player_set_flag2_484aa0.cpp
-  src/engine/484dc0_set_phase_flag_484dc0.cpp
-  src/engine/484e10_get_phase_flag_484e10.cpp
-  src/engine/484f40_net_pop_unit_484f40.cpp
+  src/engine/4849a0_combat_tileset_set.cpp
+  src/engine/484a20_map_tileset_set.cpp
+  src/engine/484aa0_player_set_ready_flag.cpp
+  src/engine/484dc0_game_pause_set.cpp
+  src/engine/484e10_game_pause_get.cpp
+  src/engine/484f40_players_enum_active.cpp
   src/engine/485080_state_lookup_army.cpp
-  src/engine/4852e0_ref_id_4852e0.cpp
+  src/engine/4852e0_army_ref_id.cpp
   src/engine/4853b0_static_init_4853b0.cpp
   src/engine/4853c0_static_ctor_4853c0.cpp
   src/engine/4853d0_static_atexit_4853d0.cpp
   src/engine/4853e0_static_dtor_4853e0.cpp
   src/engine/485400_state_lookup_bldg.cpp
   src/engine/485460_state_lookup_city.cpp
-  src/engine/485550_file_save_485550.cpp
-  src/engine/4855c0_file_load_4855c0.cpp
+  src/engine/485550_scenario_map_save.cpp
+  src/engine/4855c0_scenario_map_load.cpp
   src/engine/485670_units_load_485670.cpp
-  src/engine/485c90_file_load2_485c90.cpp
+  src/engine/485c90_scenario_map_change.cpp
   src/engine/4869d0_net_pop_unit2_4869d0.cpp
   src/engine/486b40_init_slot_486b40.cpp
   src/engine/486b60_init_slot2_486b60.cpp
-  src/engine/486b80_arr_alloc_486b80.cpp
-  src/engine/486c50_arr_push_486c50.cpp
-  src/engine/486d30_tab_toggle_486d30.cpp
-  src/engine/486d90_tab_get_486d90.cpp
+  src/engine/486b80_help_panels_allocate.cpp
+  src/engine/486c50_help_panels_add.cpp
+  src/engine/486d30_help_panels_toggle_check.cpp
+  src/engine/486d90_help_panels_get_check.cpp
   src/engine/486dd0_helppanels_uncheck_486dd0.cpp
-  src/engine/487220_file_save_cfg_487220.cpp
+  src/engine/487220_config_save.cpp
   src/engine/487590_prog_ctor_487590.cpp
-  src/engine/4875f0_prog_close_4875f0.cpp
-  src/engine/487610_prog_begin_487610.cpp
-  src/engine/487650_prog_step_487650.cpp
-  src/engine/4876b0_prog_end_4876b0.cpp
-  src/engine/4876c0_prog_post_4876c0.cpp
-  src/engine/487730_prog_tick_487730.cpp
+  src/engine/4875f0_progress_bar_close.cpp
+  src/engine/487610_progress_bar_begin.cpp
+  src/engine/487650_progress_bar_step.cpp
+  src/engine/4876b0_progress_bar_finish.cpp
+  src/engine/4876c0_progress_bar_report_to_script.cpp
+  src/engine/487730_progress_bar_step_from_file.cpp
   src/engine/487b10_next_active_487b10.cpp
-  src/engine/487d50_army_reenter_487d50.cpp
-  src/engine/487dc0_net_post_pkt56_487dc0.cpp
-  src/engine/487e10_army_merge_487e10.cpp
-  src/engine/487e80_net_post_pkt57_487e80.cpp
+  src/engine/487d50_army_reenter_building.cpp
+  src/engine/487dc0_send_army_reenter_packet.cpp
+  src/engine/487e10_army_merge_by_ids.cpp
+  src/engine/487e80_send_army_merge_packet.cpp
   src/engine/487ed0_dialog_layout_487ed0.cpp
   src/engine/488540_net_apply_cmd_488540.cpp
   src/engine/4885e0_net_apply_cmd2_4885e0.cpp
@@ -1541,216 +1541,216 @@ add_executable(lomse
   src/engine/488640_clear_pairs_488640.cpp
   src/engine/488660_set_pair_488660.cpp
   src/engine/489260_sprites_load_factory_489260.cpp
-  src/engine/489560_file_load3_489560.cpp
-  src/engine/4896c0_clear_slots_4896c0.cpp
-  src/engine/4896e0_set_slot_4896e0.cpp
-  src/engine/489710_get_slot_489710.cpp
-  src/engine/489950_dec_counter_489950.cpp
+  src/engine/489560_scenario_scan_placeholders_file.cpp
+  src/engine/4896c0_reserved_ints_clear.cpp
+  src/engine/4896e0_reserved_int_set.cpp
+  src/engine/489710_reserved_int_get.cpp
+  src/engine/489950_counter_5788c8_dec.cpp
   src/engine/489960_init_cell_489960.cpp
-  src/engine/489a30_net_enqueue_489a30.cpp
-  src/engine/489b50_tab_ptr_489b50.cpp
-  src/engine/489b70_net_dispatch_489b70.cpp
-  src/engine/489ee0_cmp_events_489ee0.cpp
+  src/engine/489a30_net_packet_send_to_player.cpp
+  src/engine/489b50_net_packet_type_length.cpp
+  src/engine/489b70_net_packet_send.cpp
+  src/engine/489ee0_net_packet_compare_order.cpp
   src/engine/489ff0_net_fix_deadlines_489ff0.cpp
-  src/engine/48a080_player_mark_48a080.cpp
+  src/engine/48a080_player_mark_end_turn_pending.cpp
   src/engine/48a0e0_net_watch_48a0e0.cpp
-  src/engine/48a1b0_net_step_all_48a1b0.cpp
+  src/engine/48a1b0_net_process_messages.cpp
   src/engine/48a340_net_replay_msgs_48a340.cpp
-  src/engine/48a400_net_role_48a400.cpp
-  src/engine/48a450_net_dispatch_48a450.cpp
-  src/engine/48a4e0_msg_name_48a4e0.cpp
-  src/engine/48a510_net_post_pkt50_48a510.cpp
+  src/engine/48a400_net_game_role.cpp
+  src/engine/48a450_net_packet_deliver.cpp
+  src/engine/48a4e0_net_packet_type_name.cpp
+  src/engine/48a510_send_heartbeat_packet.cpp
   src/engine/48a590_net_rate_48a590.cpp
-  src/engine/48a680_net_dispatch_48a680.cpp
+  src/engine/48a680_net_packet_handle.cpp
   src/engine/48c050_net_tick_note_48c050.cpp
   src/engine/48c130_lock_tick_48c130.cpp
-  src/engine/48c140_unlock_tick_48c140.cpp
-  src/engine/48c150_net_step_48c150.cpp
+  src/engine/48c140_net_frame_restore.cpp
+  src/engine/48c150_net_frame_advance.cpp
   src/engine/48c250_is_peer_48c250.cpp
-  src/engine/48c2b0_pkt_payload_48c2b0.cpp
+  src/engine/48c2b0_net_packet_timing_block.cpp
   src/engine/48c340_net_has_payload_48c340.cpp
   src/engine/48c3c0_net_drop_from_48c3c0.cpp
-  src/engine/48c420_net_has_from_48c420.cpp
-  src/engine/48c4a0_net_clear_dl_48c4a0.cpp
-  src/engine/48c4f0_net_clear_bit_48c4f0.cpp
+  src/engine/48c420_net_queue_has_type.cpp
+  src/engine/48c4a0_net_queue_clear_pending_acks.cpp
+  src/engine/48c4f0_net_queue_clear_peer_bit.cpp
   src/engine/48c550_net_can_advance_48c550.cpp
   src/engine/48c5e0_net_next_msg_48c5e0.cpp
   src/engine/48c6a0_net_collect_acks_48c6a0.cpp
   src/engine/48c7c0_net_peer_check_48c7c0.cpp
   src/engine/48c7f0_net_count_acks_48c7f0.cpp
-  src/engine/48c860_net_ack_send_48c860.cpp
-  src/engine/48c960_net_ready_48c960.cpp
-  src/engine/48c9e0_net_stamp_pkt_48c9e0.cpp
-  src/engine/48cb80_net_ack_mask_48cb80.cpp
+  src/engine/48c860_net_packet_send_ack.cpp
+  src/engine/48c960_net_packet_is_ready.cpp
+  src/engine/48c9e0_net_packet_stamp.cpp
+  src/engine/48cb80_net_packet_ack_mask.cpp
   src/engine/48cbf0_net_needs_ack_48cbf0.cpp
-  src/engine/48cc40_pkt_init_48cc40.cpp
-  src/engine/48cc70_pkt_init_kind_48cc70.cpp
-  src/engine/48cca0_net_merge_ack_48cca0.cpp
+  src/engine/48cc40_packet_init.cpp
+  src/engine/48cc70_packet_init_with_type.cpp
+  src/engine/48cca0_net_packet_merge_ack.cpp
   src/engine/48cd80_net_reset_host_48cd80.cpp
-  src/engine/48cdb0_net_reset_48cdb0.cpp
-  src/engine/48cdf0_net_reset_stats_48cdf0.cpp
-  src/engine/48d000_dbg_overlay_48d000.cpp
+  src/engine/48cdb0_net_frame_reset.cpp
+  src/engine/48cdf0_net_stats_reset.cpp
+  src/engine/48d000_net_debug_overlay_draw.cpp
   src/engine/48d540_ui_thunk_48d540.cpp
   src/engine/48d550_ui_save_tick_48d550.cpp
   src/engine/48d560_ui_ctor_48d560.cpp
-  src/engine/48d5b0_ui_alloc_48d5b0.cpp
-  src/engine/48d620_ui_reset_48d620.cpp
+  src/engine/48d5b0_dialog_allocate_items.cpp
+  src/engine/48d620_dialog_clear_items.cpp
   src/engine/48d670_ui_dtor_48d670.cpp
-  src/engine/48d6d0_ui_free_48d6d0.cpp
-  src/engine/48d730_ui_has_buf_48d730.cpp
-  src/engine/48d740_ui_clear_48d740.cpp
-  src/engine/48d760_ui_place_48d760.cpp
-  src/engine/48d810_ui_slot_48d810.cpp
-  src/engine/48d840_ui_add_slot_48d840.cpp
-  src/engine/48d8b0_ui_set_slot_48d8b0.cpp
-  src/engine/48d970_ui_add_item_48d970.cpp
-  src/engine/48dab0_ui_hit_48dab0.cpp
+  src/engine/48d6d0_dialog_free_items.cpp
+  src/engine/48d730_dialog_has_items.cpp
+  src/engine/48d740_dialog_destroy_items.cpp
+  src/engine/48d760_dialog_set_info.cpp
+  src/engine/48d810_dialog_item_at.cpp
+  src/engine/48d840_dialog_add_blank_item.cpp
+  src/engine/48d8b0_dialog_set_item.cpp
+  src/engine/48d970_dialog_add_item.cpp
+  src/engine/48dab0_dialog_find_widget_at.cpp
   src/engine/48dbf0_win_clear_48dbf0.cpp
   src/engine/48dc80_win_dispatch_48dc80.cpp
-  src/engine/48dd30_win_mouse_48dd30.cpp
-  src/engine/48df90_win_cur_index_48df90.cpp
-  src/engine/48dfc0_win_focus_48dfc0.cpp
-  src/engine/48e0a0_win_key_48e0a0.cpp
-  src/engine/48e170_win_ime_48e170.cpp
-  src/engine/48e260_win_contains_48e260.cpp
-  src/engine/48e300_win_hit_48e300.cpp
+  src/engine/48dd30_dialog_on_mouse.cpp
+  src/engine/48df90_dialog_focused_item_index.cpp
+  src/engine/48dfc0_dialog_item_set_focus.cpp
+  src/engine/48e0a0_dialog_on_key.cpp
+  src/engine/48e170_dialog_item_on_key.cpp
+  src/engine/48e260_dialog_contains_point.cpp
+  src/engine/48e300_dialog_item_hit_test.cpp
   src/engine/48e470_win_event_48e470.cpp
-  src/engine/48e8a0_win_open_48e8a0.cpp
-  src/engine/48e9a0_win_open2_48e9a0.cpp
-  src/engine/48ea90_win_setx_48ea90.cpp
-  src/engine/48eb00_win_sety_48eb00.cpp
-  src/engine/48eb70_win_bounds_48eb70.cpp
-  src/engine/48ec30_win_bounds_at_48ec30.cpp
-  src/engine/48ec90_win_union_48ec90.cpp
-  src/engine/48ed70_win_reset_48ed70.cpp
-  src/engine/48ee40_ui_bits_48ee40.cpp
-  src/engine/48ee50_win_draw_sel_48ee50.cpp
-  src/engine/48f020_win_paint_48f020.cpp
+  src/engine/48e8a0_dialog_open_nested.cpp
+  src/engine/48e9a0_dialog_open.cpp
+  src/engine/48ea90_dialog_set_x.cpp
+  src/engine/48eb00_dialog_set_y.cpp
+  src/engine/48eb70_dialog_item_bounds.cpp
+  src/engine/48ec30_dialog_bounds_at.cpp
+  src/engine/48ec90_dialog_bounds.cpp
+  src/engine/48ed70_dialog_close.cpp
+  src/engine/48ee40_dialog_background_image.cpp
+  src/engine/48ee50_dialog_item_draw.cpp
+  src/engine/48f020_dialog_paint.cpp
   src/engine/48f230_win_draw_48f230.cpp
-  src/engine/48f370_win_draw_children_48f370.cpp
-  src/engine/48fc00_win_has_child_48fc00.cpp
-  src/engine/490290_win_place_490290.cpp
-  src/engine/490370_win_select_child_490370.cpp
-  src/engine/4903c0_win_clear_cur_4903c0.cpp
+  src/engine/48f370_dialog_redraw_items.cpp
+  src/engine/48fc00_dialog_contains_child.cpp
+  src/engine/490290_dialog_set_position.cpp
+  src/engine/490370_dialog_set_focus_item.cpp
+  src/engine/4903c0_dialog_cancel_focus.cpp
   src/engine/4903e0_win_enter_4903e0.cpp
-  src/engine/491670_render_thunk_491670.cpp
-  src/engine/491680_imp_release_491680.cpp
-  src/engine/4918d0_imp_width_4918d0.cpp
-  src/engine/4918f0_imp_height_4918f0.cpp
-  src/engine/491910_imp_rect_491910.cpp
-  src/engine/491ad0_imp_arr_ctor_491ad0.cpp
-  src/engine/491af0_file_thunk_491af0.cpp
-  src/engine/491b00_imp_arr_free_491b00.cpp
-  src/engine/491b60_imp_arr_init_491b60.cpp
-  src/engine/491c20_imp_arr_at_491c20.cpp
-  src/engine/491c40_imp_arr_release_491c40.cpp
-  src/engine/491c70_imp_arr_find_free_491c70.cpp
+  src/engine/491670_graphic_slot_release_thunk.cpp
+  src/engine/491680_graphic_slot_release.cpp
+  src/engine/4918d0_graphic_width.cpp
+  src/engine/4918f0_graphic_height.cpp
+  src/engine/491910_graphic_bounds.cpp
+  src/engine/491ad0_graphic_table_ctor.cpp
+  src/engine/491af0_graphic_table_free_thunk.cpp
+  src/engine/491b00_graphic_table_free.cpp
+  src/engine/491b60_graphic_table_allocate.cpp
+  src/engine/491c20_graphic_slot_at.cpp
+  src/engine/491c40_graphic_free_index.cpp
+  src/engine/491c70_graphic_find_free_slot.cpp
   src/engine/491c90_core_notify_link.cpp
-  src/engine/491cd0_imp_arr_new1_491cd0.cpp
-  src/engine/491df0_imp_arr_new1b_491df0.cpp
-  src/engine/491ec0_imp_arr_payload1_491ec0.cpp
-  src/engine/491ef0_imp_arr_new4_491ef0.cpp
-  src/engine/492030_imp_arr_new8_492030.cpp
-  src/engine/492100_imp_arr_new9_492100.cpp
-  src/engine/4921c0_imp_arr_new10_4921c0.cpp
-  src/engine/492270_imp_arr_new11_492270.cpp
-  src/engine/492320_imp_arr_new12_492320.cpp
-  src/engine/4923e0_imp_arr_new13_4923e0.cpp
-  src/engine/4924a0_imp_arr_new14_4924a0.cpp
-  src/engine/492550_imp_arr_new14b_492550.cpp
-  src/engine/4925f0_imp_arr_new15_4925f0.cpp
-  src/engine/4926e0_imp_arr_new16_4926e0.cpp
-  src/engine/492760_imp_arr_payload4_492760.cpp
-  src/engine/492790_imp_arr_get9_492790.cpp
-  src/engine/4927c0_imp_arr_get10_4927c0.cpp
-  src/engine/4927f0_imp_arr_get11_4927f0.cpp
-  src/engine/492820_imp_arr_get12_492820.cpp
-  src/engine/492850_imp_arr_get13_492850.cpp
-  src/engine/492880_imp_arr_get14_492880.cpp
-  src/engine/4928b0_imp_arr_get15_4928b0.cpp
-  src/engine/4928e0_imp_arr_get16_4928e0.cpp
-  src/engine/492910_imp_arr_get6_492910.cpp
-  src/engine/492940_imp_arr_new2_492940.cpp
-  src/engine/492b30_imp_link_492b30.cpp
-  src/engine/492db0_imp_arr_get2_492db0.cpp
+  src/engine/491cd0_graphic_new_page.cpp
+  src/engine/491df0_graphic_load_page_lbm.cpp
+  src/engine/491ec0_graphic_get_page.cpp
+  src/engine/491ef0_graphic_new_doodad.cpp
+  src/engine/492030_graphic_new_animation.cpp
+  src/engine/492100_graphic_new_slider.cpp
+  src/engine/4921c0_graphic_new_bargraph.cpp
+  src/engine/492270_graphic_new_container.cpp
+  src/engine/492320_graphic_new_selection_box.cpp
+  src/engine/4923e0_graphic_new_imp.cpp
+  src/engine/4924a0_graphic_new_imp_player.cpp
+  src/engine/492550_graphic_new_blank_imp_player.cpp
+  src/engine/4925f0_graphic_new_crop.cpp
+  src/engine/4926e0_graphic_new_remap.cpp
+  src/engine/492760_graphic_get_doodad.cpp
+  src/engine/492790_graphic_get_slider.cpp
+  src/engine/4927c0_graphic_get_bargraph.cpp
+  src/engine/4927f0_graphic_get_container.cpp
+  src/engine/492820_graphic_get_selection_box.cpp
+  src/engine/492850_graphic_get_imp.cpp
+  src/engine/492880_graphic_get_imp_player.cpp
+  src/engine/4928b0_graphic_get_crop.cpp
+  src/engine/4928e0_graphic_get_remap.cpp
+  src/engine/492910_graphic_get_xywh.cpp
+  src/engine/492940_graphic_new_button_frame.cpp
+  src/engine/492b30_graphic_new_button_frame_autofree.cpp
+  src/engine/492db0_graphic_get_button_frame.cpp
   src/engine/492de0_imp_arr_get5_492de0.cpp
-  src/engine/492e10_imp_arr_new3_492e10.cpp
-  src/engine/492ee0_imp_arr_new3c_492ee0.cpp
+  src/engine/492e10_graphic_new_button.cpp
+  src/engine/492ee0_graphic_new_button_with_icon.cpp
   src/engine/492fd0_imp_arr_new3b_492fd0.cpp
-  src/engine/493110_imp_arr_new5_493110.cpp
-  src/engine/493200_imp_arr_new5b_493200.cpp
-  src/engine/4932d0_imp_arr_call5a_4932d0.cpp
+  src/engine/493110_graphic_new_font_from_page.cpp
+  src/engine/493200_graphic_new_font.cpp
+  src/engine/4932d0_graphic_font_collect_letters.cpp
   src/engine/493300_imp_arr_call5b_493300.cpp
-  src/engine/493330_imp_arr_get3_493330.cpp
-  src/engine/493360_imp_arr_get7_493360.cpp
-  src/engine/493390_imp_arr_new6_493390.cpp
-  src/engine/493420_imp_arr_new7_493420.cpp
+  src/engine/493330_graphic_get_button.cpp
+  src/engine/493360_graphic_get_edit_box.cpp
+  src/engine/493390_graphic_new_xywh.cpp
+  src/engine/493420_graphic_new_edit_box.cpp
   src/engine/493520_imp_state_493520.cpp
   src/engine/4935a0_imp_advance_4935a0.cpp
-  src/engine/4935c0_imp_draw_4935c0.cpp
-  src/engine/493840_sc_blit_493840.cpp
-  src/engine/493960_sc_clamp_493960.cpp
-  src/engine/493a00_sc_rect_493a00.cpp
+  src/engine/4935c0_graphic_draw.cpp
+  src/engine/493840_crop_draw.cpp
+  src/engine/493960_crop_clipped_bounds.cpp
+  src/engine/493a00_crop_rect.cpp
   src/engine/493a70_sc_state_493a70.cpp
-  src/engine/493ea0_sd_blit_493ea0.cpp
-  src/engine/493f50_sc_vis_493f50.cpp
+  src/engine/493ea0_remap_draw.cpp
+  src/engine/493f50_remap_bounds.cpp
   src/engine/493f80_sc_state2_493f80.cpp
   src/engine/4944b0_q_dtor_4944b0.cpp
   src/engine/494560_pay_dtor_494560.cpp
   src/engine/494580_pr_ctor_494580.cpp
-  src/engine/4945f0_pay_dtor_4945f0.cpp
-  src/engine/494610_pl_clear_494610.cpp
-  src/engine/494630_pl_sub_494630.cpp
-  src/engine/4946d0_line_clip_4946d0.cpp
+  src/engine/4945f0_crop_payload_release.cpp
+  src/engine/494610_surface_clear_fields.cpp
+  src/engine/494630_surface_set_sub_rect.cpp
+  src/engine/4946d0_surface_draw_line.cpp
   src/engine/494a50_line_xor_494a50.cpp
-  src/engine/494e60_gfx_dotrect_xor_494e60.cpp
-  src/engine/495080_pl_unlock_495080.cpp
+  src/engine/494e60_surface_draw_rect_xor.cpp
+  src/engine/495080_surface_unlock.cpp
   src/engine/4950c0_pl_ctor_4950c0.cpp
   src/engine/4950f0_cls8_ctor_4950f0.cpp
   src/engine/495120_pl_ctor_495120.cpp
-  src/engine/495170_pl_lock_495170.cpp
+  src/engine/495170_surface_lock.cpp
   src/engine/495260_pl_ctor_495260.cpp
   src/engine/495290_pl2_ctor_495290.cpp
-  src/engine/4952c0_pl_alloc_4952c0.cpp
-  src/engine/495370_pl_load_pal_495370.cpp
-  src/engine/495590_pl_free_495590.cpp
+  src/engine/4952c0_surface_allocate.cpp
+  src/engine/495370_surface_load_picture.cpp
+  src/engine/495590_surface_free.cpp
   src/engine/495640_map_outline_495640.cpp
   src/engine/4958e0_pl3_init_4958e0.cpp
-  src/engine/495900_pl3_flag_495900.cpp
+  src/engine/495900_button_set_pressed.cpp
   src/engine/495960_pl2k_dtor_495960.cpp
-  src/engine/495a40_pl4_valid_495a40.cpp
-  src/engine/495a90_pl4_clamp_495a90.cpp
+  src/engine/495a40_doodad_is_valid.cpp
+  src/engine/495a90_doodad_clamp_rect.cpp
   src/engine/495b00_core_helper_495b00.cpp
-  src/engine/495c00_btn_draw_495c00.cpp
+  src/engine/495c00_button_draw.cpp
   src/engine/495db0_pl_blit_495db0.cpp
   src/engine/495f90_tile_cols_495f90.cpp
   src/engine/4960f0_tile_rows_shift_4960f0.cpp
   src/engine/496250_tile_rows_496250.cpp
-  src/engine/496340_pl_blit_key_496340.cpp
+  src/engine/496340_surface_blit_keyed.cpp
   src/engine/496560_pl_blit_dim_496560.cpp
-  src/engine/496880_pl_blit_shade_496880.cpp
+  src/engine/496880_surface_blit_keyed_shadow.cpp
   src/engine/496c10_pl_blit_dim2_496c10.cpp
   src/engine/496f70_pl_blit_dim_496f70.cpp
   src/engine/497270_fill_rect_497270.cpp
   src/engine/497370_tx_ctor_497370.cpp
-  src/engine/497770_tx_draw_497770.cpp
-  src/engine/4978f0_tx_toobig_4978f0.cpp
-  src/engine/497940_tx_count_497940.cpp
-  src/engine/497990_tu_497990.cpp
-  src/engine/4979a0_tu_4979a0.cpp
-  src/engine/4979b0_tu_4979b0.cpp
-  src/engine/4979c0_static_dtor_4979c0.cpp
-  src/engine/497a00_tx_buf_497a00.cpp
-  src/engine/497a20_tx_buf_497a20.cpp
-  src/engine/497a40_buf_set_497a40.cpp
-  src/engine/497aa0_buf_copy_497aa0.cpp
-  src/engine/497ac0_tx_len_497ac0.cpp
-  src/engine/497b00_tx_key_497b00.cpp
-  src/engine/497d80_tx_set_497d80.cpp
-  src/engine/497dc0_tx_cur_497dc0.cpp
-  src/engine/497dd0_tx_next_497dd0.cpp
-  src/engine/497e00_tx_prev_497e00.cpp
-  src/engine/498110_tx_rows_498110.cpp
+  src/engine/497770_edit_box_draw.cpp
+  src/engine/4978f0_edit_box_text_overflows.cpp
+  src/engine/497940_edit_box_line_count.cpp
+  src/engine/497990_text_backup_static_init.cpp
+  src/engine/4979a0_text_backup_init.cpp
+  src/engine/4979b0_text_backup_register_atexit.cpp
+  src/engine/4979c0_text_backup_static_dtor.cpp
+  src/engine/497a00_edit_box_save_text.cpp
+  src/engine/497a20_edit_box_restore_text.cpp
+  src/engine/497a40_string_buffer_set.cpp
+  src/engine/497aa0_string_buffer_copy_out.cpp
+  src/engine/497ac0_edit_box_set_focused.cpp
+  src/engine/497b00_edit_box_on_key.cpp
+  src/engine/497d80_edit_box_set_start_line.cpp
+  src/engine/497dc0_edit_box_start_line.cpp
+  src/engine/497dd0_edit_box_scroll_down.cpp
+  src/engine/497e00_edit_box_scroll_up.cpp
+  src/engine/498110_edit_box_visible_lines.cpp
   src/engine/498380_ic_ctor_498380.cpp
   src/engine/4983a0_ic_set_4983a0.cpp
   src/engine/4983c0_ic_draw_4983c0.cpp
@@ -1759,162 +1759,162 @@ add_executable(lomse
   src/engine/498420_bk_ctor_498420.cpp
   src/engine/498440_bk_set_498440.cpp
   src/engine/498470_iq_null_498470.cpp
-  src/engine/498480_lst_find_498480.cpp
-  src/engine/498500_lst_add_498500.cpp
-  src/engine/498630_lst_remove_498630.cpp
-  src/engine/4986b0_lst_clear_4986b0.cpp
-  src/engine/498720_lst_noitem_498720.cpp
-  src/engine/498770_lst_fire_498770.cpp
+  src/engine/498480_lst_find_member.cpp
+  src/engine/498500_lst_add_to_group.cpp
+  src/engine/498630_lst_remove_member.cpp
+  src/engine/4986b0_lst_clear_groups.cpp
+  src/engine/498720_lst_group_formation_done.cpp
+  src/engine/498770_lst_enum_group_armies.cpp
   src/engine/498830_lst_any_498830.cpp
   src/engine/498880_lst_any2_498880.cpp
-  src/engine/4988d0_lst_count_4988d0.cpp
-  src/engine/498900_lst_apply_498900.cpp
+  src/engine/4988d0_lst_group_army_count.cpp
+  src/engine/498900_lst_group_into_formation.cpp
   src/engine/498aa0_lst_nth_498aa0.cpp
   src/engine/498af0_sl_ctor_498af0.cpp
   src/engine/498b00_sl_dtor_498b00.cpp
-  src/engine/498b10_sl_get_498b10.cpp
-  src/engine/498b40_sl_set_498b40.cpp
+  src/engine/498b10_formation_get_point.cpp
+  src/engine/498b40_formation_set_points.cpp
   src/engine/498b70_sa_ctor_498b70.cpp
   src/engine/498b90_sa_dtor_498b90.cpp
-  src/engine/498bd0_sa_add_498bd0.cpp
-  src/engine/498c90_sa_valid_498c90.cpp
-  src/engine/498cb0_sh_add_498cb0.cpp
-  src/engine/498e70_xx_find_498e70.cpp
+  src/engine/498bd0_formation_set_add.cpp
+  src/engine/498c90_formation_set_is_valid.cpp
+  src/engine/498cb0_formation_add.cpp
+  src/engine/498e70_army_get_group_info.cpp
   src/engine/49a1f0_tab_ctor_49a1f0.cpp
   src/engine/49a210_ui_thunk_49a210.cpp
-  src/engine/49a220_tab_free_49a220.cpp
-  src/engine/49a270_tab_alloc_49a270.cpp
-  src/engine/49a340_tab_add_49a340.cpp
-  src/engine/49a3e0_tab_clear_49a3e0.cpp
-  src/engine/49a410_tab_get_49a410.cpp
-  src/engine/49a470_tab_apply_49a470.cpp
+  src/engine/49a220_hotkey_table_free.cpp
+  src/engine/49a270_hotkey_table_alloc.cpp
+  src/engine/49a340_hotkey_table_add.cpp
+  src/engine/49a3e0_hotkey_table_remove.cpp
+  src/engine/49a410_hotkey_table_get.cpp
+  src/engine/49a470_hotkey_table_run_key.cpp
   src/engine/49a500_hk_ctor_49a500.cpp
   src/engine/49aa80_gm_init_49aa80.cpp
   src/engine/49aae0_gm_done_49aae0.cpp
-  src/engine/49ab00_sn_init_49ab00.cpp
-  src/engine/49ab20_sn_free_49ab20.cpp
+  src/engine/49ab00_imp_reset.cpp
+  src/engine/49ab20_imp_free.cpp
   src/engine/49ab90_sn_set_49ab90.cpp
-  src/engine/49aba0_army_ctor_49aba0.cpp
-  src/engine/49abe0_mp_cell_49abe0.cpp
-  src/engine/49acf0_mp_sub_49acf0.cpp
-  src/engine/49adb0_mp_rec_49adb0.cpp
+  src/engine/49aba0_imp_init.cpp
+  src/engine/49abe0_imp_seq_get_frame.cpp
+  src/engine/49acf0_imp_seq_get_direction.cpp
+  src/engine/49adb0_imp_seq_get_record.cpp
   src/engine/49ae00_imp_build_action_remap_49ae00.cpp
-  src/engine/49b110_mp_valid_49b110.cpp
+  src/engine/49b110_imp_seq_is_valid.cpp
   src/engine/49b150_mp_copy_49b150.cpp
-  src/engine/49b180_gs_fit_49b180.cpp
-  src/engine/49b220_sn_pal_49b220.cpp
-  src/engine/49b2a0_gs_pal_49b2a0.cpp
+  src/engine/49b180_gfx_fit_surface.cpp
+  src/engine/49b220_imp_load_palette.cpp
+  src/engine/49b2a0_gfx_find_or_add_palette.cpp
   src/engine/49b450_sn_load_49b450.cpp
   src/engine/49b630_sn_ctor_49b630.cpp
   src/engine/49b680_sn_dtor_49b680.cpp
-  src/engine/49c830_sw_init_49c830.cpp
+  src/engine/49c830_imp_player_reset.cpp
   src/engine/49c890_sw_ctor_49c890.cpp
   src/engine/49c900_sw_dtor_49c900.cpp
   src/engine/49c960_sw_ctor2_49c960.cpp
-  src/engine/49c9d0_sw_set_49c9d0.cpp
-  src/engine/49ca00_sw_create_49ca00.cpp
-  src/engine/49cac0_sw_release_49cac0.cpp
+  src/engine/49c9d0_imp_player_set_imp.cpp
+  src/engine/49ca00_imp_player_create_surface.cpp
+  src/engine/49cac0_imp_player_release_surface.cpp
   src/engine/49cb20_sw_find_49cb20.cpp
   src/engine/49cc10_sw_rect_49cc10.cpp
   src/engine/49cc80_sw_off_49cc80.cpp
   src/engine/49cd50_army_fwd_49cd50.cpp
   src/engine/49cd80_imp_draw_49cd80.cpp
-  src/engine/49d360_sw_surf_49d360.cpp
-  src/engine/49d510_sw_draw_49d510.cpp
+  src/engine/49d360_imp_player_get_surface.cpp
+  src/engine/49d510_imp_player_blit.cpp
   src/engine/49d6a0_core_helper_49d6a0.cpp
   src/engine/49d7c0_core_hit_49d7c0.cpp
   src/engine/49d840_core_pt_in_rect_49d840.cpp
   src/engine/49d880_render_thunk_49d880.cpp
   src/engine/49d890_cls9_lookup_49d890.cpp
-  src/engine/49d8f0_sw_cnt_49d8f0.cpp
-  src/engine/49d920_mp_cnt_49d920.cpp
-  src/engine/49d980_sw_cnt_49d980.cpp
-  src/engine/49d9a0_sw_step_49d9a0.cpp
-  src/engine/49da80_sw_set_49da80.cpp
+  src/engine/49d8f0_imp_player_frame_count.cpp
+  src/engine/49d920_imp_seq_direction_count.cpp
+  src/engine/49d980_imp_player_direction_count.cpp
+  src/engine/49d9a0_imp_player_step_frame.cpp
+  src/engine/49da80_imp_player_set_sequence.cpp
   src/engine/49dae0_core_set_frame_49dae0.cpp
-  src/engine/49db80_army_pick_49db80.cpp
+  src/engine/49db80_imp_player_set_frame.cpp
   src/engine/49dbe0_army_update_49dbe0.cpp
   src/engine/49dc60_sw_pos_49dc60.cpp
-  src/engine/49dcc0_sw_dir_49dcc0.cpp
+  src/engine/49dcc0_imp_player_set_heading.cpp
   src/engine/49dcf0_sw_scale_49dcf0.cpp
   src/engine/49dd20_ls_ctor_49dd20.cpp
   src/engine/49dd50_ls_ctor2_49dd50.cpp
-  src/engine/49dd80_ls_find_49dd80.cpp
+  src/engine/49dd80_name_list_find.cpp
   src/engine/49ddd0_tu_49ddd0.cpp
   src/engine/49dde0_tu_49dde0.cpp
   src/engine/49de00_tu_49de00.cpp
   src/engine/49de10_static_dtor_49de10.cpp
-  src/engine/49de40_imp_surf_49de40.cpp
+  src/engine/49de40_imp_player_render_to_scratch.cpp
   src/engine/49e060_ui_counter_dec_49e060.cpp
   src/engine/49e070_cls9_helper_49e070.cpp
   src/engine/49e700_render_blit_rect_49e700.cpp
-  src/engine/49f080_pool_static_init_49f080.cpp
-  src/engine/49f090_pool_static_ctor_49f090.cpp
-  src/engine/49f0a0_pool_atexit_49f0a0.cpp
-  src/engine/49f0b0_pool_static_dtor_49f0b0.cpp
-  src/engine/49f120_imp_alloc_49f120.cpp
-  src/engine/49f130_imp_free_49f130.cpp
-  src/engine/49f150_imp_scalar_dtor_49f150.cpp
-  src/engine/49f170_imp_pool_get_49f170.cpp
+  src/engine/49f080_imp_pool_static_init.cpp
+  src/engine/49f090_imp_pool_static_ctor.cpp
+  src/engine/49f0a0_imp_pool_atexit.cpp
+  src/engine/49f0b0_imp_pool_static_dtor.cpp
+  src/engine/49f120_imp_player_alloc.cpp
+  src/engine/49f130_imp_player_free.cpp
+  src/engine/49f150_imp_player_scalar_dtor.cpp
+  src/engine/49f170_imp_pool_get.cpp
   src/engine/49f200_att_init_49f200.cpp
   src/engine/49f230_att_ctor_49f230.cpp
-  src/engine/49f240_att_read_49f240.cpp
-  src/engine/49f2a0_att_write_49f2a0.cpp
-  src/engine/49f300_att_get_49f300.cpp
-  src/engine/49f320_att_add_clamp_49f320.cpp
-  src/engine/49f370_att_set_clamp_49f370.cpp
+  src/engine/49f240_player_intel_read.cpp
+  src/engine/49f2a0_player_intel_write.cpp
+  src/engine/49f300_player_intel_get.cpp
+  src/engine/49f320_player_intel_add_clamped.cpp
+  src/engine/49f370_player_intel_set_clamped.cpp
   src/engine/49f3c0_att_decay_49f3c0.cpp
-  src/engine/49f410_att_floor_49f410.cpp
-  src/engine/49fb50_script_each_player_49fb50.cpp
+  src/engine/49f410_player_intel_raise_to_floor.cpp
+  src/engine/49fb50_script_enum_real_players.cpp
   src/engine/4a0a00_fn_4a0a00.cpp
   src/engine/4a0a90_fn_4a0a90.cpp
   src/engine/4a0b20_fn_4a0b20.cpp
-  src/engine/4a0b70_army_mark_flag_4a0b70.cpp
-  src/engine/4a0c00_army_has_free_flag_4a0c00.cpp
+  src/engine/4a0b70_intel_grant_artifact_knowledge.cpp
+  src/engine/4a0c00_intel_has_unknown_artifact.cpp
   src/engine/4a0ca0_player_copy_first_bit_4a0ca0.cpp
-  src/engine/4a1930_tab_fill_4a1930.cpp
-  src/engine/4a1950_tab_add_4a1950.cpp
-  src/engine/4a19a0_tab_get_4a19a0.cpp
+  src/engine/4a1930_combat_spells_used_clear.cpp
+  src/engine/4a1950_combat_spells_used_add.cpp
+  src/engine/4a19a0_combat_spells_used_get.cpp
   src/engine/4a19c0_gs_both_ready_4a19c0.cpp
-  src/engine/4a1a30_script_pkt_build_4a1a30.cpp
-  src/engine/4a1ad0_pkt_apply_4a1ad0.cpp
+  src/engine/4a1a30_combat_spells_used_send.cpp
+  src/engine/4a1ad0_combat_spells_used_apply_packet.cpp
   src/engine/4a1c10_player_add_bit_4a1c10.cpp
   src/engine/4a1de0_rec_ctor_4a1de0.cpp
   src/engine/4a1e00_rec_setb_4a1e00.cpp
   src/engine/4a1e10_rec_init_4a1e10.cpp
-  src/engine/4a2380_rd_load_4a2380.cpp
-  src/engine/4a2420_pbm_save_4a2420.cpp
-  src/engine/4a2810_pal_hdr_4a2810.cpp
-  src/engine/4a28f0_rle_unpack_4a28f0.cpp
-  src/engine/4a2ae0_pal_scan_4a2ae0.cpp
+  src/engine/4a2380_gfx_load_lbm_palette.cpp
+  src/engine/4a2420_gfx_save_lbm.cpp
+  src/engine/4a2810_lbm_read_size.cpp
+  src/engine/4a28f0_lbm_unpack_body.cpp
+  src/engine/4a2ae0_lbm_extract_palette.cpp
   src/engine/4a2b80_sl_ctor_4a2b80.cpp
-  src/engine/4a2ba0_sl_free_4a2ba0.cpp
-  src/engine/4a2bc0_sl_free_els_4a2bc0.cpp
-  src/engine/4a2c10_sl_free_buf_4a2c10.cpp
-  src/engine/4a2c40_sl_alloc_els_4a2c40.cpp
-  src/engine/4a2d20_sl_alloc_buf_4a2d20.cpp
+  src/engine/4a2ba0_lightning_free.cpp
+  src/engine/4a2bc0_lightning_free_bolts.cpp
+  src/engine/4a2c10_lightning_free_palettes.cpp
+  src/engine/4a2c40_lightning_alloc_bolts.cpp
+  src/engine/4a2d20_lightning_alloc_palettes.cpp
   src/engine/4a2d80_el_set_4a2d80.cpp
-  src/engine/4a2da0_sl_add_el_4a2da0.cpp
+  src/engine/4a2da0_lightning_add_bolt.cpp
   src/engine/4a2e30_sl_reset_4a2e30.cpp
-  src/engine/4a2e60_sl_pump_4a2e60.cpp
-  src/engine/4a3080_el_ctor_4a3080.cpp
-  src/engine/4a30b0_el_line_4a30b0.cpp
-  src/engine/4a3360_el_walk_4a3360.cpp
-  src/engine/4a35c0_el_route_4a35c0.cpp
+  src/engine/4a2e60_lightning_tick.cpp
+  src/engine/4a3080_bolt_ctor.cpp
+  src/engine/4a30b0_bolt_draw_line.cpp
+  src/engine/4a3360_bolt_draw_jagged.cpp
+  src/engine/4a35c0_bolt_render.cpp
   src/engine/4a3800_split_line_4a3800.cpp
-  src/engine/4a4100_pb_load_4a4100.cpp
+  src/engine/4a4100_lightning_load_palette.cpp
   src/engine/4a42c0_thunk_4a42c0.cpp
   src/engine/4a42d0_cr_init_4a42d0.cpp
-  src/engine/4a42e0_el_static_init_4a42e0.cpp
-  src/engine/4a42f0_el_static_ctor_4a42f0.cpp
-  src/engine/4a4300_el_atexit_4a4300.cpp
-  src/engine/4a4310_el_static_dtor_4a4310.cpp
+  src/engine/4a42e0_bolt_static_init.cpp
+  src/engine/4a42f0_bolt_static_ctor.cpp
+  src/engine/4a4300_bolt_static_atexit.cpp
+  src/engine/4a4310_bolt_static_dtor.cpp
   src/engine/4a4320_thunk_4a4320.cpp
-  src/engine/4a4330_tbl_init_4a4330.cpp
-  src/engine/4a44f0_hook_6220_4a44f0.cpp
-  src/engine/4a4510_hook_61e0_4a4510.cpp
-  src/engine/4a4750_mat_mul_4a4750.cpp
-  src/engine/4a47c0_vec_mul_4a47c0.cpp
+  src/engine/4a4330_lightning_init_field_table.cpp
+  src/engine/4a44f0_lightning_set_data.cpp
+  src/engine/4a4510_lightning_get_data.cpp
+  src/engine/4a4750_mat4_mul.cpp
+  src/engine/4a47c0_vec4_mul_mat4.cpp
   src/engine/4a4810_cmd6_4a4810.cpp
   src/engine/4a4820_obj_ctor_4a4820.cpp
   src/engine/4a4970_obj_dtor_4a4970.cpp
@@ -1924,34 +1924,34 @@ add_executable(lomse
   src/engine/4a4c50_map_loc_flags.cpp
   src/engine/4a4c70_map_loc_step.cpp
   src/engine/4a4d10_map_edge_step.cpp
-  src/engine/4a4f20_fn_4a4f20.cpp
+  src/engine/4a4f20_map_alloc.cpp
   src/engine/4a5170_map_cell_index.cpp
   src/engine/4a51c0_map_loc_index.cpp
   src/engine/4a5240_map_get_tile.cpp
   src/engine/4a5270_map_load_named.cpp
-  src/engine/4a52e0_map_cells_read_4a52e0.cpp
+  src/engine/4a52e0_map_read_cells.cpp
   src/engine/4a5390_rd_skip_4a5390.cpp
-  src/engine/4a5400_fn_4a5400.cpp
-  src/engine/4a5440_map_cells_write_4a5440.cpp
-  src/engine/4a54e0_map_locs_write_4a54e0.cpp
-  src/engine/4a5550_map_locs_read_4a5550.cpp
-  src/engine/4a55d0_core_helper_4a55d0.cpp
-  src/engine/4a59d0_fn_4a59d0.cpp
-  src/engine/4a5cb0_fn_4a5cb0.cpp
-  src/engine/4a5ed0_fn_4a5ed0.cpp
+  src/engine/4a5400_map_save_file.cpp
+  src/engine/4a5440_map_write_cells.cpp
+  src/engine/4a54e0_map_write_loc_flags.cpp
+  src/engine/4a5550_map_read_loc_flags.cpp
+  src/engine/4a55d0_map_fit_terrain_to_elevation.cpp
+  src/engine/4a59d0_map_set_elevation.cpp
+  src/engine/4a5cb0_map_set_terrain.cpp
+  src/engine/4a5ed0_map_force_texture.cpp
   src/engine/4a5f40_fn_4a5f40.cpp
-  src/engine/4a6180_fn_4a6180.cpp
+  src/engine/4a6180_map_loc_at_screen.cpp
   src/engine/4a61e0_fn_4a61e0.cpp
-  src/engine/4a6200_fn_4a6200.cpp
-  src/engine/4a6400_fn_4a6400.cpp
+  src/engine/4a6200_map_paint_elevation.cpp
+  src/engine/4a6400_map_rotate_view.cpp
   src/engine/4a6460_map_get_f2e0.cpp
   src/engine/4a6470_map_clear_entities.cpp
   src/engine/4a6490_map_fn_4a6490.cpp
-  src/engine/4a64d0_cls9_helper_4a64d0.cpp
+  src/engine/4a64d0_map_height_at.cpp
   src/engine/4a6600_fn_4a6600.cpp
   src/engine/4a6700_fn_4a6700.cpp
   src/engine/4a6850_zorder_pass_4a6850.cpp
-  src/engine/4a6a10_sl_draw_4a6a10.cpp
+  src/engine/4a6a10_sprite_zorder_draw_all.cpp
   src/engine/4a6d20_map_link_loc.cpp
   src/engine/4a6d70_map_unlink.cpp
   src/engine/4a6dd0_map_move_entity.cpp
@@ -1973,30 +1973,30 @@ add_executable(lomse
   src/engine/4a8540_sub_load_4a8540.cpp
   src/engine/4a8580_sub_load_4a8580.cpp
   src/engine/4a85f0_sub_load_4a85f0.cpp
-  src/engine/4a8640_sub_load_4a8640.cpp
-  src/engine/4a86a0_fn_4a86a0.cpp
+  src/engine/4a8640_map_save_level.cpp
+  src/engine/4a86a0_map_load_level.cpp
   src/engine/4a8700_save_tmp_4a8700.cpp
   src/engine/4a8960_map_chebyshev.cpp
   src/engine/4a89d0_map_euclid.cpp
   src/engine/4a8a50_map_dist_sq.cpp
-  src/engine/4a8ac0_map_dist_wrap_4a8ac0.cpp
+  src/engine/4a8ac0_map_dist_wrap.cpp
   src/engine/4a8b50_map_direction.cpp
   src/engine/4a8c40_core_helper_4a8c40.cpp
   src/engine/4a90b0_fn_4a90b0.cpp
-  src/engine/4a91d0_map_clear_loc_vis_4a91d0.cpp
+  src/engine/4a91d0_map_zero_visibility.cpp
   src/engine/4a9220_core_helper_4a9220.cpp
-  src/engine/4a93f0_map_set_view_4a93f0.cpp
-  src/engine/4a9470_bolt_load_4a9470.cpp
+  src/engine/4a93f0_map_set_view_rect.cpp
+  src/engine/4a9470_map_build_combat_map.cpp
   src/engine/4a9a20_map_get_loc_flags_xy.cpp
   src/engine/4a9a60_loc_get_flagword.cpp
   src/engine/4a9a90_army_dir_bit.cpp
   src/engine/4a9ad0_map_clear_border_4a9ad0.cpp
   src/engine/4a9b70_tsprite_mask_flags.cpp
-  src/engine/4a9b90_fn_4a9b90.cpp
+  src/engine/4a9b90_map_update_move_flags_at_loc.cpp
   src/engine/4a9ca0_map_notify_loc.cpp
   src/engine/4a9d10_core_helper_4a9d10.cpp
   src/engine/4a9e00_find_ent_4a9e00.cpp
-  src/engine/4a9e60_loc_flags_or_4a9e60.cpp
+  src/engine/4a9e60_map_or_loc_flags_if_masked.cpp
   src/engine/4a9ea0_find_ent_cap_4a9ea0.cpp
   src/engine/4a9f50_map_marks_4a9f50.cpp
   src/engine/4aac90_cluster_mark_4aac90.cpp
@@ -2006,20 +2006,20 @@ add_executable(lomse
   src/engine/4ab220_grid_at16_4ab220.cpp
   src/engine/4ab250_both_ok_4ab250.cpp
   src/engine/4ab8f0_map_adjacent.cpp
-  src/engine/4ab950_midpoint_4ab950.cpp
-  src/engine/4aba20_map_step_4aba20.cpp
-  src/engine/4aba70_map_spiral_4aba70.cpp
-  src/engine/4abdc0_reach_4abdc0.cpp
-  src/engine/4abe50_loc_flag_bit_4abe50.cpp
-  src/engine/4abe80_loc_flag_set_4abe80.cpp
+  src/engine/4ab950_map_wrapped_midpoint.cpp
+  src/engine/4aba20_map_midpoint_loc.cpp
+  src/engine/4aba70_map_find_free_loc_spiral_in_region.cpp
+  src/engine/4abdc0_map_loc_in_player_sight.cpp
+  src/engine/4abe50_map_loc_is_explored.cpp
+  src/engine/4abe80_map_set_loc_explored.cpp
   src/engine/4abec0_pick_loc_4abec0.cpp
-  src/engine/4acea0_same_grp_4acea0.cpp
+  src/engine/4acea0_map_same_region.cpp
   src/engine/4acf00_cls9_ctor.cpp
   src/engine/4acf60_cls9_tu_4acf60.cpp
   src/engine/4acfe0_cls9_init.cpp
   src/engine/4ad010_cls9_vslot13_4ad010.cpp
   src/engine/4ad050_cls9_tu_4ad050.cpp
-  src/engine/4ad0d0_cls9_tu_4ad0d0.cpp
+  src/engine/4ad0d0_missile_get_type.cpp
   src/engine/4ad0e0_cls9_tu_4ad0e0.cpp
   src/engine/4ad1a0_cls9_tu_4ad1a0.cpp
   src/engine/4ad260_cls9_vslot11_4ad260.cpp
@@ -2027,31 +2027,31 @@ add_executable(lomse
   src/engine/4ad390_cls9_vslot5_4ad390.cpp
   src/engine/4ad430_cls9_vslot6_4ad430.cpp
   src/engine/4ad840_cls9_tu_4ad840.cpp
-  src/engine/4ad860_cls9_tu_4ad860.cpp
+  src/engine/4ad860_missile_create_on_map.cpp
   src/engine/4ad910_cls9_write_4ad910.cpp
-  src/engine/4ada10_cls9_tu_4ada10.cpp
+  src/engine/4ada10_missile_read_fields.cpp
   src/engine/4adb10_cls9_vslot10_4adb10.cpp
   src/engine/4adb40_cls9_read_4adb40.cpp
   src/engine/4adb70_cls9_step.cpp
-  src/engine/4adc70_cls9_tu_4adc70.cpp
+  src/engine/4adc70_missile_jitter_heading.cpp
   src/engine/4adce0_cls9_tu_4adce0.cpp
   src/engine/4adff0_cls9_on_place_4adff0.cpp
   src/engine/4ae5e0_cls9_tu_4ae5e0.cpp
   src/engine/4ae7e0_cls9_tu_4ae7e0.cpp
   src/engine/4aeb40_cls9_tu_4aeb40.cpp
   src/engine/4aec10_cls9_tu_4aec10.cpp
-  src/engine/4aeff0_cls9_tu_4aeff0.cpp
+  src/engine/4aeff0_missile_fire_from_unit.cpp
   src/engine/4af120_cls9_slots_init.cpp
-  src/engine/4af140_cls9_tu_4af140.cpp
+  src/engine/4af140_missile_type_load_imp.cpp
   src/engine/4af1b0_cls9_tu_4af1b0.cpp
   src/engine/4af220_cls9_tu_4af220.cpp
-  src/engine/4af280_cls9_tu_4af280.cpp
+  src/engine/4af280_missile_type_release_imps.cpp
   src/engine/4af2c0_cls9_tu_4af2c0.cpp
-  src/engine/4af3e0_cls9_tu_4af3e0.cpp
+  src/engine/4af3e0_missile_types_alloc.cpp
   src/engine/4af4a0_cls9_rec_at.cpp
   src/engine/4af4d0_cls9_rec_add.cpp
   src/engine/4af520_thunk_4af520.cpp
-  src/engine/4af530_cls9_tu_4af530.cpp
+  src/engine/4af530_missile_types_release_imps.cpp
   src/engine/4afdc0_thunk_4afdc0.cpp
   src/engine/4afdd0_cls9_clear_5839f0.cpp
   src/engine/4afde0_cls9_tu_4afde0.cpp
@@ -2060,176 +2060,176 @@ add_executable(lomse
   src/engine/4afe10_cls9_fwd_4acf60.cpp
   src/engine/4afe20_thunk_4afe20.cpp
   src/engine/4afe30_cls9_fp_init.cpp
-  src/engine/4affa0_cls9_tu_4affa0.cpp
-  src/engine/4affc0_cls9_tu_4affc0.cpp
-  src/engine/4b0200_cls9_dtor_4b0200.cpp
-  src/engine/4b0230_loc_valid_4b0230.cpp
+  src/engine/4affa0_missile_data_field_set.cpp
+  src/engine/4affc0_missile_data_field_get.cpp
+  src/engine/4b0200_missile_scalar_dtor.cpp
+  src/engine/4b0230_map_loc_index_valid.cpp
   src/engine/4b0250_thunk_4b0250.cpp
-  src/engine/4b0260_free_tri_4b0260.cpp
-  src/engine/4b02a0_any_set_4b02a0.cpp
-  src/engine/4b02c0_set_action_4b02c0.cpp
-  src/engine/4b0310_face3_4b0310.cpp
+  src/engine/4b0260_mount_sprites_free.cpp
+  src/engine/4b02a0_mount_sprites_any.cpp
+  src/engine/4b02c0_mount_sprites_set_action.cpp
+  src/engine/4b0310_mount_sprites_set_facing.cpp
   src/engine/4b0350_army_helper_4b0350.cpp
-  src/engine/4b0400_army_helper_4b0400.cpp
+  src/engine/4b0400_mount_sprites_set_type.cpp
   src/engine/4b0460_cls7_helper_4b0460.cpp
   src/engine/4b0520_army_helper_4b0520.cpp
   src/engine/4b0560_army_helper_4b0560.cpp
   src/engine/4b05b0_army_helper_4b05b0.cpp
   src/engine/4b05e0_cls7_helper_4b05e0.cpp
   src/engine/4b0670_cls7_helper_4b0670.cpp
-  src/engine/4b0700_cls7_helper_4b0700.cpp
+  src/engine/4b0700_mount_sprites_union_rect.cpp
   src/engine/4b0860_cls7_helper_4b0860.cpp
   src/engine/4b0960_cls7_helper_4b0960.cpp
   src/engine/4b0990_cls7_helper_4b0990.cpp
   src/engine/4b09d0_army_helper_4b09d0.cpp
-  src/engine/4b0a10_init_4b0a10.cpp
-  src/engine/4b0a40_army_helper_4b0a40.cpp
-  src/engine/4b0ab0_army_helper_4b0ab0.cpp
-  src/engine/4b0b20_army_helper_4b0b20.cpp
+  src/engine/4b0a10_mount_type_ctor.cpp
+  src/engine/4b0a40_mount_type_load_imp1.cpp
+  src/engine/4b0ab0_mount_type_load_imp2.cpp
+  src/engine/4b0b20_mount_type_load_imp3.cpp
   src/engine/4b0b80_pop_str_4b0b80.cpp
   src/engine/4b0c60_army_helper_4b0c60.cpp
-  src/engine/4b0d80_clear3_4b0d80.cpp
+  src/engine/4b0d80_mount_type_release_imps.cpp
   src/engine/4b0dc0_release_4b0dc0.cpp
   src/engine/4b0e00_free_arr_4b0e00.cpp
-  src/engine/4b0e30_frames_alloc_4b0e30.cpp
+  src/engine/4b0e30_mount_types_alloc.cpp
   src/engine/4b0ee0_arr_at_4b0ee0.cpp
-  src/engine/4b0f10_arr_each_4b0f10.cpp
+  src/engine/4b0f10_mount_types_release_imps.cpp
   src/engine/4b1260_slot_setup_4b1260.cpp
   src/engine/4b13a0_find_slot_4b13a0.cpp
-  src/engine/4b13f0_init_4b13f0.cpp
-  src/engine/4b1410_core_helper_4b1410.cpp
-  src/engine/4b1460_free_c8_4b1460.cpp
-  src/engine/4b1490_slot_fill_4b1490.cpp
+  src/engine/4b13f0_map_path_init.cpp
+  src/engine/4b1410_map_path_alloc.cpp
+  src/engine/4b1460_map_path_free.cpp
+  src/engine/4b1490_army_compute_path.cpp
   src/engine/4b15e0_stamp_radius_4b15e0.cpp
-  src/engine/4b1730_clear_blocked_4b1730.cpp
+  src/engine/4b1730_map_path_build_cost_map.cpp
   src/engine/4b17d0_try_path_4b17d0.cpp
-  src/engine/4b18c0_straight_moves_4b18c0.cpp
+  src/engine/4b18c0_map_path_make_straight_moves.cpp
   src/engine/4b1950_cl_ctor_4b1950.cpp
   src/engine/4b19a0_cl_dtor_4b19a0.cpp
   src/engine/4b19f0_cn_ctor_4b19f0.cpp
   src/engine/4b1b20_cn_dtor_4b1b20.cpp
-  src/engine/4b1bb0_fwd_4b1bb0.cpp
-  src/engine/4b1bc0_lvl_fill_4b1bc0.cpp
-  src/engine/4b1c20_vol_set_4b1c20.cpp
-  src/engine/4b1cc0_lvl_max_4b1cc0.cpp
-  src/engine/4b1d00_lvl_min_4b1d00.cpp
-  src/engine/4b1d40_lvl_delay_4b1d40.cpp
-  src/engine/4b1db0_lvl_ptr_4b1db0.cpp
+  src/engine/4b1bb0_net_options_ctor.cpp
+  src/engine/4b1bc0_net_options_load_defaults.cpp
+  src/engine/4b1c20_net_option_set_value.cpp
+  src/engine/4b1cc0_net_option_set_min.cpp
+  src/engine/4b1d00_net_option_set_max.cpp
+  src/engine/4b1d40_net_options_turn_time_limit_ms.cpp
+  src/engine/4b1db0_net_option_at.cpp
   src/engine/4b1e40_fwd_4b1e40.cpp
-  src/engine/4b1e60_checksum_4b1e60.cpp
-  src/engine/4b2310_pkt_snap_4b2310.cpp
+  src/engine/4b1e60_net_checksum_scenario_file.cpp
+  src/engine/4b2310_net_send_options_packet.cpp
   src/engine/4b2390_copy_blk_4b2390.cpp
-  src/engine/4b23e0_pkt_send_4b23e0.cpp
-  src/engine/4b2440_cp_send_4b2440.cpp
+  src/engine/4b23e0_net_send_chat_packet.cpp
+  src/engine/4b2440_net_receive_chat.cpp
   src/engine/4b26b0_ui4_ctor_4b26b0.cpp
   src/engine/4b2770_ui4_dtor_4b2770.cpp
   src/engine/4b2820_rects_4b2820.cpp
-  src/engine/4b28b0_sx_init_4b28b0.cpp
-  src/engine/4b29e0_cp_apply_4b29e0.cpp
-  src/engine/4b2d60_chat_send_4b2d60.cpp
+  src/engine/4b28b0_ui_create_ingame_message_box.cpp
+  src/engine/4b29e0_ui_show_chat_message.cpp
+  src/engine/4b2d60_net_send_typed_chat.cpp
   src/engine/4b2df0_view_reset_4b2df0.cpp
   src/engine/4b2fb0_tick_check_4b2fb0.cpp
-  src/engine/4b30e0_load_rec_4b30e0.cpp
-  src/engine/4b3290_init_rate_4b3290.cpp
-  src/engine/4b32c0_stream_close_4b32c0.cpp
-  src/engine/4b3320_snd_open_4b3320.cpp
-  src/engine/4b3580_start_file_4b3580.cpp
-  src/engine/4b3620_start_slot_4b3620.cpp
+  src/engine/4b30e0_net_set_scenario_name.cpp
+  src/engine/4b3290_snd_stream_ctor.cpp
+  src/engine/4b32c0_snd_stream_close.cpp
+  src/engine/4b3320_snd_stream_open_wav.cpp
+  src/engine/4b3580_snd_stream_start_file.cpp
+  src/engine/4b3620_snd_play_file_on_slot.cpp
   src/engine/4b3680_start_4b3680.cpp
-  src/engine/4b36d0_stream_pump_4b36d0.cpp
-  src/engine/4b3990_find_chunk_4b3990.cpp
+  src/engine/4b36d0_snd_stream_pump_timer.cpp
+  src/engine/4b3990_snd_find_wav_data_chunk.cpp
   src/engine/4b3a40_snd_name_4b3a40.cpp
-  src/engine/4b3ac0_snd_play_4b3ac0.cpp
+  src/engine/4b3ac0_snd_build_mood_track_name.cpp
   src/engine/4b3c50_stream_swap_4b3c50.cpp
-  src/engine/4b3cb0_snd_set_4b3cb0.cpp
-  src/engine/4b3d20_start_reset_4b3d20.cpp
-  src/engine/4b40b0_music_pick_4b40b0.cpp
+  src/engine/4b3cb0_snd_set_mood_level.cpp
+  src/engine/4b3d20_snd_start_mood_music.cpp
+  src/engine/4b40b0_snd_play_faith_music.cpp
   src/engine/4b4200_fwd_4b4200.cpp
   src/engine/4b4450_init_4b4450.cpp
   src/engine/4b4460_sv_reset_4b4460.cpp
   src/engine/4b4560_thunk_4b4560.cpp
-  src/engine/4b4570_reset_all_4b4570.cpp
-  src/engine/4b45f0_reset_4b45f0.cpp
-  src/engine/4b4610_fwd_4b4610.cpp
+  src/engine/4b4570_net_reset_all.cpp
+  src/engine/4b45f0_net_clear_messages.cpp
+  src/engine/4b4610_net_tick_flush_pending.cpp
   src/engine/4b4630_find_by_key_4b4630.cpp
   src/engine/4b48e0_tick_fire_4b48e0.cpp
   src/engine/4b4940_fire_4b4940.cpp
   src/engine/4b4970_sides_ok_4b4970.cpp
-  src/engine/4b4a50_init_sums_4b4a50.cpp
-  src/engine/4b4b60_find_slot_4b4b60.cpp
+  src/engine/4b4a50_net_checksum_init.cpp
+  src/engine/4b4b60_net_checksum_find_slot.cpp
   src/engine/4b4b90_fwd_4b4b90.cpp
   src/engine/4b4ba0_net_mask_4b4ba0.cpp
-  src/engine/4b4c20_net_post_pkt5f_4b4c20.cpp
-  src/engine/4b4dc0_net_msg_handler_4b4dc0.cpp
-  src/engine/4b54c0_vm_str_4b54c0.cpp
+  src/engine/4b4c20_net_post_checksum_packet.cpp
+  src/engine/4b4dc0_net_handle_checksum_packet.cpp
+  src/engine/4b54c0_net_get_scenario_path.cpp
   src/engine/4b6030_fwd_4b6030.cpp
   src/engine/4b6050_slot_post_4b6050.cpp
-  src/engine/4b6200_net_open_4b6200.cpp
-  src/engine/4b64d0_reset_4b64d0.cpp
-  src/engine/4b6520_fwd_4b6520.cpp
+  src/engine/4b6200_net_open.cpp
+  src/engine/4b64d0_net_close.cpp
+  src/engine/4b6520_net_set_multiplayer_flag.cpp
   src/engine/4b66c0_net_ctor_4b66c0.cpp
-  src/engine/4b6840_sdel_4b6840.cpp
+  src/engine/4b6840_net_interface_scalar_dtor.cpp
   src/engine/4b6870_net_dtor_4b6870.cpp
   src/engine/4b6900_mark_buf_4b6900.cpp
   src/engine/4b69a0_nop_4b69a0.cpp
   src/engine/4b69b0_fire_4b69b0.cpp
-  src/engine/4b69e0_fire_4b69e0.cpp
-  src/engine/4b6af0_sel_4b6af0.cpp
+  src/engine/4b69e0_net_run_close_wait_dialog_proc.cpp
+  src/engine/4b6af0_net_request_leader.cpp
   src/engine/4b6b30_unit_f1c_4b6b30.cpp
   src/engine/4b6b70_unit_f20_4b6b70.cpp
   src/engine/4b6bb0_slots_clear_4b6bb0.cpp
-  src/engine/4b6be0_slot_assign_4b6be0.cpp
+  src/engine/4b6be0_net_assign_leader.cpp
   src/engine/4b6e80_time_pulsed_check_4b6e80.cpp
   src/engine/4b6ef0_time_wait_turn_wrap_4b6ef0.cpp
   src/engine/4b6f10_const_one_4b6f10.cpp
   src/engine/4b6f20_time_turn_step_4b6f20.cpp
-  src/engine/4b6f70_time_flush_pending_4b6f70.cpp
+  src/engine/4b6f70_net_flush_pending_leaves.cpp
   src/engine/4b6fc0_net_player_leave_4b6fc0.cpp
-  src/engine/4b7380_time_clear_player_bit_4b7380.cpp
-  src/engine/4b7410_net_send_file_4b7410.cpp
-  src/engine/4b7760_net_prog_set_4b7760.cpp
+  src/engine/4b7380_net_clear_player_wait_bit.cpp
+  src/engine/4b7410_net_send_file_compressed.cpp
+  src/engine/4b7760_net_set_transfer_progress.cpp
   src/engine/4b7870_net_check_cur_4b7870.cpp
-  src/engine/4b7890_net_slot_4b7890.cpp
-  src/engine/4b78c0_net_count_active_4b78c0.cpp
+  src/engine/4b7890_net_computer_slot_by_id.cpp
+  src/engine/4b78c0_net_count_active_computers.cpp
   src/engine/4b7930_net_get_cc_4b7930.cpp
   src/engine/4b7940_net_kick_slot_4b7940.cpp
   src/engine/4b79e0_net_notify_players_4b79e0.cpp
-  src/engine/4b7a20_net_resync_players_4b7a20.cpp
-  src/engine/4b7b10_net_post_pkt48_4b7b10.cpp
-  src/engine/4b7b50_net_post_pkt49_4b7b50.cpp
+  src/engine/4b7a20_net_resync_player_setup.cpp
+  src/engine/4b7b10_net_post_request_leader_packet.cpp
+  src/engine/4b7b50_net_post_assign_leader_packet.cpp
   src/engine/4b7b90_net_set_player_name_4b7b90.cpp
-  src/engine/4b7bc0_net_game_name_4b7bc0.cpp
-  src/engine/4b7bf0_net_count_live_4b7bf0.cpp
-  src/engine/4b7c20_net_add_name_4b7c20.cpp
-  src/engine/4b7c80_net_add_game_4b7c80.cpp
-  src/engine/4b7d40_net_cleanup_4b7d40.cpp
-  src/engine/4b7dd0_net_host_id_4b7dd0.cpp
-  src/engine/4b7df0_net_name_at_4b7df0.cpp
-  src/engine/4b7e20_net_pump_4b7e20.cpp
+  src/engine/4b7bc0_net_game_name_at.cpp
+  src/engine/4b7bf0_net_count_players_with_leader.cpp
+  src/engine/4b7c20_net_add_provider_name.cpp
+  src/engine/4b7c80_net_add_game_name.cpp
+  src/engine/4b7d40_net_interface_cleanup.cpp
+  src/engine/4b7dd0_net_local_computer_id.cpp
+  src/engine/4b7df0_net_provider_name_at.cpp
+  src/engine/4b7e20_net_pump_receive.cpp
   src/engine/4b7f90_net_adjust_slots_4b7f90.cpp
   src/engine/4b8020_net_vcall_slot_4b8020.cpp
-  src/engine/4b8060_net_player_rec_4b8060.cpp
-  src/engine/4b80a0_net_set_local_name_4b80a0.cpp
+  src/engine/4b8060_net_computer_name_at.cpp
+  src/engine/4b80a0_net_set_local_computer_name.cpp
   src/engine/4b80f0_net_push_handle_4b80f0.cpp
   src/engine/4b8b80_net_clear_cc_4b8b80.cpp
   src/engine/4b8b90_net_forward_a0_4b8b90.cpp
-  src/engine/4b8ba0_net_recv_msg_4b8ba0.cpp
-  src/engine/4b8e20_net_post_pkt4e_4b8e20.cpp
+  src/engine/4b8ba0_net_receive_message.cpp
+  src/engine/4b8e20_net_post_just_entered_packet.cpp
   src/engine/4b8e80_net_apply_rect_4b8e80.cpp
-  src/engine/4b8f40_net_set_rect_4b8f40.cpp
-  src/engine/4b8fa0_net_get_rect_4b8fa0.cpp
+  src/engine/4b8f40_net_set_computer_guid.cpp
+  src/engine/4b8fa0_net_get_computer_guid.cpp
   src/engine/4b9210_net_send_pkt49_unless_4b9210.cpp
-  src/engine/4b9250_net_apply_pair_4b9250.cpp
-  src/engine/4b9420_net_post_pkt21_4b9420.cpp
-  src/engine/4b9470_net_post_pkt4f_4b9470.cpp
+  src/engine/4b9250_net_apply_leader_assignment.cpp
+  src/engine/4b9420_net_post_set_controller_packet.cpp
+  src/engine/4b9470_net_post_guid_table_packet.cpp
   src/engine/4b94f0_net_apply_rects_4b94f0.cpp
-  src/engine/4b9550_net_find_slot_by_id_4b9550.cpp
-  src/engine/4b9570_net_dispatch_key_4b9570.cpp
-  src/engine/4b9610_net_xfer_chunk_4b9610.cpp
+  src/engine/4b9550_net_find_computer_slot.cpp
+  src/engine/4b9570_net_xfer_file_path.cpp
+  src/engine/4b9610_net_xfer_receive_chunk.cpp
   src/engine/4b9870_net_player_mask_4b9870.cpp
   src/engine/4b98f0_pool_free_all_4b98f0.cpp
-  src/engine/4b9940_army_helper_4b9940.cpp
-  src/engine/4b9a00_pool_release_4b9a00.cpp
+  src/engine/4b9940_sprite_effect_palette_acquire.cpp
+  src/engine/4b9a00_sprite_effect_palette_release.cpp
   src/engine/4b9a90_army_helper_find_link.cpp
   src/engine/4b9ad0_pool_init_4b9ad0.cpp
   src/engine/4b9ae0_pool_ctor_4b9ae0.cpp
@@ -2239,12 +2239,12 @@ add_executable(lomse
   src/engine/4b9b30_pool_release_ref_4b9b30.cpp
   src/engine/4b9b50_army_helper_4b9b50.cpp
   src/engine/4b9d00_army_helper_4b9d00.cpp
-  src/engine/4b9d40_arr_ctor_4b9d40.cpp
+  src/engine/4b9d40_sprite_ref_palette_array_ctor.cpp
   src/engine/4b9d50_arr_clear_thunk_4b9d50.cpp
-  src/engine/4b9d60_arr_alloc_4b9d60.cpp
-  src/engine/4b9dc0_arr_clear_4b9dc0.cpp
-  src/engine/4b9e00_arr_get_4b9e00.cpp
-  src/engine/4b9e20_arr_add_palette_4b9e20.cpp
+  src/engine/4b9d60_sprite_ref_palette_array_alloc.cpp
+  src/engine/4b9dc0_sprite_ref_palette_array_free.cpp
+  src/engine/4b9e00_sprite_ref_palette_get.cpp
+  src/engine/4b9e20_sprite_ref_palette_add.cpp
   src/engine/4ba060_cls8_tick_expire.cpp
   src/engine/4ba150_cls8_ctor.cpp
   src/engine/4ba1a0_cls8_dtor_core.cpp
@@ -2257,13 +2257,13 @@ add_executable(lomse
   src/engine/4ba8d0_ev_maybe_start_4ba8d0.cpp
   src/engine/4ba910_ev_start_4ba910.cpp
   src/engine/4ba940_ev_stop_4ba940.cpp
-  src/engine/4baa20_cs_init_4baa20.cpp
-  src/engine/4baa40_cs_destroy_4baa40.cpp
-  src/engine/4baa70_cs_clear_4baa70.cpp
+  src/engine/4baa20_ai_plan_attack_ctor.cpp
+  src/engine/4baa40_ai_plan_attack_dtor.cpp
+  src/engine/4baa70_ai_plan_attack_reset.cpp
   src/engine/4baa90_cs_scan_4baa90.cpp
   src/engine/4bace0_cs_tick_4bace0.cpp
-  src/engine/4bb020_cs_run_thunk_4bb020.cpp
-  src/engine/4bb030_cs_run_4bb030.cpp
+  src/engine/4bb020_ai_plan_attack_path_done_thunk.cpp
+  src/engine/4bb030_ai_plan_attack_analyze_path.cpp
   src/engine/4bb0a0_th_thunk_4bb0a0.cpp
   src/engine/4bb0b0_pool_thunk_4bb0b0.cpp
   src/engine/4bb0c0_tn_fwd_15e0_4bb0c0.cpp
@@ -2274,342 +2274,342 @@ add_executable(lomse
   src/engine/4bb160_tn_fwd_flag_4bb160.cpp
   src/engine/4bb180_cls_tick_4bb180.cpp
   src/engine/4bb460_tn_fix_4bb460.cpp
-  src/engine/4bb560_tn_net_ok_4bb560.cpp
+  src/engine/4bb560_player_is_local.cpp
   src/engine/4bb5a0_tn_net_ok_any_4bb5a0.cpp
   src/engine/4bb660_tn_attach_obj_4bb660.cpp
   src/engine/4bb770_tn_detach_obj_4bb770.cpp
-  src/engine/4bb7b0_tn_attach_obj_4bb7b0.cpp
+  src/engine/4bb7b0_player_set_flag_imp.cpp
   src/engine/4bba90_tn_ctor_4bba90.cpp
-  src/engine/4bbb70_tn_find_slot_4bbb70.cpp
-  src/engine/4bbcc0_net_post_pkt47_4bbcc0.cpp
-  src/engine/4bbd00_tn_pick_slot_4bbd00.cpp
+  src/engine/4bbb70_player_find_leader_slot.cpp
+  src/engine/4bbcc0_player_send_set_leader.cpp
+  src/engine/4bbd00_player_apply_set_leader.cpp
   src/engine/4bbe50_tn_release_4bbe50.cpp
   src/engine/4bbe80_tn_dtor_4bbe80.cpp
-  src/engine/4bbf20_tn_set_control_4bbf20.cpp
+  src/engine/4bbf20_player_set_controller.cpp
   src/engine/4bbf80_tn_init_4bbf80.cpp
   src/engine/4bc410_army_helper_4bc410.cpp
   src/engine/4bc430_army_helper_4bc430.cpp
   src/engine/4bc910_tn_players_clear_4bc910.cpp
-  src/engine/4bc950_tn_set_pair_4bc950.cpp
-  src/engine/4bc970_tn_run_list_4bc970.cpp
-  src/engine/4bc9c0_tn_add_node_4bc9c0.cpp
-  src/engine/4bca80_tn_free_list_4bca80.cpp
+  src/engine/4bc950_player_set_bar_imps.cpp
+  src/engine/4bc970_player_enum_historic_events.cpp
+  src/engine/4bc9c0_player_add_historic_event.cpp
+  src/engine/4bca80_player_free_historic_events.cpp
   src/engine/4bcae0_sy_call_cur_4bcae0.cpp
   src/engine/4bcb00_tn_mgr_a_4bcb00.cpp
   src/engine/4bcb20_tn_mgr_b_4bcb20.cpp
   src/engine/4bcb40_tn_mgr_c_4bcb40.cpp
-  src/engine/4bcb60_tn_slot_field14_4bcb60.cpp
-  src/engine/4bcb90_tn_slot_inc14_4bcb90.cpp
-  src/engine/4bcbd0_tn_load_4bcbd0.cpp
+  src/engine/4bcb60_player_get_contact_count.cpp
+  src/engine/4bcb90_player_inc_contact_count.cpp
+  src/engine/4bcbd0_player_load.cpp
   src/engine/4bce20_tn_save_4bce20.cpp
   src/engine/4bd210_tn_true_4bd210.cpp
-  src/engine/4bd5b0_tn_select_def_4bd5b0.cpp
+  src/engine/4bd5b0_player_set_leader_unit_type.cpp
   src/engine/4bdad0_tn_load_def_4bdad0.cpp
-  src/engine/4bdca0_tn_stat_ptr_4bdca0.cpp
-  src/engine/4bddd0_tn_stat_get_4bddd0.cpp
-  src/engine/4bde00_tn_stat_set_4bde00.cpp
+  src/engine/4bdca0_player_resource_ptr.cpp
+  src/engine/4bddd0_player_resource_get.cpp
+  src/engine/4bde00_player_resource_set.cpp
   src/engine/4bde30_tn_roll_stats_4bde30.cpp
-  src/engine/4bded0_tn_count_side_4bded0.cpp
-  src/engine/4bdf10_tn_sum_side_4bdf10.cpp
-  src/engine/4bdf60_tn_unit_sum_4bdf60.cpp
+  src/engine/4bded0_player_count_parties.cpp
+  src/engine/4bdf10_player_count_units.cpp
+  src/engine/4bdf60_player_unit_upkeep.cpp
   src/engine/4be000_tn_unit_sum_mask_4be000.cpp
-  src/engine/4be0c0_tn_net_stat_4be0c0.cpp
+  src/engine/4be0c0_player_net_income.cpp
   src/engine/4be140_tn_unit_sum_fwd_4be140.cpp
-  src/engine/4bebc0_pkt_send_2a_4bebc0.cpp
-  src/engine/4bec20_gs_apply_stat_4bec20.cpp
+  src/engine/4bebc0_player_send_set_data.cpp
+  src/engine/4bec20_player_apply_set_data.cpp
   src/engine/4bede0_hp_free_4bede0.cpp
   src/engine/4bee00_tn_init_slots_4bee00.cpp
-  src/engine/4bee20_cls4_helper_4bee20.cpp
+  src/engine/4bee20_spell_set_max_for_all_players.cpp
   src/engine/4bee50_bs_alloc_4bee50.cpp
   src/engine/4beef0_bs_test_4beef0.cpp
   src/engine/4bef40_bs_set_4bef40.cpp
   src/engine/4befb0_bs_clear_4befb0.cpp
   src/engine/4bf000_bs_run_set_4bf000.cpp
-  src/engine/4bf0a0_bs_read_4bf0a0.cpp
-  src/engine/4bf100_bs_read_grow_4bf100.cpp
+  src/engine/4bf0a0_bitset_write.cpp
+  src/engine/4bf100_bitset_read.cpp
   src/engine/4bf4c0_cm_init2_4bf4c0.cpp
   src/engine/4bf640_cm_init_4bf640.cpp
   src/engine/4bf760_cm_init_all_4bf760.cpp
   src/engine/4bf800_cm_pop_pair_4bf800.cpp
-  src/engine/4bf8d0_cm_get_4bf8d0.cpp
+  src/engine/4bf8d0_diplomacy_data_get.cpp
   src/engine/4bfd00_tn_stat_sar_4bfd00.cpp
   src/engine/4bfd10_tn_stat_sar_4bfd10.cpp
   src/engine/4bfd20_tn_stat_sar_4bfd20.cpp
   src/engine/4bfd30_tn_zero_4bfd30.cpp
   src/engine/4bfd40_tsprite_add5.cpp
-  src/engine/4bfd70_city_helper_4bfd70.cpp
-  src/engine/4bfdf0_tn_sum_e0_4bfdf0.cpp
-  src/engine/4c0020_tn_best_unit_4c0020.cpp
-  src/engine/4c0110_tn_is_owner_4c0110.cpp
+  src/engine/4bfd70_player_spend_initiates.cpp
+  src/engine/4bfdf0_player_sum_initiates.cpp
+  src/engine/4c0020_player_highest_keep_level.cpp
+  src/engine/4c0110_player_controls_faith.cpp
   src/engine/4c0300_gc_owner_of_4c0300.cpp
-  src/engine/4c03b0_pkt_name_4d_4c03b0.cpp
-  src/engine/4c0400_tn_set_name_4c0400.cpp
-  src/engine/4c0780_tn_run_pairs_4c0780.cpp
-  src/engine/4c08c0_tn_flag_unit_4c08c0.cpp
+  src/engine/4c03b0_player_send_set_name.cpp
+  src/engine/4c0400_player_apply_set_name.cpp
+  src/engine/4c0780_player_enum_heirs.cpp
+  src/engine/4c08c0_player_set_heir_as_leader.cpp
   src/engine/4c1060_tn_apply_delta_4c1060.cpp
   src/engine/4c10e0_tn_reset_4c10e0.cpp
   src/engine/4c1120_army_helper_4c1120.cpp
   src/engine/4c1180_unit_push_info_4c1180.cpp
-  src/engine/4c1320_pkt_send_15_4c1320.cpp
+  src/engine/4c1320_army_send_free_prisoners.cpp
   src/engine/4c13a0_cm_vm_link_4c13a0.cpp
-  src/engine/4c19b0_pkt_send_11_4c19b0.cpp
-  src/engine/4c1a30_gs_set_flag_4c1a30.cpp
-  src/engine/4c1b40_pkt_send_16_4c1b40.cpp
-  src/engine/4c1bc0_ent_link_4c1bc0.cpp
-  src/engine/4c1c20_ent_set_peer_4c1c20.cpp
-  src/engine/4c1c50_ent_peer_ok_4c1c50.cpp
+  src/engine/4c19b0_army_send_stealth_mode.cpp
+  src/engine/4c1a30_army_apply_stealth_mode.cpp
+  src/engine/4c1b40_army_send_prisoner_and_escort.cpp
+  src/engine/4c1bc0_army_make_prisoner_of.cpp
+  src/engine/4c1c20_army_set_held_prisoner.cpp
+  src/engine/4c1c50_army_has_prisoners.cpp
   src/engine/4c1c90_ent_all_bits_4c1c90.cpp
-  src/engine/4c1cc0_ent_peer_busy_4c1cc0.cpp
-  src/engine/4c1cf0_ent_owner_ok_4c1cf0.cpp
+  src/engine/4c1cc0_army_prisoners_unconscious.cpp
+  src/engine/4c1cf0_army_is_prisoner.cpp
   src/engine/4c1d30_ent_any_slot_4c1d30.cpp
   src/engine/4c1d70_ent_peer_tick_4c1d70.cpp
   src/engine/4c1e80_gs_pkt_send_08_4c1e80.cpp
   src/engine/4c1ed0_cm_load_unit_4c1ed0.cpp
-  src/engine/4c2370_ent_drop_peer_4c2370.cpp
+  src/engine/4c2370_army_release_prisoners.cpp
   src/engine/4c23b0_ent_take_slots_4c23b0.cpp
-  src/engine/4c2450_ent_restore_4c2450.cpp
-  src/engine/4c24e0_army_helper_4c24e0.cpp
-  src/engine/4c2520_ent_clear_peer_4c2520.cpp
-  src/engine/4c2550_gs_pkt_send_09_4c2550.cpp
+  src/engine/4c2450_army_restore_from_prisoner.cpp
+  src/engine/4c24e0_army_tick_prisoner_turn.cpp
+  src/engine/4c2520_army_execute_prisoners.cpp
+  src/engine/4c2550_army_send_execute_prisoners.cpp
   src/engine/4c25a0_cm_load_unit2_4c25a0.cpp
   src/engine/4c2a10_ent_scale_4c2a10.cpp
-  src/engine/4c2a70_army_helper_4c2a70.cpp
+  src/engine/4c2a70_army_roll_prisoner_escape.cpp
   src/engine/4c2c80_merge_ents_4c2c80.cpp
-  src/engine/4c3280_gs_send_ev_4c3280.cpp
-  src/engine/4c37c0_ent_has_5bc_4c37c0.cpp
+  src/engine/4c3280_army_send_move_prisoners.cpp
+  src/engine/4c37c0_army_is_unconscious.cpp
   src/engine/4c3980_is_set_4c3980.cpp
-  src/engine/4c3990_pa_zero_4c3990.cpp
-  src/engine/4c39a0_pa_free_thunk_4c39a0.cpp
-  src/engine/4c39b0_pa_free_4c39b0.cpp
+  src/engine/4c3990_ptr_array_ctor.cpp
+  src/engine/4c39a0_ptr_array_free_thunk.cpp
+  src/engine/4c39b0_ptr_array_free.cpp
   src/engine/4c3a30_pa_alloc_4c3a30.cpp
-  src/engine/4c3b00_pa_at_4c3b00.cpp
+  src/engine/4c3b00_ptr_array_at.cpp
   src/engine/4c3b20_pa_add_4c3b20.cpp
   src/engine/4c3b60_pa_is_set_4c3b60.cpp
-  src/engine/4c3ba0_qb_init_4c3ba0.cpp
-  src/engine/4c3bb0_qb_set_4c3bb0.cpp
-  src/engine/4c3bd0_qb_set_b_4c3bd0.cpp
-  src/engine/4c3be0_qb_get_b_4c3be0.cpp
+  src/engine/4c3ba0_quest_state_init.cpp
+  src/engine/4c3bb0_quest_state_set.cpp
+  src/engine/4c3bd0_quest_state_set_status.cpp
+  src/engine/4c3be0_quest_state_get_status.cpp
   src/engine/4c3bf0_ax_ctor_4c3bf0.cpp
-  src/engine/4c3c80_ar_free_thunk_4c3c80.cpp
-  src/engine/4c3c90_qa_free_4c3c90.cpp
-  src/engine/4c3ce0_ax_alloc_4c3ce0.cpp
-  src/engine/4c3db0_qa_push_4c3db0.cpp
-  src/engine/4c3de0_ax_push_new_4c3de0.cpp
-  src/engine/4c3ea0_qa_find_4c3ea0.cpp
-  src/engine/4c3ed0_qa_at_4c3ed0.cpp
-  src/engine/4c3ef0_qa_set_b_4c3ef0.cpp
-  src/engine/4c3f20_qa_remove_4c3f20.cpp
-  src/engine/4c3f70_quest_clear_4c3f70.cpp
-  src/engine/4c3fa0_qa_read_4c3fa0.cpp
-  src/engine/4c4010_qa_write_4c4010.cpp
-  src/engine/4c4060_qa_push_all_4c4060.cpp
-  src/engine/4c4af0_bm_zero_4c4af0.cpp
-  src/engine/4c4b00_bm_free_thunk_4c4b00.cpp
-  src/engine/4c4b10_bm_alloc_4c4b10.cpp
-  src/engine/4c4bb0_ring_free_4c4bb0.cpp
-  src/engine/4c4c10_ring_push_4c4c10.cpp
-  src/engine/4c4c60_ring_pop_4c4c60.cpp
-  src/engine/4c4cb0_ring_next_4c4cb0.cpp
+  src/engine/4c3c80_quest_list_dtor_thunk.cpp
+  src/engine/4c3c90_quest_list_free.cpp
+  src/engine/4c3ce0_quest_list_alloc.cpp
+  src/engine/4c3db0_quest_list_push.cpp
+  src/engine/4c3de0_quest_list_add.cpp
+  src/engine/4c3ea0_quest_list_find.cpp
+  src/engine/4c3ed0_quest_list_at.cpp
+  src/engine/4c3ef0_quest_list_set_status.cpp
+  src/engine/4c3f20_quest_list_remove.cpp
+  src/engine/4c3f70_quest_list_clear.cpp
+  src/engine/4c3fa0_quest_list_read.cpp
+  src/engine/4c4010_quest_list_write.cpp
+  src/engine/4c4060_quest_list_enum.cpp
+  src/engine/4c4af0_ring_queue_ctor.cpp
+  src/engine/4c4b00_ring_queue_dtor_thunk.cpp
+  src/engine/4c4b10_ring_queue_init.cpp
+  src/engine/4c4bb0_ring_queue_free.cpp
+  src/engine/4c4c10_ring_queue_push.cpp
+  src/engine/4c4c60_ring_queue_pop.cpp
+  src/engine/4c4cb0_ring_queue_iter_next.cpp
   src/engine/4c4cf0_ring_next_head_4c4cf0.cpp
-  src/engine/4c4d00_ring_count_4c4d00.cpp
-  src/engine/4c4d20_ring_reset_4c4d20.cpp
-  src/engine/4c4d30_ring_set_head_4c4d30.cpp
-  src/engine/4c4d40_ring_sort_4c4d40.cpp
+  src/engine/4c4d00_ring_queue_count.cpp
+  src/engine/4c4d20_ring_queue_reset.cpp
+  src/engine/4c4d30_ring_queue_set_head.cpp
+  src/engine/4c4d40_ring_queue_sort.cpp
   src/engine/4c4e20_cq_ctor_4c4e20.cpp
   src/engine/4c4e40_cq_dtor_4c4e40.cpp
   src/engine/4c4e60_cq_clear_4c4e60.cpp
   src/engine/4c4eb0_cq_alloc_4c4eb0.cpp
-  src/engine/4c4f20_cq_write_raw_4c4f20.cpp
-  src/engine/4c4fa0_cq_read_raw_4c4fa0.cpp
-  src/engine/4c5020_cq_put_msg_4c5020.cpp
-  src/engine/4c50a0_cq_get_msg_4c50a0.cpp
+  src/engine/4c4f20_net_byte_queue_write_raw.cpp
+  src/engine/4c4fa0_net_byte_queue_read_raw.cpp
+  src/engine/4c5020_net_byte_queue_put_msg.cpp
+  src/engine/4c50a0_net_byte_queue_get_msg.cpp
   src/engine/4c5140_cq_empty_4c5140.cpp
-  src/engine/4c5170_cq_reset_4c5170.cpp
-  src/engine/4c51a0_ob_init_4c51a0.cpp
-  src/engine/4c51d0_ob_free_4c51d0.cpp
-  src/engine/4c5200_ob_ctor_4c5200.cpp
-  src/engine/4c5210_ob_free_thunk_4c5210.cpp
-  src/engine/4c5220_ob_str_4c5220.cpp
-  src/engine/4c5230_ob_set_str_4c5230.cpp
-  src/engine/4c52a0_ob_flag8_get_4c52a0.cpp
-  src/engine/4c52c0_ob_flag9_get_4c52c0.cpp
-  src/engine/4c52e0_ob_flag8_set_4c52e0.cpp
-  src/engine/4c5310_ob_flag9_set_4c5310.cpp
-  src/engine/4c5340_sc_clear_4c5340.cpp
-  src/engine/4c5370_sc_add_slot_4c5370.cpp
+  src/engine/4c5170_net_byte_queue_reset.cpp
+  src/engine/4c51a0_map_region_init.cpp
+  src/engine/4c51d0_map_region_free.cpp
+  src/engine/4c5200_map_region_ctor.cpp
+  src/engine/4c5210_map_region_dtor_thunk.cpp
+  src/engine/4c5220_map_region_get_name.cpp
+  src/engine/4c5230_map_region_set_name.cpp
+  src/engine/4c52a0_map_region_has_race.cpp
+  src/engine/4c52c0_map_region_has_faith.cpp
+  src/engine/4c52e0_map_region_set_race.cpp
+  src/engine/4c5310_map_region_set_faith.cpp
+  src/engine/4c5340_map_region_clear_strengths.cpp
+  src/engine/4c5370_map_region_add_army_strength.cpp
   src/engine/4c5490_sc_count_inc_4c5490.cpp
   src/engine/4c54b0_ob_find_ent_4c54b0.cpp
   src/engine/4c5530_lst_tally_4c5530.cpp
-  src/engine/4c5620_lst_visit_0_4c5620.cpp
-  src/engine/4c56f0_lst_visit_3_4c56f0.cpp
-  src/engine/4c57c0_sc_visit_0_4c57c0.cpp
-  src/engine/4c57e0_sc_visit_3_4c57e0.cpp
+  src/engine/4c5620_map_region_enum_armies_list.cpp
+  src/engine/4c56f0_map_region_enum_cities_list.cpp
+  src/engine/4c57c0_map_region_enum_armies.cpp
+  src/engine/4c57e0_map_region_enum_cities.cpp
   src/engine/4c5800_ob_clear_4c5800.cpp
-  src/engine/4c5840_ob_save_4c5840.cpp
-  src/engine/4c5950_ob_load_4c5950.cpp
-  src/engine/4c5aa0_tm_reset_4c5aa0.cpp
-  src/engine/4c5af0_tm_clear_all_4c5af0.cpp
+  src/engine/4c5840_map_region_write.cpp
+  src/engine/4c5950_map_region_read.cpp
+  src/engine/4c5aa0_region_map_reset.cpp
+  src/engine/4c5af0_region_map_clear_all_tallies.cpp
   src/engine/4c5b40_tm_ctor_4c5b40.cpp
   src/engine/4c5ba0_tm_dtor_4c5ba0.cpp
-  src/engine/4c5c00_tm_free_4c5c00.cpp
+  src/engine/4c5c00_region_map_free.cpp
   src/engine/4c5ca0_tm_lookup_4c5ca0.cpp
-  src/engine/4c5e60_tm_type_4c5e60.cpp
-  src/engine/4c5e90_tm_type_at_4c5e90.cpp
-  src/engine/4c5ec0_tm_get_4c5ec0.cpp
-  src/engine/4c5ef0_tm_alloc_4c5ef0.cpp
-  src/engine/4c5f90_tm_line_4c5f90.cpp
+  src/engine/4c5e60_region_map_id_at_cell.cpp
+  src/engine/4c5e90_region_map_id_at_xy.cpp
+  src/engine/4c5ec0_region_map_get_region.cpp
+  src/engine/4c5ef0_region_map_alloc.cpp
+  src/engine/4c5f90_region_map_mark_border_line.cpp
   src/engine/4c60f0_tm_step_4c60f0.cpp
   src/engine/4c6160_tm_dist_4c6160.cpp
   src/engine/4c6190_tm_dist_4c6190.cpp
-  src/engine/4c61c0_tm_wrap_4c61c0.cpp
-  src/engine/4c6230_tm_alloc2_4c6230.cpp
-  src/engine/4c6270_tm_free2_4c6270.cpp
-  src/engine/4c62a0_tm_flood_4c62a0.cpp
-  src/engine/4c63c0_tm_flood_4c63c0.cpp
-  src/engine/4c64e0_tm_flood_4c64e0.cpp
+  src/engine/4c61c0_region_map_wrapped_neighbor.cpp
+  src/engine/4c6230_region_map_alloc_work_queue.cpp
+  src/engine/4c6270_region_map_free_work_queue.cpp
+  src/engine/4c62a0_region_map_flood_region_id.cpp
+  src/engine/4c63c0_region_map_flood_land_label.cpp
+  src/engine/4c64e0_region_map_flood_water_label.cpp
   src/engine/4c6600_army_count_same_b.cpp
   src/engine/4c6630_army_count_same_c.cpp
-  src/engine/4c6660_tm_label_4c6660.cpp
+  src/engine/4c6660_region_map_label_connectivity.cpp
   src/engine/4c67b0_tm_regions_4c67b0.cpp
-  src/engine/4c6ad0_tm_assign_regions_4c6ad0.cpp
-  src/engine/4c6f70_ob_free_list_4c6f70.cpp
-  src/engine/4c6fb0_tm_global_4c6fb0.cpp
-  src/engine/4c6fc0_ct_global_4c6fc0.cpp
+  src/engine/4c6ad0_region_map_auto_assign_regions.cpp
+  src/engine/4c6f70_map_region_free_neighbor_list.cpp
+  src/engine/4c6fb0_region_map_get.cpp
+  src/engine/4c6fc0_map_get.cpp
   src/engine/4c6fd0_ob_visit_key_4c6fd0.cpp
   src/engine/4c70f0_ob_find_flag_4c70f0.cpp
   src/engine/4c7150_ob_find_next_flag_4c7150.cpp
-  src/engine/4c71c0_ob_get_triple_4c71c0.cpp
-  src/engine/4c7240_ob_push_each_key_4c7240.cpp
-  src/engine/4c72e0_ob_add_node_4c72e0.cpp
-  src/engine/4c7390_tm_save_4c7390.cpp
-  src/engine/4c7450_tm_load_4c7450.cpp
+  src/engine/4c71c0_map_region_get_strengths.cpp
+  src/engine/4c7240_map_region_enum_adjacent_regions.cpp
+  src/engine/4c72e0_map_region_add_adjacency.cpp
+  src/engine/4c7390_region_map_write.cpp
+  src/engine/4c7450_region_map_read.cpp
   src/engine/4c8660_ob_get_i10_4c8660.cpp
   src/engine/4c8670_ob_pick_owner_4c8670.cpp
-  src/engine/4c8760_cv_sync_4c8760.cpp
-  src/engine/4c8bb0_army_helper_4c8bb0.cpp
-  src/engine/4c8cf0_tm_clear_4c8cf0.cpp
-  src/engine/4c8d40_post_msg_4b_4c8d40.cpp
-  src/engine/4c8d80_st_set_4fb4_4c8d80.cpp
-  src/engine/4c8f80_fl_ctor_4c8f80.cpp
-  src/engine/4c8f90_fl_reset_4c8f90.cpp
-  src/engine/4c8fa0_fl_read_4c8fa0.cpp
-  src/engine/4c8fc0_fl_write_4c8fc0.cpp
-  src/engine/4c8fe0_fl_set_4c8fe0.cpp
-  src/engine/4c9030_fl_get_4c9030.cpp
+  src/engine/4c8760_map_region_update_ownership.cpp
+  src/engine/4c8bb0_region_map_largest_area_sizes.cpp
+  src/engine/4c8cf0_region_map_clear_cells.cpp
+  src/engine/4c8d40_scenario_send_select.cpp
+  src/engine/4c8d80_scenario_apply_select.cpp
+  src/engine/4c8f80_scenario_flags_ctor.cpp
+  src/engine/4c8f90_scenario_flags_reset.cpp
+  src/engine/4c8fa0_scenario_flags_read.cpp
+  src/engine/4c8fc0_scenario_flags_write.cpp
+  src/engine/4c8fe0_scenario_flags_set.cpp
+  src/engine/4c9030_scenario_flags_get.cpp
   src/engine/4c9070_fl_get_masked_4c9070.cpp
-  src/engine/4c9320_dlg_proc_4c9320.cpp
+  src/engine/4c9320_script_console_dlg_proc.cpp
   src/engine/4c97c0_dlg_thunk_4c97c0.cpp
   src/engine/4c97d0_dlg_refresh_4c97d0.cpp
   src/engine/4c9810_dlg_visible_4c9810.cpp
-  src/engine/4c9830_dlg_show_4c9830.cpp
+  src/engine/4c9830_script_window_open.cpp
   src/engine/4c98c0_ui_sync_4c98c0.cpp
-  src/engine/4c9900_dlg_destroy_4c9900.cpp
+  src/engine/4c9900_script_window_destroy.cpp
   src/engine/4c9920_res_5110_4c9920.cpp
-  src/engine/4c9930_dlg_hide_4c9930.cpp
-  src/engine/4c9970_dlg_clear_list_4c9970.cpp
-  src/engine/4c9990_dlg_save_list_4c9990.cpp
-  src/engine/4d1a80_token_text_4d1a80.cpp
+  src/engine/4c9930_script_window_hide.cpp
+  src/engine/4c9970_script_window_clear_list.cpp
+  src/engine/4c9990_script_window_save_list.cpp
+  src/engine/4d1a80_script_value_to_text.cpp
   src/engine/4d2160_sx_ctor_4d2160.cpp
-  src/engine/4d2180_sx_init_4d2180.cpp
-  src/engine/4d2c80_sx_free_all_4d2c80.cpp
-  src/engine/4d2ec0_sx_free_names_4d2ec0.cpp
-  src/engine/4d2f40_sx_str_lit_4d2f40.cpp
-  src/engine/4d3f20_sx_dump_stack_4d3f20.cpp
-  src/engine/4d4060_sx_report_error_4d4060.cpp
-  src/engine/4d41c0_sx_raise_error_4d41c0.cpp
+  src/engine/4d2180_script_vm_init.cpp
+  src/engine/4d2c80_script_vm_free_all.cpp
+  src/engine/4d2ec0_script_vm_free_name_tree.cpp
+  src/engine/4d2f40_script_vm_make_string_literal.cpp
+  src/engine/4d3f20_script_dump_error_call_stack.cpp
+  src/engine/4d4060_script_show_error.cpp
+  src/engine/4d41c0_script_raise_error_message.cpp
   src/engine/4d4310_sx_find_label_4d4310.cpp
-  src/engine/4d4380_sx_error_text_4d4380.cpp
-  src/engine/4d4550_script_report_4d4550.cpp
-  src/engine/4d48a0_lx_run_4d48a0.cpp
+  src/engine/4d4380_script_error_code_text.cpp
+  src/engine/4d4550_script_report_current_error.cpp
+  src/engine/4d48a0_script_run_file.cpp
   src/engine/4d4a10_lx_step_4d4a10.cpp
-  src/engine/4d4b10_lx_scan_4d4b10.cpp
-  src/engine/4d57c0_vm_dispatch_4d57c0.cpp
-  src/engine/4d5aa0_sx_new_array_4d5aa0.cpp
+  src/engine/4d4b10_script_lex_next_token.cpp
+  src/engine/4d57c0_script_vm_dispatch_token.cpp
+  src/engine/4d5aa0_script_vm_new_array.cpp
   src/engine/4d5ca0_script_dbg_find_4d5ca0.cpp
-  src/engine/4e3a70_wait_input_4e3a70.cpp
+  src/engine/4e3a70_input_wait_key_or_timeout.cpp
   src/engine/4e7150_pty_slot_kind_4e7150.cpp
-  src/engine/4e7170_pty_layout_4e7170.cpp
+  src/engine/4e7170_army_layout_selection_groups.cpp
   src/engine/4e7250_pty_count_before_4e7250.cpp
   src/engine/4e72b0_pty_row_val_4e72b0.cpp
-  src/engine/4e7300_pty_layout2_4e7300.cpp
-  src/engine/4e73e0_pty_count_4e73e0.cpp
-  src/engine/4e7400_pty_find_slot_4e7400.cpp
-  src/engine/4e74a0_pty_slot_at_4e74a0.cpp
-  src/engine/4e74d0_army_reorder_slot_4e74d0.cpp
+  src/engine/4e7300_army_layout_unit_groups.cpp
+  src/engine/4e73e0_army_unit_group_count.cpp
+  src/engine/4e7400_army_unit_index_to_group_position.cpp
+  src/engine/4e74a0_army_group_position_to_unit_index.cpp
+  src/engine/4e74d0_army_reorder_unit_slot.cpp
   src/engine/4e7700_pty_first_ship_4e7700.cpp
   src/engine/4e7ea0_pty_copy_f1_4e7ea0.cpp
   src/engine/4e8bc0_en_field1c_4e8bc0.cpp
   src/engine/4e91a0_jo_kind_4e91a0.cpp
-  src/engine/4e9cb0_lt_reset_4e9cb0.cpp
-  src/engine/4e9d00_lt_copy_4e9d00.cpp
+  src/engine/4e9cb0_ui_selection_box_reset.cpp
+  src/engine/4e9d00_ui_selection_box_copy.cpp
   src/engine/4e9d90_lt_thunk_4e9d90.cpp
   src/engine/4e9da0_lt_thunk_4e9da0.cpp
-  src/engine/4e9db0_lt_draw_4e9db0.cpp
-  src/engine/4e9f00_lt_mask_4e9f00.cpp
-  src/engine/4e9f30_lt_set_mask_4e9f30.cpp
-  src/engine/4e9f90_lt_hit_4e9f90.cpp
-  src/engine/4ea0a0_lt_mouse_4ea0a0.cpp
+  src/engine/4e9db0_ui_selection_box_draw.cpp
+  src/engine/4e9f00_ui_selection_box_get_mask.cpp
+  src/engine/4e9f30_ui_selection_box_set_mask.cpp
+  src/engine/4e9f90_ui_selection_box_hit_test.cpp
+  src/engine/4ea0a0_ui_selection_box_mouse.cpp
   src/engine/4ea160_lt_drag_4ea160.cpp
-  src/engine/4ea300_lt_w_4ea300.cpp
-  src/engine/4ea320_lt_h_4ea320.cpp
+  src/engine/4ea300_ui_selection_box_width.cpp
+  src/engine/4ea320_ui_selection_box_height.cpp
   src/engine/4ea340_lt_setval_4ea340.cpp
   src/engine/4ea470_lt_get_4ea470.cpp
   src/engine/4eab10_ni_clear_4eab10.cpp
   src/engine/4eab70_ni_start_4eab70.cpp
-  src/engine/4eac00_ni_wait_ack_4eac00.cpp
+  src/engine/4eac00_net_sigs_wait_new_game_ack.cpp
   src/engine/4eacf0_ni_end_4eacf0.cpp
   src/engine/4ead10_ni_connect_4ead10.cpp
-  src/engine/4eaed0_ni_getprocs_4eaed0.cpp
-  src/engine/4eb080_ni_close_4eb080.cpp
-  src/engine/4eb110_ni_close_4eb110.cpp
-  src/engine/4eb130_ni_poll_4eb130.cpp
-  src/engine/4eb170_ni_recv_4eb170.cpp
+  src/engine/4eaed0_net_sigs_load_procs.cpp
+  src/engine/4eb080_net_sigs_unload.cpp
+  src/engine/4eb110_net_sigs_game_close.cpp
+  src/engine/4eb130_net_sigs_poll_connect_status.cpp
+  src/engine/4eb170_net_sigs_receive_tcp.cpp
   src/engine/4eb210_ni_send_pt_4eb210.cpp
-  src/engine/4eb230_ni_status_4eb230.cpp
-  src/engine/4eb270_ni_nplayers_4eb270.cpp
+  src/engine/4eb230_net_sigs_connection_status.cpp
+  src/engine/4eb270_net_sigs_player_count.cpp
   src/engine/4eb280_ni_notme_4eb280.cpp
-  src/engine/4eb290_ni_myplayer_4eb290.cpp
-  src/engine/4eb2a0_ni_playername_4eb2a0.cpp
-  src/engine/4eb2f0_ni_endthread_4eb2f0.cpp
+  src/engine/4eb290_net_sigs_my_player_number.cpp
+  src/engine/4eb2a0_net_sigs_player_name.cpp
+  src/engine/4eb2f0_net_sigs_end_monitor_thread.cpp
   src/engine/4eb3e0_ni_monitor_4eb3e0.cpp
   src/engine/4eb500_ni_udp_4eb500.cpp
   src/engine/4eb520_ib_ctor_4eb520.cpp
   src/engine/4eb680_ib_layout_4eb680.cpp
-  src/engine/4eb860_lo_widths_4eb860.cpp
-  src/engine/4eb910_lo_edges_4eb910.cpp
+  src/engine/4eb860_ui_slider_bar_set_segment_widths.cpp
+  src/engine/4eb910_ui_slider_bar_compute_edges.cpp
   src/engine/4eba40_panel_draw_4eba40.cpp
   src/engine/4ebdf0_lo_hit_4ebdf0.cpp
-  src/engine/4ebf80_lo_adjust_4ebf80.cpp
-  src/engine/4ec110_lo_hit_4ec110.cpp
-  src/engine/4ec1c0_lo_push3_4ec1c0.cpp
-  src/engine/4ec2b0_lo_mouse_4ec2b0.cpp
-  src/engine/4ec440_lo_w_4ec440.cpp
-  src/engine/4ec450_lo_h_4ec450.cpp
+  src/engine/4ebf80_ui_slider_bar_drag_divider.cpp
+  src/engine/4ec110_ui_slider_bar_hit_divider.cpp
+  src/engine/4ec1c0_ui_slider_bar_run_callback.cpp
+  src/engine/4ec2b0_ui_slider_bar_mouse.cpp
+  src/engine/4ec440_ui_slider_bar_width.cpp
+  src/engine/4ec450_ui_slider_bar_height.cpp
   src/engine/4ecc30_vm_push_4ecc30.cpp
   src/engine/4ecc80_bx_ctor_4ecc80.cpp
   src/engine/4ecc90_bx_clear_4ecc90.cpp
   src/engine/4eccc0_bx_set_4eccc0.cpp
   src/engine/4ecd20_army_helper_4ecd20.cpp
   src/engine/4ecdd0_va_4ecdd0.cpp
-  src/engine/4ecdf0_sprite_attach_4ecdf0.cpp
-  src/engine/4ed0d0_net_unitmsg_4ed0d0.cpp
+  src/engine/4ecdf0_map_sprite_add_unit_to_army.cpp
+  src/engine/4ed0d0_net_send_add_sprite_unit.cpp
   src/engine/4ed170_gm_set_4ed170.cpp
-  src/engine/4ed190_cn_set_4ed190.cpp
-  src/engine/4edbb0_ct_scan_4edbb0.cpp
-  src/engine/4edc30_ct_ok_4edc30.cpp
+  src/engine/4ed190_map_sprite_set_proc_id.cpp
+  src/engine/4edbb0_map_loc_occupied_by_army.cpp
+  src/engine/4edc30_map_loc_free_for_terrain_mask.cpp
   src/engine/4edca0_ct_nearest_4edca0.cpp
-  src/engine/4ede30_tile_search_4ede30.cpp
+  src/engine/4ede30_map_search_rings_for_free_loc.cpp
   src/engine/4ee130_sp_call_4ee130.cpp
-  src/engine/4ee150_unit_layout_4ee150.cpp
+  src/engine/4ee150_combat_place_armies.cpp
   src/engine/4ee920_sq_set_4ee920.cpp
-  src/engine/4eeb00_lq_write_4eeb00.cpp
+  src/engine/4eeb00_map_write_scenario_sprites.cpp
   src/engine/4eede0_gs_load_4eede0.cpp
   src/engine/4ef070_bx_op_set_4ef070.cpp
   src/engine/4ef2c0_nl_init_4ef2c0.cpp
   src/engine/4ef2d0_nl_thunk_4ef2d0.cpp
   src/engine/4ef2e0_nl_clear_4ef2e0.cpp
-  src/engine/4ef340_ev_pump_4ef340.cpp
-  src/engine/4ef4f0_nl_add0_4ef4f0.cpp
+  src/engine/4ef340_spell_queue_pump.cpp
+  src/engine/4ef4f0_spell_queue_add_request.cpp
   src/engine/4ef5b0_nl_add1_4ef5b0.cpp
   src/engine/4ef600_sz_set_4ef600.cpp
   src/engine/4ef610_sd_ctor_4ef610.cpp
@@ -2624,21 +2624,21 @@ add_executable(lomse
   src/engine/4ef7a0_cls4_global_dtor.cpp
   src/engine/4ef7b0_tk_thunk_4ef7b0.cpp
   src/engine/4ef7c0_cls4_fp_init.cpp
-  src/engine/4ef8a0_cls4_tu_4ef8a0.cpp
-  src/engine/4ef8c0_cls4_tu_4ef8c0.cpp
+  src/engine/4ef8a0_spell_info_pop_field.cpp
+  src/engine/4ef8c0_spell_info_push_field.cpp
   src/engine/4efcd0_cls4_ctor_data.cpp
   src/engine/4efd60_cls4_count_dec.cpp
-  src/engine/4efd70_cls4_tu_4efd70.cpp
+  src/engine/4efd70_spell_def_table_alloc.cpp
   src/engine/4efe80_cls4_get_rec.cpp
-  src/engine/4efeb0_cls4_tu_4efeb0.cpp
+  src/engine/4efeb0_spell_targeting_begin.cpp
   src/engine/4efff0_cls4_add_rec.cpp
   src/engine/4f0050_thunk_4f0050.cpp
-  src/engine/4f0060_cls4_tu_4f0060.cpp
-  src/engine/4f00b0_cls4_tu_4f00b0.cpp
-  src/engine/4f0780_cls4_tu_4f0780.cpp
+  src/engine/4f0060_spell_def_table_free.cpp
+  src/engine/4f00b0_spell_set_max_spells.cpp
+  src/engine/4f0780_spell_send_effect_packet.cpp
   src/engine/4f07c0_cls4_tu_4f07c0.cpp
   src/engine/4f0910_cls4_tu_4f0910.cpp
-  src/engine/4f0c20_cls4_tu_4f0c20.cpp
+  src/engine/4f0c20_spell_effect_tick.cpp
   src/engine/4f0c80_cls4_write_4f0c80.cpp
   src/engine/4f0d80_cls4_read_4f0d80.cpp
   src/engine/4f0e70_cls4_helper_4f0e70.cpp
@@ -2651,18 +2651,18 @@ add_executable(lomse
   src/engine/4f10f0_register_atexit_4f10f0.cpp
   src/engine/4f1100_dtor_4f1100.cpp
   src/engine/4f1110_thunk_4f1110.cpp
-  src/engine/4f1120_init_table_4f1120.cpp
-  src/engine/4f1310_cr_pop_4f1310.cpp
-  src/engine/4f1330_cr_push_4f1330.cpp
+  src/engine/4f1120_spell_def_field_table_init.cpp
+  src/engine/4f1310_spell_def_data_pop_field.cpp
+  src/engine/4f1330_spell_def_data_push_field.cpp
   src/engine/4f1650_cls9_helper_4f1650.cpp
   src/engine/4f1710_cls7_helper_4f1710.cpp
   src/engine/4f1890_imp_release_all_4f1890.cpp
   src/engine/4f1a70_thunk_4f1a70.cpp
   src/engine/4f1a80_clear_pair_4f1a80.cpp
   src/engine/4f1a90_thunk_4f1a90.cpp
-  src/engine/4f1aa0_init_table_4f1aa0.cpp
-  src/engine/4f1b50_cr_pop_4f1b50.cpp
-  src/engine/4f1b70_cr_push_4f1b70.cpp
+  src/engine/4f1aa0_spell_cast_data_field_table_init.cpp
+  src/engine/4f1b50_spell_cast_data_pop_field.cpp
+  src/engine/4f1b70_spell_cast_data_push_field.cpp
   src/engine/4f1df0_combat_lookup_4f1df0.cpp
   src/engine/4f1e60_army_helper_4f1e60.cpp
   src/engine/4f2050_vm_pop_int_4f2050.cpp
@@ -2670,70 +2670,70 @@ add_executable(lomse
   src/engine/4f2470_army_helper_4f2470.cpp
   src/engine/4f2790_vm_cb_4f2790.cpp
   src/engine/4f2b80_angle_set_4f2b80.cpp
-  src/engine/4f2bc0_angle_get_4f2bc0.cpp
+  src/engine/4f2bc0_imp_angle_get.cpp
   src/engine/4f2bd0_set_vtbl_4f2bd0.cpp
   src/engine/4f2be0_nop1_4f2be0.cpp
   src/engine/4f2bf0_nop2_4f2bf0.cpp
   src/engine/4f2c00_nop0_4f2c00.cpp
   src/engine/4f2c10_sdtor_4f2c10.cpp
-  src/engine/4f2c40_angle_set_notify_4f2c40.cpp
-  src/engine/4f2c90_obj_sdtor_4f2c90.cpp
+  src/engine/4f2c40_imp_angle_set_and_refresh_frame.cpp
+  src/engine/4f2c90_imp_sprite_delete.cpp
   src/engine/4f2cc0_lit_ctor_4f2cc0.cpp
   src/engine/4f2d40_lit_dtor_4f2d40.cpp
   src/engine/4f2da0_obj_reset_4f2da0.cpp
   src/engine/4f2de0_obj_draw_4f2de0.cpp
-  src/engine/4f2ef0_obj_frame_4f2ef0.cpp
+  src/engine/4f2ef0_imp_sprite_current_frame_index.cpp
   src/engine/4f2f50_obj_vcall5_4f2f50.cpp
-  src/engine/4f2f90_obj_set_frame_4f2f90.cpp
-  src/engine/4f2fc0_obj_set_sprite_4f2fc0.cpp
+  src/engine/4f2f90_imp_sprite_set_frame.cpp
+  src/engine/4f2fc0_imp_sprite_set_sequence.cpp
   src/engine/4f3110_obj_init_frame_4f3110.cpp
   src/engine/4f3130_ddraw_surf_4f3130.cpp
   src/engine/4f31f0_obj_set_res_4f31f0.cpp
   src/engine/4f3240_obj_set_res0_4f3240.cpp
-  src/engine/4f3260_obj_advance_4f3260.cpp
-  src/engine/4f32a0_obj_retreat_4f32a0.cpp
-  src/engine/4f32d0_obj_tick_4f32d0.cpp
-  src/engine/4f3380_obj_wrap_fwd_4f3380.cpp
-  src/engine/4f3420_obj_wrap_back_4f3420.cpp
-  src/engine/4f34c0_dispatch_4f34c0.cpp
+  src/engine/4f3260_imp_sprite_advance_frame.cpp
+  src/engine/4f32a0_imp_sprite_retreat_frame.cpp
+  src/engine/4f32d0_imp_sprite_tick_by_time.cpp
+  src/engine/4f3380_imp_sprite_play_wrap_forward.cpp
+  src/engine/4f3420_imp_sprite_play_wrap_backward.cpp
+  src/engine/4f34c0_imp_sprite_play_dispatch.cpp
   src/engine/4f3540_ret_zero_4f3540.cpp
   src/engine/4f3550_obj_test_4f3550.cpp
-  src/engine/4f3570_obj_test_flag_4f3570.cpp
-  src/engine/4f3610_obj_test_run_4f3610.cpp
+  src/engine/4f3570_imp_sprite_play_once.cpp
+  src/engine/4f3610_imp_sprite_play_chain.cpp
   src/engine/4f3640_obj_clr_flag_4f3640.cpp
-  src/engine/4f3660_obj_calc_4f3660.cpp
+  src/engine/4f3660_imp_sprite_direction_frame.cpp
   src/engine/4f36d0_obj_copy_a_4f36d0.cpp
   src/engine/4f36f0_obj_copy_b_4f36f0.cpp
-  src/engine/4f3710_obj_set_box_4f3710.cpp
-  src/engine/4f3740_t_dtor_4f3740.cpp
+  src/engine/4f3710_imp_sprite_set_box_around_point.cpp
+  src/engine/4f3740_imp_file_free_buffers.cpp
   src/engine/4f3790_t_vdtor_4f3790.cpp
   src/engine/4f37d0_t_vdtor_4f37d0.cpp
-  src/engine/4f3810_sprite_fixup_4f3810.cpp
+  src/engine/4f3810_imp_file_fixup_after_load.cpp
   src/engine/4f3ac0_obj_load_4f3ac0.cpp
   src/engine/4f3b20_obj_run_4f3b20.cpp
   src/engine/4f3b50_phase_4f3b50.cpp
   src/engine/4f3d20_inflate_4f3d20.cpp
-  src/engine/4f3e30_blit_dispatch_4f3e30.cpp
+  src/engine/4f3e30_imp_blit_frame.cpp
   src/engine/4f4160_rle_4f4160.cpp
   src/engine/4f41e0_rle_4f41e0.cpp
   src/engine/4f4240_rle_4f4240.cpp
   src/engine/4f42b0_unpack_bits_4f42b0.cpp
   src/engine/4f43a0_unpack_bits_rev_4f43a0.cpp
-  src/engine/4f4490_surf_unpack_4f4490.cpp
-  src/engine/4f46f0_surf_decode_4f46f0.cpp
+  src/engine/4f4490_gfx_unpack_pixels_to_surface.cpp
+  src/engine/4f46f0_imp_decode_frame.cpp
   src/engine/4f49f0_nib_4f49f0.cpp
   src/engine/4f4a80_rle2_4f4a80.cpp
-  src/engine/4f4b60_rle1_4f4b60.cpp
+  src/engine/4f4b60_gfx_rle_unpack_1bit.cpp
   src/engine/4f4cf0_fwd_4f4cf0.cpp
   src/engine/4f4d20_place_4f4d20.cpp
-  src/engine/4f5170_obj_free_4f5170.cpp
+  src/engine/4f5170_imp_free_data.cpp
   src/engine/4f5300_obj_destroy_4f5300.cpp
   src/engine/4f5350_set_globals_4f5350.cpp
   src/engine/4f5370_new_obj_4f5370.cpp
   src/engine/4f5410_free_slot_4f5410.cpp
   src/engine/4f5440_snd_init_pool_4f5440.cpp
   src/engine/4f5560_vdtor_4f5560.cpp
-  src/engine/4f55d0_next_4f55d0.cpp
+  src/engine/4f55d0_imp_pool_load.cpp
   src/engine/4f5660_stk_pop_4f5660.cpp
   src/engine/4f5690_stk_push_4f5690.cpp
   src/engine/4f56c0_free_ptr_4f56c0.cpp
@@ -2741,11 +2741,11 @@ add_executable(lomse
   src/engine/4f56f0_lit_ctor_4f56f0.cpp
   src/engine/4f5750_obj_init_4f5750.cpp
   src/engine/4f57d0_obj_load_4f57d0.cpp
-  src/engine/4f5800_obj_free_4f5800.cpp
-  src/engine/4f5840_buf_4f5840.cpp
-  src/engine/4f58d0_free_g_4f58d0.cpp
+  src/engine/4f5800_imp_record_free.cpp
+  src/engine/4f5840_imp_record_reserve_scratch.cpp
+  src/engine/4f58d0_imp_free_scratch.cpp
   src/engine/4f5900_obj_rel_4f5900.cpp
-  src/engine/4f5940_dec_4f5940.cpp
+  src/engine/4f5940_imp_handle_dec_ref.cpp
   src/engine/4f5960_obj_reset_4f5960.cpp
   src/engine/4f59a0_holder_ctor.cpp
   src/engine/4f59c0_fn_4f59c0.cpp
@@ -2764,19 +2764,19 @@ add_executable(lomse
   src/engine/4f5c90_table_zero_fields.cpp
   src/engine/4f5cb0_table_expire_by_key.cpp
   src/engine/4f5d10_thunk_4f5d10.cpp
-  src/engine/4f5d20_fn_4f5d20.cpp
-  src/engine/4f5db0_pool_tu_4f5db0.cpp
+  src/engine/4f5d20_entity_table_reset.cpp
+  src/engine/4f5db0_entity_table_init.cpp
   src/engine/4f5ed0_cls8_scalar_dtor.cpp
   src/engine/4f5f40_table_clear.cpp
   src/engine/4f6000_entity_table_get.cpp
   src/engine/4f6030_table_insert.cpp
-  src/engine/4f60f0_fn_4f60f0.cpp
+  src/engine/4f60f0_entity_table_unlink.cpp
   src/engine/4f6160_entity_cmp_b.cpp
   src/engine/4f61a0_entity_cmp_a.cpp
   src/engine/4f6270_table_build_sorted_a.cpp
   src/engine/4f62f0_table_build_sorted_b.cpp
   src/engine/4f6360_table_find_by_xy.cpp
-  src/engine/4f6380_fn_4f6380.cpp
+  src/engine/4f6380_entity_table_hit_test.cpp
   src/engine/4f6540_table_shift_all.cpp
   src/engine/4f6590_table_find_transient.cpp
   src/engine/4f65e0_table_drop_transients.cpp
@@ -2789,7 +2789,7 @@ add_executable(lomse
   src/engine/4f6820_cls_vslot11_on_place.cpp
   src/engine/4f6830_shared_vslot_4f6830.cpp
   src/engine/4f6890_cls_fwd_4f68b0.cpp
-  src/engine/4f68b0_fn_4f68b0.cpp
+  src/engine/4f68b0_entity_draw.cpp
   src/engine/4f6a50_shared_vslot_4f6a50.cpp
   src/engine/4f6a80_pathmark_write.cpp
   src/engine/4f6b00_pathmark_read.cpp
@@ -2811,27 +2811,27 @@ add_executable(lomse
   src/engine/4f7c50_g7sub_4f7c50.cpp
   src/engine/4f9c00_g7sub_4f9c00.cpp
   src/engine/4fba60_set_4fba60.cpp
-  src/engine/4fbad0_core_helper_4fbad0.cpp
+  src/engine/4fbad0_entity_table_insert_reserved.cpp
   src/engine/4fbb10_lst_activate_4fbb10.cpp
   src/engine/4fbc30_ang_sub_4fbc30.cpp
-  src/engine/4fbc50_lst_fill_4fbc50.cpp
-  src/engine/4fbe20_lst_reset_4fbe20.cpp
-  src/engine/4fbe60_find_4fbe60.cpp
-  src/engine/4fbed0_lst_find_4fbed0.cpp
+  src/engine/4fbc50_path_marker_show_route.cpp
+  src/engine/4fbe20_path_marker_clear_all.cpp
+  src/engine/4fbe60_entity_table_next_of_class.cpp
+  src/engine/4fbed0_entity_table_next_army.cpp
   src/engine/4fbf20_find_4fbf20.cpp
   src/engine/4fbf80_find_4fbf80.cpp
-  src/engine/4fbff0_core_helper_4fbff0.cpp
+  src/engine/4fbff0_entity_table_reveal_sight.cpp
   src/engine/4fc070_list_run_4fc070.cpp
   src/engine/4fc2a0_cmb_step_moves_4fc2a0.cpp
   src/engine/4fd4b0_zero5.cpp
   src/engine/4fd4d0_shared_vslot_4fd4d0.cpp
   src/engine/4fd540_reset_4fd540.cpp
-  src/engine/4fd670_lst_each_4fd670.cpp
+  src/engine/4fd670_entity_table_remove_non_armies.cpp
   src/engine/4fd6b0_core_helper_4fd6b0.cpp
-  src/engine/4fd700_static_init_4fd700.cpp
-  src/engine/4fd710_thunk_4fd710.cpp
-  src/engine/4fd720_register_atexit_4fd720.cpp
-  src/engine/4fd730_thunk_4fd730.cpp
+  src/engine/4fd700_app_static_init.cpp
+  src/engine/4fd710_app_construct_global.cpp
+  src/engine/4fd720_app_register_atexit.cpp
+  src/engine/4fd730_app_destroy_global.cpp
   src/engine/4fd740_win_ctor_4fd740.cpp
   src/engine/4fdbb0_dtor_4fdbb0.cpp
   src/engine/4fdc30_thunk_4fdc30.cpp
@@ -2840,45 +2840,45 @@ add_executable(lomse
   src/engine/4fe030_ui_hover_post_4fe030.cpp
   src/engine/4fe180_run_clr_4fe180.cpp
   src/engine/4fe1b0_tick_4fe1b0.cpp
-  src/engine/4fe370_game_destroy_4fe370.cpp
+  src/engine/4fe370_app_shutdown.cpp
   src/engine/4fe590_fwd_4fe590.cpp
-  src/engine/4fe5b0_path_4fe5b0.cpp
-  src/engine/4fe670_path_4fe670.cpp
-  src/engine/4fe6e0_open_4fe6e0.cpp
-  src/engine/4fe720_file_read_4fe720.cpp
-  src/engine/4fe9c0_free_if_4fe9c0.cpp
+  src/engine/4fe5b0_file_build_cd_path.cpp
+  src/engine/4fe670_file_find_local_or_cd.cpp
+  src/engine/4fe6e0_file_open_local_or_cd.cpp
+  src/engine/4fe720_file_read_whole.cpp
+  src/engine/4fe9c0_file_buffer_free.cpp
   src/engine/4fe9f0_buf_read_line.cpp
   src/engine/4feac0_valloc_4feac0.cpp
   src/engine/4feaf0_vfree_4feaf0.cpp
   src/engine/4feb10_file_open_in_dir_4feb10.cpp
-  src/engine/4fec10_reg_4fec10.cpp
+  src/engine/4fec10_reg_read_special_value.cpp
   src/engine/4fec80_cdpath_4fec80.cpp
   src/engine/4fed50_cd_check_4fed50.cpp
-  src/engine/4fee00_cmdline_4fee00.cpp
-  src/engine/4ff050_win_init_4ff050.cpp
-  src/engine/4ff5e0_wndproc_4ff5e0.cpp
+  src/engine/4fee00_app_parse_command_line.cpp
+  src/engine/4ff050_app_init.cpp
+  src/engine/4ff5e0_app_wndproc.cpp
   src/engine/4ff890_dbg_hide_4ff890.cpp
-  src/engine/4ff8b0_winmain_4ff8b0.cpp
+  src/engine/4ff8b0_winmain.cpp
   src/engine/4ffa41_dbg_thunk_4ffa41.cpp
-  src/engine/4ffa80_ui_pump_4ffa80.cpp
-  src/engine/4ffc90_wait_4ffc90.cpp
-  src/engine/4ffcf0_add_4ffcf0.cpp
-  src/engine/4ffdd0_find_4ffdd0.cpp
+  src/engine/4ffa80_app_pump_frame.cpp
+  src/engine/4ffc90_ui_modal_loop.cpp
+  src/engine/4ffcf0_win_open_dialog.cpp
+  src/engine/4ffdd0_win_get_top_dialog_id.cpp
   src/engine/4ffed0_run_4ffed0.cpp
-  src/engine/4fffc0_unlink_4fffc0.cpp
-  src/engine/500050_lst_front_500050.cpp
+  src/engine/4fffc0_win_close_dialog.cpp
+  src/engine/500050_win_focus_dialog.cpp
   src/engine/5000d0_thunk_5000d0.cpp
   src/engine/5000f0_scene_switch_5000f0.cpp
   src/engine/5003d0_arr_alloc_5003d0.cpp
-  src/engine/5004f0_tab_add_5004f0.cpp
-  src/engine/500570_tab_trim_500570.cpp
-  src/engine/5005f0_tab_get_5005f0.cpp
+  src/engine/5004f0_win_create_dialog.cpp
+  src/engine/500570_win_free_dialog.cpp
+  src/engine/5005f0_win_get_dialog.cpp
   src/engine/500650_clip_500650.cpp
-  src/engine/500710_rect_500710.cpp
-  src/engine/500780_rect_500780.cpp
-  src/engine/5007e0_win_redraw_5007e0.cpp
-  src/engine/500bb0_close_500bb0.cpp
-  src/engine/500bf0_edge_scroll_500bf0.cpp
+  src/engine/500710_win_refresh_item.cpp
+  src/engine/500780_win_refresh_dialog.cpp
+  src/engine/5007e0_win_redraw_all.cpp
+  src/engine/500bb0_app_post_close.cpp
+  src/engine/500bf0_ui_update_edge_scroll.cpp
   src/engine/500da0_set_flag_500da0.cpp
   src/engine/500dd0_fwd_500dd0.cpp
   src/engine/500e00_tile_variant_500e00.cpp
@@ -2886,115 +2886,115 @@ add_executable(lomse
   src/engine/501200_ui_click_501200.cpp
   src/engine/501520_move_cost_501520.cpp
   src/engine/5017d0_ui_event_5017d0.cpp
-  src/engine/502bd0_is_234_502bd0.cpp
+  src/engine/502bd0_ui_is_spell_cast_mode.cpp
   src/engine/502e40_lookup_502e40.cpp
   src/engine/502eb0_mouse_up_502eb0.cpp
   src/engine/503040_ui_state_503040.cpp
   src/engine/503220_run_503220.cpp
   src/engine/503250_click_503250.cpp
-  src/engine/503790_mouse_503790.cpp
+  src/engine/503790_ui_mouse_dispatch.cpp
   src/engine/5040d0_lst_mark_5040d0.cpp
   src/engine/504140_lst_mark_504140.cpp
   src/engine/5041a0_unit_select_5041a0.cpp
-  src/engine/5043f0_key_dispatch_5043f0.cpp
+  src/engine/5043f0_app_key_dispatch.cpp
   src/engine/504740_post_504740.cpp
   src/engine/5047d0_nop_5047d0.cpp
-  src/engine/5047e0_msgbox_5047e0.cpp
+  src/engine/5047e0_win_message_box.cpp
   src/engine/504810_buttons_504810.cpp
   src/engine/504b20_post_504b20.cpp
-  src/engine/504b80_paint_504b80.cpp
-  src/engine/504c30_paint_504c30.cpp
-  src/engine/504ce0_view_refresh_504ce0.cpp
-  src/engine/504f00_rand_range_504f00.cpp
+  src/engine/504b80_view_clear_render_buffer.cpp
+  src/engine/504c30_view_clear_back_buffer.cpp
+  src/engine/504ce0_view_refresh.cpp
+  src/engine/504f00_game_rand_range.cpp
   src/engine/504f60_init_504f60.cpp
-  src/engine/504fb0_log_truncate_504fb0.cpp
-  src/engine/5050d0_free_5050d0.cpp
-  src/engine/505110_savename_505110.cpp
+  src/engine/504fb0_save_trim_temp_log.cpp
+  src/engine/5050d0_save_delete_temp_files.cpp
+  src/engine/505110_save_temp_file_path.cpp
   src/engine/5056a0_any_5056a0.cpp
   src/engine/505700_ui_any_hit_505700.cpp
   src/engine/505750_ui_any_hit_or_self_505750.cpp
-  src/engine/5057a0_ui_post_all_slots_5057a0.cpp
-  src/engine/505970_slot_set_int_505970.cpp
-  src/engine/5059a0_slot_set_float_5059a0.cpp
-  src/engine/5059d0_slot_get_int_5059d0.cpp
-  src/engine/505a00_slot_get_float_505a00.cpp
-  src/engine/505a30_set_field_505a30.cpp
-  src/engine/505a50_get_field_505a50.cpp
-  src/engine/505a70_key_ctrl_505a70.cpp
-  src/engine/505a90_key_shift_505a90.cpp
-  src/engine/505d00_low_memory_warn_505d00.cpp
-  src/engine/505f10_cksum_str_505f10.cpp
-  src/engine/505f30_fmt_cksum_505f30.cpp
+  src/engine/5057a0_ui_enum_open_dialogs.cpp
+  src/engine/505970_game_set_mode_tick_time.cpp
+  src/engine/5059a0_game_set_mode_scale.cpp
+  src/engine/5059d0_game_get_mode_tick_time.cpp
+  src/engine/505a00_game_get_mode_scale.cpp
+  src/engine/505a30_set_city_combat_scale.cpp
+  src/engine/505a50_get_city_combat_scale.cpp
+  src/engine/505a70_ui_is_ctrl_down.cpp
+  src/engine/505a90_ui_is_shift_down.cpp
+  src/engine/505d00_ui_warn_low_memory.cpp
+  src/engine/505f10_net_checksum_string.cpp
+  src/engine/505f30_net_format_checksum.cpp
   src/engine/505f50_vm_pop_string_505f50.cpp
-  src/engine/506010_army_slot_stat_506010.cpp
-  src/engine/506100_army_flag29_506100.cpp
+  src/engine/506010_army_thief_level.cpp
+  src/engine/506100_army_is_moving_stealthily.cpp
   src/engine/506110_army_flag29_clear_506110.cpp
   src/engine/506140_army_flag29_resolve_506140.cpp
-  src/engine/506190_army_vm_query_506190.cpp
-  src/engine/506340_army_can_merge_506340.cpp
+  src/engine/506190_army_stealth_cooldown_ticks.cpp
+  src/engine/506340_army_can_stealth.cpp
   src/engine/5063b0_army_slot_value_5063b0.cpp
-  src/engine/506460_s12tsp_script_hook_506460.cpp
+  src/engine/506460_army_roll_stealth_detect.cpp
   src/engine/506e30_army_flag29_scan_506e30.cpp
   src/engine/506ec0_army_helper_506ec0.cpp
   src/engine/506fb0_army_flag29_spread_506fb0.cpp
   src/engine/5070a0_army_flag29_apply_5070a0.cpp
   src/engine/5070d0_army_helper_5070d0.cpp
-  src/engine/507150_army_slot_flag4000_507150.cpp
-  src/engine/5071c0_army_flag_clear_for_5071c0.cpp
+  src/engine/507150_army_can_detect_thief.cpp
+  src/engine/5071c0_army_is_visible_to_player.cpp
   src/engine/507200_army_slot_min_e8_507200.cpp
-  src/engine/507260_army_post_pkt12_507260.cpp
-  src/engine/5072f0_army_toggle_flag30_5072f0.cpp
-  src/engine/507a90_army_post_packet13_507a90.cpp
-  src/engine/507b00_set_node_bits_507b00.cpp
-  src/engine/507b60_cast_apply_507b60.cpp
-  src/engine/508090_init_grid_508090.cpp
-  src/engine/5080d0_grid_add_5080d0.cpp
+  src/engine/507260_army_send_detect_thief.cpp
+  src/engine/5072f0_army_toggle_detect_mode.cpp
+  src/engine/507a90_army_send_thief_message.cpp
+  src/engine/507b00_army_reveal_artifacts_to_player.cpp
+  src/engine/507b60_army_apply_thief_result.cpp
+  src/engine/508090_player_init_stolen_resources.cpp
+  src/engine/5080d0_player_add_stolen_resource.cpp
   src/engine/508150_grid_any_508150.cpp
   src/engine/508190_grid_row_any_508190.cpp
-  src/engine/508a00_army_post_packet14_508a00.cpp
-  src/engine/508a60_grid_msg_add_508a60.cpp
-  src/engine/508ab0_res_init_508ab0.cpp
+  src/engine/508a00_army_send_thief_stole_resource.cpp
+  src/engine/508a60_net_apply_stolen_resource.cpp
+  src/engine/508ab0_tileset_ctor.cpp
   src/engine/508af0_res_release_thunk_508af0.cpp
-  src/engine/508b00_res_release_508b00.cpp
-  src/engine/508c70_core_helper_508c70.cpp
+  src/engine/508b00_tileset_free.cpp
+  src/engine/508c70_tileset_alloc.cpp
   src/engine/508f10_list_get_508f10.cpp
-  src/engine/508f70_tileset_get_508f70.cpp
+  src/engine/508f70_tileset_get_type_name.cpp
   src/engine/508ff0_core_helper_508ff0.cpp
-  src/engine/5091c0_index_build_5091c0.cpp
-  src/engine/509260_cmp_509260.cpp
-  src/engine/509280_tileset_matches_509280.cpp
-  src/engine/509420_self_match_509420.cpp
+  src/engine/5091c0_tileset_build_match_index.cpp
+  src/engine/509260_tileset_match_rule_cmp.cpp
+  src/engine/509280_tileset_calculate_matches.cpp
+  src/engine/509420_tileset_self_match.cpp
   src/engine/5095a0_grid_build_cells.cpp
   src/engine/509630_core_helper_509630.cpp
   src/engine/509680_pick_best_509680.cpp
   src/engine/5098a0_strip_ctrl.cpp
-  src/engine/5098d0_core_helper_5098d0.cpp
-  src/engine/509980_core_helper_509980.cpp
-  src/engine/5099f0_core_helper_5099f0.cpp
+  src/engine/5098d0_tileset_report_parse_error.cpp
+  src/engine/509980_tileset_parse_type_mask.cpp
+  src/engine/5099f0_tileset_load.cpp
   src/engine/509eb0_list_static_init_509eb0.cpp
   src/engine/509ec0_list_head_clear_509ec0.cpp
   src/engine/509ed0_list_atexit_509ed0.cpp
   src/engine/509ee0_list_static_dtor_509ee0.cpp
   src/engine/509f40_set7_509f40.cpp
-  src/engine/509f50_quint_read_509f50.cpp
-  src/engine/509fc0_quint_write_509fc0.cpp
-  src/engine/50a030_quint_get_50a030.cpp
+  src/engine/509f50_promise_read.cpp
+  src/engine/509fc0_promise_write.cpp
+  src/engine/50a030_promise_get_field.cpp
   src/engine/50a120_holder_ctor_50a120.cpp
   src/engine/50a190_holder_dtor_50a190.cpp
   src/engine/50a1f0_holder_reset_50a1f0.cpp
-  src/engine/50a230_holder_read_50a230.cpp
-  src/engine/50a360_holder_write_50a360.cpp
-  src/engine/50a430_holder_add_50a430.cpp
-  src/engine/50a4b0_holder_release_50a4b0.cpp
-  src/engine/50a520_holder_each_50a520.cpp
-  src/engine/50a570_holder_find_50a570.cpp
+  src/engine/50a230_treaty_load.cpp
+  src/engine/50a360_treaty_save.cpp
+  src/engine/50a430_treaty_add_promise.cpp
+  src/engine/50a4b0_treaty_release_promises.cpp
+  src/engine/50a520_treaty_enum_promises.cpp
+  src/engine/50a570_treaty_find_promise.cpp
   src/engine/50b770_clear20_50b770.cpp
-  src/engine/50b780_sext_read_50b780.cpp
-  src/engine/50b800_sext_write_50b800.cpp
-  src/engine/50b880_sext_get_50b880.cpp
-  src/engine/50b940_acc_merge_50b940.cpp
-  src/engine/50b9a0_pick_id_50b9a0.cpp
-  src/engine/50b9d0_pick_id2_50b9d0.cpp
+  src/engine/50b780_history_event_load.cpp
+  src/engine/50b800_history_event_save.cpp
+  src/engine/50b880_history_event_get_field.cpp
+  src/engine/50b940_history_event_merge.cpp
+  src/engine/50b9a0_combat_get_winner_id.cpp
+  src/engine/50b9d0_combat_get_loser_id.cpp
   src/engine/50ba00_turn_events_50ba00.cpp
   src/engine/50bfe0_node_pool_alloc_50bfe0.cpp
   src/engine/50c060_ev_ctor_50c060.cpp
@@ -3003,13 +3003,13 @@ add_executable(lomse
   src/engine/50c1a0_tsprite_5b50.cpp
   src/engine/50c1c0_tsprite_vslot5_50c1c0.cpp
   src/engine/50c3e0_tsprite_50c3e0.cpp
-  src/engine/50c430_tsprite_tu_50c430.cpp
-  src/engine/50c500_tsprite_tu_50c500.cpp
-  src/engine/50c5d0_tsprite_tu_50c5d0.cpp
+  src/engine/50c430_tsprite_query_tileset_name.cpp
+  src/engine/50c500_tsprite_query_map_file.cpp
+  src/engine/50c5d0_tsprite_run_setup_proc.cpp
   src/engine/50c7f0_tsprite_all_ready.cpp
-  src/engine/50c830_tsprite_tu_50c830.cpp
+  src/engine/50c830_tsprite_instantiate_dungeon_army.cpp
   src/engine/50c980_tsprite_50c980.cpp
-  src/engine/50ca10_tsprite_50ca10.cpp
+  src/engine/50ca10_tsprite_reoccupy.cpp
   src/engine/50ca30_tsprite_tu_50ca30.cpp
   src/engine/50cb40_tsprite_50cb40.cpp
   src/engine/50cbc0_tsprite_50cbc0.cpp
@@ -3020,17 +3020,17 @@ add_executable(lomse
   src/engine/50ce50_exec_pop.cpp
   src/engine/50cf40_tsprite_tu_50cf40.cpp
   src/engine/50cff0_tsprite_tu_50cff0.cpp
-  src/engine/50d030_pool_tu_50d030.cpp
+  src/engine/50d030_tsprite_type_table_alloc.cpp
   src/engine/50d110_tsprite_50d110.cpp
   src/engine/50d140_tsprite_add_rec.cpp
   src/engine/50d190_static_init_thunk_50d190.cpp
-  src/engine/50d1a0_tsprite_50d1a0.cpp
-  src/engine/50d3e0_tsprite_tu_50d3e0.cpp
-  src/engine/50d770_tsprite_50d770.cpp
-  src/engine/50d830_tsprite_50d830.cpp
-  src/engine/50d850_cls50_tu_50d850.cpp
+  src/engine/50d1a0_tsprite_type_table_free.cpp
+  src/engine/50d3e0_net_send_add_terrain_sprite.cpp
+  src/engine/50d770_tsprite_apply_movement_flags.cpp
+  src/engine/50d830_net_apply_add_terrain_sprite.cpp
+  src/engine/50d850_map_add_terrain_sprite.cpp
   src/engine/50d930_tsprite_write_50d930.cpp
-  src/engine/50da70_tsprite_tu_50da70.cpp
+  src/engine/50da70_tsprite_load.cpp
   src/engine/50dd70_tsprite_50dd70.cpp
   src/engine/50dda0_tsprite_50dda0.cpp
   src/engine/50de90_tsprite_50de90.cpp
@@ -3042,36 +3042,36 @@ add_executable(lomse
   src/engine/50df10_tsprite_global_fini.cpp
   src/engine/50df20_static_init_thunk_50df20.cpp
   src/engine/50df30_tsprite_fp_init.cpp
-  src/engine/50dfd0_tsprite_50dfd0.cpp
-  src/engine/50dff0_tsprite_50dff0.cpp
+  src/engine/50dfd0_tsprite_type_set_field.cpp
+  src/engine/50dff0_tsprite_type_get_field.cpp
   src/engine/50ecc0_tsprite_50ecc0.cpp
   src/engine/50ed00_tsprite_get_link.cpp
   src/engine/50f290_tsprite_vslot16_50f290.cpp
-  src/engine/50f790_tsprite_50f790.cpp
+  src/engine/50f790_tsprite_is_great_temple.cpp
   src/engine/50f7b0_tsprite_50f7b0.cpp
   src/engine/50f7e0_tsprite_50f7e0.cpp
-  src/engine/50fe80_vm_num_call.cpp
-  src/engine/5108f0_tsprite_5108f0.cpp
+  src/engine/50fe80_tsprite_get_barter_value.cpp
+  src/engine/5108f0_tsprite_set_doorway_status.cpp
   src/engine/511370_tsprite_vslot19.cpp
-  src/engine/511390_tsprite_dtor_511390.cpp
+  src/engine/511390_tsprite_scalar_deleting_dtor.cpp
   src/engine/5113c0_view_ctor_5113c0.cpp
   src/engine/511510_geo_deltas_511510.cpp
   src/engine/511630_col_dist_511630.cpp
-  src/engine/5116b0_palette_vm_5116b0.cpp
-  src/engine/5119b0_palette_light_5119b0.cpp
+  src/engine/5116b0_pal_calc_light_tables_from_script.cpp
+  src/engine/5119b0_pal_build_default_light_table.cpp
   src/engine/511ad0_light_tables_511ad0.cpp
-  src/engine/512240_load_light_512240.cpp
-  src/engine/5122a0_save_light_5122a0.cpp
-  src/engine/512300_light_512300.cpp
+  src/engine/512240_pal_load_light_tables.cpp
+  src/engine/5122a0_pal_save_light_tables.cpp
+  src/engine/512300_pal_change_texture_light_tables.cpp
   src/engine/512350_fn_512350.cpp
-  src/engine/512710_tri_512710.cpp
+  src/engine/512710_tri_draw_textured_lit.cpp
   src/engine/5179f0_wrap_5179f0.cpp
-  src/engine/517a50_core_helper_517a50.cpp
-  src/engine/517e10_view_scroll_blit_517e10.cpp
+  src/engine/517a50_map_view_update_vertex.cpp
+  src/engine/517e10_view_scroll_blit.cpp
   src/engine/518540_div_518540.cpp
   src/engine/518560_tu_518560.cpp
-  src/engine/518580_set218_518580.cpp
-  src/engine/5185a0_pick_fn_5185a0.cpp
+  src/engine/518580_map_view_set_wrapping.cpp
+  src/engine/5185a0_map_view_select_visibility_test.cpp
   src/engine/518630_box_518630.cpp
   src/engine/518690_box_518690.cpp
   src/engine/5186f0_box_5186f0.cpp
@@ -3080,38 +3080,38 @@ add_executable(lomse
   src/engine/5188a0_boxoff_5188a0.cpp
   src/engine/518970_boxoff_518970.cpp
   src/engine/518a50_boxoff_518a50.cpp
-  src/engine/518b20_count_518b20.cpp
-  src/engine/518ba0_count2_518ba0.cpp
-  src/engine/518c50_view_tiles_518c50.cpp
-  src/engine/5190d0_dirty_blit_5190d0.cpp
+  src/engine/518b20_map_view_count_visible_tiles.cpp
+  src/engine/518ba0_map_view_count_visible_tiles_two_rects.cpp
+  src/engine/518c50_map_view_draw_tiles.cpp
+  src/engine/5190d0_view_blit_dirty_rects.cpp
   src/engine/5192b0_com_5192b0.cpp
   src/engine/5192d0_view_scroll_5192d0.cpp
   src/engine/519480_view_reset_519480.cpp
-  src/engine/5195c0_view_layout_5195c0.cpp
-  src/engine/519980_free_grid_519980.cpp
-  src/engine/519a10_alloc_grid_519a10.cpp
-  src/engine/519b30_light_rows_519b30.cpp
-  src/engine/519da0_quad_pick_519da0.cpp
+  src/engine/5195c0_map_view_start_scroll.cpp
+  src/engine/519980_map_view_free_vertex_grid.cpp
+  src/engine/519a10_map_view_alloc_vertex_grid.cpp
+  src/engine/519b30_map_view_project_and_light_vertices.cpp
+  src/engine/519da0_map_view_pick_tile_at_point.cpp
   src/engine/51a850_get_22ef0_51a850.cpp
-  src/engine/51a860_set_origin_51a860.cpp
-  src/engine/51a8c0_set_origin2_51a8c0.cpp
+  src/engine/51a860_map_view_set_scroll_limit_pixels.cpp
+  src/engine/51a8c0_map_view_set_scroll_limit_screens.cpp
   src/engine/51a930_scroll_dir_51a930.cpp
   src/engine/51ab30_setoff_51ab30.cpp
   src/engine/51ab90_view_51ab90.cpp
   src/engine/51ac00_vcall_51ac00.cpp
-  src/engine/51b020_grid_minmax_51b020.cpp
+  src/engine/51b020_map_view_get_light_level_range.cpp
   src/engine/51b2d0_lerp_cmp_51b2d0.cpp
   src/engine/51b4e0_grid_tris_51b4e0.cpp
-  src/engine/51b5d0_grid_scan_51b5d0.cpp
+  src/engine/51b5d0_map_view_enum_bad_faces.cpp
   src/engine/51b740_static_init_thunk_51b740.cpp
   src/engine/51b750_static_init_51b750.cpp
   src/engine/51b760_init_neg1_51b760.cpp
   src/engine/51b790_init_51b790.cpp
   src/engine/51b7d0_dtor_51b7d0.cpp
-  src/engine/51b820_free_arr_51b820.cpp
+  src/engine/51b820_ai_free_region_data.cpp
   src/engine/51b870_call_51b870.cpp
   src/engine/51b890_set68_51b890.cpp
-  src/engine/51b8b0_region_arr_resize_51b8b0.cpp
+  src/engine/51b8b0_ai_resize_region_data.cpp
   src/engine/51b9b0_any_51b9b0.cpp
   src/engine/51ba70_chk_51ba70.cpp
   src/engine/51bab0_pump_states_51bab0.cpp
@@ -3124,7 +3124,7 @@ add_executable(lomse
   src/engine/51bd20_post_51bd20.cpp
   src/engine/51bd40_post_51bd40.cpp
   src/engine/51bd60_path_cells_51bd60.cpp
-  src/engine/51c0e0_static_init_thunk_51c0e0.cpp
+  src/engine/51c0e0_ai_advance_phase_thunk.cpp
   src/engine/51c0f0_add_e0_thunk_51c0f0.cpp
   src/engine/51c100_chk_51c100.cpp
   src/engine/51c170_chk_51c170.cpp
@@ -3141,13 +3141,13 @@ add_executable(lomse
   src/engine/51c5d0_post_51c5d0.cpp
   src/engine/51c610_post_51c610.cpp
   src/engine/51c650_post_51c650.cpp
-  src/engine/51c6b0_inc_6c_51c6b0.cpp
-  src/engine/51c6c0_save_51c6c0.cpp
-  src/engine/51c790_load_51c790.cpp
+  src/engine/51c6b0_ai_advance_phase.cpp
+  src/engine/51c6c0_ai_save_strategy.cpp
+  src/engine/51c790_ai_load_strategy.cpp
   src/engine/51c940_fwd_51c940.cpp
   src/engine/51c960_fwd_51c960.cpp
   src/engine/51c980_set_slot_51c980.cpp
-  src/engine/51c9b0_get_slot_51c9b0.cpp
+  src/engine/51c9b0_diplomacy_get_relationship.cpp
   src/engine/51c9e0_set_by_51c9e0.cpp
   src/engine/51ca10_slots_51ca10.cpp
   src/engine/51ca60_sum_51ca60.cpp
@@ -3155,89 +3155,89 @@ add_executable(lomse
   src/engine/51cb30_slot_scan_51cb30.cpp
   src/engine/51cd20_slot_sums_51cd20.cpp
   src/engine/51d200_ev_call_51d200.cpp
-  src/engine/51d560_get_b8_51d560.cpp
-  src/engine/51d570_set_b8_51d570.cpp
+  src/engine/51d560_ai_get_region_to_invade.cpp
+  src/engine/51d570_ai_set_region_to_invade.cpp
   src/engine/51d580_chk_diplo_51d580.cpp
   src/engine/51d6b0_script_match_rec_51d6b0.cpp
-  src/engine/51d8e0_cur_51d8e0.cpp
+  src/engine/51d8e0_ai_current_strategy.cpp
   src/engine/51f320_army_helper_51f320.cpp
   src/engine/51f400_tu_51f400.cpp
   src/engine/51f440_ev_cmd_51f440.cpp
   src/engine/51f4f0_ev_dir_51f4f0.cpp
-  src/engine/51fe20_slot_set_51fe20.cpp
-  src/engine/51fe50_slot_get_51fe50.cpp
-  src/engine/51fe70_ev_post_51fe70.cpp
+  src/engine/51fe20_ai_set_event_response.cpp
+  src/engine/51fe50_ai_get_event_response.cpp
+  src/engine/51fe70_ai_dispatch_turn_event.cpp
   src/engine/521c70_same_521c70.cpp
-  src/engine/521cd0_aliases_521cd0.cpp
-  src/engine/521e00_lookup_521e00.cpp
-  src/engine/521e30_bit_521e30.cpp
+  src/engine/521cd0_sprite_fill_missing_actions.cpp
+  src/engine/521e00_unit_type_get_record.cpp
+  src/engine/521e30_unit_type_is_air.cpp
   src/engine/521e50_bit_521e50.cpp
   src/engine/521e70_bit_521e70.cpp
-  src/engine/521e90_obj_521e90.cpp
+  src/engine/521e90_unit_type_carrying_capacity.cpp
   src/engine/521eb0_bit_521eb0.cpp
-  src/engine/521ed0_bit_521ed0.cpp
-  src/engine/521ef0_obj_521ef0.cpp
-  src/engine/521f10_obj_521f10.cpp
-  src/engine/521f30_sl_pct_521f30.cpp
-  src/engine/521fc0_sum_521fc0.cpp
-  src/engine/522000_sum_522000.cpp
+  src/engine/521ed0_unit_type_is_city_gate.cpp
+  src/engine/521ef0_unit_type_can_combine.cpp
+  src/engine/521f10_unit_type_has_no_defend_anim.cpp
+  src/engine/521f30_unit_health_percent.cpp
+  src/engine/521fc0_unit_total_hit_points.cpp
+  src/engine/522000_unit_get_hit_points_and_max.cpp
   src/engine/522080_ev_pop_522080.cpp
-  src/engine/5221f0_ev_query_5221f0.cpp
-  src/engine/522350_vm_pop5_neg_522350.cpp
-  src/engine/5225b0_bldg_helper_5225b0.cpp
+  src/engine/5221f0_unit_eval_barter_value.cpp
+  src/engine/522350_unit_get_maintenance_cost.cpp
+  src/engine/5225b0_unit_get_build_cost.cpp
   src/engine/522820_obj_522820.cpp
   src/engine/522840_obj_522840.cpp
-  src/engine/522870_sumc_522870.cpp
-  src/engine/5228b0_sl_eval_5228b0.cpp
+  src/engine/522870_army_total_level.cpp
+  src/engine/5228b0_unit_get_level.cpp
   src/engine/522a60_rec_init_522a60.cpp
   src/engine/522b60_imp_sync_522b60.cpp
-  src/engine/522c90_army_helper_522c90.cpp
-  src/engine/522de0_army_helper_522de0.cpp
+  src/engine/522c90_unit_type_get_shadow_imp.cpp
+  src/engine/522de0_unit_type_get_death_imp.cpp
   src/engine/522f00_obj_522f00.cpp
   src/engine/522f20_army_helper_522f20.cpp
   src/engine/523040_army_helper_523040.cpp
   src/engine/523160_release5_523160.cpp
-  src/engine/523260_ev_eval_523260.cpp
-  src/engine/523350_ev_eval_523350.cpp
-  src/engine/523440_army_helper_523440.cpp
+  src/engine/523260_unit_type_eval_imp_file.cpp
+  src/engine/523350_unit_type_eval_shadow_imp_file.cpp
+  src/engine/523440_unit_type_eval_death_imp_file.cpp
   src/engine/523530_exec_pop.cpp
   src/engine/523620_exec_pop.cpp
   src/engine/523710_static_init_thunk_523710.cpp
   src/engine/523720_clear_5d2f10_523720.cpp
   src/engine/523730_static_init_523730.cpp
-  src/engine/523740_static_init_523740.cpp
+  src/engine/523740_unit_type_default_construct.cpp
   src/engine/523750_atexit_523750.cpp
-  src/engine/523760_sub_5d3348_523760.cpp
-  src/engine/523770_static_init_thunk_523770.cpp
-  src/engine/523780_tab_init_523780.cpp
+  src/engine/523760_unit_type_default_dtor.cpp
+  src/engine/523770_unit_field_table_static_init.cpp
+  src/engine/523780_unit_field_table_init.cpp
   src/engine/524090_clear3_524090.cpp
   src/engine/5240a0_static_init_thunk_5240a0.cpp
-  src/engine/5240b0_pool_free_5240b0.cpp
-  src/engine/524100_pool_init_524100.cpp
-  src/engine/5241e0_pool_push_5241e0.cpp
-  src/engine/524230_pool_each_523160_524230.cpp
+  src/engine/5240b0_unit_type_table_free.cpp
+  src/engine/524100_unit_type_table_alloc.cpp
+  src/engine/5241e0_unit_type_table_add.cpp
+  src/engine/524230_unit_type_table_release_imps.cpp
   src/engine/524260_pool_recount_524260.cpp
   src/engine/524300_pool_sum_cnt_524300.cpp
   src/engine/524340_pool_find_kind_524340.cpp
   src/engine/524390_pool_find_524390.cpp
-  src/engine/524c20_army_helper_524c20.cpp
-  src/engine/524d70_sl_read_524d70.cpp
+  src/engine/524c20_unit_save_slot.cpp
+  src/engine/524d70_unit_load_slot.cpp
   src/engine/525190_rec_push_525190.cpp
   src/engine/5251c0_rec_push_5251c0.cpp
   src/engine/5251f0_rec_push_5251f0.cpp
   src/engine/525e80_sl_def_not3_525e80.cpp
   src/engine/525ea0_army_helper_name.cpp
-  src/engine/525ee0_obj_525ee0.cpp
-  src/engine/525f10_sl_def_bit0_525f10.cpp
-  src/engine/525f20_sl_def_bit1_525f20.cpp
-  src/engine/525f40_sl_set_bit0_525f40.cpp
-  src/engine/525f80_sl_set_bit1_525f80.cpp
+  src/engine/525ee0_unit_set_custom_name.cpp
+  src/engine/525f10_unit_is_leader.cpp
+  src/engine/525f20_unit_is_heir.cpp
+  src/engine/525f40_unit_set_leader_flag.cpp
+  src/engine/525f80_unit_set_heir_flag.cpp
   src/engine/525fc0_sl_link_f4_525fc0.cpp
-  src/engine/525fe0_sl_query_31_525fe0.cpp
+  src/engine/525fe0_unit_get_sight_radius.cpp
   src/engine/526000_army_helper_scale.cpp
-  src/engine/526040_obj_526040.cpp
-  src/engine/526060_obj_526060.cpp
-  src/engine/526080_obj_526080.cpp
+  src/engine/526040_unit_get_missile_range.cpp
+  src/engine/526060_unit_get_attack_recovery_ticks.cpp
+  src/engine/526080_unit_get_hit_recovery_ticks.cpp
   src/engine/5260a0_army_helper_pair_a.cpp
   src/engine/5260e0_army_helper_pair_b.cpp
   src/engine/526120_init_set_526120.cpp
@@ -3252,33 +3252,33 @@ add_executable(lomse
   src/engine/5262b0_set_get_a_5262b0.cpp
   src/engine/5262c0_army_helper_pair_get.cpp
   src/engine/526300_army_helper_526300.cpp
-  src/engine/526bf0_ob_ctor_526bf0.cpp
-  src/engine/526c10_ob_dtor_526c10.cpp
-  src/engine/526c20_ob_read_526c20.cpp
-  src/engine/526d10_ob_write_526d10.cpp
-  src/engine/526de0_list_push_526de0.cpp
-  src/engine/526e00_list_splice_526e00.cpp
-  src/engine/526e40_st_init_526e40.cpp
-  src/engine/526e90_st_release_stub_526e90.cpp
-  src/engine/526ea0_st_release_526ea0.cpp
-  src/engine/526f70_eff_merge_526f70.cpp
-  src/engine/526fe0_sl_add_eff_526fe0.cpp
-  src/engine/5270c0_sl_remove_effs_5270c0.cpp
+  src/engine/526bf0_unit_effect_ctor.cpp
+  src/engine/526c10_unit_effect_dtor.cpp
+  src/engine/526c20_unit_effect_load.cpp
+  src/engine/526d10_unit_effect_save.cpp
+  src/engine/526de0_unit_effect_list_free_node.cpp
+  src/engine/526e00_unit_effect_list_free_chain.cpp
+  src/engine/526e40_unit_slot_ctor.cpp
+  src/engine/526e90_unit_slot_dtor.cpp
+  src/engine/526ea0_unit_slot_release.cpp
+  src/engine/526f70_unit_effect_merge.cpp
+  src/engine/526fe0_unit_add_effect.cpp
+  src/engine/5270c0_unit_remove_effects.cpp
   src/engine/5271e0_sl_get_9c_5271e0.cpp
-  src/engine/527200_sl_get_attr_527200.cpp
-  src/engine/527330_sl_can_move_527330.cpp
-  src/engine/5274b0_move_unit_5274b0.cpp
+  src/engine/527200_unit_get_special_attr.cpp
+  src/engine/527330_unit_can_polymorph.cpp
+  src/engine/5274b0_unit_change_type.cpp
   src/engine/5277e0_sl_resync_5277e0.cpp
-  src/engine/527820_sl_set_owner_527820.cpp
-  src/engine/527860_sl_differs_527860.cpp
-  src/engine/5278b0_sl_owner_5278b0.cpp
+  src/engine/527820_unit_permanent_polymorph.cpp
+  src/engine/527860_unit_is_polymorphed.cpp
+  src/engine/5278b0_unit_get_original_type.cpp
   src/engine/5278d0_post_pkt_b_5278d0.cpp
   src/engine/527920_q_resync_slot_527920.cpp
-  src/engine/527d00_army_helper_527d00.cpp
+  src/engine/527d00_unit_set_data.cpp
   src/engine/527e60_army_helper_set_f10.cpp
-  src/engine/527e90_sl_attr_total_527e90.cpp
+  src/engine/527e90_unit_get_attr_total.cpp
   src/engine/527fa0_sl_attr_fixed_527fa0.cpp
-  src/engine/5280f0_vm_push_lists_5280f0.cpp
+  src/engine/5280f0_unit_enum_effects.cpp
   src/engine/528320_sl_distribute_528320.cpp
   src/engine/528490_army_helper_sortkey.cpp
   src/engine/5284c0_army_helper_5284c0.cpp
@@ -3286,14 +3286,14 @@ add_executable(lomse
   src/engine/528e00_static_ctor_528e00.cpp
   src/engine/528e10_static_atexit_528e10.cpp
   src/engine/528e20_static_dtor_528e20.cpp
-  src/engine/528fd0_sl_count_528fd0.cpp
-  src/engine/528ff0_sl_set_f4_528ff0.cpp
+  src/engine/528fd0_unit_figure_count.cpp
+  src/engine/528ff0_unit_set_hit_points.cpp
   src/engine/529140_sl_link_529140.cpp
   src/engine/529180_sl_link0_529180.cpp
   src/engine/5291a0_sl_link1_5291a0.cpp
   src/engine/5291c0_sl_link2_5291c0.cpp
-  src/engine/5291e0_sl_unit_5291e0.cpp
-  src/engine/529200_sl_init_529200.cpp
+  src/engine/5291e0_unit_get_figure_group.cpp
+  src/engine/529200_unit_slot_init.cpp
   src/engine/529360_sl_can_use_529360.cpp
   src/engine/529400_sl_set_20_529400.cpp
   src/engine/529420_sl_set_24_529420.cpp
@@ -3308,28 +3308,28 @@ add_executable(lomse
   src/engine/529830_sl_each_rec2_529830.cpp
   src/engine/529910_sl_each_rec3_529910.cpp
   src/engine/5299b0_sl_each_rec4_5299b0.cpp
-  src/engine/529a90_vm_unit_field_529a90.cpp
+  src/engine/529a90_unit_type_eval_level_range.cpp
   src/engine/529e40_vm_conv_529e40.cpp
-  src/engine/52b090_sl_set_bit_52b090.cpp
-  src/engine/52b0e0_sl_get_bit_52b0e0.cpp
+  src/engine/52b090_unit_set_special_effect.cpp
+  src/engine/52b0e0_unit_get_special_effect.cpp
   src/engine/52b110_sl_any_bit_52b110.cpp
-  src/engine/52b1d0_sl_flag400000_52b1d0.cpp
-  src/engine/52b1f0_sl_flag800000_52b1f0.cpp
+  src/engine/52b1d0_unit_can_cast_breath.cpp
+  src/engine/52b1f0_unit_can_spit_web.cpp
   src/engine/52b210_sl_has_nonfixed_52b210.cpp
   src/engine/52b240_list_ctor_52b240.cpp
   src/engine/52b250_thunk_52b250.cpp
-  src/engine/52b260_lc_clear_52b260.cpp
-  src/engine/52b2a0_lc_load_52b2a0.cpp
-  src/engine/52b3b0_lc_save_52b3b0.cpp
-  src/engine/52b470_um_set_52b470.cpp
-  src/engine/52b540_um_find_52b540.cpp
-  src/engine/52b560_um_remove_52b560.cpp
+  src/engine/52b260_polymorph_table_clear.cpp
+  src/engine/52b2a0_polymorph_table_load.cpp
+  src/engine/52b3b0_polymorph_table_save.cpp
+  src/engine/52b470_polymorph_table_record_unit.cpp
+  src/engine/52b540_polymorph_table_find.cpp
+  src/engine/52b560_polymorph_table_remove.cpp
   src/engine/52b5b0_ru_ctor_52b5b0.cpp
   src/engine/52b600_ru_reset_52b600.cpp
   src/engine/52b640_bt_dispatch_52b640.cpp
   src/engine/52b6f0_mark_select_52b6f0.cpp
   src/engine/52bb10_bt_swap_52bb10.cpp
-  src/engine/52bc40_bt_clear_52bc40.cpp
+  src/engine/52bc40_selection_clear.cpp
   src/engine/52bd30_bt_setslot_52bd30.cpp
   src/engine/52bd80_ent_id_52bd80.cpp
   src/engine/52be00_z3_chk_52be00.cpp
@@ -3337,42 +3337,42 @@ add_executable(lomse
   src/engine/52bf50_z3_tab_52bf50.cpp
   src/engine/52bf80_cmp_52bf80.cpp
   src/engine/52c010_cache_52c010.cpp
-  src/engine/52c0c0_group_move_52c0c0.cpp
+  src/engine/52c0c0_sel_group_move.cpp
   src/engine/52c720_z_set0_52c720.cpp
   src/engine/52c730_bt_flag_52c730.cpp
   src/engine/52c8a0_z7_sel_52c8a0.cpp
-  src/engine/52c930_z7_cmda_52c930.cpp
-  src/engine/52c990_z7_cmdb_52c990.cpp
+  src/engine/52c930_sel_next_army.cpp
+  src/engine/52c990_sel_previous_army.cpp
   src/engine/52c9f0_sel_next_52c9f0.cpp
   src/engine/52cb40_sel_prev_52cb40.cpp
-  src/engine/52ccf0_z7_cmdc_52ccf0.cpp
-  src/engine/52cd50_z7_cmdd_52cd50.cpp
+  src/engine/52ccf0_sel_next_city.cpp
+  src/engine/52cd50_sel_previous_city.cpp
   src/engine/52cdb0_sel_set_52cdb0.cpp
   src/engine/52cef0_sel_player_52cef0.cpp
-  src/engine/52d040_z7_write_52d040.cpp
-  src/engine/52d090_z7_read_52d090.cpp
-  src/engine/52d0e0_z4_find3_52d0e0.cpp
-  src/engine/52d110_z4_find2_52d110.cpp
-  src/engine/52d140_z_get28_52d140.cpp
+  src/engine/52d040_sel_save_to_file.cpp
+  src/engine/52d090_sel_load_from_file.cpp
+  src/engine/52d0e0_sel_get_current_city_id.cpp
+  src/engine/52d110_sel_get_current_building_id.cpp
+  src/engine/52d140_sel_get_current_army_id.cpp
   src/engine/52d160_z5_ent28_52d160.cpp
-  src/engine/52d190_z5_army_52d190.cpp
+  src/engine/52d190_sel_get_current_unit_mask.cpp
   src/engine/52d1d0_z7_mixed_52d1d0.cpp
-  src/engine/52d240_z_find_52d240.cpp
-  src/engine/52d290_bt_start3_52d290.cpp
-  src/engine/52d320_bt_start2_52d320.cpp
-  src/engine/52d390_bt_start1_52d390.cpp
+  src/engine/52d240_sel_find_current_army.cpp
+  src/engine/52d290_sel_select_city.cpp
+  src/engine/52d320_sel_select_building.cpp
+  src/engine/52d390_sel_select_terrain_sprite.cpp
   src/engine/52d400_bt_swap_target_52d400.cpp
   src/engine/52d6f0_z_set2e8_52d6f0.cpp
   src/engine/52d710_owner_value_52d710.cpp
-  src/engine/52dda0_z7_addunit_52dda0.cpp
+  src/engine/52dda0_sel_add_army.cpp
   src/engine/52de40_slot_fill_52de40.cpp
   src/engine/52dfa0_pick_units_52dfa0.cpp
-  src/engine/52e1e0_z6_count_52e1e0.cpp
+  src/engine/52e1e0_sel_count_own_armies.cpp
   src/engine/52e220_sq_recruit_52e220.cpp
   src/engine/52e320_z6_cmd30_52e320.cpp
-  src/engine/52e390_z6_cmd6_52e390.cpp
-  src/engine/52e400_z6_cmdsg_52e400.cpp
-  src/engine/52e480_z6_cmd15_52e480.cpp
+  src/engine/52e390_sel_order_subdue_attack.cpp
+  src/engine/52e400_sel_order_aimed_attack.cpp
+  src/engine/52e480_sel_order_berserk.cpp
   src/engine/52e500_z6_cmdsel_52e500.cpp
   src/engine/52e580_z6_best_52e580.cpp
   src/engine/52e610_z6_cmd6all_52e610.cpp
@@ -3381,39 +3381,39 @@ add_executable(lomse
   src/engine/52e8f0_sq_near_unit_52e8f0.cpp
   src/engine/52e9e0_z6_cmd_52e9e0.cpp
   src/engine/52ea30_z6_cmd_52ea30.cpp
-  src/engine/52ea80_z6_sweep_52ea80.cpp
-  src/engine/52eaf0_z6_cmd_52eaf0.cpp
-  src/engine/52eb40_z6_cmd_52eb40.cpp
-  src/engine/52eb90_z6_setsl1_52eb90.cpp
-  src/engine/52ec00_z6_setsl2_52ec00.cpp
-  src/engine/52ec70_z6_join_52ec70.cpp
+  src/engine/52ea80_sel_order_detect_thief.cpp
+  src/engine/52eaf0_sel_order_surrender.cpp
+  src/engine/52eb40_sel_order_rally.cpp
+  src/engine/52eb90_sel_order_cast_breath.cpp
+  src/engine/52ec00_sel_order_spit_web.cpp
+  src/engine/52ec70_sel_order_join_army.cpp
   src/engine/52ece0_z6_cmdw_52ece0.cpp
-  src/engine/52ed30_z6_cmdv_52ed30.cpp
+  src/engine/52ed30_sel_order_move_to.cpp
   src/engine/52ed80_vm_pair_a_52ed80.cpp
   src/engine/52ee90_vm_pair_b_52ee90.cpp
-  src/engine/52efa0_vm_unit_follow_52efa0.cpp
-  src/engine/52f240_vm_unit_follow2_52f240.cpp
+  src/engine/52efa0_sel_order_interrogate_prisoners.cpp
+  src/engine/52f240_sel_order_torture_prisoners.cpp
   src/engine/52f4e0_vm_pair_c_52f4e0.cpp
   src/engine/52fab0_sq_add_all_52fab0.cpp
-  src/engine/52fcf0_z7_art4_52fcf0.cpp
-  src/engine/52fd60_z7_art3_52fd60.cpp
+  src/engine/52fcf0_sel_use_left_artifact.cpp
+  src/engine/52fd60_sel_use_right_artifact.cpp
   src/engine/52fdc0_z7_art1_52fdc0.cpp
   src/engine/52fe20_z7_art2_52fe20.cpp
   src/engine/52fe80_sq_clear_fx_52fe80.cpp
   src/engine/52fee0_sq_clear_fx2_52fee0.cpp
   src/engine/52ff40_sq_focus_52ff40.cpp
-  src/engine/530200_z7_sel_530200.cpp
+  src/engine/530200_sel_get_army_and_unit.cpp
   src/engine/530250_sq_can_act_530250.cpp
   src/engine/530390_z_dispatch_530390.cpp
-  src/engine/5303b0_post_pkt_54_5303b0.cpp
+  src/engine/5303b0_sel_post_packet_54.cpp
   src/engine/5303f0_cb_clr8_5303f0.cpp
   src/engine/530420_z7_post_530420.cpp
   src/engine/530440_post_54_530440.cpp
   src/engine/530470_clr8_all_530470.cpp
-  src/engine/5304c0_post_pkt_55_5304c0.cpp
+  src/engine/5304c0_sel_post_packet_55.cpp
   src/engine/530500_post_cur_530500.cpp
-  src/engine/530540_z11_clrid_530540.cpp
-  src/engine/5305b0_sel_assign_5305b0.cpp
+  src/engine/530540_sel_clear_combat_group.cpp
+  src/engine/5305b0_sel_handle_combat_group_key.cpp
   src/engine/530a40_ini_530a40.cpp
   src/engine/530a50_ctor_530a50.cpp
   src/engine/530a60_atexit_530a60.cpp
@@ -3424,7 +3424,7 @@ add_executable(lomse
   src/engine/530ab0_tl_dtor_530ab0.cpp
   src/engine/530ae0_enum_dir_530ae0.cpp
   src/engine/530cc0_z8_rand_530cc0.cpp
-  src/engine/530d00_z8_scramble_530d00.cpp
+  src/engine/530d00_script_cipher_descramble.cpp
   src/engine/530ed0_z8_init_530ed0.cpp
   src/engine/530ef0_smk_thunk_530ef0.cpp
   src/engine/530f00_smk_frame_530f00.cpp
@@ -3432,18 +3432,18 @@ add_executable(lomse
   src/engine/531120_smk_play_531120.cpp
   src/engine/531930_smk_pal_531930.cpp
   src/engine/5319b0_smk_blit_5319b0.cpp
-  src/engine/531a60_z9_clr_531a60.cpp
-  src/engine/531a70_thunk_531a70.cpp
-  src/engine/531a80_z9_free_531a80.cpp
+  src/engine/531a60_map_pathfinder_ctor.cpp
+  src/engine/531a70_map_pathfinder_dtor.cpp
+  src/engine/531a80_map_pathfinder_free.cpp
   src/engine/531b20_z9_alloc_531b20.cpp
   src/engine/531bf0_z9_init_531bf0.cpp
-  src/engine/531c70_dijkstra_531c70.cpp
-  src/engine/531e90_z10_dist_531e90.cpp
+  src/engine/531c70_map_compute_distance_field.cpp
+  src/engine/531e90_map_tile_distance_squared.cpp
   src/engine/531ed0_z10_pick_531ed0.cpp
   src/engine/531fb0_best_slot_531fb0.cpp
   src/engine/532040_path_fill_532040.cpp
   src/engine/532460_path_fill_532460.cpp
-  src/engine/532820_los_check_532820.cpp
+  src/engine/532820_map_check_line_of_sight.cpp
   src/engine/532c30_spiral_532c30.cpp
   src/engine/532db0_path_fill_532db0.cpp
   src/engine/533110_dj_refresh_533110.cpp
@@ -5525,22 +5525,32 @@ add_executable(lomse
   matched/src/f509570.cpp
   link/traps.s
   ../platform/src/lom_core.c
+  ../platform/src/lom_timers.c
+  ../platform/src/lom_alloc.c
   ../platform/src/lom_game.c
   ../platform/src/lom_sdl3.c
   ../platform/src/lom_stubs.c
   ../platform/src/lom_files.c
+  ../platform/src/lom_layers.c
+  ../platform/src/lom_paths.c
+  ../platform/src/lom_registry.c
   ../platform/src/lom_msgq.c
   ../platform/src/lom_window.c
+  ../platform/src/lom_drive.c
   ../platform/src/lom_surface.c
   ../platform/src/lom_smk.c
   ../platform/src/lom_audio.c
-  ../platform/src/lom_net.c
+  ../platform/src/lom_snet.c
   ../platform/src/lom_dialog.c
   ../platform/src/lom_install.c
   ../third_party/libsmacker-76094fb/smacker.c
   ../platform/src/lom_storm_sfile.c
   ../platform/src/native/boot_native.c
   ../platform/src/native/com_native.c
+  ../platform/src/native/com_dump.c
+  ../platform/src/native/com_script.c
+  ../platform/src/native/com_trace.c
+  ../platform/src/native/com_sound.c
   ../platform/src/native/crt_native.c
   ../platform/src/native/data_native.c
   ../platform/src/enhanced/enhanced.c
@@ -5569,6 +5579,8 @@ add_executable(lomse
   ../platform/src/mods/mods_manifest.c
   ../platform/src/mods/mods_menu.c
   ../platform/src/mods/mods_screen.c
+  ../platform/src/mods/mods_say.c
+  ../platform/src/mods/mods_data.c
   ../platform/src/mods/mods_shop.c
   ../platform/src/mods/mods_list.c
   ../platform/src/native/main.c
@@ -5587,26 +5599,26 @@ set_source_files_properties(
   ${LOM_DATA_DIR}/gap_data0.cpp
   ${LOM_DATA_DIR}/gap_rdata0.cpp
   ../platform/src/state/lom_state_names.cpp
-  src/engine/401000_game_free_obj_401000.cpp
+  src/engine/401000_free_engine_block.cpp
   src/engine/401020_army_helper_401020.cpp
-  src/engine/4010d0_army_init_4010d0.cpp
+  src/engine/4010d0_army_reset_order_to_idle.cpp
   src/engine/401100_army_helper_401100.cpp
   src/engine/401120_army_helper_401120.cpp
   src/engine/401160_cls9_helper_401160.cpp
-  src/engine/401570_army_dispatch_401570.cpp
+  src/engine/401570_army_dispatch_order.cpp
   src/engine/401730_army_helper_401730.cpp
-  src/engine/401760_army_helper_401760.cpp
-  src/engine/4017b0_army_helper_4017b0.cpp
-  src/engine/401810_army_best_target_401810.cpp
+  src/engine/401760_army_find_nearest_enemy_around.cpp
+  src/engine/4017b0_army_nearest_enemy_visit.cpp
+  src/engine/401810_army_find_best_enemy_by_score.cpp
   src/engine/4019f0_army_attack_gate_4019f0.cpp
   src/engine/401a60_army_helper_401a60.cpp
   src/engine/401d20_army_chase_401d20.cpp
   src/engine/401f50_army_helper_401f50.cpp
-  src/engine/401fd0_army_helper_401fd0.cpp
+  src/engine/401fd0_army_face_order_target.cpp
   src/engine/402020_army_flee_dir_402020.cpp
   src/engine/402140_army_helper_402140.cpp
-  src/engine/402150_army_helper_402150.cpp
-  src/engine/402200_army_helper_402200.cpp
+  src/engine/402150_army_find_adjacent_enemy.cpp
+  src/engine/402200_army_count_neighbours_at.cpp
   src/engine/4022c0_army_helper_4022c0.cpp
   src/engine/402330_army_helper_402330.cpp
   src/engine/402740_army_approach_402740.cpp
@@ -5618,240 +5630,240 @@ set_source_files_properties(
   src/engine/403380_army_helper_403380.cpp
   src/engine/403390_army_helper_403390.cpp
   src/engine/403640_army_melee_403640.cpp
-  src/engine/403780_army_nearest_enemy_403780.cpp
+  src/engine/403780_army_find_attacker_of.cpp
   src/engine/403880_army_helper_403880.cpp
   src/engine/403920_army_pursue_403920.cpp
   src/engine/403a90_army_strike_403a90.cpp
-  src/engine/403c30_army_helper_403c30.cpp
+  src/engine/403c30_army_end_order_and_hold_here.cpp
   src/engine/403c50_army_dispatch_target_403c50.cpp
   src/engine/403d30_army_hold_403d30.cpp
   src/engine/403e10_army_helper_403e10.cpp
   src/engine/403eb0_army_helper_403eb0.cpp
-  src/engine/403f50_army_helper_403f50.cpp
-  src/engine/404000_army_step_404000.cpp
+  src/engine/403f50_army_order_move_to_dest.cpp
+  src/engine/404000_army_order_move_and_face.cpp
   src/engine/4040e0_army_arrive_4040e0.cpp
-  src/engine/4041e0_army_next_leg_4041e0.cpp
+  src/engine/4041e0_army_path_next_leg.cpp
   src/engine/4042b0_army_helper_4042b0.cpp
-  src/engine/404370_army_helper_404370.cpp
+  src/engine/404370_army_order_follow_route.cpp
   src/engine/404410_army_patrol_404410.cpp
   src/engine/404520_army_helper_404520.cpp
-  src/engine/4045a0_army_approach_step_4045a0.cpp
+  src/engine/4045a0_army_attack_target_if_in_range.cpp
   src/engine/4046f0_army_engage_step_4046f0.cpp
   src/engine/404830_fn_404830.cpp
   src/engine/404ae0_army_react_404ae0.cpp
   src/engine/404d00_army_helper_404d00.cpp
-  src/engine/404d50_army_set_cmd_move_404d50.cpp
+  src/engine/404d50_army_command_move_to.cpp
   src/engine/404da0_army_set_cmd_move_blk_404da0.cpp
-  src/engine/404e30_army_cmd_xy_404e30.cpp
+  src/engine/404e30_army_command_safe_move_xy.cpp
   src/engine/404e60_army_cmd_attack_msg_404e60.cpp
   src/engine/404ee0_army_cmd_join_404ee0.cpp
-  src/engine/404f60_army_cmd_set_move_404f60.cpp
-  src/engine/404f90_army_cmd_attack_404f90.cpp
+  src/engine/404f60_army_command_set_move_arg.cpp
+  src/engine/404f90_army_command_attack.cpp
   src/engine/405020_army_cmd_30_405020.cpp
-  src/engine/405070_cls4_helper_405070.cpp
-  src/engine/4050e0_army_cmd_15_4050e0.cpp
-  src/engine/405130_army_cmd_attack_siege_405130.cpp
-  src/engine/4051f0_army_cmd_6_4051f0.cpp
-  src/engine/405260_spell_post_packet_405260.cpp
+  src/engine/405070_spell_send_cast_command.cpp
+  src/engine/4050e0_army_command_berserk.cpp
+  src/engine/405130_army_command_aimed_attack.cpp
+  src/engine/4051f0_army_command_subdue.cpp
+  src/engine/405260_spell_send_magic_attack.cpp
   src/engine/4052d0_army_post_command_4052d0.cpp
-  src/engine/405440_army_apply_command_405440.cpp
+  src/engine/405440_army_apply_command.cpp
   src/engine/4057d0_army_pick_ally_4057d0.cpp
-  src/engine/4058e0_army_load_order_4058e0.cpp
-  src/engine/405a00_army_flag1_405a00.cpp
+  src/engine/4058e0_army_load_order_from_command.cpp
+  src/engine/405a00_army_order_is_damaging_target.cpp
   src/engine/405a10_army_flag_loc_405a10.cpp
   src/engine/405a30_army_flag_loc2_405a30.cpp
   src/engine/405fe0_map_check_405fe0.cpp
   src/engine/406000_map_mask_406000.cpp
-  src/engine/406020_army_flag1_find_406020.cpp
-  src/engine/406050_army_nearest_enemy_406050.cpp
-  src/engine/406140_army_nearest_owner_406140.cpp
-  src/engine/4061f0_army_nearest_excl_4061f0.cpp
-  src/engine/4062c0_army_threatened_4062c0.cpp
-  src/engine/406380_army_threatened2_406380.cpp
-  src/engine/406460_army_threat_count_406460.cpp
-  src/engine/406510_map_collect_near_406510.cpp
-  src/engine/406610_map_collect_owner_406610.cpp
-  src/engine/4066e0_map_sum_slots_4066e0.cpp
-  src/engine/406810_map_compare_owners_406810.cpp
-  src/engine/406a30_map_count_owner_406a30.cpp
-  src/engine/406a80_map_centroid_406a80.cpp
+  src/engine/406020_army_is_damaging_target.cpp
+  src/engine/406050_army_get_nearest_enemy.cpp
+  src/engine/406140_army_get_nearest_enemy_at_loc.cpp
+  src/engine/4061f0_army_get_nearest_enemy_at_loc_excluding.cpp
+  src/engine/4062c0_army_is_being_attacked.cpp
+  src/engine/406380_army_is_group_in_fight.cpp
+  src/engine/406460_army_count_attackers.cpp
+  src/engine/406510_map_enum_armies_in_radius.cpp
+  src/engine/406610_map_enum_player_armies.cpp
+  src/engine/4066e0_player_armies_strength.cpp
+  src/engine/406810_player_armies_strength_compare.cpp
+  src/engine/406a30_player_count_armies.cpp
+  src/engine/406a80_player_armies_center_loc.cpp
   src/engine/406b50_map_centroid_flag_406b50.cpp
-  src/engine/406c00_map_collect_player_406c00.cpp
-  src/engine/406d30_map_best_owner_406d30.cpp
-  src/engine/406e10_map_avg_owner_406e10.cpp
-  src/engine/406ee0_map_min_owner_406ee0.cpp
-  src/engine/406fc0_map_min_owner2_406fc0.cpp
-  src/engine/4070a0_map_max_owner_4070a0.cpp
-  src/engine/407160_map_best_owner3_407160.cpp
+  src/engine/406c00_player_enum_armies_not_in_use.cpp
+  src/engine/406d30_player_fastest_free_army.cpp
+  src/engine/406e10_player_armies_average_speed.cpp
+  src/engine/406ee0_player_slowest_free_army.cpp
+  src/engine/406fc0_player_cheapest_free_army.cpp
+  src/engine/4070a0_player_strongest_army.cpp
+  src/engine/407160_player_longest_missile_army.cpp
   src/engine/407270_map_find_slot_407270.cpp
-  src/engine/4072f0_army_nearest_loc_4072f0.cpp
+  src/engine/4072f0_army_nearest_retreat_loc.cpp
   src/engine/407380_map_nearest_loc_407380.cpp
   src/engine/4073f0_army_helper_4073f0.cpp
-  src/engine/407480_army_path_set_407480.cpp
-  src/engine/4074b0_army_helper_4074b0.cpp
-  src/engine/407500_army_path_current_407500.cpp
-  src/engine/407550_map_post_move_packet_407550.cpp
-  src/engine/407620_army_post_packet_407620.cpp
+  src/engine/407480_army_path_set_points.cpp
+  src/engine/4074b0_army_path_next_point.cpp
+  src/engine/407500_army_path_current_point.cpp
+  src/engine/407550_army_send_distract_to_loc.cpp
+  src/engine/407620_army_send_distract_army_xy.cpp
   src/engine/4076f0_army_post_packet2_4076f0.cpp
-  src/engine/4077b0_army_post_path_4077b0.cpp
-  src/engine/407860_combat_set_cmd_17_407860.cpp
-  src/engine/4078c0_combat_set_cmd_14_4078c0.cpp
+  src/engine/4077b0_army_send_waypoints_attack.cpp
+  src/engine/407860_army_command_flee.cpp
+  src/engine/4078c0_army_command_surrender.cpp
   src/engine/407900_combat_rally_group_407900.cpp
   src/engine/407a10_army_find_ally_407a10.cpp
   src/engine/407ba0_diplomacy_flag_bit25_407ba0.cpp
   src/engine/407bb0_spells_slot_query_a_407bb0.cpp
-  src/engine/407be0_army_slot_query_b_407be0.cpp
-  src/engine/407c10_diplomacy_post_msg_17_407c10.cpp
+  src/engine/407be0_army_slot_can_spit_web.cpp
+  src/engine/407c10_army_send_rally_command.cpp
   src/engine/407c70_combat_set_cmd_1a_407c70.cpp
-  src/engine/407cc0_diplomacy_set_mode_407cc0.cpp
-  src/engine/407cf0_combat_set_cmd_3_407cf0.cpp
+  src/engine/407cc0_army_set_stealth_mode.cpp
+  src/engine/407cf0_army_command_safe_attack.cpp
   src/engine/407d50_combat_unit_blocked_flags_407d50.cpp
-  src/engine/407d60_army_flag_bit10_407d60.cpp
+  src/engine/407d60_army_is_retreated.cpp
   src/engine/407d70_army_flag_bit28_407d70.cpp
   src/engine/407d80_army_flag_bit11_407d80.cpp
   src/engine/407d90_army_collect_group_407d90.cpp
   src/engine/407e80_army_alert_allies_407e80.cpp
-  src/engine/407fd0_army_helper_407fd0.cpp
+  src/engine/407fd0_army_step_toward.cpp
   src/engine/4087b0_army_helper_4087b0.cpp
   src/engine/408870_army_attack_step_408870.cpp
   src/engine/408a60_army_try_shoot_408a60.cpp
   src/engine/4094d0_army_helper_4094d0.cpp
-  src/engine/409550_combat_avg_unit_stat_409550.cpp
-  src/engine/409840_combat_densest_unit_409840.cpp
+  src/engine/409550_player_average_missile_range.cpp
+  src/engine/409840_player_densest_army.cpp
   src/engine/409b90_army_helper_409b90.cpp
   src/engine/409bc0_army_helper_409bc0.cpp
-  src/engine/409c00_spells_set_cmd_18_409c00.cpp
-  src/engine/409c50_script_set_cmd_19_409c50.cpp
+  src/engine/409c00_army_command_cast_breath.cpp
+  src/engine/409c50_army_command_spit_web.cpp
   src/engine/409ca0_army_pick_ally_409ca0.cpp
-  src/engine/409f70_combat_neighbour_cell_409f70.cpp
-  src/engine/40a0e0_combat_pick_target_dir_40a0e0.cpp
-  src/engine/40a840_army_helper_40a840.cpp
-  src/engine/40a8b0_army_helper_40a8b0.cpp
+  src/engine/409f70_combat_cone_cell.cpp
+  src/engine/40a0e0_combat_best_cone_target.cpp
+  src/engine/40a840_army_is_in_cone.cpp
+  src/engine/40a8b0_army_find_cone_dir.cpp
   src/engine/40a970_city_slot_is_type22_40a970.cpp
   src/engine/40a9a0_cls9_helper_40a9a0.cpp
   src/engine/40a9d0_cls9_helper_40a9d0.cpp
-  src/engine/40ae20_combat_cmd_class_40ae20.cpp
-  src/engine/40aeb0_diplomacy_post_msg_45_40aeb0.cpp
-  src/engine/40af20_combat_replay_cmd_40af20.cpp
-  src/engine/40afc0_time_flush_cmds_40afc0.cpp
+  src/engine/40ae20_army_command_argument_class.cpp
+  src/engine/40aeb0_net_send_command_batch.cpp
+  src/engine/40af20_army_apply_command_batch.cpp
+  src/engine/40afc0_army_flush_pending_commands.cpp
   src/engine/40b0b0_time_push_frame_40b0b0.cpp
   src/engine/40b0d0_time_pop_frame_40b0d0.cpp
-  src/engine/40b0e0_time_restore_stack_40b0e0.cpp
-  src/engine/40b180_time_write_stack_40b180.cpp
-  src/engine/40b2b0_time_node_read_40b2b0.cpp
-  src/engine/40b3d0_time_list_init_40b3d0.cpp
-  src/engine/40b3f0_time_list_free_40b3f0.cpp
-  src/engine/40b460_time_list_insert_40b460.cpp
-  src/engine/40b4d0_time_list_remove_40b4d0.cpp
-  src/engine/40b550_time_list_alloc_40b550.cpp
-  src/engine/40b5d0_time_list_recycle_40b5d0.cpp
-  src/engine/40b5e0_time_list_clear_40b5e0.cpp
-  src/engine/40b620_time_list_run_40b620.cpp
-  src/engine/40b6d0_time_list_load_40b6d0.cpp
-  src/engine/40b7d0_time_list_save_40b7d0.cpp
+  src/engine/40b0e0_tick_alarm_node_fire.cpp
+  src/engine/40b180_tick_alarm_node_write.cpp
+  src/engine/40b2b0_tick_alarm_node_read.cpp
+  src/engine/40b3d0_tick_alarm_list_init.cpp
+  src/engine/40b3f0_tick_alarm_list_free.cpp
+  src/engine/40b460_tick_alarm_list_insert.cpp
+  src/engine/40b4d0_tick_alarm_list_cancel.cpp
+  src/engine/40b550_tick_alarm_node_alloc.cpp
+  src/engine/40b5d0_tick_alarm_node_recycle.cpp
+  src/engine/40b5e0_tick_alarm_list_clear.cpp
+  src/engine/40b620_tick_alarm_list_run.cpp
+  src/engine/40b6d0_tick_alarm_list_load.cpp
+  src/engine/40b7d0_tick_alarm_list_save.cpp
   src/engine/40bb10_time_node_ctor_40bb10.cpp
   src/engine/40bb30_time_node_dtor_40bb30.cpp
-  src/engine/40bb40_time_node_fire_40bb40.cpp
-  src/engine/40bbe0_time_node_write_40bbe0.cpp
-  src/engine/40bd10_time_node_read_40bd10.cpp
-  src/engine/40be50_time_list_free_40be50.cpp
-  src/engine/40bec0_time_list_insert_40bec0.cpp
-  src/engine/40bf30_time_list_remove_40bf30.cpp
-  src/engine/40bfb0_time_list_alloc_40bfb0.cpp
-  src/engine/40c030_time_list_recycle_40c030.cpp
-  src/engine/40c040_time_list_clear_40c040.cpp
-  src/engine/40c080_time_list_run_40c080.cpp
-  src/engine/40c130_time_list_load_40c130.cpp
-  src/engine/40c230_time_list_save_40c230.cpp
+  src/engine/40bb40_turn_alarm_node_fire.cpp
+  src/engine/40bbe0_turn_alarm_node_write.cpp
+  src/engine/40bd10_turn_alarm_node_read.cpp
+  src/engine/40be50_turn_alarm_list_free.cpp
+  src/engine/40bec0_turn_alarm_list_insert.cpp
+  src/engine/40bf30_turn_alarm_list_cancel.cpp
+  src/engine/40bfb0_turn_alarm_node_alloc.cpp
+  src/engine/40c030_turn_alarm_node_recycle.cpp
+  src/engine/40c040_turn_alarm_list_clear.cpp
+  src/engine/40c080_turn_alarm_list_run.cpp
+  src/engine/40c130_turn_alarm_list_load.cpp
+  src/engine/40c230_turn_alarm_list_save.cpp
   src/engine/40c580_time_node_ctor_40c580.cpp
   src/engine/40c5a0_time_node_dtor_40c5a0.cpp
-  src/engine/40c5b0_army_helper_40c5b0.cpp
-  src/engine/40c650_time_node_write_40c650.cpp
-  src/engine/40c700_time_node_read_40c700.cpp
-  src/engine/40c7a0_time_list_init_40c7a0.cpp
-  src/engine/40c7b0_time_list_free_40c7b0.cpp
-  src/engine/40c820_time_list_post_40c820.cpp
-  src/engine/40c900_time_node_notify_40c900.cpp
+  src/engine/40c5b0_event_alarm_node_fire.cpp
+  src/engine/40c650_event_alarm_node_write.cpp
+  src/engine/40c700_event_alarm_node_read.cpp
+  src/engine/40c7a0_event_alarm_list_init.cpp
+  src/engine/40c7b0_event_alarm_list_free.cpp
+  src/engine/40c820_event_alarm_list_insert.cpp
+  src/engine/40c900_event_alarm_broadcast.cpp
   src/engine/40c940_time_node_post_40c940.cpp
-  src/engine/40c9c0_time_list_remove_40c9c0.cpp
-  src/engine/40ca40_time_list_find_40ca40.cpp
-  src/engine/40ca70_time_list_alloc_40ca70.cpp
-  src/engine/40caf0_time_list_recycle_40caf0.cpp
-  src/engine/40cb00_time_list_clear_40cb00.cpp
-  src/engine/40cb30_list_tu_40cb30.cpp
-  src/engine/40cbf0_time_list_load_40cbf0.cpp
-  src/engine/40ccf0_time_list_save_40ccf0.cpp
+  src/engine/40c9c0_event_alarm_list_cancel.cpp
+  src/engine/40ca40_event_alarm_list_find_by_key.cpp
+  src/engine/40ca70_event_alarm_node_alloc.cpp
+  src/engine/40caf0_event_alarm_node_recycle.cpp
+  src/engine/40cb00_event_alarm_list_clear.cpp
+  src/engine/40cb30_event_alarm_list_fire_key.cpp
+  src/engine/40cbf0_event_alarm_list_load.cpp
+  src/engine/40ccf0_event_alarm_list_save.cpp
   src/engine/40d2e0_army_node_ctor_40d2e0.cpp
   src/engine/40d300_army_node_dtor_40d300.cpp
-  src/engine/40d310_army_helper_40d310.cpp
-  src/engine/40d3b0_army_node_write_40d3b0.cpp
-  src/engine/40d4a0_tu_40d4a0.cpp
-  src/engine/40d580_tu_40d580.cpp
-  src/engine/40d5f0_tu_40d5f0.cpp
-  src/engine/40d660_tu_40d660.cpp
-  src/engine/40d6e0_tu_40d6e0.cpp
+  src/engine/40d310_move_alarm_node_fire.cpp
+  src/engine/40d3b0_move_alarm_node_write.cpp
+  src/engine/40d4a0_move_alarm_node_read.cpp
+  src/engine/40d580_move_alarm_list_free.cpp
+  src/engine/40d5f0_move_alarm_list_insert.cpp
+  src/engine/40d660_move_alarm_list_cancel.cpp
+  src/engine/40d6e0_move_alarm_node_alloc.cpp
   src/engine/40d760_tu_40d760.cpp
   src/engine/40d770_fn_40d770.cpp
-  src/engine/40d8f0_tu_40d8f0.cpp
-  src/engine/40d9f0_tu_40d9f0.cpp
+  src/engine/40d8f0_move_alarm_list_load.cpp
+  src/engine/40d9f0_move_alarm_list_save.cpp
   src/engine/40dcd0_tu_40dcd0.cpp
   src/engine/40dcf0_tu_40dcf0.cpp
-  src/engine/40dd00_army_helper_40dd00.cpp
-  src/engine/40dda0_tu_40dda0.cpp
-  src/engine/40deb0_tu_40deb0.cpp
+  src/engine/40dd00_discover_alarm_node_fire.cpp
+  src/engine/40dda0_discover_alarm_node_write.cpp
+  src/engine/40deb0_discover_alarm_node_read.cpp
   src/engine/40dfb0_tu_40dfb0.cpp
-  src/engine/40e040_tu_40e040.cpp
-  src/engine/40e0b0_tu_40e0b0.cpp
-  src/engine/40e120_tu_40e120.cpp
-  src/engine/40e1a0_tu_40e1a0.cpp
+  src/engine/40e040_discover_alarm_list_free.cpp
+  src/engine/40e0b0_discover_alarm_list_insert.cpp
+  src/engine/40e120_discover_alarm_list_cancel.cpp
+  src/engine/40e1a0_discover_alarm_node_alloc.cpp
   src/engine/40e220_tu_40e220.cpp
   src/engine/40e250_fn_40e250.cpp
-  src/engine/40e3e0_tu_40e3e0.cpp
-  src/engine/40e4e0_tu_40e4e0.cpp
+  src/engine/40e3e0_discover_alarm_list_load.cpp
+  src/engine/40e4e0_discover_alarm_list_save.cpp
   src/engine/40eb30_tu_40eb30.cpp
   src/engine/40eb60_tu_40eb60.cpp
-  src/engine/40eb70_tu_40eb70.cpp
-  src/engine/40ec50_tu_40ec50.cpp
-  src/engine/40ed80_tu_40ed80.cpp
-  src/engine/40eec0_tu_40eec0.cpp
-  src/engine/40ef60_tu_40ef60.cpp
-  src/engine/40efd0_tu_40efd0.cpp
-  src/engine/40f070_tu_40f070.cpp
-  src/engine/40f0b0_tu_40f0b0.cpp
-  src/engine/40f140_tu_40f140.cpp
+  src/engine/40eb70_champion_brain_run.cpp
+  src/engine/40ec50_champion_brain_write.cpp
+  src/engine/40ed80_champion_brain_read.cpp
+  src/engine/40eec0_champion_brain_locate_owner.cpp
+  src/engine/40ef60_champion_brain_list_free.cpp
+  src/engine/40efd0_champion_brain_list_set.cpp
+  src/engine/40f070_champion_brain_send.cpp
+  src/engine/40f0b0_champion_brain_receive.cpp
+  src/engine/40f140_champion_brain_list_remove.cpp
   src/engine/40f1c0_tu_40f1c0.cpp
-  src/engine/40f220_tu_40f220.cpp
-  src/engine/40f3a0_tu_40f3a0.cpp
-  src/engine/40f420_tu_40f420.cpp
-  src/engine/40f430_tu_40f430.cpp
+  src/engine/40f220_champion_brain_list_enum_matching.cpp
+  src/engine/40f3a0_champion_brain_alloc.cpp
+  src/engine/40f420_champion_brain_recycle.cpp
+  src/engine/40f430_champion_brain_list_clear.cpp
   src/engine/40f460_tu_40f460.cpp
-  src/engine/40f4e0_tu_40f4e0.cpp
-  src/engine/40f500_tu_40f500.cpp
-  src/engine/40f600_tu_40f600.cpp
-  src/engine/4102e0_tu_4102e0.cpp
+  src/engine/40f4e0_champion_brain_list_find.cpp
+  src/engine/40f500_champion_brain_list_load.cpp
+  src/engine/40f600_champion_brain_list_save.cpp
+  src/engine/4102e0_army_find_champion_with_brain.cpp
   src/engine/410b40_tu_410b40.cpp
   src/engine/410b50_tu_410b50.cpp
   src/engine/410b60_tu_410b60.cpp
   src/engine/410b70_tu_410b70.cpp
-  src/engine/410b80_tu_410b80.cpp
-  src/engine/410b90_tu_410b90.cpp
+  src/engine/410b80_static_init_tick_alarm_list_atexit.cpp
+  src/engine/410b90_static_dtor_tick_alarm_list.cpp
   src/engine/410ba0_tu_410ba0.cpp
   src/engine/410bb0_tu_410bb0.cpp
   src/engine/410c10_tu_410c10.cpp
   src/engine/410c20_tu_410c20.cpp
   src/engine/410c30_tu_410c30.cpp
   src/engine/410c40_tu_410c40.cpp
-  src/engine/410c50_tu_410c50.cpp
-  src/engine/410c60_tu_410c60.cpp
+  src/engine/410c50_static_init_turn_alarm_list_atexit.cpp
+  src/engine/410c60_static_dtor_turn_alarm_list.cpp
   src/engine/410c70_tu_410c70.cpp
   src/engine/410c80_tu_410c80.cpp
-  src/engine/410cf0_tu_410cf0.cpp
-  src/engine/410d10_tu_410d10.cpp
-  src/engine/410d30_tu_410d30.cpp
-  src/engine/410d50_tu_410d50.cpp
-  src/engine/4111d0_tu_4111d0.cpp
-  src/engine/411220_tu_411220.cpp
-  src/engine/411520_army_init_411520.cpp
+  src/engine/410cf0_script_set_current_tick_alarm_data.cpp
+  src/engine/410d10_script_get_current_tick_alarm_data.cpp
+  src/engine/410d30_script_set_current_turn_alarm_data.cpp
+  src/engine/410d50_script_get_current_turn_alarm_data.cpp
+  src/engine/4111d0_callback_message_send.cpp
+  src/engine/411220_callback_message_receive.cpp
+  src/engine/411520_army_init_fields.cpp
   src/engine/411610_army_ctor.cpp
   src/engine/4116b0_army_tu_4116b0.cpp
   src/engine/411760_army_tu_411760.cpp
@@ -5862,10 +5874,10 @@ set_source_files_properties(
   src/engine/411b50_army_tu_411b50.cpp
   src/engine/411ba0_army_tu_411ba0.cpp
   src/engine/412090_army_write_412090.cpp
-  src/engine/4122a0_army_tu_4122a0.cpp
+  src/engine/4122a0_army_read.cpp
   src/engine/412590_army_read_412590.cpp
-  src/engine/413180_army_tu_413180.cpp
-  src/engine/4131a0_army_tu_4131a0.cpp
+  src/engine/413180_army_nearest_free_loc.cpp
+  src/engine/4131a0_map_find_free_loc_spiral.cpp
   src/engine/413500_army_tu_413500.cpp
   src/engine/413530_army_tu_413530.cpp
   src/engine/413550_army_tu_413550.cpp
@@ -5874,34 +5886,34 @@ set_source_files_properties(
   src/engine/4142e0_army_turn_4142e0.cpp
   src/engine/414430_army_tu_414430.cpp
   src/engine/414b10_army_vslot10_414b10.cpp
-  src/engine/414b80_army_tu_414b80.cpp
+  src/engine/414b80_army_any_boat_in_mask.cpp
   src/engine/414be0_army_tu_414be0.cpp
   src/engine/414c40_army_tu_414c40.cpp
   src/engine/414ca0_army_tu_414ca0.cpp
   src/engine/414d00_army_tu_414d00.cpp
-  src/engine/414e50_army_tu_414e50.cpp
-  src/engine/415170_army_tu_415170.cpp
-  src/engine/415430_army_tu_415430.cpp
-  src/engine/415470_army_tu_415470.cpp
-  src/engine/4154a0_army_tu_4154a0.cpp
+  src/engine/414e50_army_split_units.cpp
+  src/engine/415170_army_copy_masked_units.cpp
+  src/engine/415430_army_count_champions.cpp
+  src/engine/415470_unit_slot_is_boat.cpp
+  src/engine/4154a0_army_count_boats.cpp
   src/engine/4154e0_army_tu_4154e0.cpp
   src/engine/4155c0_army_tu_4155c0.cpp
-  src/engine/415610_army_tu_415610.cpp
-  src/engine/415770_army_tu_415770.cpp
-  src/engine/415940_army_tu_415940.cpp
-  src/engine/415a60_army_tu_415a60.cpp
+  src/engine/415610_army_can_merge_with.cpp
+  src/engine/415770_army_merge_refusal_reason.cpp
+  src/engine/415940_army_merge_into.cpp
+  src/engine/415a60_army_give_items_to_champion.cpp
   src/engine/415b10_army_tu_415b10.cpp
-  src/engine/415c20_army_tu_415c20.cpp
-  src/engine/415e90_army_tu_415e90.cpp
-  src/engine/415fd0_army_tu_415fd0.cpp
-  src/engine/4163a0_army_tu_4163a0.cpp
+  src/engine/415c20_army_sort_slots.cpp
+  src/engine/415e90_army_can_add_unit.cpp
+  src/engine/415fd0_army_merge.cpp
+  src/engine/4163a0_army_append_slot.cpp
   src/engine/416400_army_tu_416400.cpp
-  src/engine/416450_army_tu_416450.cpp
-  src/engine/4164e0_army_tu_4164e0.cpp
+  src/engine/416450_army_insert_slot.cpp
+  src/engine/4164e0_army_remove_slot.cpp
   src/engine/4165d0_army_vslot17_4165d0.cpp
   src/engine/4166d0_army_tu_4166d0.cpp
   src/engine/416a30_army_tu_416a30.cpp
-  src/engine/416a70_army_is_current_416a70.cpp
+  src/engine/416a70_army_owned_by_current_player.cpp
   src/engine/416a90_army_vslot5_416a90.cpp
   src/engine/4176d0_army_tu_4176d0.cpp
   src/engine/417800_army_tu_417800.cpp
@@ -5910,21 +5922,21 @@ set_source_files_properties(
   src/engine/418f10_army_copy_base_418f10.cpp
   src/engine/418f30_army_player_flag_418f30.cpp
   src/engine/418f70_army_tu_418f70.cpp
-  src/engine/4192c0_army_tu_4192c0.cpp
-  src/engine/419360_army_tu_419360.cpp
-  src/engine/4193e0_army_tu_4193e0.cpp
+  src/engine/4192c0_army_min_movement_left.cpp
+  src/engine/419360_army_spend_movement.cpp
+  src/engine/4193e0_army_turn_toward.cpp
   src/engine/419440_army_slot_flag_419440.cpp
   src/engine/419460_army_flag_419460.cpp
   src/engine/419490_army_tu_419490.cpp
   src/engine/419520_army_tu_419520.cpp
   src/engine/419590_army_tu_419590.cpp
-  src/engine/419640_army_tu_419640.cpp
+  src/engine/419640_army_sidestep_blocker.cpp
   src/engine/419ae0_army_vslot11_419ae0.cpp
   src/engine/419af0_army_tu_419af0.cpp
   src/engine/419ba0_army_tu_419ba0.cpp
   src/engine/419cd0_army_dtor_419cd0.cpp
-  src/engine/419d00_army_copy_419d00.cpp
-  src/engine/419f30_army_tu_419f30.cpp
+  src/engine/419d00_army_copy_snapshot.cpp
+  src/engine/419f30_army_move_tick.cpp
   src/engine/41a7d0_army_vslot6_41a7d0.cpp
   src/engine/41ae30_army_tu_41ae30.cpp
   src/engine/41ae90_army_tu_41ae90.cpp
@@ -5936,17 +5948,17 @@ set_source_files_properties(
   src/engine/41be00_army_tail_41be00.cpp
   src/engine/41be10_army_tu_41be10.cpp
   src/engine/41be20_army_guard_41be20.cpp
-  src/engine/41c490_army_tu_41c490.cpp
+  src/engine/41c490_army_data_set_send.cpp
   src/engine/41c510_army_tu_41c510.cpp
-  src/engine/41ca40_army_tu_41ca40.cpp
+  src/engine/41ca40_unit_data_set_send.cpp
   src/engine/41cad0_army_tu_41cad0.cpp
-  src/engine/41cb60_army_tu_41cb60.cpp
-  src/engine/41cdf0_army_tu_41cdf0.cpp
-  src/engine/41cf40_army_tu_41cf40.cpp
+  src/engine/41cb60_army_get_castable_spells.cpp
+  src/engine/41cdf0_army_can_cast_spell.cpp
+  src/engine/41cf40_army_spell_cast_cost.cpp
   src/engine/41cff0_fn_41cff0.cpp
-  src/engine/41d220_army_tu_41d220.cpp
-  src/engine/41d2f0_army_tu_41d2f0.cpp
-  src/engine/41d5f0_army_tu_41d5f0.cpp
+  src/engine/41d220_army_set_facing.cpp
+  src/engine/41d2f0_army_set_owner.cpp
+  src/engine/41d5f0_script_set_army_data.cpp
   src/engine/41da00_army_reset_41da00.cpp
   src/engine/41da20_army_slot_41da20.cpp
   src/engine/41da40_army_tu_41da40.cpp
@@ -5955,38 +5967,38 @@ set_source_files_properties(
   src/engine/41dc10_army_tu_41dc10.cpp
   src/engine/41dc40_army_tu_41dc40.cpp
   src/engine/41dcc0_fn_41dcc0.cpp
-  src/engine/41de50_army_tu_41de50.cpp
+  src/engine/41de50_script_set_unit_data.cpp
   src/engine/41e0d0_army_tu_41e0d0.cpp
-  src/engine/41e170_army_tu_41e170.cpp
+  src/engine/41e170_army_remove_units_mask.cpp
   src/engine/41e1b0_army_tu_41e1b0.cpp
-  src/engine/41e200_army_tu_41e200.cpp
+  src/engine/41e200_army_dismiss_unit_send.cpp
   src/engine/41e250_army_tu_41e250.cpp
   src/engine/41e310_army_tu_41e310.cpp
   src/engine/41e380_army_tu_41e380.cpp
   src/engine/41e420_army_apply_slot_moves.cpp
-  src/engine/41e7f0_army_tu_41e7f0.cpp
-  src/engine/41ea40_army_tu_41ea40.cpp
+  src/engine/41e7f0_army_stop_send.cpp
+  src/engine/41ea40_unit_kill_send.cpp
   src/engine/41ea80_army_tu_41ea80.cpp
-  src/engine/41eb70_army_tu_41eb70.cpp
-  src/engine/41ebb0_army_tu_41ebb0.cpp
-  src/engine/41ecf0_army_tu_41ecf0.cpp
-  src/engine/41ed80_army_tu_41ed80.cpp
+  src/engine/41eb70_army_anim_send.cpp
+  src/engine/41ebb0_army_start_state_effects.cpp
+  src/engine/41ecf0_unit_pick_speech_sound.cpp
+  src/engine/41ed80_army_play_speech.cpp
   src/engine/41ee00_army_tu_41ee00.cpp
-  src/engine/41efa0_army_set_state_41efa0.cpp
+  src/engine/41efa0_army_set_state.cpp
   src/engine/41f810_army_tu_41f810.cpp
-  src/engine/41f980_army_get_4c_41f980.cpp
+  src/engine/41f980_army_get_unit_count.cpp
   src/engine/41f990_army_tu_41f990.cpp
   src/engine/41f9d0_army_tu_41f9d0.cpp
   src/engine/41f9e0_army_tail_41f9e0.cpp
   src/engine/41f9f0_army_tu_41f9f0.cpp
   src/engine/41fa00_army_guard_41fa00.cpp
-  src/engine/41fa20_army_tu_41fa20.cpp
-  src/engine/41fa40_formtab_free_41fa40.cpp
-  src/engine/41fa50_army_tu_41fa50.cpp
-  src/engine/41fac0_army_tu_41fac0.cpp
-  src/engine/41faf0_army_tri_41faf0.cpp
+  src/engine/41fa20_formation_table_ctor.cpp
+  src/engine/41fa40_formation_table_dtor.cpp
+  src/engine/41fa50_formation_table_alloc.cpp
+  src/engine/41fac0_formation_table_free.cpp
+  src/engine/41faf0_formation_table_get.cpp
   src/engine/41fd40_army_tu_41fd40.cpp
-  src/engine/41fda0_army_tu_41fda0.cpp
+  src/engine/41fda0_army_center_view.cpp
   src/engine/41fde0_fn_41fde0.cpp
   src/engine/41ffb0_fn_41ffb0.cpp
   src/engine/420190_army_reset_state.cpp
@@ -5997,102 +6009,102 @@ set_source_files_properties(
   src/engine/420460_army_get_link_420460.cpp
   src/engine/420470_army_slot0_420470.cpp
   src/engine/420480_army_slot0_420480.cpp
-  src/engine/420490_army_tu_420490.cpp
+  src/engine/420490_army_visibility_for_current_player.cpp
   src/engine/420560_army_tu_420560.cpp
   src/engine/420580_army_player_420580.cpp
-  src/engine/4205e0_army_slot_4205e0.cpp
-  src/engine/420600_army_slot_420600.cpp
+  src/engine/4205e0_army_current_unit_is_ranged.cpp
+  src/engine/420600_army_current_unit_range.cpp
   src/engine/420620_army_slot0_420620.cpp
   src/engine/420630_army_eval_strength.cpp
-  src/engine/4207b0_army_tu_4207b0.cpp
+  src/engine/4207b0_army_masked_movement_mask.cpp
   src/engine/420890_army_tu_420890.cpp
   src/engine/4208d0_army_tu_4208d0.cpp
-  src/engine/420910_army_tu_420910.cpp
-  src/engine/420970_army_tu_420970.cpp
+  src/engine/420910_army_can_step_dir.cpp
+  src/engine/420970_army_can_move_any_direction.cpp
   src/engine/4209c0_army_slot_4209c0.cpp
   src/engine/4209e0_army_best_score.cpp
-  src/engine/420b80_army_tu_420b80.cpp
+  src/engine/420b80_army_order_long_move.cpp
   src/engine/421020_fn_421020.cpp
-  src/engine/421180_army_tu_421180.cpp
+  src/engine/421180_army_begin_step.cpp
   src/engine/421590_army_tu_421590.cpp
   src/engine/4215b0_army_vslot2_4215b0.cpp
   src/engine/421610_army_vslot1_421610.cpp
   src/engine/421670_army_vslot18_421670.cpp
   src/engine/421700_army_vslot3_421700.cpp
   src/engine/4217e0_army_vslot13_4217e0.cpp
-  src/engine/421840_army_tu_421840.cpp
-  src/engine/421880_army_tu_421880.cpp
+  src/engine/421840_army_speed.cpp
+  src/engine/421880_army_partial_strength.cpp
   src/engine/421940_army_tu_421940.cpp
-  src/engine/421960_army_tu_421960.cpp
-  src/engine/4219a0_army_tu_4219a0.cpp
-  src/engine/4219e0_unit_render_4219e0.cpp
+  src/engine/421960_army_total_value.cpp
+  src/engine/4219a0_army_average_health_percent.cpp
+  src/engine/4219e0_unit_draw_snapshot.cpp
   src/engine/4223b0_army_tu_4223b0.cpp
   src/engine/4223f0_army_tu_4223f0.cpp
-  src/engine/4225a0_army_enter_site_4225a0.cpp
+  src/engine/4225a0_army_enter_site.cpp
   src/engine/422d90_army_tu_422d90.cpp
   src/engine/422df0_army_vslot16_422df0.cpp
-  src/engine/422e90_tu_422e90.cpp
-  src/engine/422fa0_army_swap_groups_422fa0.cpp
+  src/engine/422e90_army_swap_units.cpp
+  src/engine/422fa0_army_swap_commander_groups.cpp
   src/engine/423320_army_move_into_group_423320.cpp
-  src/engine/4235e0_tu_4235e0.cpp
-  src/engine/4237d0_tu_4237d0.cpp
-  src/engine/423ff0_tu_423ff0.cpp
+  src/engine/4235e0_army_unit_count_castable_spells.cpp
+  src/engine/4237d0_army_teleport.cpp
+  src/engine/423ff0_army_unit_military_units_remaining.cpp
   src/engine/424580_tu_424580.cpp
-  src/engine/4245a0_tu_4245a0.cpp
-  src/engine/424750_tu_424750.cpp
-  src/engine/424990_tu_424990.cpp
-  src/engine/424ce0_tu_424ce0.cpp
-  src/engine/424d30_tu_424d30.cpp
-  src/engine/424d80_tu_424d80.cpp
-  src/engine/424dd0_tu_424dd0.cpp
-  src/engine/424e20_tu_424e20.cpp
-  src/engine/424e80_tu_424e80.cpp
-  src/engine/424ee0_tu_424ee0.cpp
-  src/engine/424f40_tu_424f40.cpp
-  src/engine/426590_tu_426590.cpp
-  src/engine/426a10_tu_426a10.cpp
+  src/engine/4245a0_army_exit_site.cpp
+  src/engine/424750_army_teleport_units.cpp
+  src/engine/424990_army_split_units_to_player.cpp
+  src/engine/424ce0_army_unit_current_combat_attack_spell.cpp
+  src/engine/424d30_army_unit_current_combat_defend_spell.cpp
+  src/engine/424d80_army_unit_current_terra_spell.cpp
+  src/engine/424dd0_army_unit_current_general_spell.cpp
+  src/engine/424e20_army_unit_enum_combat_attack_spells.cpp
+  src/engine/424e80_army_unit_enum_combat_defend_spells.cpp
+  src/engine/424ee0_army_unit_enum_terra_spells.cpp
+  src/engine/424f40_army_unit_enum_general_spells.cpp
+  src/engine/426590_army_restore_health.cpp
+  src/engine/426a10_army_turns_to_destination.cpp
   src/engine/426b40_tu_426b40.cpp
   src/engine/426d20_army_helper_426d20.cpp
-  src/engine/427130_army_slot_query_427130.cpp
+  src/engine/427130_army_unit_has_special_effect.cpp
   src/engine/427440_army_equip_best_427440.cpp
-  src/engine/4275c0_army_send_pkt28_4275c0.cpp
+  src/engine/4275c0_net_send_transform_to_unique_unit.cpp
   src/engine/427610_army_equip_by_id_427610.cpp
-  src/engine/427720_army_slot_query2_427720.cpp
+  src/engine/427720_army_unit_can_transfer_artifacts.cpp
   src/engine/427750_runs_dtor_427750.cpp
-  src/engine/427760_runs_init_427760.cpp
-  src/engine/4277b0_runs_release_4277b0.cpp
-  src/engine/4277e0_runs_find_free_4277e0.cpp
-  src/engine/427820_runs_store_427820.cpp
-  src/engine/427880_runs_next_427880.cpp
-  src/engine/4278d0_army_helper_4278d0.cpp
-  src/engine/427900_army_helper_427900.cpp
-  src/engine/427930_army_helper_427930.cpp
-  src/engine/427950_runs_free_run_427950.cpp
+  src/engine/427760_path_pool_alloc.cpp
+  src/engine/4277b0_path_pool_free.cpp
+  src/engine/4277e0_path_pool_find_free_run.cpp
+  src/engine/427820_path_pool_store.cpp
+  src/engine/427880_path_pool_next_step.cpp
+  src/engine/4278d0_path_pool_is_last_step.cpp
+  src/engine/427900_path_pool_set_step.cpp
+  src/engine/427930_path_pool_get_step.cpp
+  src/engine/427950_path_pool_release_path.cpp
   src/engine/4279a0_army_helper_4279a0.cpp
-  src/engine/4279d0_army_helper_4279d0.cpp
-  src/engine/427a40_army_helper_427a40.cpp
-  src/engine/427ac0_art_pool_static_init_427ac0.cpp
-  src/engine/427ad0_art_pool_static_ctor_427ad0.cpp
-  src/engine/427ae0_art_pool_atexit_427ae0.cpp
-  src/engine/427af0_art_pool_static_dtor_427af0.cpp
+  src/engine/4279d0_path_pool_save_path.cpp
+  src/engine/427a40_path_pool_load_path.cpp
+  src/engine/427ac0_art_pool_static_init.cpp
+  src/engine/427ad0_art_pool_static_ctor.cpp
+  src/engine/427ae0_art_pool_atexit.cpp
+  src/engine/427af0_art_pool_static_dtor.cpp
   src/engine/427b50_art_node_ctor_427b50.cpp
-  src/engine/427b80_art_type_def_427b80.cpp
+  src/engine/427b80_art_type_def.cpp
   src/engine/427b90_art_rec_ctor_427b90.cpp
-  src/engine/427c20_art_tab_alloc_427c20.cpp
-  src/engine/427d10_art_tab_get_427d10.cpp
-  src/engine/427d30_art_tab_add_427d30.cpp
-  src/engine/427d70_art_tab_run_each_427d70.cpp
+  src/engine/427c20_art_type_table_alloc.cpp
+  src/engine/427d10_art_type_table_get.cpp
+  src/engine/427d30_art_type_table_add.cpp
+  src/engine/427d70_art_type_table_enum.cpp
   src/engine/427de0_art_tab_dtor_427de0.cpp
-  src/engine/427df0_art_tab_free_427df0.cpp
-  src/engine/427e40_art_rec_eval_427e40.cpp
-  src/engine/427f00_army_helper_427f00.cpp
-  src/engine/427fa0_army_helper_427fa0.cpp
-  src/engine/428080_art_add_node_428080.cpp
-  src/engine/428110_art_remove_node_428110.cpp
-  src/engine/428170_art_push_node_428170.cpp
-  src/engine/428190_art_node_exec_428190.cpp
-  src/engine/428210_art_can_equip_428210.cpp
-  src/engine/4282a0_art_toggle_slot_4282a0.cpp
+  src/engine/427df0_art_type_table_free.cpp
+  src/engine/427e40_art_type_current_value.cpp
+  src/engine/427f00_art_node_save.cpp
+  src/engine/427fa0_art_node_load.cpp
+  src/engine/428080_art_list_create_artifact.cpp
+  src/engine/428110_art_list_remove_artifact.cpp
+  src/engine/428170_art_list_push_node.cpp
+  src/engine/428190_art_node_run_script.cpp
+  src/engine/428210_art_list_can_wield.cpp
+  src/engine/4282a0_art_list_set_wielded.cpp
   src/engine/4285b0_art_free_4285b0.cpp
   src/engine/4285d0_army_helper_4285d0.cpp
   src/engine/428630_army_helper_428630.cpp
@@ -6101,17 +6113,17 @@ set_source_files_properties(
   src/engine/428720_art_reapply_all_428720.cpp
   src/engine/4287c0_art_has_type_4287c0.cpp
   src/engine/428810_army_helper_428810.cpp
-  src/engine/428840_art_find_by_key_428840.cpp
-  src/engine/428860_art_run_script_all_428860.cpp
-  src/engine/4288e0_art_push_record_4288e0.cpp
-  src/engine/428a30_art_run_script_plain_428a30.cpp
+  src/engine/428840_art_list_find_by_key.cpp
+  src/engine/428860_army_enum_artifacts_won.cpp
+  src/engine/4288e0_army_add_artifact_to_won_list.cpp
+  src/engine/428a30_art_list_enum_unit_artifacts.cpp
   src/engine/428a90_army_helper_428a90.cpp
-  src/engine/428ad0_art_run_script_active_428ad0.cpp
-  src/engine/428b40_art_run_script_flag10_428b40.cpp
-  src/engine/428ba0_art_run_script_each_428ba0.cpp
-  src/engine/428bf0_art_find_by_key_428bf0.cpp
-  src/engine/428c10_art_find_selected_428c10.cpp
-  src/engine/428c40_art_find_slot2_428c40.cpp
+  src/engine/428ad0_art_list_enum_wielded.cpp
+  src/engine/428b40_art_list_enum_invisible.cpp
+  src/engine/428ba0_art_list_enum_all.cpp
+  src/engine/428bf0_art_list_find_by_key_alt.cpp
+  src/engine/428c10_art_list_find_left_hand.cpp
+  src/engine/428c40_art_list_find_right_hand.cpp
   src/engine/428c60_misc_static_init_428c60.cpp
   src/engine/428c70_misc_static_ctor_428c70.cpp
   src/engine/428c80_misc_atexit_428c80.cpp
@@ -6128,52 +6140,52 @@ set_source_files_properties(
   src/engine/428e80_misc_clear_428e80.cpp
   src/engine/428e90_misc_static_init_428e90.cpp
   src/engine/428ea0_misc_init_table_428ea0.cpp
-  src/engine/428f00_art_call_6220_a_428f00.cpp
-  src/engine/428f20_art_call_61e0_a_428f20.cpp
-  src/engine/428f40_art_call_6220_b_428f40.cpp
-  src/engine/428f70_art_call_61e0_b_428f70.cpp
-  src/engine/428fc0_art_pop_type_428fc0.cpp
-  src/engine/429090_art_post_packet_1c_429090.cpp
+  src/engine/428f00_art_type_set_field.cpp
+  src/engine/428f20_art_type_get_field.cpp
+  src/engine/428f40_art_node_set_field.cpp
+  src/engine/428f70_art_node_get_field.cpp
+  src/engine/428fc0_art_pop_type.cpp
+  src/engine/429090_net_send_transfer_artifact.cpp
   src/engine/429110_art_post_packet_1d_429110.cpp
-  src/engine/429150_army_transfer_art_429150.cpp
-  src/engine/4291a0_army_transfer_art_slot_4291a0.cpp
-  src/engine/429380_army_transfer_art_by_id_429380.cpp
-  src/engine/429560_art_find_in_army_429560.cpp
+  src/engine/429150_army_transfer_artifact.cpp
+  src/engine/4291a0_army_transfer_artifact_between_units.cpp
+  src/engine/429380_army_transfer_artifact_and_wield.cpp
+  src/engine/429560_army_find_artifact_in_units.cpp
   src/engine/4295d0_army_transfer_art_dispatch_4295d0.cpp
   src/engine/429620_art_vm_query_429620.cpp
-  src/engine/4297b0_art_post_packet_1e_4297b0.cpp
+  src/engine/4297b0_net_send_wield_artifact.cpp
   src/engine/429810_art_toggle_checked_429810.cpp
-  src/engine/4298a0_art_find_in_table_4298a0.cpp
-  src/engine/4298c0_art_find_in_table_4298c0.cpp
+  src/engine/4298a0_world_find_artifact.cpp
+  src/engine/4298c0_world_find_artifact_in_entities.cpp
   src/engine/42aec0_art_find_by_id_42aec0.cpp
-  src/engine/42c1c0_art_notify_all_42c1c0.cpp
-  src/engine/42c210_art_notify_all_42c210.cpp
-  src/engine/42c260_art_notify_army_42c260.cpp
-  src/engine/42c290_art_notify_army_42c290.cpp
+  src/engine/42c1c0_art_list_run_attack_modifiers.cpp
+  src/engine/42c210_art_list_run_defend_modifiers.cpp
+  src/engine/42c260_army_run_artifact_attack_modifiers.cpp
+  src/engine/42c290_army_run_artifact_defend_modifiers.cpp
   src/engine/42c300_art_apply_effect_42c300.cpp
-  src/engine/42c460_art_usable_by_slot_42c460.cpp
-  src/engine/42c500_art_can_use_42c500.cpp
-  src/engine/42c650_art_count_nonfixed_42c650.cpp
-  src/engine/42c680_art_count_free_42c680.cpp
+  src/engine/42c460_art_unit_can_wield.cpp
+  src/engine/42c500_art_unit_can_use_spell.cpp
+  src/engine/42c650_art_list_count_transferable.cpp
+  src/engine/42c680_art_list_count_unwielded.cpp
   src/engine/42d410_art_flag4_42d410.cpp
   src/engine/42d430_misc_sub_80_42d430.cpp
-  src/engine/42d440_art_alloc_node_42d440.cpp
+  src/engine/42d440_art_pool_alloc_node.cpp
   src/engine/42d4c0_art_clear_42d4c0.cpp
   src/engine/42d4e0_art_clear_tail_42d4e0.cpp
-  src/engine/42d4f0_art_free_imps_42d4f0.cpp
+  src/engine/42d4f0_fx_set_free.cpp
   src/engine/42d540_cls9_helper_42d540.cpp
   src/engine/42d570_art_set_imp_42d570.cpp
-  src/engine/42d620_art_set_action_42d620.cpp
-  src/engine/42d6b0_art_start_imp_42d6b0.cpp
-  src/engine/42d720_art_stop_imp_42d720.cpp
-  src/engine/42d750_art_init_imp_42d750.cpp
+  src/engine/42d620_fx_set_set_action.cpp
+  src/engine/42d6b0_fx_play_start_sound.cpp
+  src/engine/42d720_fx_set_stop_sound.cpp
+  src/engine/42d750_fx_set_init.cpp
   src/engine/42d800_army_helper_42d800.cpp
   src/engine/42d850_cls7_helper_42d850.cpp
   src/engine/42d8a0_army_helper_42d8a0.cpp
   src/engine/42d910_army_helper_42d910.cpp
   src/engine/42d980_army_helper_42d980.cpp
   src/engine/42d9f0_army_helper_42d9f0.cpp
-  src/engine/42da60_army_helper_42da60.cpp
+  src/engine/42da60_fx_set_intersects_rect.cpp
   src/engine/42dbb0_cls7_helper_42dbb0.cpp
   src/engine/42dc60_cls7_helper_42dc60.cpp
   src/engine/42dcc0_spell_init_42dcc0.cpp
@@ -6181,21 +6193,21 @@ set_source_files_properties(
   src/engine/42dd70_spell_bind_all_42dd70.cpp
   src/engine/42ddf0_spell_bind_all_42ddf0.cpp
   src/engine/42de70_spell_bind_all_42de70.cpp
-  src/engine/42dee0_spell_bind_imp_42dee0.cpp
-  src/engine/42dff0_spell_free_all_42dff0.cpp
-  src/engine/42e040_spell_free_imp_42e040.cpp
-  src/engine/42e080_spell_alloc_42e080.cpp
-  src/engine/42e130_spell_get_42e130.cpp
-  src/engine/42e160_spell_add_42e160.cpp
-  src/engine/42e1b0_spell_free_all_tab_42e1b0.cpp
+  src/engine/42dee0_aura_type_load_image.cpp
+  src/engine/42dff0_aura_type_free_images.cpp
+  src/engine/42e040_aura_type_free_image.cpp
+  src/engine/42e080_aura_type_table_alloc.cpp
+  src/engine/42e130_aura_type_table_get.cpp
+  src/engine/42e160_aura_type_table_add.cpp
+  src/engine/42e1b0_aura_type_table_free_images.cpp
   src/engine/42e4c0_army_pair_ctor_42e4c0.cpp
   src/engine/42e530_army_pair_dtor_42e530.cpp
-  src/engine/42e5a0_combat_snapshot_pair_42e5a0.cpp
-  src/engine/42f120_army_pair_restore_42f120.cpp
-  src/engine/42f3c0_army_pair_mask_42f3c0.cpp
-  src/engine/42f430_army_pair_set_42f430.cpp
-  src/engine/42f480_army_pair_get_42f480.cpp
-  src/engine/42f4d0_army_pair_query_42f4d0.cpp
+  src/engine/42e5a0_autocalc_run.cpp
+  src/engine/42f120_autocalc_test_run.cpp
+  src/engine/42f3c0_autocalc_count_units_with_fate.cpp
+  src/engine/42f430_autocalc_set_unit_fate.cpp
+  src/engine/42f480_autocalc_get_unit_fate.cpp
+  src/engine/42f4d0_autocalc_should_run.cpp
   src/engine/42f630_army_pair_detach_42f630.cpp
   src/engine/430460_ui_rec_init_430460.cpp
   src/engine/4304e0_szholder_width_4304e0.cpp
@@ -6203,59 +6215,59 @@ set_source_files_properties(
   src/engine/430500_army_helper_430500.cpp
   src/engine/430560_vmpoll_430560.cpp
   src/engine/430730_bar_draw_430730.cpp
-  src/engine/430a40_ui_rec_set_field_430a40.cpp
+  src/engine/430a40_bargraph_set_field.cpp
   src/engine/431160_ui_find_first_active_431160.cpp
-  src/engine/4311a0_barter_apply_army_4311a0.cpp
+  src/engine/4311a0_barter_apply_unit_transfers.cpp
   src/engine/431310_trade_apply_431310.cpp
   src/engine/4317f0_barter_pick_army_4317f0.cpp
-  src/engine/431a10_barter_notify_ui_431a10.cpp
+  src/engine/431a10_barter_send_state.cpp
   src/engine/431a60_trade_net_431a60.cpp
-  src/engine/4321b0_barter_is_active_4321b0.cpp
-  src/engine/4321d0_barter_set_state1_4321d0.cpp
-  src/engine/432200_barter_set_state4_432200.cpp
-  src/engine/432230_barter_set_state5_432230.cpp
-  src/engine/432260_barter_set_state2_432260.cpp
-  src/engine/4322b0_barter_set_state3_4322b0.cpp
-  src/engine/432310_barter_set_state6_432310.cpp
-  src/engine/432360_barter_session_start_432360.cpp
-  src/engine/432430_barter_cancel_432430.cpp
+  src/engine/4321b0_barter_is_active.cpp
+  src/engine/4321d0_barter_set_state_propose.cpp
+  src/engine/432200_barter_set_state_accept.cpp
+  src/engine/432230_barter_set_state_not_interested.cpp
+  src/engine/432260_barter_set_state_renegotiate.cpp
+  src/engine/4322b0_barter_set_state_cancel_renegotiate.cpp
+  src/engine/432310_barter_set_state_attack.cpp
+  src/engine/432360_barter_session_start.cpp
+  src/engine/432430_barter_session_cancel.cpp
   src/engine/4324c0_barter_clear_4324c0.cpp
-  src/engine/432a60_barter_item_cur_432a60.cpp
-  src/engine/432a90_barter_item_slot_432a90.cpp
-  src/engine/432ae0_barter_pack_item_432ae0.cpp
-  src/engine/432b30_barter_unpack_item_432b30.cpp
+  src/engine/432a60_barter_item_for_current_player.cpp
+  src/engine/432a90_barter_item_slot.cpp
+  src/engine/432ae0_barter_pack_item.cpp
+  src/engine/432b30_barter_unpack_item.cpp
   src/engine/432bc0_barter_item_value_432bc0.cpp
-  src/engine/432be0_barter_item_validate_432be0.cpp
-  src/engine/432c70_barter_item_describe_432c70.cpp
-  src/engine/432d40_barter_item_set_432d40.cpp
-  src/engine/433690_barter_side_total_433690.cpp
+  src/engine/432be0_barter_item_revalidate_unit.cpp
+  src/engine/432c70_barter_item_get.cpp
+  src/engine/432d40_barter_item_set.cpp
+  src/engine/433690_barter_available_amount.cpp
   src/engine/4339d0_barter_side_value_4339d0.cpp
   src/engine/434100_item_dispatch_434100.cpp
-  src/engine/4344a0_barter_item_eval_4344a0.cpp
-  src/engine/434680_barter_item_value_434680.cpp
-  src/engine/4348c0_barter_sum_side_4348c0.cpp
-  src/engine/434920_barter_sum_side2_434920.cpp
-  src/engine/435010_barter_balance_435010.cpp
-  src/engine/435480_barter_other_side_435480.cpp
-  src/engine/435670_barter_item_apply_435670.cpp
-  src/engine/435770_barter_remove_item_435770.cpp
-  src/engine/435890_barter_run_items_nonempty_435890.cpp
-  src/engine/435960_barter_run_items_type7_435960.cpp
-  src/engine/435a10_barter_run_items_type6_435a10.cpp
-  src/engine/435ac0_barter_run_items_type10_435ac0.cpp
-  src/engine/435b70_barter_run_items_type5_435b70.cpp
-  src/engine/435c70_barter_run_items_type8_435c70.cpp
-  src/engine/435d20_barter_run_items_type9_435d20.cpp
-  src/engine/435dd0_barter_run_items_type11_435dd0.cpp
-  src/engine/435e80_barter_find_item_435e80.cpp
+  src/engine/4344a0_barter_item_perceived_value.cpp
+  src/engine/434680_barter_item_market_value.cpp
+  src/engine/4348c0_barter_side_market_value.cpp
+  src/engine/434920_barter_side_perceived_value.cpp
+  src/engine/435010_barter_adjust_to_ratio.cpp
+  src/engine/435480_barter_passive_player.cpp
+  src/engine/435670_barter_add_item.cpp
+  src/engine/435770_barter_remove_item.cpp
+  src/engine/435890_barter_enum_items.cpp
+  src/engine/435960_barter_enum_artifacts.cpp
+  src/engine/435a10_barter_enum_spells.cpp
+  src/engine/435ac0_barter_enum_armies.cpp
+  src/engine/435b70_barter_enum_units.cpp
+  src/engine/435c70_barter_enum_cities.cpp
+  src/engine/435d20_barter_enum_buildings.cpp
+  src/engine/435dd0_barter_enum_terrain_sprites.cpp
+  src/engine/435e80_barter_item_quantity.cpp
   src/engine/436b50_ui_slot_is_first_valid_436b50.cpp
   src/engine/436bb0_ui_reset_then_set_436bb0.cpp
-  src/engine/436bd0_barter_slot_ok_436bd0.cpp
+  src/engine/436bd0_barter_unit_is_tradable.cpp
   src/engine/4371e0_net_ctor_4371e0.cpp
   src/engine/437260_net_dtor_437260.cpp
   src/engine/4372e0_net_reset_4372e0.cpp
-  src/engine/437310_net_send_437310.cpp
-  src/engine/437380_net_send_437380.cpp
+  src/engine/437310_ai_add_best_eta_attack_request.cpp
+  src/engine/437380_ai_add_closest_army_request.cpp
   src/engine/4373e0_sel_try_ent_4373e0.cpp
   src/engine/437680_sel_slot_mask_437680.cpp
   src/engine/437760_sel_build_list_437760.cpp
@@ -6268,25 +6280,25 @@ set_source_files_properties(
   src/engine/438100_buf_clear_438100.cpp
   src/engine/438120_buf_ctor_438120.cpp
   src/engine/438140_buf_dtor_438140.cpp
-  src/engine/438150_buf_free_438150.cpp
-  src/engine/438180_buf_alloc_438180.cpp
-  src/engine/4381d0_buf_reset_4381d0.cpp
-  src/engine/4381f0_buf_push_4381f0.cpp
+  src/engine/438150_ai_cand_list_free.cpp
+  src/engine/438180_ai_cand_list_alloc.cpp
+  src/engine/4381d0_ai_group_lists_reset.cpp
+  src/engine/4381f0_ai_cand_list_push.cpp
   src/engine/438230_buf_fill_438230.cpp
-  src/engine/438350_buf_cmp_438350.cpp
-  src/engine/438370_buf_sort_438370.cpp
-  src/engine/438390_buf_get_438390.cpp
-  src/engine/4383b0_buf_take_next_4383b0.cpp
+  src/engine/438350_ai_cand_compare.cpp
+  src/engine/438370_ai_cand_list_sort.cpp
+  src/engine/438390_ai_cand_list_selected_get.cpp
+  src/engine/4383b0_ai_cand_list_take_next.cpp
   src/engine/4383f0_buf_take_best_4383f0.cpp
   src/engine/4384c0_buf_reinsert_4384c0.cpp
   src/engine/4385d0_buf_plan_4385d0.cpp
   src/engine/4387a0_buf_flush_cmds_4387a0.cpp
-  src/engine/438950_gfx_blit_pal16_438950.cpp
-  src/engine/43aaa0_gfx_blit_key16_43aaa0.cpp
+  src/engine/438950_gfx_blit_pal16.cpp
+  src/engine/43aaa0_gfx_blit_key16.cpp
   src/engine/43abd0_surf_blend_43abd0.cpp
-  src/engine/43b500_bmp_write_43b500.cpp
-  src/engine/43b7b0_surf_save_bmp_43b7b0.cpp
-  src/engine/43b8d0_bldg_helper_43b8d0.cpp
+  src/engine/43b500_bmp_write.cpp
+  src/engine/43b7b0_surf_save_bmp.cpp
+  src/engine/43b8d0_building_init_fields.cpp
   src/engine/43b930_bldg_ctor.cpp
   src/engine/43b990_bldg_tu_43b990.cpp
   src/engine/43ba50_bldg_tu_43ba50.cpp
@@ -6296,94 +6308,94 @@ set_source_files_properties(
   src/engine/43bcd0_bldg_vslot4_43bcd0.cpp
   src/engine/43bda0_bldg_vslot6_43bda0.cpp
   src/engine/43bdc0_bldg_vslot11_43bdc0.cpp
-  src/engine/43be20_bldg_tu_43be20.cpp
-  src/engine/43be40_bldg_tu_43be40.cpp
+  src/engine/43be20_building_get_info.cpp
+  src/engine/43be40_building_info_ctor.cpp
   src/engine/43be80_bldg_tu_43be80.cpp
-  src/engine/43bf60_bldg_tu_43bf60.cpp
+  src/engine/43bf60_building_info_free_image.cpp
   src/engine/43bfa0_fn_43bfa0.cpp
   src/engine/43c160_file_thunk_43c160.cpp
-  src/engine/43c170_bldg_tu_43c170.cpp
-  src/engine/43c1c0_bldg_tu_43c1c0.cpp
-  src/engine/43c2b0_bldg_tu_43c2b0.cpp
-  src/engine/43c2e0_bldg_tu_43c2e0.cpp
-  src/engine/43c310_bldg_tu_43c310.cpp
+  src/engine/43c170_building_info_list_clear.cpp
+  src/engine/43c1c0_building_info_list_alloc.cpp
+  src/engine/43c2b0_building_info_list_get.cpp
+  src/engine/43c2e0_building_info_list_free_images.cpp
+  src/engine/43c310_building_info_list_find.cpp
   src/engine/43c360_bldg_tu_43c360.cpp
-  src/engine/43c390_bldg_tu_43c390.cpp
-  src/engine/43c430_bldg_tu_43c430.cpp
-  src/engine/43c480_bldg_tu_43c480.cpp
+  src/engine/43c390_building_info_list_add_entry.cpp
+  src/engine/43c430_building_info_list_append.cpp
+  src/engine/43c480_net_send_add_building.cpp
   src/engine/43c4e0_bldg_tu_43c4e0.cpp
   src/engine/43c500_bldg_tu_43c500.cpp
   src/engine/43d000_bldg_save_43d000.cpp
   src/engine/43d0a0_bldg_tu_43d0a0.cpp
   src/engine/43d1a0_bldg_place_43d1a0.cpp
   src/engine/43d1d0_bldg_thunk_43d1d0.cpp
-  src/engine/43d1e0_bldg_tu_43d1e0.cpp
-  src/engine/43d230_bldg_tu_43d230.cpp
-  src/engine/43d300_bldg_tu_43d300.cpp
-  src/engine/43d360_bldg_add_43d360.cpp
+  src/engine/43d1e0_building_requirements_clear.cpp
+  src/engine/43d230_building_requirements_alloc.cpp
+  src/engine/43d300_building_requirements_find.cpp
+  src/engine/43d360_building_requirements_set.cpp
   src/engine/43d490_bldg_link_43d490.cpp
-  src/engine/43d520_bldg_tu_43d520.cpp
+  src/engine/43d520_army_split_by_mask.cpp
   src/engine/43d6f0_bldg_clear_43d6f0.cpp
   src/engine/43d720_bldg_get_link_43d720.cpp
   src/engine/43d730_fn_43d730.cpp
   src/engine/43d8e0_bldg_thunk_43d8e0.cpp
   src/engine/43d8f0_bldg_tu_43d8f0.cpp
-  src/engine/43d900_bldg_tu_43d900.cpp
+  src/engine/43d900_building_record_static_init.cpp
   src/engine/43d910_bldg_tu_43d910.cpp
-  src/engine/43d920_bldg_atexit_43d920.cpp
+  src/engine/43d920_building_record_register_atexit.cpp
   src/engine/43d930_bldg_tu_43d930.cpp
   src/engine/43d940_bldg_thunk_43d940.cpp
   src/engine/43d950_bldg_tu_43d950.cpp
-  src/engine/43da60_bldg_chk_43da60.cpp
-  src/engine/43db60_bldg_chk2_43db60.cpp
+  src/engine/43da60_op_building_get_data_field.cpp
+  src/engine/43db60_building_set_data_field.cpp
   src/engine/43dbb0_bldg_get78_43dbb0.cpp
   src/engine/43dbd0_bldg_get7c_43dbd0.cpp
-  src/engine/43dbf0_bldg_tu_43dbf0.cpp
+  src/engine/43dbf0_net_send_destroy_building.cpp
   src/engine/43dc30_bldg_tu_43dc30.cpp
-  src/engine/43dcf0_bldg_unlink_43dcf0.cpp
-  src/engine/43dd50_bldg_rm_43dd50.cpp
-  src/engine/43dd80_bldg_findcity_43dd80.cpp
-  src/engine/43dde0_bldg_findcity2_43dde0.cpp
+  src/engine/43dcf0_net_handle_destroy_building.cpp
+  src/engine/43dd50_building_destroy_with_annexes.cpp
+  src/engine/43dd80_building_find_child.cpp
+  src/engine/43dde0_building_find_child_of_type.cpp
   src/engine/43de50_bldg_get_f80.cpp
   src/engine/43de60_bldg_is_kind13.cpp
-  src/engine/43de70_bldg_fwd48_43de70.cpp
-  src/engine/43de80_bldg_findcity3_43de80.cpp
+  src/engine/43de70_building_split_stationed_army.cpp
+  src/engine/43de80_building_find_child_of_type_alt.cpp
   src/engine/43e680_bldg_site_pos.cpp
-  src/engine/43e7b0_bldg_walk_43e7b0.cpp
-  src/engine/43e820_bldg_tu_43e820.cpp
-  src/engine/43e910_bldg_tu_43e910.cpp
-  src/engine/43eff0_bldg_tu_43eff0.cpp
+  src/engine/43e7b0_building_get_city.cpp
+  src/engine/43e820_building_check_upgrade_cost.cpp
+  src/engine/43e910_building_enum_possible.cpp
+  src/engine/43eff0_building_construct_or_upgrade.cpp
   src/engine/43f4e0_bldg_set_43f4e0.cpp
-  src/engine/440c00_bldg_tu_440c00.cpp
-  src/engine/440c80_bldg_native_440c80.cpp
-  src/engine/440e90_bldg_tu_440e90.cpp
+  src/engine/440c00_net_send_set_building_data.cpp
+  src/engine/440c80_net_handle_set_building_data.cpp
+  src/engine/440e90_building_barter_value.cpp
   src/engine/441000_bldg_vslot16_441000.cpp
-  src/engine/441350_bldg_tu_441350.cpp
-  src/engine/4414a0_bldg_chk_4414a0.cpp
-  src/engine/441570_misc_tu_441570.cpp
-  src/engine/4416d0_bldg_scan_4416d0.cpp
-  src/engine/441790_bldg_scan_441790.cpp
-  src/engine/441830_bldg_scan_441830.cpp
+  src/engine/441350_building_check_hire_cost.cpp
+  src/engine/4414a0_building_get_hire_cost_info.cpp
+  src/engine/441570_unit_type_get_maintenance_cost.cpp
+  src/engine/4416d0_building_enum_possible_units.cpp
+  src/engine/441790_building_enum_possible_mercenaries.cpp
+  src/engine/441830_building_enum_possible_trainees.cpp
   src/engine/4418d0_bldg_val_4418d0.cpp
-  src/engine/443280_bldg_chain_443280.cpp
-  src/engine/4435c0_bldg_act_4435c0.cpp
+  src/engine/443280_building_is_controlled_annex.cpp
+  src/engine/4435c0_building_hire_unit.cpp
   src/engine/443dc0_bldg_thunk_443dc0.cpp
   src/engine/443dd0_bldg_clear_579060.cpp
   src/engine/443de0_bldg_tu_443de0.cpp
   src/engine/443df0_bldg_fwd_43be40.cpp
-  src/engine/443e00_bldg_atexit_443e00.cpp
+  src/engine/443e00_building_info_register_atexit.cpp
   src/engine/443e10_bldg_sub_579088.cpp
   src/engine/443e20_bldg_thunk_443e20.cpp
   src/engine/443e30_bldg_init_579120.cpp
-  src/engine/443eb0_bldg_chk_443eb0.cpp
-  src/engine/443ed0_bldg_chk_443ed0.cpp
-  src/engine/443ef0_bldg_tu_443ef0.cpp
-  src/engine/4442d0_bldg_tu_4442d0.cpp
-  src/engine/445830_bldg_tu_445830.cpp
-  src/engine/446580_bldg_setowner_446580.cpp
+  src/engine/443eb0_building_info_set_data_field.cpp
+  src/engine/443ed0_building_info_get_data_field.cpp
+  src/engine/443ef0_building_info_pop_lookup_args.cpp
+  src/engine/4442d0_building_requirement_pop_lookup_args.cpp
+  src/engine/445830_building_check_build_cost.cpp
+  src/engine/446580_building_annexes_set_owner.cpp
   src/engine/446610_bldg_tu_446610.cpp
   src/engine/446be0_bldg_tu_446be0.cpp
-  src/engine/446d50_bldg_tu_446d50.cpp
+  src/engine/446d50_building_get_max_training_exp.cpp
   src/engine/446e90_bldg_get44_446e90.cpp
   src/engine/447360_bldg_switch_447360.cpp
   src/engine/4473e0_bldg_tu_4473e0.cpp
@@ -6393,11 +6405,11 @@ set_source_files_properties(
   src/engine/448550_bldg_sub_579084.cpp
   src/engine/448560_bldg_sub_579088b.cpp
   src/engine/448570_bldg_vslot19.cpp
-  src/engine/448590_bldg_dtor_448590.cpp
+  src/engine/448590_building_scalar_dtor.cpp
   src/engine/4485c0_bldg_helper_4485c0.cpp
   src/engine/448870_bldg_helper_448870.cpp
   src/engine/448a60_bldg_helper_448a60.cpp
-  src/engine/448c70_bldg_helper_448c70.cpp
+  src/engine/448c70_building_holy_gateway_effect.cpp
   src/engine/448e40_bldg_helper_448e40.cpp
   src/engine/448f50_grp_split_dead_448f50.cpp
   src/engine/449060_unit_group_status5_449060.cpp
@@ -6408,35 +6420,35 @@ set_source_files_properties(
   src/engine/4496d0_unit_group_status3_4496d0.cpp
   src/engine/449790_unit_group_status2_449790.cpp
   src/engine/449840_unit_group_status_449840.cpp
-  src/engine/4498d0_unit_cmd_allowed_4498d0.cpp
-  src/engine/449ab0_msg_send_ent_449ab0.cpp
-  src/engine/449b10_ent_apply_action_449b10.cpp
+  src/engine/4498d0_army_can_benefit_from_building.cpp
+  src/engine/449ab0_net_send_do_special_building.cpp
+  src/engine/449b10_net_handle_do_special_building.cpp
   src/engine/449f70_net_ctor_449f70.cpp
-  src/engine/449fd0_net_dtor_449fd0.cpp
-  src/engine/44a000_net_dtor_body_44a000.cpp
+  src/engine/449fd0_netsession_scalar_dtor.cpp
+  src/engine/44a000_netsession_dtor.cpp
   src/engine/44a010_net_vslot_44a010.cpp
-  src/engine/44a030_net_set_host_44a030.cpp
-  src/engine/44a050_net_find_tcp_44a050.cpp
-  src/engine/44a100_net_close_44a100.cpp
-  src/engine/44a160_net_create_player_44a160.cpp
+  src/engine/44a030_netsession_set_host_name.cpp
+  src/engine/44a050_netsession_select_tcp_provider.cpp
+  src/engine/44a100_netsession_close.cpp
+  src/engine/44a160_netsession_create_player_host.cpp
   src/engine/44a2f0_net_create_player_lobby_44a2f0.cpp
-  src/engine/44a460_net_create_lobby_44a460.cpp
-  src/engine/44a7c0_net_enum_sp_cb_44a7c0.cpp
-  src/engine/44a7f0_net_enum_providers_44a7f0.cpp
+  src/engine/44a460_netsession_lobby_connect.cpp
+  src/engine/44a7c0_netsession_enum_provider_callback.cpp
+  src/engine/44a7f0_netsession_enum_providers.cpp
   src/engine/44a820_net_add_provider_44a820.cpp
   src/engine/44a840_net_add_session_44a840.cpp
   src/engine/44a910_net_wait_event_44a910.cpp
-  src/engine/44a920_net_no_session_44a920.cpp
-  src/engine/44a930_net_cleanup_44a930.cpp
-  src/engine/44aa20_net_hresult_name_44aa20.cpp
-  src/engine/44ab50_net_enum_games_cb_44ab50.cpp
-  src/engine/44abc0_net_select_provider_44abc0.cpp
-  src/engine/44ac70_net_enum_players_cb_44ac70.cpp
-  src/engine/44acd0_net_get_computers_44acd0.cpp
-  src/engine/44af90_net_log_unhandled_44af90.cpp
-  src/engine/44b0a0_net_enum_sessions_44b0a0.cpp
-  src/engine/44b130_net_receive_44b130.cpp
-  src/engine/44b210_net_send_44b210.cpp
+  src/engine/44a920_netsession_is_disconnected.cpp
+  src/engine/44a930_netsession_cleanup.cpp
+  src/engine/44aa20_netsession_error_name.cpp
+  src/engine/44ab50_netsession_enum_games_callback.cpp
+  src/engine/44abc0_netsession_select_provider.cpp
+  src/engine/44ac70_netsession_enum_players_callback.cpp
+  src/engine/44acd0_netsession_get_network_computers.cpp
+  src/engine/44af90_netsession_log_unhandled_message.cpp
+  src/engine/44b0a0_netsession_enum_sessions.cpp
+  src/engine/44b130_netsession_receive_message.cpp
+  src/engine/44b210_netsession_send_message.cpp
   src/engine/44b440_army_thunk_44b440.cpp
   src/engine/44b450_army_stub_ret0_44b450.cpp
   src/engine/44b460_army_stub_105_44b460.cpp
@@ -6466,19 +6478,19 @@ set_source_files_properties(
   src/engine/44bdb0_army_sub_f14_44bdb0.cpp
   src/engine/44bdd0_army_set_f14.cpp
   src/engine/44c0c0_army_find_by_id_44c0c0.cpp
-  src/engine/44c120_army_find_by_name_44c120.cpp
-  src/engine/44c430_pool_alloc_node_44c430.cpp
+  src/engine/44c120_army_find_unit_by_name.cpp
+  src/engine/44c430_unit_modifier_pool_alloc_node.cpp
   src/engine/44c4b0_army_list_init_44c4b0.cpp
-  src/engine/44c510_army_save_virtual_44c510.cpp
-  src/engine/44c630_army_load_virtual_44c630.cpp
-  src/engine/44c7d0_army_load_default_44c7d0.cpp
-  src/engine/44c8f0_army_save_default_44c8f0.cpp
+  src/engine/44c510_virtual_army_save.cpp
+  src/engine/44c630_virtual_army_load.cpp
+  src/engine/44c7d0_virtual_army_load_default.cpp
+  src/engine/44c8f0_virtual_army_save_default.cpp
   src/engine/44d560_virtunits_map_44d560.cpp
   src/engine/44e700_city_tu_44e700.cpp
   src/engine/44e850_city_ctor.cpp
   src/engine/44e8c0_city_tu_44e8c0.cpp
   src/engine/44e9d0_city_tu_44e9d0.cpp
-  src/engine/44ea50_city_tu_44ea50.cpp
+  src/engine/44ea50_city_annexes_set_owner.cpp
   src/engine/44eb60_bldg_max_44eb60.cpp
   src/engine/44eb90_city_get_link.cpp
   src/engine/44eba0_bldg_clrflag_44eba0.cpp
@@ -6486,28 +6498,28 @@ set_source_files_properties(
   src/engine/44ec80_city_rank.cpp
   src/engine/44eca0_bldg_fwd2_44eca0.cpp
   src/engine/44ecc0_bldg_fwd1_44ecc0.cpp
-  src/engine/44ecd0_bldg_fwd4_44ecd0.cpp
+  src/engine/44ecd0_net_handle_add_capitol.cpp
   src/engine/44ecf0_city_tu_44ecf0.cpp
-  src/engine/44ede0_city_tu_44ede0.cpp
-  src/engine/44ee90_city_tu_44ee90.cpp
+  src/engine/44ede0_city_check_building_cost.cpp
+  src/engine/44ee90_city_set_building_level.cpp
   src/engine/44f180_city_ret1_8.cpp
-  src/engine/44f1c0_city_tu_44f1c0.cpp
-  src/engine/44f230_city_tu_44f230.cpp
-  src/engine/44f280_city_tu_44f280.cpp
-  src/engine/44f2a0_city_tu_44f2a0.cpp
-  src/engine/44f440_city_tu_44f440.cpp
-  src/engine/44f4a0_city_tu_44f4a0.cpp
-  src/engine/44f4e0_city_tu_44f4e0.cpp
+  src/engine/44f1c0_net_send_set_city_building.cpp
+  src/engine/44f230_net_send_set_city_building_data.cpp
+  src/engine/44f280_net_handle_set_city_building.cpp
+  src/engine/44f2a0_world_give_building.cpp
+  src/engine/44f440_net_handle_set_city_building_data.cpp
+  src/engine/44f4a0_net_send_destroy_city.cpp
+  src/engine/44f4e0_net_handle_destroy_city.cpp
   src/engine/44f510_city_tu_44f510.cpp
-  src/engine/44ffd0_city_tu_44ffd0.cpp
-  src/engine/450430_city_tu_450430.cpp
+  src/engine/44ffd0_net_handle_hire_unit.cpp
+  src/engine/450430_net_send_hire_unit.cpp
   src/engine/450490_city_tu_450490.cpp
   src/engine/450530_city_vslot19_450530.cpp
-  src/engine/450800_city_tu_450800.cpp
-  src/engine/451150_city_tu_451150.cpp
-  src/engine/4511a0_city_tu_4511a0.cpp
-  src/engine/4511f0_city_tu_4511f0.cpp
-  src/engine/4512b0_city_tu_4512b0.cpp
+  src/engine/450800_city_set_data_field.cpp
+  src/engine/451150_net_send_set_city_name.cpp
+  src/engine/4511a0_net_handle_set_city_name.cpp
+  src/engine/4511f0_net_send_set_city_data.cpp
+  src/engine/4512b0_net_handle_set_city_data.cpp
   src/engine/451340_city_vslot13_451340.cpp
   src/engine/451370_city_vslot5_451370.cpp
   src/engine/451500_city_on_place_451500.cpp
@@ -6516,56 +6528,56 @@ set_source_files_properties(
   src/engine/4516a0_city_tu_4516a0.cpp
   src/engine/4517a0_city_read_4517a0.cpp
   src/engine/4517e0_city_tu_4517e0.cpp
-  src/engine/451820_city_tu_451820.cpp
-  src/engine/4518d0_core_helper_4518d0.cpp
+  src/engine/451820_entity_list_next_city_of_player.cpp
+  src/engine/4518d0_entity_list_previous_city_of_player.cpp
   src/engine/451970_city_tu_451970.cpp
   src/engine/451ba0_city_set_6c.cpp
   src/engine/451bc0_city_get_6c.cpp
   src/engine/451bd0_city_clear_6c.cpp
-  src/engine/451d30_city_tu_451d30.cpp
+  src/engine/451d30_city_set_building_initiates.cpp
   src/engine/451da0_city_slot_fe0.cpp
-  src/engine/451dc0_city_tu_451dc0.cpp
+  src/engine/451dc0_net_send_set_city_initiates.cpp
   src/engine/451e10_city_tu_451e10.cpp
   src/engine/452310_city_vslot16_452310.cpp
-  src/engine/452410_city_tu_452410.cpp
-  src/engine/4526a0_city_tu_4526a0.cpp
+  src/engine/452410_city_enum_possible_buildings.cpp
+  src/engine/4526a0_city_enum_child_buildings.cpp
   src/engine/452a50_city_tu_452a50.cpp
-  src/engine/452c20_city_dtor_452c20.cpp
+  src/engine/452c20_city_scalar_dtor.cpp
   src/engine/452c50_mod_pool_static_452c50.cpp
-  src/engine/452ce0_city_helper_452ce0.cpp
-  src/engine/452d80_city_helper_452d80.cpp
-  src/engine/452e20_misc_tu_452e20.cpp
-  src/engine/452f30_city_helper_452f30.cpp
-  src/engine/452fc0_city_mod_add_452fc0.cpp
-  src/engine/453010_city_mod_apply_453010.cpp
-  src/engine/453070_city_mod_remove_453070.cpp
+  src/engine/452ce0_city_mod_read.cpp
+  src/engine/452d80_city_mod_write.cpp
+  src/engine/452e20_city_mod_list_read.cpp
+  src/engine/452f30_city_mod_list_write.cpp
+  src/engine/452fc0_city_mod_add.cpp
+  src/engine/453010_city_mod_enum.cpp
+  src/engine/453070_city_mod_remove.cpp
   src/engine/4530e0_city_release_chain.cpp
   src/engine/453120_city_unref_chain.cpp
-  src/engine/453190_city_mod_sum_453190.cpp
+  src/engine/453190_city_mod_sum.cpp
   src/engine/4531f0_city_cnt_static_4531f0.cpp
   src/engine/453240_city_tbl_static_453240.cpp
   src/engine/4532f0_city_q_static_4532f0.cpp
   src/engine/453a50_city_mod_pool_alloc_453a50.cpp
   src/engine/453ab0_game_cmd_453ab0.cpp
-  src/engine/453ac0_game_thunk_453ac0.cpp
+  src/engine/453ac0_view_city_to_world.cpp
   src/engine/453ad0_load_state_453ad0.cpp
-  src/engine/454030_core_helper_454030.cpp
-  src/engine/454200_fn_454200.cpp
-  src/engine/454410_game_camera_set_454410.cpp
-  src/engine/454480_hud_setup_454480.cpp
+  src/engine/454030_surface_draw_clipped_line.cpp
+  src/engine/454200_view_draw_tile_outline.cpp
+  src/engine/454410_view_faith_select_cleanup.cpp
+  src/engine/454480_view_faith_select_setup.cpp
   src/engine/4546e0_spell_slot_init_4546e0.cpp
   src/engine/454700_spell_tab_ctor_454700.cpp
-  src/engine/454780_spell_tab_append_454780.cpp
-  src/engine/4547d0_spell_find_by_id_4547d0.cpp
+  src/engine/454780_faith_selection_list_append.cpp
+  src/engine/4547d0_faith_selection_find_by_id.cpp
   src/engine/454ec0_spell_ent_lookup_454ec0.cpp
   src/engine/454fc0_ids_collect_454fc0.cpp
   src/engine/4550e0_spell_tbl_lookup_4550e0.cpp
   src/engine/455100_spell_slot_ctor_455100.cpp
   src/engine/455170_spell_slot_reset_455170.cpp
-  src/engine/4551a0_spell_dir_4551a0.cpp
-  src/engine/4551f0_spell_set_bytes_4551f0.cpp
-  src/engine/455210_spell_set_pair_455210.cpp
-  src/engine/455270_spell_set_ints_455270.cpp
+  src/engine/4551a0_city_battle_wall_direction.cpp
+  src/engine/4551f0_city_battle_set_wall_bytes.cpp
+  src/engine/455210_city_battle_set_wall_pieces.cpp
+  src/engine/455270_city_battle_set_gate_pieces.cpp
   src/engine/455290_spell_set_idx3_455290.cpp
   src/engine/4552b0_spell_slot_has_ent_4552b0.cpp
   src/engine/455320_ent_refresh5_455320.cpp
@@ -6585,25 +6597,25 @@ set_source_files_properties(
   src/engine/455d70_map_neighbour_avg_455d70.cpp
   src/engine/455e50_map_cell_set_dir_455e50.cpp
   src/engine/455ef0_map_cell_flags_455ef0.cpp
-  src/engine/455f70_wall_touch_455f70.cpp
-  src/engine/456370_map_update_rows_456370.cpp
+  src/engine/455f70_city_battle_place_wall.cpp
+  src/engine/456370_city_battle_block_vertical_cells.cpp
   src/engine/4563b0_map_loc_make_terrain.cpp
   src/engine/456460_loc_set_terrain_100000.cpp
   src/engine/456490_loc_set_terrain_1c0000.cpp
-  src/engine/4564b0_spawn_unit_4564b0.cpp
+  src/engine/4564b0_city_battle_place_gate.cpp
   src/engine/456670_cell_mask_edit_456670.cpp
   src/engine/456e70_touch_cells_456e70.cpp
   src/engine/456fe0_touch_cells2_456fe0.cpp
   src/engine/457150_combat_step_457150.cpp
-  src/engine/457660_gate_open_457660.cpp
-  src/engine/457970_place_check_457970.cpp
+  src/engine/457660_city_gate_open.cpp
+  src/engine/457970_city_gate_close.cpp
   src/engine/457b00_army_helper_457b00.cpp
   src/engine/457b60_grid_flag_457b60.cpp
   src/engine/458170_gate_state_not_7.cpp
   src/engine/459c40_map_loc_or_flags.cpp
   src/engine/45a080_bugkey_setup.cpp
   src/engine/45a090_cursor_reset_579458.cpp
-  src/engine/45a0a0_register_atexit_45a0b0.cpp
+  src/engine/45a0a0_bugkey_object_register_atexit.cpp
   src/engine/45a0b0_bugkeyenable_579458.cpp
   src/engine/45a0c0_cursor_init.cpp
   src/engine/45a0e0_set_pair_40.cpp
@@ -6613,9 +6625,9 @@ set_source_files_properties(
   src/engine/45a1c0_hex_step_offset.cpp
   src/engine/45a260_army_helper_45a260.cpp
   src/engine/45a360_dir_rotate_pair.cpp
-  src/engine/45a410_screen_to_grid_45a410.cpp
+  src/engine/45a410_view_relative_to_actual.cpp
   src/engine/45a620_grid_to_cell_45a620.cpp
-  src/engine/45a830_grid_to_screen_45a830.cpp
+  src/engine/45a830_view_actual_to_relative.cpp
   src/engine/45aa30_map_rotate_45aa30.cpp
   src/engine/45ac40_team_for_current.cpp
   src/engine/45ac60_team_of_army.cpp
@@ -6628,18 +6640,18 @@ set_source_files_properties(
   src/engine/45c9e0_combat_reload_45c9e0.cpp
   src/engine/45cdd0_combat_send_state_msg.cpp
   src/engine/45cea0_combat_pair_entities.cpp
-  src/engine/45cf70_combat_begin_msg_45cf70.cpp
+  src/engine/45cf70_combat_on_setup_message.cpp
   src/engine/45d090_rec_copy_45d090.cpp
-  src/engine/45d2e0_combat_setup_45d2e0.cpp
+  src/engine/45d2e0_combat_setup_battle.cpp
   src/engine/460440_unit_scan_spells_460440.cpp
   src/engine/4604f0_player_slot_register_4604f0.cpp
   src/engine/4605b0_scenario_start_4605b0.cpp
-  src/engine/460de0_send_msg_41_460de0.cpp
-  src/engine/460e40_send_msg_41_460e40.cpp
+  src/engine/460de0_send_go_countdown_message.cpp
+  src/engine/460e40_send_player_go_message.cpp
   src/engine/460eb0_player_mask_update_460eb0.cpp
   src/engine/460fb0_players_active_mask.cpp
   src/engine/461020_player_mask_message.cpp
-  src/engine/461a00_combat_tick_461a00.cpp
+  src/engine/461a00_combat_tick.cpp
   src/engine/461ec0_sync_first_live_unit.cpp
   src/engine/462be0_overlay_resume_522080.cpp
   src/engine/462c60_triple_init_462c60.cpp
@@ -6651,30 +6663,30 @@ set_source_files_properties(
   src/engine/462de0_list_init_462de0.cpp
   src/engine/462e10_list_reset_462e10.cpp
   src/engine/462e50_net_tick_462e50.cpp
-  src/engine/462fd0_save_load_int_462fd0.cpp
-  src/engine/462ff0_save_int_462ff0.cpp
+  src/engine/462fd0_save_load_int_field.cpp
+  src/engine/462ff0_save_write_int_field.cpp
   src/engine/463010_list_rebind_id.cpp
   src/engine/463080_list_find_id2.cpp
   src/engine/4630e0_list_find_id.cpp
-  src/engine/4675b0_flag_script_4675b0.cpp
+  src/engine/4675b0_script_enum_army_actions.cpp
   src/engine/467840_squad_mixed_state.cpp
   src/engine/4678a0_count_units_4205e0.cpp
-  src/engine/468320_mark_rect_468320.cpp
-  src/engine/468410_view_cone_468410.cpp
+  src/engine/468320_map_mark_retreat_rect.cpp
+  src/engine/468410_map_mark_retreat_arc.cpp
   src/engine/468df0_unit_class_468df0.cpp
-  src/engine/468f70_best_target_468f70.cpp
-  src/engine/469070_unit_set_mode_469070.cpp
+  src/engine/468f70_army_find_best_missile_target.cpp
+  src/engine/469070_army_auto_aim_missile.cpp
   src/engine/469a40_light_ctor_469a40.cpp
   src/engine/469ae0_light_offset_pos.cpp
-  src/engine/469b10_project_pt_469b10.cpp
+  src/engine/469b10_camera_project_point.cpp
   src/engine/469bf0_light_mul_matrices.cpp
-  src/engine/469c50_light_rot2_469c50.cpp
+  src/engine/469c50_camera_set_orientation.cpp
   src/engine/469cd0_light_set_rect_8.cpp
   src/engine/469d00_light_set_global3.cpp
   src/engine/469d30_light_set_dir_normalized.cpp
-  src/engine/469d80_light_rot_x_469d80.cpp
-  src/engine/469e00_light_rot_469e00.cpp
-  src/engine/469e80_light_rot_469e80.cpp
+  src/engine/469d80_camera_set_rotation_x.cpp
+  src/engine/469e00_camera_set_rotation_y.cpp
+  src/engine/469e80_camera_set_rotation_z.cpp
   src/engine/469f00_light_set_all_469f00.cpp
   src/engine/469f40_light_set_rect_18.cpp
   src/engine/469f70_light_load_preset_a.cpp
@@ -6686,29 +6698,29 @@ set_source_files_properties(
   src/engine/46b870_struct_init_46b870.cpp
   src/engine/46b8b0_copy_ctor_46b8b0.cpp
   src/engine/46ba20_pool_sub_10.cpp
-  src/engine/46ba30_pool_free_46ba30.cpp
+  src/engine/46ba30_container_slot_array_free.cpp
   src/engine/46ba80_pool_sub_54_tail.cpp
   src/engine/46ba90_imp_lookup_c.cpp
   src/engine/46bab0_imp_lookup_10.cpp
-  src/engine/46bad0_script_draw_slots_46bad0.cpp
+  src/engine/46bad0_container_draw_slots.cpp
   src/engine/46bfc0_script_str_46bfc0.cpp
   src/engine/46c1f0_script_val_46c1f0.cpp
-  src/engine/46c3f0_script_draw_46c3f0.cpp
+  src/engine/46c3f0_ui_text_item_draw.cpp
   src/engine/46c6e0_set_mode2_call_46d210.cpp
-  src/engine/46c700_mouse_event_46c700.cpp
+  src/engine/46c700_container_mouse_event.cpp
   src/engine/46c9d0_last_valid_slot.cpp
   src/engine/46ca20_count_slots_mask.cpp
   src/engine/46ca50_has_flagged_slot_ahead.cpp
-  src/engine/46cab0_find_slot_46cab0.cpp
+  src/engine/46cab0_container_find_drop_slot.cpp
   src/engine/46cca0_ctn_hit_46cca0.cpp
-  src/engine/46cd20_tab_click_46cd20.cpp
-  src/engine/46cf70_slots_fits_46cf70.cpp
+  src/engine/46cd20_container_slot_press.cpp
+  src/engine/46cf70_container_slot_accepts_item.cpp
   src/engine/46cfd0_ctn_compact_46cfd0.cpp
-  src/engine/46d030_tab_swap_46d030.cpp
-  src/engine/46d210_tab_place_46d210.cpp
+  src/engine/46d030_container_drop_swap_item.cpp
+  src/engine/46d210_container_drop_place_item.cpp
   src/engine/46d3c0_ctn_execrc_46d3c0.cpp
   src/engine/46da20_slot_release_46da20.cpp
-  src/engine/46da60_ctn_setfield_46da60.cpp
+  src/engine/46da60_container_set_data.cpp
   src/engine/46dff0_ctn_mark_46dff0.cpp
   src/engine/46e040_ctn_active_bits_46e040.cpp
   src/engine/46e080_ctn_probe_46e080.cpp
@@ -6720,11 +6732,11 @@ set_source_files_properties(
   src/engine/46f360_sigs_shutdown_46f360.cpp
   src/engine/46f3b0_sigs_vslot1_46f3b0.cpp
   src/engine/46f3e0_sigs_vslot19_46f3e0.cpp
-  src/engine/46f3f0_sigs2_open_46f3f0.cpp
+  src/engine/46f3f0_sigs_session_open.cpp
   src/engine/46f730_sigs_vslot17_46f730.cpp
   src/engine/46f750_sigs_vslot15_46f750.cpp
-  src/engine/46f760_sigs2_recv_46f760.cpp
-  src/engine/46f7c0_sigs2_send_46f7c0.cpp
+  src/engine/46f760_sigs_session_receive_message.cpp
+  src/engine/46f7c0_sigs_session_send_message.cpp
   src/engine/46faa0_sigs_vslot2_46faa0.cpp
   src/engine/46fad0_sigs_vslot7_46fad0.cpp
   src/engine/46fae0_sigs_slot11_46fae0.cpp
@@ -6739,187 +6751,187 @@ set_source_files_properties(
   src/engine/46fe60_sigs2_enum_46fe60.cpp
   src/engine/46ff30_sigs2_query_start_46ff30.cpp
   src/engine/46ff80_sigs2_find_join_46ff80.cpp
-  src/engine/470010_sigs2_join_470010.cpp
+  src/engine/470010_snet_session_join_listed_game.cpp
   src/engine/470090_sigs2_joined_470090.cpp
   src/engine/470110_sigs2_set_name_470110.cpp
   src/engine/4701c0_sigs2_set_cb_4701c0.cpp
   src/engine/4701f0_sigs2_failed_4701f0.cpp
-  src/engine/470210_sigs2_destroy_470210.cpp
-  src/engine/470240_snet_errname_470240.cpp
+  src/engine/470210_snet_session_destroy_library.cpp
+  src/engine/470240_snet_error_name.cpp
   src/engine/470420_net_cb_v10_470420.cpp
   src/engine/470450_net_cb_v11_470450.cpp
-  src/engine/470480_net_cb_player_join_470480.cpp
-  src/engine/4704a0_net_cb_player_leave_4704a0.cpp
+  src/engine/470480_snet_on_player_join.cpp
+  src/engine/4704a0_snet_on_player_leave.cpp
   src/engine/4704d0_pal_4704d0.cpp
   src/engine/470b20_sigs2_pick_470b20.cpp
-  src/engine/470bb0_dp_cb_true_470bb0.cpp
-  src/engine/470bc0_net_cb_create_470bc0.cpp
-  src/engine/470be0_dp_cb_true_470be0.cpp
-  src/engine/470bf0_dp_cb_true_470bf0.cpp
+  src/engine/470bb0_snet_callback_true7.cpp
+  src/engine/470bc0_snet_callback_create_game.cpp
+  src/engine/470be0_snet_callback_true8.cpp
+  src/engine/470bf0_snet_callback_true4.cpp
   src/engine/470c00_cb_log_470c00.cpp
-  src/engine/470c20_dp_cb_true_470c20.cpp
-  src/engine/470c30_dp_cb_false_470c30.cpp
+  src/engine/470c20_snet_callback_true3.cpp
+  src/engine/470c30_snet_callback_false5.cpp
   src/engine/470c40_sigs2_c40_470c40.cpp
   src/engine/470e00_sigs2_poll_cb_470e00.cpp
-  src/engine/470e30_sigs2_enum_470e30.cpp
-  src/engine/470f70_sigs2_log_msg_470f70.cpp
+  src/engine/470e30_snet_session_refresh_players.cpp
+  src/engine/470f70_snet_session_log_unprocessed_message.cpp
   src/engine/470fe0_sigs2_refresh_470fe0.cpp
-  src/engine/471010_sigs2_recv_471010.cpp
-  src/engine/471070_sigs2_send_471070.cpp
+  src/engine/471010_snet_session_receive_message.cpp
+  src/engine/471070_snet_session_send_message.cpp
   src/engine/471250_sigs2_arm_471250.cpp
   src/engine/4712b0_sigs2_sys_info_4712b0.cpp
   src/engine/4712e0_sigs2_set_a3cc_4712e0.cpp
-  src/engine/471300_sigs2_get_a3cc_471300.cpp
+  src/engine/471300_snet_session_get_resource_a.cpp
   src/engine/471310_sigs2_set_a3ec_471310.cpp
-  src/engine/471330_sigs2_get_a3ec_471330.cpp
+  src/engine/471330_snet_session_get_resource_b.cpp
   src/engine/471340_obj_set_clip_471340.cpp
   src/engine/471490_obj_blit_471490.cpp
-  src/engine/471540_wnd_get_rect_471540.cpp
+  src/engine/471540_widget_get_rect.cpp
   src/engine/471590_ctor_471590.cpp
-  src/engine/4717a0_surf_dtor_4717a0.cpp
+  src/engine/4717a0_tracked_surface_dtor.cpp
   src/engine/4717b0_dt_4717b0.cpp
   src/engine/4718b0_obj_free170_4718b0.cpp
-  src/engine/4718d0_obj_set_flag_4718d0.cpp
-  src/engine/471900_ui_fits_471900.cpp
+  src/engine/4718d0_cursor_set_visible.cpp
+  src/engine/471900_cursor_drag_box_active.cpp
   src/engine/471950_ui_frame_471950.cpp
-  src/engine/472260_ui_boxes_472260.cpp
-  src/engine/4722d0_ui_set_pos_4722d0.cpp
+  src/engine/472260_cursor_overlay_erase.cpp
+  src/engine/4722d0_cursor_set_position.cpp
   src/engine/4726d0_ui_buf_reset_4726d0.cpp
   src/engine/472700_ui_set_472700.cpp
-  src/engine/472720_ui_redraw_472720.cpp
-  src/engine/472740_ui_set_cursor_472740.cpp
-  src/engine/4727b0_ui_attach_imp_4727b0.cpp
-  src/engine/472ac0_ui_mark_472ac0.cpp
-  src/engine/472b10_ui_release_472b10.cpp
+  src/engine/472720_cursor_redraw.cpp
+  src/engine/472740_cursor_set_type.cpp
+  src/engine/4727b0_cursor_load_imp.cpp
+  src/engine/472ac0_drag_box_start.cpp
+  src/engine/472b10_drag_box_stop.cpp
   src/engine/472b80_ui_drag_472b80.cpp
-  src/engine/472bf0_ui_addr_472bf0.cpp
+  src/engine/472bf0_drag_box_rect_pointer.cpp
   src/engine/472df0_kind_code_472df0.cpp
-  src/engine/472f90_tip_place_472f90.cpp
-  src/engine/473510_tip_layout_473510.cpp
-  src/engine/473790_ui_set_pending_473790.cpp
+  src/engine/472f90_tooltip_compute_position.cpp
+  src/engine/473510_tooltip_build_surface.cpp
+  src/engine/473790_tooltip_set_pending.cpp
   src/engine/473870_ui_push_473870.cpp
-  src/engine/473930_ui_state3_473930.cpp
-  src/engine/473990_ui_state0_473990.cpp
-  src/engine/4739e0_ui_tick_4739e0.cpp
-  src/engine/473a40_ui_set_rect_473a40.cpp
-  src/engine/4747d0_ui_move_cursor_4747d0.cpp
-  src/engine/474a60_ui_get_cursor_474a60.cpp
-  src/engine/474a90_ui_set_cursor2_474a90.cpp
-  src/engine/474ad0_ui_show_cursor_474ad0.cpp
-  src/engine/474af0_ui_arrow_cursor_474af0.cpp
+  src/engine/473930_tooltip_hide.cpp
+  src/engine/473990_tooltip_reset.cpp
+  src/engine/4739e0_tooltip_tick.cpp
+  src/engine/473a40_tooltip_set_borders.cpp
+  src/engine/4747d0_cursor_warp.cpp
+  src/engine/474a60_cursor_save_state.cpp
+  src/engine/474a90_cursor_restore_state.cpp
+  src/engine/474ad0_cursor_show_system.cpp
+  src/engine/474af0_cursor_show_wait.cpp
   src/engine/474de0_vec4_ctor_474de0.cpp
   src/engine/474e00_vec4_copy_474e00.cpp
   src/engine/474e40_rec9_init_474e40.cpp
-  src/engine/474e70_pix_unpack_474e70.cpp
-  src/engine/474ee0_pix_pack_474ee0.cpp
-  src/engine/474f30_pix_detect_474f30.cpp
-  src/engine/4750b0_gfx_make_surface_4750b0.cpp
-  src/engine/4751e0_gfx_init_4751e0.cpp
-  src/engine/475360_gfx_vcall_475360.cpp
-  src/engine/475370_gfx_free_475370.cpp
-  src/engine/4753d0_gfx_4753d0.cpp
-  src/engine/4754c0_gfx_lock_4754c0.cpp
-  src/engine/475580_lighting_475580.cpp
-  src/engine/4755a0_gfx_unlock_4755a0.cpp
-  src/engine/4755e0_gfx_lock_4755e0.cpp
-  src/engine/4756a0_lighting_4756a0.cpp
-  src/engine/4756c0_gfx_unlock_4756c0.cpp
-  src/engine/4756f0_check_4756f0.cpp
-  src/engine/475710_ddraw_error_string_475710.cpp
-  src/engine/476010_clip_476010.cpp
-  src/engine/476270_clip_add_476270.cpp
-  src/engine/476980_ui_blit_476980.cpp
-  src/engine/476c20_gfx_flush_dirty_476c20.cpp
-  src/engine/476e10_rects_copy_476e10.cpp
-  src/engine/476f70_sort_476f70.cpp
-  src/engine/476f90_clear_476f90.cpp
+  src/engine/474e70_pixel16_to_rgb.cpp
+  src/engine/474ee0_rgb_to_pixel16.cpp
+  src/engine/474f30_display_detect_pixel_format.cpp
+  src/engine/4750b0_display_create_offscreen_surface.cpp
+  src/engine/4751e0_display_init_directdraw.cpp
+  src/engine/475360_display_restore_primary.cpp
+  src/engine/475370_display_shutdown.cpp
+  src/engine/4753d0_display_present_back_buffer.cpp
+  src/engine/4754c0_display_lock_back_buffer.cpp
+  src/engine/475580_tracked_static_surface_a_dtor.cpp
+  src/engine/4755a0_display_unlock_back_buffer.cpp
+  src/engine/4755e0_display_lock_render_buffer.cpp
+  src/engine/4756a0_tracked_static_surface_b_dtor.cpp
+  src/engine/4756c0_display_unlock_render_buffer.cpp
+  src/engine/4756f0_ddraw_check_result.cpp
+  src/engine/475710_ddraw_error_string.cpp
+  src/engine/476010_dirty_region_add_rect.cpp
+  src/engine/476270_dirty_region_merge_rect.cpp
+  src/engine/476980_display_blit_dirty_rects.cpp
+  src/engine/476c20_display_flush_dirty.cpp
+  src/engine/476e10_dirty_region_copy.cpp
+  src/engine/476f70_dirty_region_sort.cpp
+  src/engine/476f90_dirty_region_clear_fields.cpp
   src/engine/476fb0_clip_476fb0.cpp
   src/engine/477010_clip_sub_477010.cpp
-  src/engine/477910_rl_477910.cpp
+  src/engine/477910_dirty_region_draw_outlines.cpp
   src/engine/4779b0_rect_menu_4779b0.cpp
-  src/engine/477c10_rl_477c10.cpp
+  src/engine/477c10_dirty_region_remove_at.cpp
   src/engine/477c70_launch_dpstub_477c70.cpp
   src/engine/477dd0_dp_conn_name_477dd0.cpp
   src/engine/477f20_t3_477f20.cpp
   src/engine/477f40_t3_477f40.cpp
-  src/engine/477f50_t3_477f50.cpp
-  src/engine/477fa0_t3_alloc_477fa0.cpp
-  src/engine/478070_vec_478070.cpp
-  src/engine/4780e0_mgr_ctor_4780e0.cpp
+  src/engine/477f50_sound_queue_free_entries.cpp
+  src/engine/477fa0_sound_queue_alloc.cpp
+  src/engine/478070_sound_queue_add.cpp
+  src/engine/4780e0_sound_manager_ctor.cpp
   src/engine/478320_snd_478320.cpp
-  src/engine/4783d0_snd_4783d0.cpp
-  src/engine/478410_snd_478410.cpp
-  src/engine/4784f0_s2_4784f0.cpp
-  src/engine/478570_snd_load_478570.cpp
+  src/engine/4783d0_sound_manager_init_directsound.cpp
+  src/engine/478410_sound_manager_shutdown.cpp
+  src/engine/4784f0_sound_find_free_channel.cpp
+  src/engine/478570_sound_load_wav_buffer.cpp
   src/engine/478900_t3_478900.cpp
   src/engine/478910_t3_478910.cpp
-  src/engine/478920_snd_478920.cpp
+  src/engine/478920_sound_stop_owner_channels.cpp
   src/engine/478990_army_helper_478990.cpp
-  src/engine/478a20_snd_478a20.cpp
-  src/engine/478a70_snd_alloc_c_478a70.cpp
-  src/engine/478b80_snd_478b80.cpp
+  src/engine/478a20_sound_stop_all_channels.cpp
+  src/engine/478a70_sound_load_dynamic.cpp
+  src/engine/478b80_sound_load_static.cpp
   src/engine/478c00_snd_play_478c00.cpp
-  src/engine/478ec0_dserr_478ec0.cpp
-  src/engine/478f60_snd_478f60.cpp
-  src/engine/478fb0_slots_478fb0.cpp
-  src/engine/478ff0_snd_478ff0.cpp
-  src/engine/479050_slot_479050.cpp
-  src/engine/4794b0_snd_4794b0.cpp
-  src/engine/479640_snd_479640.cpp
-  src/engine/479a00_snd_479a00.cpp
-  src/engine/479b40_sf_479b40.cpp
-  src/engine/479c30_sf_479c30.cpp
-  src/engine/479d10_snd_479d10.cpp
+  src/engine/478ec0_sound_log_directsound_error.cpp
+  src/engine/478f60_sound_subtract_buffer_bytes.cpp
+  src/engine/478fb0_sound_release_static_slots.cpp
+  src/engine/478ff0_sound_release_idle_dynamic_slots.cpp
+  src/engine/479050_sound_release_slot.cpp
+  src/engine/4794b0_sound_play_smart.cpp
+  src/engine/479640_music_fade_out.cpp
+  src/engine/479a00_music_set_volume.cpp
+  src/engine/479b40_sound_set_effects_volume.cpp
+  src/engine/479c30_sound_set_speech_volume.cpp
+  src/engine/479d10_sound_set_ambient_volume.cpp
   src/engine/47a730_e_47a730.cpp
   src/engine/47a770_e_47a770.cpp
-  src/engine/47a7b0_snd_47a7b0.cpp
-  src/engine/47a830_snd_47a830.cpp
-  src/engine/47a8b0_snd_rand_pan_47a8b0.cpp
-  src/engine/47ac30_e_47ac30.cpp
-  src/engine/47aea0_a_47aea0.cpp
-  src/engine/47aed0_snd_47aed0.cpp
-  src/engine/47af50_map_dominant_terrain_47af50.cpp
+  src/engine/47a7b0_sound_stop_ambient_loop.cpp
+  src/engine/47a830_sound_play_ambient_loop.cpp
+  src/engine/47a8b0_sound_play_ambient_effect_random_pan.cpp
+  src/engine/47ac30_ambient_list_add.cpp
+  src/engine/47aea0_sound_set_terrain_ambience.cpp
+  src/engine/47aed0_sound_ambient_tick.cpp
+  src/engine/47af50_map_update_terrain_ambience.cpp
   src/engine/47b490_b_47b490.cpp
-  src/engine/47b4b0_bb_47b4b0.cpp
+  src/engine/47b4b0_edit_mode_set.cpp
   src/engine/47b500_b0_47b500.cpp
-  src/engine/47b520_b5_47b520.cpp
-  src/engine/47b560_b6_47b560.cpp
-  src/engine/47b570_rn_47b570.cpp
-  src/engine/47b6d0_rn_47b6d0.cpp
-  src/engine/47b7b0_rn_47b7b0.cpp
+  src/engine/47b520_edit_input_enable.cpp
+  src/engine/47b560_edit_input_disable.cpp
+  src/engine/47b570_edit_input_handle_mouse.cpp
+  src/engine/47b6d0_edit_input_gesture_code.cpp
+  src/engine/47b7b0_edit_input_get_data.cpp
   src/engine/47b920_mouse_capture_47b920.cpp
   src/engine/47bd20_lq_47bd20.cpp
   src/engine/47bd80_lq_47bd80.cpp
-  src/engine/47be20_l2_47be20.cpp
-  src/engine/47be80_lq_47be80.cpp
-  src/engine/47bf30_l1_47bf30.cpp
-  src/engine/47bf70_l2_47bf70.cpp
-  src/engine/47bfb0_l1_47bfb0.cpp
-  src/engine/47bfe0_l2_47bfe0.cpp
-  src/engine/47c010_l2_47c010.cpp
-  src/engine/47c040_army_place_47c040.cpp
+  src/engine/47be20_path_job_queues_init.cpp
+  src/engine/47be80_path_job_submit_request.cpp
+  src/engine/47bf30_path_job_has_request.cpp
+  src/engine/47bf70_path_job_has_result.cpp
+  src/engine/47bfb0_path_job_pop_request.cpp
+  src/engine/47bfe0_path_job_push_result.cpp
+  src/engine/47c010_path_job_pop_result.cpp
+  src/engine/47c040_path_worker_compute_move.cpp
   src/engine/47c280_lq_47c280.cpp
   src/engine/47c350_tail_47c350.cpp
   src/engine/47c370_path_47c370.cpp
-  src/engine/47c4b0_l2_47c4b0.cpp
-  src/engine/47c520_l3_47c520.cpp
+  src/engine/47c4b0_path_job_queues_drain.cpp
+  src/engine/47c520_path_worker_start_thread.cpp
   src/engine/47c570_pk_47c570.cpp
   src/engine/47c610_com_47c610.cpp
-  src/engine/47c6e0_com_47c6e0.cpp
-  src/engine/47c7e0_l3_47c7e0.cpp
-  src/engine/47c800_th_47c800.cpp
+  src/engine/47c6e0_path_request_submit.cpp
+  src/engine/47c7e0_path_job_take_result.cpp
+  src/engine/47c800_path_worker_thread.cpp
   src/engine/47c8b0_com_47c8b0.cpp
   src/engine/47ca20_cls7_init.cpp
   src/engine/47ca70_cls7_ctor.cpp
   src/engine/47cb00_cls7_tu_47cb00.cpp
   src/engine/47cb50_cls7_tu_47cb50.cpp
-  src/engine/47cbd0_cls7_tu_47cbd0.cpp
-  src/engine/47cc00_cls7_tu_47cc00.cpp
-  src/engine/47cc50_cls7_tu_47cc50.cpp
+  src/engine/47cbd0_follower_pool_alloc.cpp
+  src/engine/47cc00_follower_create.cpp
+  src/engine/47cc50_follower_pool_release.cpp
   src/engine/47cc70_cls7_tu_47cc70.cpp
   src/engine/47ccd0_cls7_write_47ccd0.cpp
   src/engine/47cda0_cls7_read_47cda0.cpp
-  src/engine/47cdd0_cls7_tu_47cdd0.cpp
+  src/engine/47cdd0_follower_load_fields.cpp
   src/engine/47cea0_cls7_vslot10_47cea0.cpp
   src/engine/47ced0_cls7_tu_47ced0.cpp
   src/engine/47d1a0_cls7_on_place_47d1a0.cpp
@@ -6928,7 +6940,7 @@ set_source_files_properties(
   src/engine/47d630_cls7_tu_47d630.cpp
   src/engine/47d680_cls7_nonnull.cpp
   src/engine/47d690_cls7_vslot11_47d690.cpp
-  src/engine/47d8a0_cls7_tu_47d8a0.cpp
+  src/engine/47d8a0_follower_turn_toward_facing.cpp
   src/engine/47d900_cls7_vslot6_47d900.cpp
   src/engine/47e100_cls7_vslot1_47e100.cpp
   src/engine/47e170_cls7_vslot2_47e170.cpp
@@ -6939,81 +6951,81 @@ set_source_files_properties(
   src/engine/47e570_cls7_vslot13_47e570.cpp
   src/engine/47e900_cls7_tu_47e900.cpp
   src/engine/47e910_cls7_clear_58340c.cpp
-  src/engine/47e920_cls7_tu_47e920.cpp
-  src/engine/47e930_cls7_tu_47e930.cpp
+  src/engine/47e920_follower_pool_register_atexit.cpp
+  src/engine/47e930_follower_pool_destroy.cpp
   src/engine/47e980_cls7_ret1.cpp
-  src/engine/47e990_cls7_dtor_47e990.cpp
-  src/engine/47e9c0_cls7_helper_47e9c0.cpp
+  src/engine/47e990_follower_scalar_dtor.cpp
+  src/engine/47e9c0_follower_pool_take.cpp
   src/engine/47ea50_t_ctor_47ea50.cpp
   src/engine/47eb20_t_47eb20.cpp
-  src/engine/47eb90_sprite_bbox_47eb90.cpp
-  src/engine/47edc0_fnt_47edc0.cpp
-  src/engine/47ee90_fnt_47ee90.cpp
-  src/engine/47ef30_t_47ef30.cpp
-  src/engine/47efd0_pal_nearest_47efd0.cpp
+  src/engine/47eb90_font_measure_glyph.cpp
+  src/engine/47edc0_font_collect_letters.cpp
+  src/engine/47ee90_font_line_break_length.cpp
+  src/engine/47ef30_font_text_width.cpp
+  src/engine/47efd0_font_surface_nearest_color.cpp
   src/engine/47f0a0_font_draw_47f0a0.cpp
-  src/engine/47f230_text_wrap_47f230.cpp
-  src/engine/47f420_ui_text_fits_47f420.cpp
+  src/engine/47f230_font_draw_wrapped_text.cpp
+  src/engine/47f420_font_text_fits_height.cpp
   src/engine/47f4e0_ui_rec_init_47f4e0.cpp
   src/engine/47f510_ui_counter_dec_47f510.cpp
   src/engine/47f520_game_state_ctor_47f520.cpp
   src/engine/47fa40_dtor_47fa40.cpp
   src/engine/47fd20_game_reset_subs_47fd20.cpp
   src/engine/47fde0_net_post_pkt24_47fde0.cpp
-  src/engine/47fe30_net_post_pkt23_47fe30.cpp
-  src/engine/47fe80_net_post_pkt02_47fe80.cpp
-  src/engine/47fed0_net_post_pkt03_47fed0.cpp
-  src/engine/47ff70_net_post_pkt04_47ff70.cpp
-  src/engine/47ffc0_net_post_pkt05_47ffc0.cpp
-  src/engine/480010_net_post_pkt06_480010.cpp
+  src/engine/47fe30_send_paint_elevation_packet.cpp
+  src/engine/47fe80_send_set_terrain_packet.cpp
+  src/engine/47fed0_send_add_unit_packet.cpp
+  src/engine/47ff70_send_switch_units_packet.cpp
+  src/engine/47ffc0_send_switch_commanders_packet.cpp
+  src/engine/480010_send_set_unit_commander_packet.cpp
   src/engine/480060_net_post_pkt18_480060.cpp
-  src/engine/4800a0_net_post_pkt20_4800a0.cpp
-  src/engine/480130_army_add_480130.cpp
-  src/engine/4805b0_net_recv_dispatch_4805b0.cpp
+  src/engine/4800a0_send_request_game_packet.cpp
+  src/engine/480130_army_add_unit_at.cpp
+  src/engine/4805b0_net_on_add_unit.cpp
   src/engine/480620_net_recv_army_cmd_480620.cpp
   src/engine/480650_net_recv_army_cmd_480650.cpp
   src/engine/480680_net_recv_army_cmd_480680.cpp
-  src/engine/4806b0_net_move_request_4806b0.cpp
-  src/engine/480850_net_pack_nibbles_480850.cpp
+  src/engine/4806b0_send_move_army_packet.cpp
+  src/engine/480850_send_move_packet_packed.cpp
   src/engine/4808e0_unit_sync_4808e0.cpp
-  src/engine/480f10_net_recv_stop_army_480f10.cpp
-  src/engine/480f50_net_recv_end_turn_480f50.cpp
-  src/engine/480f70_net_end_turn_480f70.cpp
+  src/engine/480f10_net_on_stop_army.cpp
+  src/engine/480f50_net_on_end_turn.cpp
+  src/engine/480f70_turn_end_for_player.cpp
   src/engine/481020_time_place_unit_481020.cpp
   src/engine/481240_time_scan_481240.cpp
-  src/engine/481290_time_next_live_player_481290.cpp
+  src/engine/481290_turn_advance_to_next_player.cpp
   src/engine/481510_time_next_player_481510.cpp
-  src/engine/481590_time_get_slot_481590.cpp
-  src/engine/4815b0_time_set_slot_4815b0.cpp
+  src/engine/481590_line_of_sight_setting_get.cpp
+  src/engine/4815b0_line_of_sight_setting_set.cpp
   src/engine/481610_time_set_view_481610.cpp
-  src/engine/481800_time_reset_slots_481800.cpp
-  src/engine/481820_game_init_slots_481820.cpp
-  src/engine/4819c0_net_post_pkt42_4819c0.cpp
+  src/engine/481800_players_init_records.cpp
+  src/engine/481820_game_new_init_players.cpp
+  src/engine/4819c0_send_tick_time_packet.cpp
   src/engine/481a10_time_set_tick_481a10.cpp
   src/engine/481a30_end_turn_slots_481a30.cpp
   src/engine/481b40_all_ready_481b40.cpp
   src/engine/481c20_net_chk_pair_481c20.cpp
   src/engine/481e40_chk_event_481e40.cpp
-  src/engine/481f10_time_stamp_481f10.cpp
+  src/engine/481f10_turn_timer_start.cpp
   src/engine/481f40_time_accum_481f40.cpp
   src/engine/481f80_net_can_act_481f80.cpp
-  src/engine/482020_time_left_banner_482020.cpp
+  src/engine/482020_turn_timer_update_and_banner.cpp
   src/engine/482180_time_players_idle_482180.cpp
   src/engine/482230_main_tick_482230.cpp
   src/engine/482760_time_wait_turn_482760.cpp
   src/engine/482800_net_xfer_start_482800.cpp
   src/engine/482830_net_xfer_cmd_482830.cpp
-  src/engine/4828d0_net_xfer_done_4828d0.cpp
+  src/engine/4828d0_net_on_transfer_complete.cpp
   src/engine/4829b0_net_set_player_4829b0.cpp
   src/engine/482a20_net_set_ready_482a20.cpp
   src/engine/482ac0_state_find.cpp
   src/engine/482af0_save_game_482af0.cpp
-  src/engine/483010_file_open_hdr_483010.cpp
-  src/engine/483120_load_game_483120.cpp
-  src/engine/4839a0_file_write_hdr_4839a0.cpp
-  src/engine/483a10_file_read_hdr_483a10.cpp
-  src/engine/483ba0_time_phase_gate_483ba0.cpp
-  src/engine/483be0_map_remove_entity_483be0.cpp
+  src/engine/483010_save_file_read_header_only.cpp
+  src/engine/483120_load_game_from_file.cpp
+  src/engine/4839a0_save_header_write.cpp
+  src/engine/483a10_save_header_read.cpp
+  src/engine/483ba0_game_view_switch_if_not_combat.cpp
+  src/engine/483be0_map_delete_entity.cpp
   src/engine/483c50_net_player_stat_483c50.cpp
   src/engine/483c90_net_player_set_483c90.cpp
   src/engine/483cd0_net_xfer_clear_483cd0.cpp
@@ -7024,54 +7036,54 @@ set_source_files_properties(
   src/engine/483f30_net_xfer_ack_483f30.cpp
   src/engine/483fe0_net_post_pkt61_483fe0.cpp
   src/engine/484030_net_xfer_cancel_484030.cpp
-  src/engine/484050_net_post_pkt60_484050.cpp
+  src/engine/484050_send_autoplay_packet.cpp
   src/engine/484090_net_all_ready_484090.cpp
-  src/engine/484140_net_post_pkt4c_484140.cpp
-  src/engine/4841b0_net_post_pkt51_4841b0.cpp
-  src/engine/484220_net_post_pkt52_484220.cpp
+  src/engine/484140_send_start_game_seed_packet.cpp
+  src/engine/4841b0_send_computers_assigned_packet.cpp
+  src/engine/484220_send_game_started_packet.cpp
   src/engine/4842b0_net_reset_turn_4842b0.cpp
   src/engine/484360_net_apply_turn_484360.cpp
   src/engine/4843b0_net_xfer_set_4843b0.cpp
   src/engine/4843d0_net_begin_turn_4843d0.cpp
-  src/engine/4849a0_net_set_name_4849a0.cpp
-  src/engine/484a20_net_set_name2_484a20.cpp
-  src/engine/484aa0_player_set_flag2_484aa0.cpp
-  src/engine/484dc0_set_phase_flag_484dc0.cpp
-  src/engine/484e10_get_phase_flag_484e10.cpp
-  src/engine/484f40_net_pop_unit_484f40.cpp
+  src/engine/4849a0_combat_tileset_set.cpp
+  src/engine/484a20_map_tileset_set.cpp
+  src/engine/484aa0_player_set_ready_flag.cpp
+  src/engine/484dc0_game_pause_set.cpp
+  src/engine/484e10_game_pause_get.cpp
+  src/engine/484f40_players_enum_active.cpp
   src/engine/485080_state_lookup_army.cpp
-  src/engine/4852e0_ref_id_4852e0.cpp
+  src/engine/4852e0_army_ref_id.cpp
   src/engine/4853b0_static_init_4853b0.cpp
   src/engine/4853c0_static_ctor_4853c0.cpp
   src/engine/4853d0_static_atexit_4853d0.cpp
   src/engine/4853e0_static_dtor_4853e0.cpp
   src/engine/485400_state_lookup_bldg.cpp
   src/engine/485460_state_lookup_city.cpp
-  src/engine/485550_file_save_485550.cpp
-  src/engine/4855c0_file_load_4855c0.cpp
+  src/engine/485550_scenario_map_save.cpp
+  src/engine/4855c0_scenario_map_load.cpp
   src/engine/485670_units_load_485670.cpp
-  src/engine/485c90_file_load2_485c90.cpp
+  src/engine/485c90_scenario_map_change.cpp
   src/engine/4869d0_net_pop_unit2_4869d0.cpp
   src/engine/486b40_init_slot_486b40.cpp
   src/engine/486b60_init_slot2_486b60.cpp
-  src/engine/486b80_arr_alloc_486b80.cpp
-  src/engine/486c50_arr_push_486c50.cpp
-  src/engine/486d30_tab_toggle_486d30.cpp
-  src/engine/486d90_tab_get_486d90.cpp
+  src/engine/486b80_help_panels_allocate.cpp
+  src/engine/486c50_help_panels_add.cpp
+  src/engine/486d30_help_panels_toggle_check.cpp
+  src/engine/486d90_help_panels_get_check.cpp
   src/engine/486dd0_helppanels_uncheck_486dd0.cpp
-  src/engine/487220_file_save_cfg_487220.cpp
+  src/engine/487220_config_save.cpp
   src/engine/487590_prog_ctor_487590.cpp
-  src/engine/4875f0_prog_close_4875f0.cpp
-  src/engine/487610_prog_begin_487610.cpp
-  src/engine/487650_prog_step_487650.cpp
-  src/engine/4876b0_prog_end_4876b0.cpp
-  src/engine/4876c0_prog_post_4876c0.cpp
-  src/engine/487730_prog_tick_487730.cpp
+  src/engine/4875f0_progress_bar_close.cpp
+  src/engine/487610_progress_bar_begin.cpp
+  src/engine/487650_progress_bar_step.cpp
+  src/engine/4876b0_progress_bar_finish.cpp
+  src/engine/4876c0_progress_bar_report_to_script.cpp
+  src/engine/487730_progress_bar_step_from_file.cpp
   src/engine/487b10_next_active_487b10.cpp
-  src/engine/487d50_army_reenter_487d50.cpp
-  src/engine/487dc0_net_post_pkt56_487dc0.cpp
-  src/engine/487e10_army_merge_487e10.cpp
-  src/engine/487e80_net_post_pkt57_487e80.cpp
+  src/engine/487d50_army_reenter_building.cpp
+  src/engine/487dc0_send_army_reenter_packet.cpp
+  src/engine/487e10_army_merge_by_ids.cpp
+  src/engine/487e80_send_army_merge_packet.cpp
   src/engine/487ed0_dialog_layout_487ed0.cpp
   src/engine/488540_net_apply_cmd_488540.cpp
   src/engine/4885e0_net_apply_cmd2_4885e0.cpp
@@ -7079,216 +7091,216 @@ set_source_files_properties(
   src/engine/488640_clear_pairs_488640.cpp
   src/engine/488660_set_pair_488660.cpp
   src/engine/489260_sprites_load_factory_489260.cpp
-  src/engine/489560_file_load3_489560.cpp
-  src/engine/4896c0_clear_slots_4896c0.cpp
-  src/engine/4896e0_set_slot_4896e0.cpp
-  src/engine/489710_get_slot_489710.cpp
-  src/engine/489950_dec_counter_489950.cpp
+  src/engine/489560_scenario_scan_placeholders_file.cpp
+  src/engine/4896c0_reserved_ints_clear.cpp
+  src/engine/4896e0_reserved_int_set.cpp
+  src/engine/489710_reserved_int_get.cpp
+  src/engine/489950_counter_5788c8_dec.cpp
   src/engine/489960_init_cell_489960.cpp
-  src/engine/489a30_net_enqueue_489a30.cpp
-  src/engine/489b50_tab_ptr_489b50.cpp
-  src/engine/489b70_net_dispatch_489b70.cpp
-  src/engine/489ee0_cmp_events_489ee0.cpp
+  src/engine/489a30_net_packet_send_to_player.cpp
+  src/engine/489b50_net_packet_type_length.cpp
+  src/engine/489b70_net_packet_send.cpp
+  src/engine/489ee0_net_packet_compare_order.cpp
   src/engine/489ff0_net_fix_deadlines_489ff0.cpp
-  src/engine/48a080_player_mark_48a080.cpp
+  src/engine/48a080_player_mark_end_turn_pending.cpp
   src/engine/48a0e0_net_watch_48a0e0.cpp
-  src/engine/48a1b0_net_step_all_48a1b0.cpp
+  src/engine/48a1b0_net_process_messages.cpp
   src/engine/48a340_net_replay_msgs_48a340.cpp
-  src/engine/48a400_net_role_48a400.cpp
-  src/engine/48a450_net_dispatch_48a450.cpp
-  src/engine/48a4e0_msg_name_48a4e0.cpp
-  src/engine/48a510_net_post_pkt50_48a510.cpp
+  src/engine/48a400_net_game_role.cpp
+  src/engine/48a450_net_packet_deliver.cpp
+  src/engine/48a4e0_net_packet_type_name.cpp
+  src/engine/48a510_send_heartbeat_packet.cpp
   src/engine/48a590_net_rate_48a590.cpp
-  src/engine/48a680_net_dispatch_48a680.cpp
+  src/engine/48a680_net_packet_handle.cpp
   src/engine/48c050_net_tick_note_48c050.cpp
   src/engine/48c130_lock_tick_48c130.cpp
-  src/engine/48c140_unlock_tick_48c140.cpp
-  src/engine/48c150_net_step_48c150.cpp
+  src/engine/48c140_net_frame_restore.cpp
+  src/engine/48c150_net_frame_advance.cpp
   src/engine/48c250_is_peer_48c250.cpp
-  src/engine/48c2b0_pkt_payload_48c2b0.cpp
+  src/engine/48c2b0_net_packet_timing_block.cpp
   src/engine/48c340_net_has_payload_48c340.cpp
   src/engine/48c3c0_net_drop_from_48c3c0.cpp
-  src/engine/48c420_net_has_from_48c420.cpp
-  src/engine/48c4a0_net_clear_dl_48c4a0.cpp
-  src/engine/48c4f0_net_clear_bit_48c4f0.cpp
+  src/engine/48c420_net_queue_has_type.cpp
+  src/engine/48c4a0_net_queue_clear_pending_acks.cpp
+  src/engine/48c4f0_net_queue_clear_peer_bit.cpp
   src/engine/48c550_net_can_advance_48c550.cpp
   src/engine/48c5e0_net_next_msg_48c5e0.cpp
   src/engine/48c6a0_net_collect_acks_48c6a0.cpp
   src/engine/48c7c0_net_peer_check_48c7c0.cpp
   src/engine/48c7f0_net_count_acks_48c7f0.cpp
-  src/engine/48c860_net_ack_send_48c860.cpp
-  src/engine/48c960_net_ready_48c960.cpp
-  src/engine/48c9e0_net_stamp_pkt_48c9e0.cpp
-  src/engine/48cb80_net_ack_mask_48cb80.cpp
+  src/engine/48c860_net_packet_send_ack.cpp
+  src/engine/48c960_net_packet_is_ready.cpp
+  src/engine/48c9e0_net_packet_stamp.cpp
+  src/engine/48cb80_net_packet_ack_mask.cpp
   src/engine/48cbf0_net_needs_ack_48cbf0.cpp
-  src/engine/48cc40_pkt_init_48cc40.cpp
-  src/engine/48cc70_pkt_init_kind_48cc70.cpp
-  src/engine/48cca0_net_merge_ack_48cca0.cpp
+  src/engine/48cc40_packet_init.cpp
+  src/engine/48cc70_packet_init_with_type.cpp
+  src/engine/48cca0_net_packet_merge_ack.cpp
   src/engine/48cd80_net_reset_host_48cd80.cpp
-  src/engine/48cdb0_net_reset_48cdb0.cpp
-  src/engine/48cdf0_net_reset_stats_48cdf0.cpp
-  src/engine/48d000_dbg_overlay_48d000.cpp
+  src/engine/48cdb0_net_frame_reset.cpp
+  src/engine/48cdf0_net_stats_reset.cpp
+  src/engine/48d000_net_debug_overlay_draw.cpp
   src/engine/48d540_ui_thunk_48d540.cpp
   src/engine/48d550_ui_save_tick_48d550.cpp
   src/engine/48d560_ui_ctor_48d560.cpp
-  src/engine/48d5b0_ui_alloc_48d5b0.cpp
-  src/engine/48d620_ui_reset_48d620.cpp
+  src/engine/48d5b0_dialog_allocate_items.cpp
+  src/engine/48d620_dialog_clear_items.cpp
   src/engine/48d670_ui_dtor_48d670.cpp
-  src/engine/48d6d0_ui_free_48d6d0.cpp
-  src/engine/48d730_ui_has_buf_48d730.cpp
-  src/engine/48d740_ui_clear_48d740.cpp
-  src/engine/48d760_ui_place_48d760.cpp
-  src/engine/48d810_ui_slot_48d810.cpp
-  src/engine/48d840_ui_add_slot_48d840.cpp
-  src/engine/48d8b0_ui_set_slot_48d8b0.cpp
-  src/engine/48d970_ui_add_item_48d970.cpp
-  src/engine/48dab0_ui_hit_48dab0.cpp
+  src/engine/48d6d0_dialog_free_items.cpp
+  src/engine/48d730_dialog_has_items.cpp
+  src/engine/48d740_dialog_destroy_items.cpp
+  src/engine/48d760_dialog_set_info.cpp
+  src/engine/48d810_dialog_item_at.cpp
+  src/engine/48d840_dialog_add_blank_item.cpp
+  src/engine/48d8b0_dialog_set_item.cpp
+  src/engine/48d970_dialog_add_item.cpp
+  src/engine/48dab0_dialog_find_widget_at.cpp
   src/engine/48dbf0_win_clear_48dbf0.cpp
   src/engine/48dc80_win_dispatch_48dc80.cpp
-  src/engine/48dd30_win_mouse_48dd30.cpp
-  src/engine/48df90_win_cur_index_48df90.cpp
-  src/engine/48dfc0_win_focus_48dfc0.cpp
-  src/engine/48e0a0_win_key_48e0a0.cpp
-  src/engine/48e170_win_ime_48e170.cpp
-  src/engine/48e260_win_contains_48e260.cpp
-  src/engine/48e300_win_hit_48e300.cpp
+  src/engine/48dd30_dialog_on_mouse.cpp
+  src/engine/48df90_dialog_focused_item_index.cpp
+  src/engine/48dfc0_dialog_item_set_focus.cpp
+  src/engine/48e0a0_dialog_on_key.cpp
+  src/engine/48e170_dialog_item_on_key.cpp
+  src/engine/48e260_dialog_contains_point.cpp
+  src/engine/48e300_dialog_item_hit_test.cpp
   src/engine/48e470_win_event_48e470.cpp
-  src/engine/48e8a0_win_open_48e8a0.cpp
-  src/engine/48e9a0_win_open2_48e9a0.cpp
-  src/engine/48ea90_win_setx_48ea90.cpp
-  src/engine/48eb00_win_sety_48eb00.cpp
-  src/engine/48eb70_win_bounds_48eb70.cpp
-  src/engine/48ec30_win_bounds_at_48ec30.cpp
-  src/engine/48ec90_win_union_48ec90.cpp
-  src/engine/48ed70_win_reset_48ed70.cpp
-  src/engine/48ee40_ui_bits_48ee40.cpp
-  src/engine/48ee50_win_draw_sel_48ee50.cpp
-  src/engine/48f020_win_paint_48f020.cpp
+  src/engine/48e8a0_dialog_open_nested.cpp
+  src/engine/48e9a0_dialog_open.cpp
+  src/engine/48ea90_dialog_set_x.cpp
+  src/engine/48eb00_dialog_set_y.cpp
+  src/engine/48eb70_dialog_item_bounds.cpp
+  src/engine/48ec30_dialog_bounds_at.cpp
+  src/engine/48ec90_dialog_bounds.cpp
+  src/engine/48ed70_dialog_close.cpp
+  src/engine/48ee40_dialog_background_image.cpp
+  src/engine/48ee50_dialog_item_draw.cpp
+  src/engine/48f020_dialog_paint.cpp
   src/engine/48f230_win_draw_48f230.cpp
-  src/engine/48f370_win_draw_children_48f370.cpp
-  src/engine/48fc00_win_has_child_48fc00.cpp
-  src/engine/490290_win_place_490290.cpp
-  src/engine/490370_win_select_child_490370.cpp
-  src/engine/4903c0_win_clear_cur_4903c0.cpp
+  src/engine/48f370_dialog_redraw_items.cpp
+  src/engine/48fc00_dialog_contains_child.cpp
+  src/engine/490290_dialog_set_position.cpp
+  src/engine/490370_dialog_set_focus_item.cpp
+  src/engine/4903c0_dialog_cancel_focus.cpp
   src/engine/4903e0_win_enter_4903e0.cpp
-  src/engine/491670_render_thunk_491670.cpp
-  src/engine/491680_imp_release_491680.cpp
-  src/engine/4918d0_imp_width_4918d0.cpp
-  src/engine/4918f0_imp_height_4918f0.cpp
-  src/engine/491910_imp_rect_491910.cpp
-  src/engine/491ad0_imp_arr_ctor_491ad0.cpp
-  src/engine/491af0_file_thunk_491af0.cpp
-  src/engine/491b00_imp_arr_free_491b00.cpp
-  src/engine/491b60_imp_arr_init_491b60.cpp
-  src/engine/491c20_imp_arr_at_491c20.cpp
-  src/engine/491c40_imp_arr_release_491c40.cpp
-  src/engine/491c70_imp_arr_find_free_491c70.cpp
+  src/engine/491670_graphic_slot_release_thunk.cpp
+  src/engine/491680_graphic_slot_release.cpp
+  src/engine/4918d0_graphic_width.cpp
+  src/engine/4918f0_graphic_height.cpp
+  src/engine/491910_graphic_bounds.cpp
+  src/engine/491ad0_graphic_table_ctor.cpp
+  src/engine/491af0_graphic_table_free_thunk.cpp
+  src/engine/491b00_graphic_table_free.cpp
+  src/engine/491b60_graphic_table_allocate.cpp
+  src/engine/491c20_graphic_slot_at.cpp
+  src/engine/491c40_graphic_free_index.cpp
+  src/engine/491c70_graphic_find_free_slot.cpp
   src/engine/491c90_core_notify_link.cpp
-  src/engine/491cd0_imp_arr_new1_491cd0.cpp
-  src/engine/491df0_imp_arr_new1b_491df0.cpp
-  src/engine/491ec0_imp_arr_payload1_491ec0.cpp
-  src/engine/491ef0_imp_arr_new4_491ef0.cpp
-  src/engine/492030_imp_arr_new8_492030.cpp
-  src/engine/492100_imp_arr_new9_492100.cpp
-  src/engine/4921c0_imp_arr_new10_4921c0.cpp
-  src/engine/492270_imp_arr_new11_492270.cpp
-  src/engine/492320_imp_arr_new12_492320.cpp
-  src/engine/4923e0_imp_arr_new13_4923e0.cpp
-  src/engine/4924a0_imp_arr_new14_4924a0.cpp
-  src/engine/492550_imp_arr_new14b_492550.cpp
-  src/engine/4925f0_imp_arr_new15_4925f0.cpp
-  src/engine/4926e0_imp_arr_new16_4926e0.cpp
-  src/engine/492760_imp_arr_payload4_492760.cpp
-  src/engine/492790_imp_arr_get9_492790.cpp
-  src/engine/4927c0_imp_arr_get10_4927c0.cpp
-  src/engine/4927f0_imp_arr_get11_4927f0.cpp
-  src/engine/492820_imp_arr_get12_492820.cpp
-  src/engine/492850_imp_arr_get13_492850.cpp
-  src/engine/492880_imp_arr_get14_492880.cpp
-  src/engine/4928b0_imp_arr_get15_4928b0.cpp
-  src/engine/4928e0_imp_arr_get16_4928e0.cpp
-  src/engine/492910_imp_arr_get6_492910.cpp
-  src/engine/492940_imp_arr_new2_492940.cpp
-  src/engine/492b30_imp_link_492b30.cpp
-  src/engine/492db0_imp_arr_get2_492db0.cpp
+  src/engine/491cd0_graphic_new_page.cpp
+  src/engine/491df0_graphic_load_page_lbm.cpp
+  src/engine/491ec0_graphic_get_page.cpp
+  src/engine/491ef0_graphic_new_doodad.cpp
+  src/engine/492030_graphic_new_animation.cpp
+  src/engine/492100_graphic_new_slider.cpp
+  src/engine/4921c0_graphic_new_bargraph.cpp
+  src/engine/492270_graphic_new_container.cpp
+  src/engine/492320_graphic_new_selection_box.cpp
+  src/engine/4923e0_graphic_new_imp.cpp
+  src/engine/4924a0_graphic_new_imp_player.cpp
+  src/engine/492550_graphic_new_blank_imp_player.cpp
+  src/engine/4925f0_graphic_new_crop.cpp
+  src/engine/4926e0_graphic_new_remap.cpp
+  src/engine/492760_graphic_get_doodad.cpp
+  src/engine/492790_graphic_get_slider.cpp
+  src/engine/4927c0_graphic_get_bargraph.cpp
+  src/engine/4927f0_graphic_get_container.cpp
+  src/engine/492820_graphic_get_selection_box.cpp
+  src/engine/492850_graphic_get_imp.cpp
+  src/engine/492880_graphic_get_imp_player.cpp
+  src/engine/4928b0_graphic_get_crop.cpp
+  src/engine/4928e0_graphic_get_remap.cpp
+  src/engine/492910_graphic_get_xywh.cpp
+  src/engine/492940_graphic_new_button_frame.cpp
+  src/engine/492b30_graphic_new_button_frame_autofree.cpp
+  src/engine/492db0_graphic_get_button_frame.cpp
   src/engine/492de0_imp_arr_get5_492de0.cpp
-  src/engine/492e10_imp_arr_new3_492e10.cpp
-  src/engine/492ee0_imp_arr_new3c_492ee0.cpp
+  src/engine/492e10_graphic_new_button.cpp
+  src/engine/492ee0_graphic_new_button_with_icon.cpp
   src/engine/492fd0_imp_arr_new3b_492fd0.cpp
-  src/engine/493110_imp_arr_new5_493110.cpp
-  src/engine/493200_imp_arr_new5b_493200.cpp
-  src/engine/4932d0_imp_arr_call5a_4932d0.cpp
+  src/engine/493110_graphic_new_font_from_page.cpp
+  src/engine/493200_graphic_new_font.cpp
+  src/engine/4932d0_graphic_font_collect_letters.cpp
   src/engine/493300_imp_arr_call5b_493300.cpp
-  src/engine/493330_imp_arr_get3_493330.cpp
-  src/engine/493360_imp_arr_get7_493360.cpp
-  src/engine/493390_imp_arr_new6_493390.cpp
-  src/engine/493420_imp_arr_new7_493420.cpp
+  src/engine/493330_graphic_get_button.cpp
+  src/engine/493360_graphic_get_edit_box.cpp
+  src/engine/493390_graphic_new_xywh.cpp
+  src/engine/493420_graphic_new_edit_box.cpp
   src/engine/493520_imp_state_493520.cpp
   src/engine/4935a0_imp_advance_4935a0.cpp
-  src/engine/4935c0_imp_draw_4935c0.cpp
-  src/engine/493840_sc_blit_493840.cpp
-  src/engine/493960_sc_clamp_493960.cpp
-  src/engine/493a00_sc_rect_493a00.cpp
+  src/engine/4935c0_graphic_draw.cpp
+  src/engine/493840_crop_draw.cpp
+  src/engine/493960_crop_clipped_bounds.cpp
+  src/engine/493a00_crop_rect.cpp
   src/engine/493a70_sc_state_493a70.cpp
-  src/engine/493ea0_sd_blit_493ea0.cpp
-  src/engine/493f50_sc_vis_493f50.cpp
+  src/engine/493ea0_remap_draw.cpp
+  src/engine/493f50_remap_bounds.cpp
   src/engine/493f80_sc_state2_493f80.cpp
   src/engine/4944b0_q_dtor_4944b0.cpp
   src/engine/494560_pay_dtor_494560.cpp
   src/engine/494580_pr_ctor_494580.cpp
-  src/engine/4945f0_pay_dtor_4945f0.cpp
-  src/engine/494610_pl_clear_494610.cpp
-  src/engine/494630_pl_sub_494630.cpp
-  src/engine/4946d0_line_clip_4946d0.cpp
+  src/engine/4945f0_crop_payload_release.cpp
+  src/engine/494610_surface_clear_fields.cpp
+  src/engine/494630_surface_set_sub_rect.cpp
+  src/engine/4946d0_surface_draw_line.cpp
   src/engine/494a50_line_xor_494a50.cpp
-  src/engine/494e60_gfx_dotrect_xor_494e60.cpp
-  src/engine/495080_pl_unlock_495080.cpp
+  src/engine/494e60_surface_draw_rect_xor.cpp
+  src/engine/495080_surface_unlock.cpp
   src/engine/4950c0_pl_ctor_4950c0.cpp
   src/engine/4950f0_cls8_ctor_4950f0.cpp
   src/engine/495120_pl_ctor_495120.cpp
-  src/engine/495170_pl_lock_495170.cpp
+  src/engine/495170_surface_lock.cpp
   src/engine/495260_pl_ctor_495260.cpp
   src/engine/495290_pl2_ctor_495290.cpp
-  src/engine/4952c0_pl_alloc_4952c0.cpp
-  src/engine/495370_pl_load_pal_495370.cpp
-  src/engine/495590_pl_free_495590.cpp
+  src/engine/4952c0_surface_allocate.cpp
+  src/engine/495370_surface_load_picture.cpp
+  src/engine/495590_surface_free.cpp
   src/engine/495640_map_outline_495640.cpp
   src/engine/4958e0_pl3_init_4958e0.cpp
-  src/engine/495900_pl3_flag_495900.cpp
+  src/engine/495900_button_set_pressed.cpp
   src/engine/495960_pl2k_dtor_495960.cpp
-  src/engine/495a40_pl4_valid_495a40.cpp
-  src/engine/495a90_pl4_clamp_495a90.cpp
+  src/engine/495a40_doodad_is_valid.cpp
+  src/engine/495a90_doodad_clamp_rect.cpp
   src/engine/495b00_core_helper_495b00.cpp
-  src/engine/495c00_btn_draw_495c00.cpp
+  src/engine/495c00_button_draw.cpp
   src/engine/495db0_pl_blit_495db0.cpp
   src/engine/495f90_tile_cols_495f90.cpp
   src/engine/4960f0_tile_rows_shift_4960f0.cpp
   src/engine/496250_tile_rows_496250.cpp
-  src/engine/496340_pl_blit_key_496340.cpp
+  src/engine/496340_surface_blit_keyed.cpp
   src/engine/496560_pl_blit_dim_496560.cpp
-  src/engine/496880_pl_blit_shade_496880.cpp
+  src/engine/496880_surface_blit_keyed_shadow.cpp
   src/engine/496c10_pl_blit_dim2_496c10.cpp
   src/engine/496f70_pl_blit_dim_496f70.cpp
   src/engine/497270_fill_rect_497270.cpp
   src/engine/497370_tx_ctor_497370.cpp
-  src/engine/497770_tx_draw_497770.cpp
-  src/engine/4978f0_tx_toobig_4978f0.cpp
-  src/engine/497940_tx_count_497940.cpp
-  src/engine/497990_tu_497990.cpp
-  src/engine/4979a0_tu_4979a0.cpp
-  src/engine/4979b0_tu_4979b0.cpp
-  src/engine/4979c0_static_dtor_4979c0.cpp
-  src/engine/497a00_tx_buf_497a00.cpp
-  src/engine/497a20_tx_buf_497a20.cpp
-  src/engine/497a40_buf_set_497a40.cpp
-  src/engine/497aa0_buf_copy_497aa0.cpp
-  src/engine/497ac0_tx_len_497ac0.cpp
-  src/engine/497b00_tx_key_497b00.cpp
-  src/engine/497d80_tx_set_497d80.cpp
-  src/engine/497dc0_tx_cur_497dc0.cpp
-  src/engine/497dd0_tx_next_497dd0.cpp
-  src/engine/497e00_tx_prev_497e00.cpp
-  src/engine/498110_tx_rows_498110.cpp
+  src/engine/497770_edit_box_draw.cpp
+  src/engine/4978f0_edit_box_text_overflows.cpp
+  src/engine/497940_edit_box_line_count.cpp
+  src/engine/497990_text_backup_static_init.cpp
+  src/engine/4979a0_text_backup_init.cpp
+  src/engine/4979b0_text_backup_register_atexit.cpp
+  src/engine/4979c0_text_backup_static_dtor.cpp
+  src/engine/497a00_edit_box_save_text.cpp
+  src/engine/497a20_edit_box_restore_text.cpp
+  src/engine/497a40_string_buffer_set.cpp
+  src/engine/497aa0_string_buffer_copy_out.cpp
+  src/engine/497ac0_edit_box_set_focused.cpp
+  src/engine/497b00_edit_box_on_key.cpp
+  src/engine/497d80_edit_box_set_start_line.cpp
+  src/engine/497dc0_edit_box_start_line.cpp
+  src/engine/497dd0_edit_box_scroll_down.cpp
+  src/engine/497e00_edit_box_scroll_up.cpp
+  src/engine/498110_edit_box_visible_lines.cpp
   src/engine/498380_ic_ctor_498380.cpp
   src/engine/4983a0_ic_set_4983a0.cpp
   src/engine/4983c0_ic_draw_4983c0.cpp
@@ -7297,162 +7309,162 @@ set_source_files_properties(
   src/engine/498420_bk_ctor_498420.cpp
   src/engine/498440_bk_set_498440.cpp
   src/engine/498470_iq_null_498470.cpp
-  src/engine/498480_lst_find_498480.cpp
-  src/engine/498500_lst_add_498500.cpp
-  src/engine/498630_lst_remove_498630.cpp
-  src/engine/4986b0_lst_clear_4986b0.cpp
-  src/engine/498720_lst_noitem_498720.cpp
-  src/engine/498770_lst_fire_498770.cpp
+  src/engine/498480_lst_find_member.cpp
+  src/engine/498500_lst_add_to_group.cpp
+  src/engine/498630_lst_remove_member.cpp
+  src/engine/4986b0_lst_clear_groups.cpp
+  src/engine/498720_lst_group_formation_done.cpp
+  src/engine/498770_lst_enum_group_armies.cpp
   src/engine/498830_lst_any_498830.cpp
   src/engine/498880_lst_any2_498880.cpp
-  src/engine/4988d0_lst_count_4988d0.cpp
-  src/engine/498900_lst_apply_498900.cpp
+  src/engine/4988d0_lst_group_army_count.cpp
+  src/engine/498900_lst_group_into_formation.cpp
   src/engine/498aa0_lst_nth_498aa0.cpp
   src/engine/498af0_sl_ctor_498af0.cpp
   src/engine/498b00_sl_dtor_498b00.cpp
-  src/engine/498b10_sl_get_498b10.cpp
-  src/engine/498b40_sl_set_498b40.cpp
+  src/engine/498b10_formation_get_point.cpp
+  src/engine/498b40_formation_set_points.cpp
   src/engine/498b70_sa_ctor_498b70.cpp
   src/engine/498b90_sa_dtor_498b90.cpp
-  src/engine/498bd0_sa_add_498bd0.cpp
-  src/engine/498c90_sa_valid_498c90.cpp
-  src/engine/498cb0_sh_add_498cb0.cpp
-  src/engine/498e70_xx_find_498e70.cpp
+  src/engine/498bd0_formation_set_add.cpp
+  src/engine/498c90_formation_set_is_valid.cpp
+  src/engine/498cb0_formation_add.cpp
+  src/engine/498e70_army_get_group_info.cpp
   src/engine/49a1f0_tab_ctor_49a1f0.cpp
   src/engine/49a210_ui_thunk_49a210.cpp
-  src/engine/49a220_tab_free_49a220.cpp
-  src/engine/49a270_tab_alloc_49a270.cpp
-  src/engine/49a340_tab_add_49a340.cpp
-  src/engine/49a3e0_tab_clear_49a3e0.cpp
-  src/engine/49a410_tab_get_49a410.cpp
-  src/engine/49a470_tab_apply_49a470.cpp
+  src/engine/49a220_hotkey_table_free.cpp
+  src/engine/49a270_hotkey_table_alloc.cpp
+  src/engine/49a340_hotkey_table_add.cpp
+  src/engine/49a3e0_hotkey_table_remove.cpp
+  src/engine/49a410_hotkey_table_get.cpp
+  src/engine/49a470_hotkey_table_run_key.cpp
   src/engine/49a500_hk_ctor_49a500.cpp
   src/engine/49aa80_gm_init_49aa80.cpp
   src/engine/49aae0_gm_done_49aae0.cpp
-  src/engine/49ab00_sn_init_49ab00.cpp
-  src/engine/49ab20_sn_free_49ab20.cpp
+  src/engine/49ab00_imp_reset.cpp
+  src/engine/49ab20_imp_free.cpp
   src/engine/49ab90_sn_set_49ab90.cpp
-  src/engine/49aba0_army_ctor_49aba0.cpp
-  src/engine/49abe0_mp_cell_49abe0.cpp
-  src/engine/49acf0_mp_sub_49acf0.cpp
-  src/engine/49adb0_mp_rec_49adb0.cpp
+  src/engine/49aba0_imp_init.cpp
+  src/engine/49abe0_imp_seq_get_frame.cpp
+  src/engine/49acf0_imp_seq_get_direction.cpp
+  src/engine/49adb0_imp_seq_get_record.cpp
   src/engine/49ae00_imp_build_action_remap_49ae00.cpp
-  src/engine/49b110_mp_valid_49b110.cpp
+  src/engine/49b110_imp_seq_is_valid.cpp
   src/engine/49b150_mp_copy_49b150.cpp
-  src/engine/49b180_gs_fit_49b180.cpp
-  src/engine/49b220_sn_pal_49b220.cpp
-  src/engine/49b2a0_gs_pal_49b2a0.cpp
+  src/engine/49b180_gfx_fit_surface.cpp
+  src/engine/49b220_imp_load_palette.cpp
+  src/engine/49b2a0_gfx_find_or_add_palette.cpp
   src/engine/49b450_sn_load_49b450.cpp
   src/engine/49b630_sn_ctor_49b630.cpp
   src/engine/49b680_sn_dtor_49b680.cpp
-  src/engine/49c830_sw_init_49c830.cpp
+  src/engine/49c830_imp_player_reset.cpp
   src/engine/49c890_sw_ctor_49c890.cpp
   src/engine/49c900_sw_dtor_49c900.cpp
   src/engine/49c960_sw_ctor2_49c960.cpp
-  src/engine/49c9d0_sw_set_49c9d0.cpp
-  src/engine/49ca00_sw_create_49ca00.cpp
-  src/engine/49cac0_sw_release_49cac0.cpp
+  src/engine/49c9d0_imp_player_set_imp.cpp
+  src/engine/49ca00_imp_player_create_surface.cpp
+  src/engine/49cac0_imp_player_release_surface.cpp
   src/engine/49cb20_sw_find_49cb20.cpp
   src/engine/49cc10_sw_rect_49cc10.cpp
   src/engine/49cc80_sw_off_49cc80.cpp
   src/engine/49cd50_army_fwd_49cd50.cpp
   src/engine/49cd80_imp_draw_49cd80.cpp
-  src/engine/49d360_sw_surf_49d360.cpp
-  src/engine/49d510_sw_draw_49d510.cpp
+  src/engine/49d360_imp_player_get_surface.cpp
+  src/engine/49d510_imp_player_blit.cpp
   src/engine/49d6a0_core_helper_49d6a0.cpp
   src/engine/49d7c0_core_hit_49d7c0.cpp
   src/engine/49d840_core_pt_in_rect_49d840.cpp
   src/engine/49d880_render_thunk_49d880.cpp
   src/engine/49d890_cls9_lookup_49d890.cpp
-  src/engine/49d8f0_sw_cnt_49d8f0.cpp
-  src/engine/49d920_mp_cnt_49d920.cpp
-  src/engine/49d980_sw_cnt_49d980.cpp
-  src/engine/49d9a0_sw_step_49d9a0.cpp
-  src/engine/49da80_sw_set_49da80.cpp
+  src/engine/49d8f0_imp_player_frame_count.cpp
+  src/engine/49d920_imp_seq_direction_count.cpp
+  src/engine/49d980_imp_player_direction_count.cpp
+  src/engine/49d9a0_imp_player_step_frame.cpp
+  src/engine/49da80_imp_player_set_sequence.cpp
   src/engine/49dae0_core_set_frame_49dae0.cpp
-  src/engine/49db80_army_pick_49db80.cpp
+  src/engine/49db80_imp_player_set_frame.cpp
   src/engine/49dbe0_army_update_49dbe0.cpp
   src/engine/49dc60_sw_pos_49dc60.cpp
-  src/engine/49dcc0_sw_dir_49dcc0.cpp
+  src/engine/49dcc0_imp_player_set_heading.cpp
   src/engine/49dcf0_sw_scale_49dcf0.cpp
   src/engine/49dd20_ls_ctor_49dd20.cpp
   src/engine/49dd50_ls_ctor2_49dd50.cpp
-  src/engine/49dd80_ls_find_49dd80.cpp
+  src/engine/49dd80_name_list_find.cpp
   src/engine/49ddd0_tu_49ddd0.cpp
   src/engine/49dde0_tu_49dde0.cpp
   src/engine/49de00_tu_49de00.cpp
   src/engine/49de10_static_dtor_49de10.cpp
-  src/engine/49de40_imp_surf_49de40.cpp
+  src/engine/49de40_imp_player_render_to_scratch.cpp
   src/engine/49e060_ui_counter_dec_49e060.cpp
   src/engine/49e070_cls9_helper_49e070.cpp
   src/engine/49e700_render_blit_rect_49e700.cpp
-  src/engine/49f080_pool_static_init_49f080.cpp
-  src/engine/49f090_pool_static_ctor_49f090.cpp
-  src/engine/49f0a0_pool_atexit_49f0a0.cpp
-  src/engine/49f0b0_pool_static_dtor_49f0b0.cpp
-  src/engine/49f120_imp_alloc_49f120.cpp
-  src/engine/49f130_imp_free_49f130.cpp
-  src/engine/49f150_imp_scalar_dtor_49f150.cpp
-  src/engine/49f170_imp_pool_get_49f170.cpp
+  src/engine/49f080_imp_pool_static_init.cpp
+  src/engine/49f090_imp_pool_static_ctor.cpp
+  src/engine/49f0a0_imp_pool_atexit.cpp
+  src/engine/49f0b0_imp_pool_static_dtor.cpp
+  src/engine/49f120_imp_player_alloc.cpp
+  src/engine/49f130_imp_player_free.cpp
+  src/engine/49f150_imp_player_scalar_dtor.cpp
+  src/engine/49f170_imp_pool_get.cpp
   src/engine/49f200_att_init_49f200.cpp
   src/engine/49f230_att_ctor_49f230.cpp
-  src/engine/49f240_att_read_49f240.cpp
-  src/engine/49f2a0_att_write_49f2a0.cpp
-  src/engine/49f300_att_get_49f300.cpp
-  src/engine/49f320_att_add_clamp_49f320.cpp
-  src/engine/49f370_att_set_clamp_49f370.cpp
+  src/engine/49f240_player_intel_read.cpp
+  src/engine/49f2a0_player_intel_write.cpp
+  src/engine/49f300_player_intel_get.cpp
+  src/engine/49f320_player_intel_add_clamped.cpp
+  src/engine/49f370_player_intel_set_clamped.cpp
   src/engine/49f3c0_att_decay_49f3c0.cpp
-  src/engine/49f410_att_floor_49f410.cpp
-  src/engine/49fb50_script_each_player_49fb50.cpp
+  src/engine/49f410_player_intel_raise_to_floor.cpp
+  src/engine/49fb50_script_enum_real_players.cpp
   src/engine/4a0a00_fn_4a0a00.cpp
   src/engine/4a0a90_fn_4a0a90.cpp
   src/engine/4a0b20_fn_4a0b20.cpp
-  src/engine/4a0b70_army_mark_flag_4a0b70.cpp
-  src/engine/4a0c00_army_has_free_flag_4a0c00.cpp
+  src/engine/4a0b70_intel_grant_artifact_knowledge.cpp
+  src/engine/4a0c00_intel_has_unknown_artifact.cpp
   src/engine/4a0ca0_player_copy_first_bit_4a0ca0.cpp
-  src/engine/4a1930_tab_fill_4a1930.cpp
-  src/engine/4a1950_tab_add_4a1950.cpp
-  src/engine/4a19a0_tab_get_4a19a0.cpp
+  src/engine/4a1930_combat_spells_used_clear.cpp
+  src/engine/4a1950_combat_spells_used_add.cpp
+  src/engine/4a19a0_combat_spells_used_get.cpp
   src/engine/4a19c0_gs_both_ready_4a19c0.cpp
-  src/engine/4a1a30_script_pkt_build_4a1a30.cpp
-  src/engine/4a1ad0_pkt_apply_4a1ad0.cpp
+  src/engine/4a1a30_combat_spells_used_send.cpp
+  src/engine/4a1ad0_combat_spells_used_apply_packet.cpp
   src/engine/4a1c10_player_add_bit_4a1c10.cpp
   src/engine/4a1de0_rec_ctor_4a1de0.cpp
   src/engine/4a1e00_rec_setb_4a1e00.cpp
   src/engine/4a1e10_rec_init_4a1e10.cpp
-  src/engine/4a2380_rd_load_4a2380.cpp
-  src/engine/4a2420_pbm_save_4a2420.cpp
-  src/engine/4a2810_pal_hdr_4a2810.cpp
-  src/engine/4a28f0_rle_unpack_4a28f0.cpp
-  src/engine/4a2ae0_pal_scan_4a2ae0.cpp
+  src/engine/4a2380_gfx_load_lbm_palette.cpp
+  src/engine/4a2420_gfx_save_lbm.cpp
+  src/engine/4a2810_lbm_read_size.cpp
+  src/engine/4a28f0_lbm_unpack_body.cpp
+  src/engine/4a2ae0_lbm_extract_palette.cpp
   src/engine/4a2b80_sl_ctor_4a2b80.cpp
-  src/engine/4a2ba0_sl_free_4a2ba0.cpp
-  src/engine/4a2bc0_sl_free_els_4a2bc0.cpp
-  src/engine/4a2c10_sl_free_buf_4a2c10.cpp
-  src/engine/4a2c40_sl_alloc_els_4a2c40.cpp
-  src/engine/4a2d20_sl_alloc_buf_4a2d20.cpp
+  src/engine/4a2ba0_lightning_free.cpp
+  src/engine/4a2bc0_lightning_free_bolts.cpp
+  src/engine/4a2c10_lightning_free_palettes.cpp
+  src/engine/4a2c40_lightning_alloc_bolts.cpp
+  src/engine/4a2d20_lightning_alloc_palettes.cpp
   src/engine/4a2d80_el_set_4a2d80.cpp
-  src/engine/4a2da0_sl_add_el_4a2da0.cpp
+  src/engine/4a2da0_lightning_add_bolt.cpp
   src/engine/4a2e30_sl_reset_4a2e30.cpp
-  src/engine/4a2e60_sl_pump_4a2e60.cpp
-  src/engine/4a3080_el_ctor_4a3080.cpp
-  src/engine/4a30b0_el_line_4a30b0.cpp
-  src/engine/4a3360_el_walk_4a3360.cpp
-  src/engine/4a35c0_el_route_4a35c0.cpp
+  src/engine/4a2e60_lightning_tick.cpp
+  src/engine/4a3080_bolt_ctor.cpp
+  src/engine/4a30b0_bolt_draw_line.cpp
+  src/engine/4a3360_bolt_draw_jagged.cpp
+  src/engine/4a35c0_bolt_render.cpp
   src/engine/4a3800_split_line_4a3800.cpp
-  src/engine/4a4100_pb_load_4a4100.cpp
+  src/engine/4a4100_lightning_load_palette.cpp
   src/engine/4a42c0_thunk_4a42c0.cpp
   src/engine/4a42d0_cr_init_4a42d0.cpp
-  src/engine/4a42e0_el_static_init_4a42e0.cpp
-  src/engine/4a42f0_el_static_ctor_4a42f0.cpp
-  src/engine/4a4300_el_atexit_4a4300.cpp
-  src/engine/4a4310_el_static_dtor_4a4310.cpp
+  src/engine/4a42e0_bolt_static_init.cpp
+  src/engine/4a42f0_bolt_static_ctor.cpp
+  src/engine/4a4300_bolt_static_atexit.cpp
+  src/engine/4a4310_bolt_static_dtor.cpp
   src/engine/4a4320_thunk_4a4320.cpp
-  src/engine/4a4330_tbl_init_4a4330.cpp
-  src/engine/4a44f0_hook_6220_4a44f0.cpp
-  src/engine/4a4510_hook_61e0_4a4510.cpp
-  src/engine/4a4750_mat_mul_4a4750.cpp
-  src/engine/4a47c0_vec_mul_4a47c0.cpp
+  src/engine/4a4330_lightning_init_field_table.cpp
+  src/engine/4a44f0_lightning_set_data.cpp
+  src/engine/4a4510_lightning_get_data.cpp
+  src/engine/4a4750_mat4_mul.cpp
+  src/engine/4a47c0_vec4_mul_mat4.cpp
   src/engine/4a4810_cmd6_4a4810.cpp
   src/engine/4a4820_obj_ctor_4a4820.cpp
   src/engine/4a4970_obj_dtor_4a4970.cpp
@@ -7462,34 +7474,34 @@ set_source_files_properties(
   src/engine/4a4c50_map_loc_flags.cpp
   src/engine/4a4c70_map_loc_step.cpp
   src/engine/4a4d10_map_edge_step.cpp
-  src/engine/4a4f20_fn_4a4f20.cpp
+  src/engine/4a4f20_map_alloc.cpp
   src/engine/4a5170_map_cell_index.cpp
   src/engine/4a51c0_map_loc_index.cpp
   src/engine/4a5240_map_get_tile.cpp
   src/engine/4a5270_map_load_named.cpp
-  src/engine/4a52e0_map_cells_read_4a52e0.cpp
+  src/engine/4a52e0_map_read_cells.cpp
   src/engine/4a5390_rd_skip_4a5390.cpp
-  src/engine/4a5400_fn_4a5400.cpp
-  src/engine/4a5440_map_cells_write_4a5440.cpp
-  src/engine/4a54e0_map_locs_write_4a54e0.cpp
-  src/engine/4a5550_map_locs_read_4a5550.cpp
-  src/engine/4a55d0_core_helper_4a55d0.cpp
-  src/engine/4a59d0_fn_4a59d0.cpp
-  src/engine/4a5cb0_fn_4a5cb0.cpp
-  src/engine/4a5ed0_fn_4a5ed0.cpp
+  src/engine/4a5400_map_save_file.cpp
+  src/engine/4a5440_map_write_cells.cpp
+  src/engine/4a54e0_map_write_loc_flags.cpp
+  src/engine/4a5550_map_read_loc_flags.cpp
+  src/engine/4a55d0_map_fit_terrain_to_elevation.cpp
+  src/engine/4a59d0_map_set_elevation.cpp
+  src/engine/4a5cb0_map_set_terrain.cpp
+  src/engine/4a5ed0_map_force_texture.cpp
   src/engine/4a5f40_fn_4a5f40.cpp
-  src/engine/4a6180_fn_4a6180.cpp
+  src/engine/4a6180_map_loc_at_screen.cpp
   src/engine/4a61e0_fn_4a61e0.cpp
-  src/engine/4a6200_fn_4a6200.cpp
-  src/engine/4a6400_fn_4a6400.cpp
+  src/engine/4a6200_map_paint_elevation.cpp
+  src/engine/4a6400_map_rotate_view.cpp
   src/engine/4a6460_map_get_f2e0.cpp
   src/engine/4a6470_map_clear_entities.cpp
   src/engine/4a6490_map_fn_4a6490.cpp
-  src/engine/4a64d0_cls9_helper_4a64d0.cpp
+  src/engine/4a64d0_map_height_at.cpp
   src/engine/4a6600_fn_4a6600.cpp
   src/engine/4a6700_fn_4a6700.cpp
   src/engine/4a6850_zorder_pass_4a6850.cpp
-  src/engine/4a6a10_sl_draw_4a6a10.cpp
+  src/engine/4a6a10_sprite_zorder_draw_all.cpp
   src/engine/4a6d20_map_link_loc.cpp
   src/engine/4a6d70_map_unlink.cpp
   src/engine/4a6dd0_map_move_entity.cpp
@@ -7511,30 +7523,30 @@ set_source_files_properties(
   src/engine/4a8540_sub_load_4a8540.cpp
   src/engine/4a8580_sub_load_4a8580.cpp
   src/engine/4a85f0_sub_load_4a85f0.cpp
-  src/engine/4a8640_sub_load_4a8640.cpp
-  src/engine/4a86a0_fn_4a86a0.cpp
+  src/engine/4a8640_map_save_level.cpp
+  src/engine/4a86a0_map_load_level.cpp
   src/engine/4a8700_save_tmp_4a8700.cpp
   src/engine/4a8960_map_chebyshev.cpp
   src/engine/4a89d0_map_euclid.cpp
   src/engine/4a8a50_map_dist_sq.cpp
-  src/engine/4a8ac0_map_dist_wrap_4a8ac0.cpp
+  src/engine/4a8ac0_map_dist_wrap.cpp
   src/engine/4a8b50_map_direction.cpp
   src/engine/4a8c40_core_helper_4a8c40.cpp
   src/engine/4a90b0_fn_4a90b0.cpp
-  src/engine/4a91d0_map_clear_loc_vis_4a91d0.cpp
+  src/engine/4a91d0_map_zero_visibility.cpp
   src/engine/4a9220_core_helper_4a9220.cpp
-  src/engine/4a93f0_map_set_view_4a93f0.cpp
-  src/engine/4a9470_bolt_load_4a9470.cpp
+  src/engine/4a93f0_map_set_view_rect.cpp
+  src/engine/4a9470_map_build_combat_map.cpp
   src/engine/4a9a20_map_get_loc_flags_xy.cpp
   src/engine/4a9a60_loc_get_flagword.cpp
   src/engine/4a9a90_army_dir_bit.cpp
   src/engine/4a9ad0_map_clear_border_4a9ad0.cpp
   src/engine/4a9b70_tsprite_mask_flags.cpp
-  src/engine/4a9b90_fn_4a9b90.cpp
+  src/engine/4a9b90_map_update_move_flags_at_loc.cpp
   src/engine/4a9ca0_map_notify_loc.cpp
   src/engine/4a9d10_core_helper_4a9d10.cpp
   src/engine/4a9e00_find_ent_4a9e00.cpp
-  src/engine/4a9e60_loc_flags_or_4a9e60.cpp
+  src/engine/4a9e60_map_or_loc_flags_if_masked.cpp
   src/engine/4a9ea0_find_ent_cap_4a9ea0.cpp
   src/engine/4a9f50_map_marks_4a9f50.cpp
   src/engine/4aac90_cluster_mark_4aac90.cpp
@@ -7544,20 +7556,20 @@ set_source_files_properties(
   src/engine/4ab220_grid_at16_4ab220.cpp
   src/engine/4ab250_both_ok_4ab250.cpp
   src/engine/4ab8f0_map_adjacent.cpp
-  src/engine/4ab950_midpoint_4ab950.cpp
-  src/engine/4aba20_map_step_4aba20.cpp
-  src/engine/4aba70_map_spiral_4aba70.cpp
-  src/engine/4abdc0_reach_4abdc0.cpp
-  src/engine/4abe50_loc_flag_bit_4abe50.cpp
-  src/engine/4abe80_loc_flag_set_4abe80.cpp
+  src/engine/4ab950_map_wrapped_midpoint.cpp
+  src/engine/4aba20_map_midpoint_loc.cpp
+  src/engine/4aba70_map_find_free_loc_spiral_in_region.cpp
+  src/engine/4abdc0_map_loc_in_player_sight.cpp
+  src/engine/4abe50_map_loc_is_explored.cpp
+  src/engine/4abe80_map_set_loc_explored.cpp
   src/engine/4abec0_pick_loc_4abec0.cpp
-  src/engine/4acea0_same_grp_4acea0.cpp
+  src/engine/4acea0_map_same_region.cpp
   src/engine/4acf00_cls9_ctor.cpp
   src/engine/4acf60_cls9_tu_4acf60.cpp
   src/engine/4acfe0_cls9_init.cpp
   src/engine/4ad010_cls9_vslot13_4ad010.cpp
   src/engine/4ad050_cls9_tu_4ad050.cpp
-  src/engine/4ad0d0_cls9_tu_4ad0d0.cpp
+  src/engine/4ad0d0_missile_get_type.cpp
   src/engine/4ad0e0_cls9_tu_4ad0e0.cpp
   src/engine/4ad1a0_cls9_tu_4ad1a0.cpp
   src/engine/4ad260_cls9_vslot11_4ad260.cpp
@@ -7565,31 +7577,31 @@ set_source_files_properties(
   src/engine/4ad390_cls9_vslot5_4ad390.cpp
   src/engine/4ad430_cls9_vslot6_4ad430.cpp
   src/engine/4ad840_cls9_tu_4ad840.cpp
-  src/engine/4ad860_cls9_tu_4ad860.cpp
+  src/engine/4ad860_missile_create_on_map.cpp
   src/engine/4ad910_cls9_write_4ad910.cpp
-  src/engine/4ada10_cls9_tu_4ada10.cpp
+  src/engine/4ada10_missile_read_fields.cpp
   src/engine/4adb10_cls9_vslot10_4adb10.cpp
   src/engine/4adb40_cls9_read_4adb40.cpp
   src/engine/4adb70_cls9_step.cpp
-  src/engine/4adc70_cls9_tu_4adc70.cpp
+  src/engine/4adc70_missile_jitter_heading.cpp
   src/engine/4adce0_cls9_tu_4adce0.cpp
   src/engine/4adff0_cls9_on_place_4adff0.cpp
   src/engine/4ae5e0_cls9_tu_4ae5e0.cpp
   src/engine/4ae7e0_cls9_tu_4ae7e0.cpp
   src/engine/4aeb40_cls9_tu_4aeb40.cpp
   src/engine/4aec10_cls9_tu_4aec10.cpp
-  src/engine/4aeff0_cls9_tu_4aeff0.cpp
+  src/engine/4aeff0_missile_fire_from_unit.cpp
   src/engine/4af120_cls9_slots_init.cpp
-  src/engine/4af140_cls9_tu_4af140.cpp
+  src/engine/4af140_missile_type_load_imp.cpp
   src/engine/4af1b0_cls9_tu_4af1b0.cpp
   src/engine/4af220_cls9_tu_4af220.cpp
-  src/engine/4af280_cls9_tu_4af280.cpp
+  src/engine/4af280_missile_type_release_imps.cpp
   src/engine/4af2c0_cls9_tu_4af2c0.cpp
-  src/engine/4af3e0_cls9_tu_4af3e0.cpp
+  src/engine/4af3e0_missile_types_alloc.cpp
   src/engine/4af4a0_cls9_rec_at.cpp
   src/engine/4af4d0_cls9_rec_add.cpp
   src/engine/4af520_thunk_4af520.cpp
-  src/engine/4af530_cls9_tu_4af530.cpp
+  src/engine/4af530_missile_types_release_imps.cpp
   src/engine/4afdc0_thunk_4afdc0.cpp
   src/engine/4afdd0_cls9_clear_5839f0.cpp
   src/engine/4afde0_cls9_tu_4afde0.cpp
@@ -7598,176 +7610,176 @@ set_source_files_properties(
   src/engine/4afe10_cls9_fwd_4acf60.cpp
   src/engine/4afe20_thunk_4afe20.cpp
   src/engine/4afe30_cls9_fp_init.cpp
-  src/engine/4affa0_cls9_tu_4affa0.cpp
-  src/engine/4affc0_cls9_tu_4affc0.cpp
-  src/engine/4b0200_cls9_dtor_4b0200.cpp
-  src/engine/4b0230_loc_valid_4b0230.cpp
+  src/engine/4affa0_missile_data_field_set.cpp
+  src/engine/4affc0_missile_data_field_get.cpp
+  src/engine/4b0200_missile_scalar_dtor.cpp
+  src/engine/4b0230_map_loc_index_valid.cpp
   src/engine/4b0250_thunk_4b0250.cpp
-  src/engine/4b0260_free_tri_4b0260.cpp
-  src/engine/4b02a0_any_set_4b02a0.cpp
-  src/engine/4b02c0_set_action_4b02c0.cpp
-  src/engine/4b0310_face3_4b0310.cpp
+  src/engine/4b0260_mount_sprites_free.cpp
+  src/engine/4b02a0_mount_sprites_any.cpp
+  src/engine/4b02c0_mount_sprites_set_action.cpp
+  src/engine/4b0310_mount_sprites_set_facing.cpp
   src/engine/4b0350_army_helper_4b0350.cpp
-  src/engine/4b0400_army_helper_4b0400.cpp
+  src/engine/4b0400_mount_sprites_set_type.cpp
   src/engine/4b0460_cls7_helper_4b0460.cpp
   src/engine/4b0520_army_helper_4b0520.cpp
   src/engine/4b0560_army_helper_4b0560.cpp
   src/engine/4b05b0_army_helper_4b05b0.cpp
   src/engine/4b05e0_cls7_helper_4b05e0.cpp
   src/engine/4b0670_cls7_helper_4b0670.cpp
-  src/engine/4b0700_cls7_helper_4b0700.cpp
+  src/engine/4b0700_mount_sprites_union_rect.cpp
   src/engine/4b0860_cls7_helper_4b0860.cpp
   src/engine/4b0960_cls7_helper_4b0960.cpp
   src/engine/4b0990_cls7_helper_4b0990.cpp
   src/engine/4b09d0_army_helper_4b09d0.cpp
-  src/engine/4b0a10_init_4b0a10.cpp
-  src/engine/4b0a40_army_helper_4b0a40.cpp
-  src/engine/4b0ab0_army_helper_4b0ab0.cpp
-  src/engine/4b0b20_army_helper_4b0b20.cpp
+  src/engine/4b0a10_mount_type_ctor.cpp
+  src/engine/4b0a40_mount_type_load_imp1.cpp
+  src/engine/4b0ab0_mount_type_load_imp2.cpp
+  src/engine/4b0b20_mount_type_load_imp3.cpp
   src/engine/4b0b80_pop_str_4b0b80.cpp
   src/engine/4b0c60_army_helper_4b0c60.cpp
-  src/engine/4b0d80_clear3_4b0d80.cpp
+  src/engine/4b0d80_mount_type_release_imps.cpp
   src/engine/4b0dc0_release_4b0dc0.cpp
   src/engine/4b0e00_free_arr_4b0e00.cpp
-  src/engine/4b0e30_frames_alloc_4b0e30.cpp
+  src/engine/4b0e30_mount_types_alloc.cpp
   src/engine/4b0ee0_arr_at_4b0ee0.cpp
-  src/engine/4b0f10_arr_each_4b0f10.cpp
+  src/engine/4b0f10_mount_types_release_imps.cpp
   src/engine/4b1260_slot_setup_4b1260.cpp
   src/engine/4b13a0_find_slot_4b13a0.cpp
-  src/engine/4b13f0_init_4b13f0.cpp
-  src/engine/4b1410_core_helper_4b1410.cpp
-  src/engine/4b1460_free_c8_4b1460.cpp
-  src/engine/4b1490_slot_fill_4b1490.cpp
+  src/engine/4b13f0_map_path_init.cpp
+  src/engine/4b1410_map_path_alloc.cpp
+  src/engine/4b1460_map_path_free.cpp
+  src/engine/4b1490_army_compute_path.cpp
   src/engine/4b15e0_stamp_radius_4b15e0.cpp
-  src/engine/4b1730_clear_blocked_4b1730.cpp
+  src/engine/4b1730_map_path_build_cost_map.cpp
   src/engine/4b17d0_try_path_4b17d0.cpp
-  src/engine/4b18c0_straight_moves_4b18c0.cpp
+  src/engine/4b18c0_map_path_make_straight_moves.cpp
   src/engine/4b1950_cl_ctor_4b1950.cpp
   src/engine/4b19a0_cl_dtor_4b19a0.cpp
   src/engine/4b19f0_cn_ctor_4b19f0.cpp
   src/engine/4b1b20_cn_dtor_4b1b20.cpp
-  src/engine/4b1bb0_fwd_4b1bb0.cpp
-  src/engine/4b1bc0_lvl_fill_4b1bc0.cpp
-  src/engine/4b1c20_vol_set_4b1c20.cpp
-  src/engine/4b1cc0_lvl_max_4b1cc0.cpp
-  src/engine/4b1d00_lvl_min_4b1d00.cpp
-  src/engine/4b1d40_lvl_delay_4b1d40.cpp
-  src/engine/4b1db0_lvl_ptr_4b1db0.cpp
+  src/engine/4b1bb0_net_options_ctor.cpp
+  src/engine/4b1bc0_net_options_load_defaults.cpp
+  src/engine/4b1c20_net_option_set_value.cpp
+  src/engine/4b1cc0_net_option_set_min.cpp
+  src/engine/4b1d00_net_option_set_max.cpp
+  src/engine/4b1d40_net_options_turn_time_limit_ms.cpp
+  src/engine/4b1db0_net_option_at.cpp
   src/engine/4b1e40_fwd_4b1e40.cpp
-  src/engine/4b1e60_checksum_4b1e60.cpp
-  src/engine/4b2310_pkt_snap_4b2310.cpp
+  src/engine/4b1e60_net_checksum_scenario_file.cpp
+  src/engine/4b2310_net_send_options_packet.cpp
   src/engine/4b2390_copy_blk_4b2390.cpp
-  src/engine/4b23e0_pkt_send_4b23e0.cpp
-  src/engine/4b2440_cp_send_4b2440.cpp
+  src/engine/4b23e0_net_send_chat_packet.cpp
+  src/engine/4b2440_net_receive_chat.cpp
   src/engine/4b26b0_ui4_ctor_4b26b0.cpp
   src/engine/4b2770_ui4_dtor_4b2770.cpp
   src/engine/4b2820_rects_4b2820.cpp
-  src/engine/4b28b0_sx_init_4b28b0.cpp
-  src/engine/4b29e0_cp_apply_4b29e0.cpp
-  src/engine/4b2d60_chat_send_4b2d60.cpp
+  src/engine/4b28b0_ui_create_ingame_message_box.cpp
+  src/engine/4b29e0_ui_show_chat_message.cpp
+  src/engine/4b2d60_net_send_typed_chat.cpp
   src/engine/4b2df0_view_reset_4b2df0.cpp
   src/engine/4b2fb0_tick_check_4b2fb0.cpp
-  src/engine/4b30e0_load_rec_4b30e0.cpp
-  src/engine/4b3290_init_rate_4b3290.cpp
-  src/engine/4b32c0_stream_close_4b32c0.cpp
-  src/engine/4b3320_snd_open_4b3320.cpp
-  src/engine/4b3580_start_file_4b3580.cpp
-  src/engine/4b3620_start_slot_4b3620.cpp
+  src/engine/4b30e0_net_set_scenario_name.cpp
+  src/engine/4b3290_snd_stream_ctor.cpp
+  src/engine/4b32c0_snd_stream_close.cpp
+  src/engine/4b3320_snd_stream_open_wav.cpp
+  src/engine/4b3580_snd_stream_start_file.cpp
+  src/engine/4b3620_snd_play_file_on_slot.cpp
   src/engine/4b3680_start_4b3680.cpp
-  src/engine/4b36d0_stream_pump_4b36d0.cpp
-  src/engine/4b3990_find_chunk_4b3990.cpp
+  src/engine/4b36d0_snd_stream_pump_timer.cpp
+  src/engine/4b3990_snd_find_wav_data_chunk.cpp
   src/engine/4b3a40_snd_name_4b3a40.cpp
-  src/engine/4b3ac0_snd_play_4b3ac0.cpp
+  src/engine/4b3ac0_snd_build_mood_track_name.cpp
   src/engine/4b3c50_stream_swap_4b3c50.cpp
-  src/engine/4b3cb0_snd_set_4b3cb0.cpp
-  src/engine/4b3d20_start_reset_4b3d20.cpp
-  src/engine/4b40b0_music_pick_4b40b0.cpp
+  src/engine/4b3cb0_snd_set_mood_level.cpp
+  src/engine/4b3d20_snd_start_mood_music.cpp
+  src/engine/4b40b0_snd_play_faith_music.cpp
   src/engine/4b4200_fwd_4b4200.cpp
   src/engine/4b4450_init_4b4450.cpp
   src/engine/4b4460_sv_reset_4b4460.cpp
   src/engine/4b4560_thunk_4b4560.cpp
-  src/engine/4b4570_reset_all_4b4570.cpp
-  src/engine/4b45f0_reset_4b45f0.cpp
-  src/engine/4b4610_fwd_4b4610.cpp
+  src/engine/4b4570_net_reset_all.cpp
+  src/engine/4b45f0_net_clear_messages.cpp
+  src/engine/4b4610_net_tick_flush_pending.cpp
   src/engine/4b4630_find_by_key_4b4630.cpp
   src/engine/4b48e0_tick_fire_4b48e0.cpp
   src/engine/4b4940_fire_4b4940.cpp
   src/engine/4b4970_sides_ok_4b4970.cpp
-  src/engine/4b4a50_init_sums_4b4a50.cpp
-  src/engine/4b4b60_find_slot_4b4b60.cpp
+  src/engine/4b4a50_net_checksum_init.cpp
+  src/engine/4b4b60_net_checksum_find_slot.cpp
   src/engine/4b4b90_fwd_4b4b90.cpp
   src/engine/4b4ba0_net_mask_4b4ba0.cpp
-  src/engine/4b4c20_net_post_pkt5f_4b4c20.cpp
-  src/engine/4b4dc0_net_msg_handler_4b4dc0.cpp
-  src/engine/4b54c0_vm_str_4b54c0.cpp
+  src/engine/4b4c20_net_post_checksum_packet.cpp
+  src/engine/4b4dc0_net_handle_checksum_packet.cpp
+  src/engine/4b54c0_net_get_scenario_path.cpp
   src/engine/4b6030_fwd_4b6030.cpp
   src/engine/4b6050_slot_post_4b6050.cpp
-  src/engine/4b6200_net_open_4b6200.cpp
-  src/engine/4b64d0_reset_4b64d0.cpp
-  src/engine/4b6520_fwd_4b6520.cpp
+  src/engine/4b6200_net_open.cpp
+  src/engine/4b64d0_net_close.cpp
+  src/engine/4b6520_net_set_multiplayer_flag.cpp
   src/engine/4b66c0_net_ctor_4b66c0.cpp
-  src/engine/4b6840_sdel_4b6840.cpp
+  src/engine/4b6840_net_interface_scalar_dtor.cpp
   src/engine/4b6870_net_dtor_4b6870.cpp
   src/engine/4b6900_mark_buf_4b6900.cpp
   src/engine/4b69a0_nop_4b69a0.cpp
   src/engine/4b69b0_fire_4b69b0.cpp
-  src/engine/4b69e0_fire_4b69e0.cpp
-  src/engine/4b6af0_sel_4b6af0.cpp
+  src/engine/4b69e0_net_run_close_wait_dialog_proc.cpp
+  src/engine/4b6af0_net_request_leader.cpp
   src/engine/4b6b30_unit_f1c_4b6b30.cpp
   src/engine/4b6b70_unit_f20_4b6b70.cpp
   src/engine/4b6bb0_slots_clear_4b6bb0.cpp
-  src/engine/4b6be0_slot_assign_4b6be0.cpp
+  src/engine/4b6be0_net_assign_leader.cpp
   src/engine/4b6e80_time_pulsed_check_4b6e80.cpp
   src/engine/4b6ef0_time_wait_turn_wrap_4b6ef0.cpp
   src/engine/4b6f10_const_one_4b6f10.cpp
   src/engine/4b6f20_time_turn_step_4b6f20.cpp
-  src/engine/4b6f70_time_flush_pending_4b6f70.cpp
+  src/engine/4b6f70_net_flush_pending_leaves.cpp
   src/engine/4b6fc0_net_player_leave_4b6fc0.cpp
-  src/engine/4b7380_time_clear_player_bit_4b7380.cpp
-  src/engine/4b7410_net_send_file_4b7410.cpp
-  src/engine/4b7760_net_prog_set_4b7760.cpp
+  src/engine/4b7380_net_clear_player_wait_bit.cpp
+  src/engine/4b7410_net_send_file_compressed.cpp
+  src/engine/4b7760_net_set_transfer_progress.cpp
   src/engine/4b7870_net_check_cur_4b7870.cpp
-  src/engine/4b7890_net_slot_4b7890.cpp
-  src/engine/4b78c0_net_count_active_4b78c0.cpp
+  src/engine/4b7890_net_computer_slot_by_id.cpp
+  src/engine/4b78c0_net_count_active_computers.cpp
   src/engine/4b7930_net_get_cc_4b7930.cpp
   src/engine/4b7940_net_kick_slot_4b7940.cpp
   src/engine/4b79e0_net_notify_players_4b79e0.cpp
-  src/engine/4b7a20_net_resync_players_4b7a20.cpp
-  src/engine/4b7b10_net_post_pkt48_4b7b10.cpp
-  src/engine/4b7b50_net_post_pkt49_4b7b50.cpp
+  src/engine/4b7a20_net_resync_player_setup.cpp
+  src/engine/4b7b10_net_post_request_leader_packet.cpp
+  src/engine/4b7b50_net_post_assign_leader_packet.cpp
   src/engine/4b7b90_net_set_player_name_4b7b90.cpp
-  src/engine/4b7bc0_net_game_name_4b7bc0.cpp
-  src/engine/4b7bf0_net_count_live_4b7bf0.cpp
-  src/engine/4b7c20_net_add_name_4b7c20.cpp
-  src/engine/4b7c80_net_add_game_4b7c80.cpp
-  src/engine/4b7d40_net_cleanup_4b7d40.cpp
-  src/engine/4b7dd0_net_host_id_4b7dd0.cpp
-  src/engine/4b7df0_net_name_at_4b7df0.cpp
-  src/engine/4b7e20_net_pump_4b7e20.cpp
+  src/engine/4b7bc0_net_game_name_at.cpp
+  src/engine/4b7bf0_net_count_players_with_leader.cpp
+  src/engine/4b7c20_net_add_provider_name.cpp
+  src/engine/4b7c80_net_add_game_name.cpp
+  src/engine/4b7d40_net_interface_cleanup.cpp
+  src/engine/4b7dd0_net_local_computer_id.cpp
+  src/engine/4b7df0_net_provider_name_at.cpp
+  src/engine/4b7e20_net_pump_receive.cpp
   src/engine/4b7f90_net_adjust_slots_4b7f90.cpp
   src/engine/4b8020_net_vcall_slot_4b8020.cpp
-  src/engine/4b8060_net_player_rec_4b8060.cpp
-  src/engine/4b80a0_net_set_local_name_4b80a0.cpp
+  src/engine/4b8060_net_computer_name_at.cpp
+  src/engine/4b80a0_net_set_local_computer_name.cpp
   src/engine/4b80f0_net_push_handle_4b80f0.cpp
   src/engine/4b8b80_net_clear_cc_4b8b80.cpp
   src/engine/4b8b90_net_forward_a0_4b8b90.cpp
-  src/engine/4b8ba0_net_recv_msg_4b8ba0.cpp
-  src/engine/4b8e20_net_post_pkt4e_4b8e20.cpp
+  src/engine/4b8ba0_net_receive_message.cpp
+  src/engine/4b8e20_net_post_just_entered_packet.cpp
   src/engine/4b8e80_net_apply_rect_4b8e80.cpp
-  src/engine/4b8f40_net_set_rect_4b8f40.cpp
-  src/engine/4b8fa0_net_get_rect_4b8fa0.cpp
+  src/engine/4b8f40_net_set_computer_guid.cpp
+  src/engine/4b8fa0_net_get_computer_guid.cpp
   src/engine/4b9210_net_send_pkt49_unless_4b9210.cpp
-  src/engine/4b9250_net_apply_pair_4b9250.cpp
-  src/engine/4b9420_net_post_pkt21_4b9420.cpp
-  src/engine/4b9470_net_post_pkt4f_4b9470.cpp
+  src/engine/4b9250_net_apply_leader_assignment.cpp
+  src/engine/4b9420_net_post_set_controller_packet.cpp
+  src/engine/4b9470_net_post_guid_table_packet.cpp
   src/engine/4b94f0_net_apply_rects_4b94f0.cpp
-  src/engine/4b9550_net_find_slot_by_id_4b9550.cpp
-  src/engine/4b9570_net_dispatch_key_4b9570.cpp
-  src/engine/4b9610_net_xfer_chunk_4b9610.cpp
+  src/engine/4b9550_net_find_computer_slot.cpp
+  src/engine/4b9570_net_xfer_file_path.cpp
+  src/engine/4b9610_net_xfer_receive_chunk.cpp
   src/engine/4b9870_net_player_mask_4b9870.cpp
   src/engine/4b98f0_pool_free_all_4b98f0.cpp
-  src/engine/4b9940_army_helper_4b9940.cpp
-  src/engine/4b9a00_pool_release_4b9a00.cpp
+  src/engine/4b9940_sprite_effect_palette_acquire.cpp
+  src/engine/4b9a00_sprite_effect_palette_release.cpp
   src/engine/4b9a90_army_helper_find_link.cpp
   src/engine/4b9ad0_pool_init_4b9ad0.cpp
   src/engine/4b9ae0_pool_ctor_4b9ae0.cpp
@@ -7777,12 +7789,12 @@ set_source_files_properties(
   src/engine/4b9b30_pool_release_ref_4b9b30.cpp
   src/engine/4b9b50_army_helper_4b9b50.cpp
   src/engine/4b9d00_army_helper_4b9d00.cpp
-  src/engine/4b9d40_arr_ctor_4b9d40.cpp
+  src/engine/4b9d40_sprite_ref_palette_array_ctor.cpp
   src/engine/4b9d50_arr_clear_thunk_4b9d50.cpp
-  src/engine/4b9d60_arr_alloc_4b9d60.cpp
-  src/engine/4b9dc0_arr_clear_4b9dc0.cpp
-  src/engine/4b9e00_arr_get_4b9e00.cpp
-  src/engine/4b9e20_arr_add_palette_4b9e20.cpp
+  src/engine/4b9d60_sprite_ref_palette_array_alloc.cpp
+  src/engine/4b9dc0_sprite_ref_palette_array_free.cpp
+  src/engine/4b9e00_sprite_ref_palette_get.cpp
+  src/engine/4b9e20_sprite_ref_palette_add.cpp
   src/engine/4ba060_cls8_tick_expire.cpp
   src/engine/4ba150_cls8_ctor.cpp
   src/engine/4ba1a0_cls8_dtor_core.cpp
@@ -7795,13 +7807,13 @@ set_source_files_properties(
   src/engine/4ba8d0_ev_maybe_start_4ba8d0.cpp
   src/engine/4ba910_ev_start_4ba910.cpp
   src/engine/4ba940_ev_stop_4ba940.cpp
-  src/engine/4baa20_cs_init_4baa20.cpp
-  src/engine/4baa40_cs_destroy_4baa40.cpp
-  src/engine/4baa70_cs_clear_4baa70.cpp
+  src/engine/4baa20_ai_plan_attack_ctor.cpp
+  src/engine/4baa40_ai_plan_attack_dtor.cpp
+  src/engine/4baa70_ai_plan_attack_reset.cpp
   src/engine/4baa90_cs_scan_4baa90.cpp
   src/engine/4bace0_cs_tick_4bace0.cpp
-  src/engine/4bb020_cs_run_thunk_4bb020.cpp
-  src/engine/4bb030_cs_run_4bb030.cpp
+  src/engine/4bb020_ai_plan_attack_path_done_thunk.cpp
+  src/engine/4bb030_ai_plan_attack_analyze_path.cpp
   src/engine/4bb0a0_th_thunk_4bb0a0.cpp
   src/engine/4bb0b0_pool_thunk_4bb0b0.cpp
   src/engine/4bb0c0_tn_fwd_15e0_4bb0c0.cpp
@@ -7812,342 +7824,342 @@ set_source_files_properties(
   src/engine/4bb160_tn_fwd_flag_4bb160.cpp
   src/engine/4bb180_cls_tick_4bb180.cpp
   src/engine/4bb460_tn_fix_4bb460.cpp
-  src/engine/4bb560_tn_net_ok_4bb560.cpp
+  src/engine/4bb560_player_is_local.cpp
   src/engine/4bb5a0_tn_net_ok_any_4bb5a0.cpp
   src/engine/4bb660_tn_attach_obj_4bb660.cpp
   src/engine/4bb770_tn_detach_obj_4bb770.cpp
-  src/engine/4bb7b0_tn_attach_obj_4bb7b0.cpp
+  src/engine/4bb7b0_player_set_flag_imp.cpp
   src/engine/4bba90_tn_ctor_4bba90.cpp
-  src/engine/4bbb70_tn_find_slot_4bbb70.cpp
-  src/engine/4bbcc0_net_post_pkt47_4bbcc0.cpp
-  src/engine/4bbd00_tn_pick_slot_4bbd00.cpp
+  src/engine/4bbb70_player_find_leader_slot.cpp
+  src/engine/4bbcc0_player_send_set_leader.cpp
+  src/engine/4bbd00_player_apply_set_leader.cpp
   src/engine/4bbe50_tn_release_4bbe50.cpp
   src/engine/4bbe80_tn_dtor_4bbe80.cpp
-  src/engine/4bbf20_tn_set_control_4bbf20.cpp
+  src/engine/4bbf20_player_set_controller.cpp
   src/engine/4bbf80_tn_init_4bbf80.cpp
   src/engine/4bc410_army_helper_4bc410.cpp
   src/engine/4bc430_army_helper_4bc430.cpp
   src/engine/4bc910_tn_players_clear_4bc910.cpp
-  src/engine/4bc950_tn_set_pair_4bc950.cpp
-  src/engine/4bc970_tn_run_list_4bc970.cpp
-  src/engine/4bc9c0_tn_add_node_4bc9c0.cpp
-  src/engine/4bca80_tn_free_list_4bca80.cpp
+  src/engine/4bc950_player_set_bar_imps.cpp
+  src/engine/4bc970_player_enum_historic_events.cpp
+  src/engine/4bc9c0_player_add_historic_event.cpp
+  src/engine/4bca80_player_free_historic_events.cpp
   src/engine/4bcae0_sy_call_cur_4bcae0.cpp
   src/engine/4bcb00_tn_mgr_a_4bcb00.cpp
   src/engine/4bcb20_tn_mgr_b_4bcb20.cpp
   src/engine/4bcb40_tn_mgr_c_4bcb40.cpp
-  src/engine/4bcb60_tn_slot_field14_4bcb60.cpp
-  src/engine/4bcb90_tn_slot_inc14_4bcb90.cpp
-  src/engine/4bcbd0_tn_load_4bcbd0.cpp
+  src/engine/4bcb60_player_get_contact_count.cpp
+  src/engine/4bcb90_player_inc_contact_count.cpp
+  src/engine/4bcbd0_player_load.cpp
   src/engine/4bce20_tn_save_4bce20.cpp
   src/engine/4bd210_tn_true_4bd210.cpp
-  src/engine/4bd5b0_tn_select_def_4bd5b0.cpp
+  src/engine/4bd5b0_player_set_leader_unit_type.cpp
   src/engine/4bdad0_tn_load_def_4bdad0.cpp
-  src/engine/4bdca0_tn_stat_ptr_4bdca0.cpp
-  src/engine/4bddd0_tn_stat_get_4bddd0.cpp
-  src/engine/4bde00_tn_stat_set_4bde00.cpp
+  src/engine/4bdca0_player_resource_ptr.cpp
+  src/engine/4bddd0_player_resource_get.cpp
+  src/engine/4bde00_player_resource_set.cpp
   src/engine/4bde30_tn_roll_stats_4bde30.cpp
-  src/engine/4bded0_tn_count_side_4bded0.cpp
-  src/engine/4bdf10_tn_sum_side_4bdf10.cpp
-  src/engine/4bdf60_tn_unit_sum_4bdf60.cpp
+  src/engine/4bded0_player_count_parties.cpp
+  src/engine/4bdf10_player_count_units.cpp
+  src/engine/4bdf60_player_unit_upkeep.cpp
   src/engine/4be000_tn_unit_sum_mask_4be000.cpp
-  src/engine/4be0c0_tn_net_stat_4be0c0.cpp
+  src/engine/4be0c0_player_net_income.cpp
   src/engine/4be140_tn_unit_sum_fwd_4be140.cpp
-  src/engine/4bebc0_pkt_send_2a_4bebc0.cpp
-  src/engine/4bec20_gs_apply_stat_4bec20.cpp
+  src/engine/4bebc0_player_send_set_data.cpp
+  src/engine/4bec20_player_apply_set_data.cpp
   src/engine/4bede0_hp_free_4bede0.cpp
   src/engine/4bee00_tn_init_slots_4bee00.cpp
-  src/engine/4bee20_cls4_helper_4bee20.cpp
+  src/engine/4bee20_spell_set_max_for_all_players.cpp
   src/engine/4bee50_bs_alloc_4bee50.cpp
   src/engine/4beef0_bs_test_4beef0.cpp
   src/engine/4bef40_bs_set_4bef40.cpp
   src/engine/4befb0_bs_clear_4befb0.cpp
   src/engine/4bf000_bs_run_set_4bf000.cpp
-  src/engine/4bf0a0_bs_read_4bf0a0.cpp
-  src/engine/4bf100_bs_read_grow_4bf100.cpp
+  src/engine/4bf0a0_bitset_write.cpp
+  src/engine/4bf100_bitset_read.cpp
   src/engine/4bf4c0_cm_init2_4bf4c0.cpp
   src/engine/4bf640_cm_init_4bf640.cpp
   src/engine/4bf760_cm_init_all_4bf760.cpp
   src/engine/4bf800_cm_pop_pair_4bf800.cpp
-  src/engine/4bf8d0_cm_get_4bf8d0.cpp
+  src/engine/4bf8d0_diplomacy_data_get.cpp
   src/engine/4bfd00_tn_stat_sar_4bfd00.cpp
   src/engine/4bfd10_tn_stat_sar_4bfd10.cpp
   src/engine/4bfd20_tn_stat_sar_4bfd20.cpp
   src/engine/4bfd30_tn_zero_4bfd30.cpp
   src/engine/4bfd40_tsprite_add5.cpp
-  src/engine/4bfd70_city_helper_4bfd70.cpp
-  src/engine/4bfdf0_tn_sum_e0_4bfdf0.cpp
-  src/engine/4c0020_tn_best_unit_4c0020.cpp
-  src/engine/4c0110_tn_is_owner_4c0110.cpp
+  src/engine/4bfd70_player_spend_initiates.cpp
+  src/engine/4bfdf0_player_sum_initiates.cpp
+  src/engine/4c0020_player_highest_keep_level.cpp
+  src/engine/4c0110_player_controls_faith.cpp
   src/engine/4c0300_gc_owner_of_4c0300.cpp
-  src/engine/4c03b0_pkt_name_4d_4c03b0.cpp
-  src/engine/4c0400_tn_set_name_4c0400.cpp
-  src/engine/4c0780_tn_run_pairs_4c0780.cpp
-  src/engine/4c08c0_tn_flag_unit_4c08c0.cpp
+  src/engine/4c03b0_player_send_set_name.cpp
+  src/engine/4c0400_player_apply_set_name.cpp
+  src/engine/4c0780_player_enum_heirs.cpp
+  src/engine/4c08c0_player_set_heir_as_leader.cpp
   src/engine/4c1060_tn_apply_delta_4c1060.cpp
   src/engine/4c10e0_tn_reset_4c10e0.cpp
   src/engine/4c1120_army_helper_4c1120.cpp
   src/engine/4c1180_unit_push_info_4c1180.cpp
-  src/engine/4c1320_pkt_send_15_4c1320.cpp
+  src/engine/4c1320_army_send_free_prisoners.cpp
   src/engine/4c13a0_cm_vm_link_4c13a0.cpp
-  src/engine/4c19b0_pkt_send_11_4c19b0.cpp
-  src/engine/4c1a30_gs_set_flag_4c1a30.cpp
-  src/engine/4c1b40_pkt_send_16_4c1b40.cpp
-  src/engine/4c1bc0_ent_link_4c1bc0.cpp
-  src/engine/4c1c20_ent_set_peer_4c1c20.cpp
-  src/engine/4c1c50_ent_peer_ok_4c1c50.cpp
+  src/engine/4c19b0_army_send_stealth_mode.cpp
+  src/engine/4c1a30_army_apply_stealth_mode.cpp
+  src/engine/4c1b40_army_send_prisoner_and_escort.cpp
+  src/engine/4c1bc0_army_make_prisoner_of.cpp
+  src/engine/4c1c20_army_set_held_prisoner.cpp
+  src/engine/4c1c50_army_has_prisoners.cpp
   src/engine/4c1c90_ent_all_bits_4c1c90.cpp
-  src/engine/4c1cc0_ent_peer_busy_4c1cc0.cpp
-  src/engine/4c1cf0_ent_owner_ok_4c1cf0.cpp
+  src/engine/4c1cc0_army_prisoners_unconscious.cpp
+  src/engine/4c1cf0_army_is_prisoner.cpp
   src/engine/4c1d30_ent_any_slot_4c1d30.cpp
   src/engine/4c1d70_ent_peer_tick_4c1d70.cpp
   src/engine/4c1e80_gs_pkt_send_08_4c1e80.cpp
   src/engine/4c1ed0_cm_load_unit_4c1ed0.cpp
-  src/engine/4c2370_ent_drop_peer_4c2370.cpp
+  src/engine/4c2370_army_release_prisoners.cpp
   src/engine/4c23b0_ent_take_slots_4c23b0.cpp
-  src/engine/4c2450_ent_restore_4c2450.cpp
-  src/engine/4c24e0_army_helper_4c24e0.cpp
-  src/engine/4c2520_ent_clear_peer_4c2520.cpp
-  src/engine/4c2550_gs_pkt_send_09_4c2550.cpp
+  src/engine/4c2450_army_restore_from_prisoner.cpp
+  src/engine/4c24e0_army_tick_prisoner_turn.cpp
+  src/engine/4c2520_army_execute_prisoners.cpp
+  src/engine/4c2550_army_send_execute_prisoners.cpp
   src/engine/4c25a0_cm_load_unit2_4c25a0.cpp
   src/engine/4c2a10_ent_scale_4c2a10.cpp
-  src/engine/4c2a70_army_helper_4c2a70.cpp
+  src/engine/4c2a70_army_roll_prisoner_escape.cpp
   src/engine/4c2c80_merge_ents_4c2c80.cpp
-  src/engine/4c3280_gs_send_ev_4c3280.cpp
-  src/engine/4c37c0_ent_has_5bc_4c37c0.cpp
+  src/engine/4c3280_army_send_move_prisoners.cpp
+  src/engine/4c37c0_army_is_unconscious.cpp
   src/engine/4c3980_is_set_4c3980.cpp
-  src/engine/4c3990_pa_zero_4c3990.cpp
-  src/engine/4c39a0_pa_free_thunk_4c39a0.cpp
-  src/engine/4c39b0_pa_free_4c39b0.cpp
+  src/engine/4c3990_ptr_array_ctor.cpp
+  src/engine/4c39a0_ptr_array_free_thunk.cpp
+  src/engine/4c39b0_ptr_array_free.cpp
   src/engine/4c3a30_pa_alloc_4c3a30.cpp
-  src/engine/4c3b00_pa_at_4c3b00.cpp
+  src/engine/4c3b00_ptr_array_at.cpp
   src/engine/4c3b20_pa_add_4c3b20.cpp
   src/engine/4c3b60_pa_is_set_4c3b60.cpp
-  src/engine/4c3ba0_qb_init_4c3ba0.cpp
-  src/engine/4c3bb0_qb_set_4c3bb0.cpp
-  src/engine/4c3bd0_qb_set_b_4c3bd0.cpp
-  src/engine/4c3be0_qb_get_b_4c3be0.cpp
+  src/engine/4c3ba0_quest_state_init.cpp
+  src/engine/4c3bb0_quest_state_set.cpp
+  src/engine/4c3bd0_quest_state_set_status.cpp
+  src/engine/4c3be0_quest_state_get_status.cpp
   src/engine/4c3bf0_ax_ctor_4c3bf0.cpp
-  src/engine/4c3c80_ar_free_thunk_4c3c80.cpp
-  src/engine/4c3c90_qa_free_4c3c90.cpp
-  src/engine/4c3ce0_ax_alloc_4c3ce0.cpp
-  src/engine/4c3db0_qa_push_4c3db0.cpp
-  src/engine/4c3de0_ax_push_new_4c3de0.cpp
-  src/engine/4c3ea0_qa_find_4c3ea0.cpp
-  src/engine/4c3ed0_qa_at_4c3ed0.cpp
-  src/engine/4c3ef0_qa_set_b_4c3ef0.cpp
-  src/engine/4c3f20_qa_remove_4c3f20.cpp
-  src/engine/4c3f70_quest_clear_4c3f70.cpp
-  src/engine/4c3fa0_qa_read_4c3fa0.cpp
-  src/engine/4c4010_qa_write_4c4010.cpp
-  src/engine/4c4060_qa_push_all_4c4060.cpp
-  src/engine/4c4af0_bm_zero_4c4af0.cpp
-  src/engine/4c4b00_bm_free_thunk_4c4b00.cpp
-  src/engine/4c4b10_bm_alloc_4c4b10.cpp
-  src/engine/4c4bb0_ring_free_4c4bb0.cpp
-  src/engine/4c4c10_ring_push_4c4c10.cpp
-  src/engine/4c4c60_ring_pop_4c4c60.cpp
-  src/engine/4c4cb0_ring_next_4c4cb0.cpp
+  src/engine/4c3c80_quest_list_dtor_thunk.cpp
+  src/engine/4c3c90_quest_list_free.cpp
+  src/engine/4c3ce0_quest_list_alloc.cpp
+  src/engine/4c3db0_quest_list_push.cpp
+  src/engine/4c3de0_quest_list_add.cpp
+  src/engine/4c3ea0_quest_list_find.cpp
+  src/engine/4c3ed0_quest_list_at.cpp
+  src/engine/4c3ef0_quest_list_set_status.cpp
+  src/engine/4c3f20_quest_list_remove.cpp
+  src/engine/4c3f70_quest_list_clear.cpp
+  src/engine/4c3fa0_quest_list_read.cpp
+  src/engine/4c4010_quest_list_write.cpp
+  src/engine/4c4060_quest_list_enum.cpp
+  src/engine/4c4af0_ring_queue_ctor.cpp
+  src/engine/4c4b00_ring_queue_dtor_thunk.cpp
+  src/engine/4c4b10_ring_queue_init.cpp
+  src/engine/4c4bb0_ring_queue_free.cpp
+  src/engine/4c4c10_ring_queue_push.cpp
+  src/engine/4c4c60_ring_queue_pop.cpp
+  src/engine/4c4cb0_ring_queue_iter_next.cpp
   src/engine/4c4cf0_ring_next_head_4c4cf0.cpp
-  src/engine/4c4d00_ring_count_4c4d00.cpp
-  src/engine/4c4d20_ring_reset_4c4d20.cpp
-  src/engine/4c4d30_ring_set_head_4c4d30.cpp
-  src/engine/4c4d40_ring_sort_4c4d40.cpp
+  src/engine/4c4d00_ring_queue_count.cpp
+  src/engine/4c4d20_ring_queue_reset.cpp
+  src/engine/4c4d30_ring_queue_set_head.cpp
+  src/engine/4c4d40_ring_queue_sort.cpp
   src/engine/4c4e20_cq_ctor_4c4e20.cpp
   src/engine/4c4e40_cq_dtor_4c4e40.cpp
   src/engine/4c4e60_cq_clear_4c4e60.cpp
   src/engine/4c4eb0_cq_alloc_4c4eb0.cpp
-  src/engine/4c4f20_cq_write_raw_4c4f20.cpp
-  src/engine/4c4fa0_cq_read_raw_4c4fa0.cpp
-  src/engine/4c5020_cq_put_msg_4c5020.cpp
-  src/engine/4c50a0_cq_get_msg_4c50a0.cpp
+  src/engine/4c4f20_net_byte_queue_write_raw.cpp
+  src/engine/4c4fa0_net_byte_queue_read_raw.cpp
+  src/engine/4c5020_net_byte_queue_put_msg.cpp
+  src/engine/4c50a0_net_byte_queue_get_msg.cpp
   src/engine/4c5140_cq_empty_4c5140.cpp
-  src/engine/4c5170_cq_reset_4c5170.cpp
-  src/engine/4c51a0_ob_init_4c51a0.cpp
-  src/engine/4c51d0_ob_free_4c51d0.cpp
-  src/engine/4c5200_ob_ctor_4c5200.cpp
-  src/engine/4c5210_ob_free_thunk_4c5210.cpp
-  src/engine/4c5220_ob_str_4c5220.cpp
-  src/engine/4c5230_ob_set_str_4c5230.cpp
-  src/engine/4c52a0_ob_flag8_get_4c52a0.cpp
-  src/engine/4c52c0_ob_flag9_get_4c52c0.cpp
-  src/engine/4c52e0_ob_flag8_set_4c52e0.cpp
-  src/engine/4c5310_ob_flag9_set_4c5310.cpp
-  src/engine/4c5340_sc_clear_4c5340.cpp
-  src/engine/4c5370_sc_add_slot_4c5370.cpp
+  src/engine/4c5170_net_byte_queue_reset.cpp
+  src/engine/4c51a0_map_region_init.cpp
+  src/engine/4c51d0_map_region_free.cpp
+  src/engine/4c5200_map_region_ctor.cpp
+  src/engine/4c5210_map_region_dtor_thunk.cpp
+  src/engine/4c5220_map_region_get_name.cpp
+  src/engine/4c5230_map_region_set_name.cpp
+  src/engine/4c52a0_map_region_has_race.cpp
+  src/engine/4c52c0_map_region_has_faith.cpp
+  src/engine/4c52e0_map_region_set_race.cpp
+  src/engine/4c5310_map_region_set_faith.cpp
+  src/engine/4c5340_map_region_clear_strengths.cpp
+  src/engine/4c5370_map_region_add_army_strength.cpp
   src/engine/4c5490_sc_count_inc_4c5490.cpp
   src/engine/4c54b0_ob_find_ent_4c54b0.cpp
   src/engine/4c5530_lst_tally_4c5530.cpp
-  src/engine/4c5620_lst_visit_0_4c5620.cpp
-  src/engine/4c56f0_lst_visit_3_4c56f0.cpp
-  src/engine/4c57c0_sc_visit_0_4c57c0.cpp
-  src/engine/4c57e0_sc_visit_3_4c57e0.cpp
+  src/engine/4c5620_map_region_enum_armies_list.cpp
+  src/engine/4c56f0_map_region_enum_cities_list.cpp
+  src/engine/4c57c0_map_region_enum_armies.cpp
+  src/engine/4c57e0_map_region_enum_cities.cpp
   src/engine/4c5800_ob_clear_4c5800.cpp
-  src/engine/4c5840_ob_save_4c5840.cpp
-  src/engine/4c5950_ob_load_4c5950.cpp
-  src/engine/4c5aa0_tm_reset_4c5aa0.cpp
-  src/engine/4c5af0_tm_clear_all_4c5af0.cpp
+  src/engine/4c5840_map_region_write.cpp
+  src/engine/4c5950_map_region_read.cpp
+  src/engine/4c5aa0_region_map_reset.cpp
+  src/engine/4c5af0_region_map_clear_all_tallies.cpp
   src/engine/4c5b40_tm_ctor_4c5b40.cpp
   src/engine/4c5ba0_tm_dtor_4c5ba0.cpp
-  src/engine/4c5c00_tm_free_4c5c00.cpp
+  src/engine/4c5c00_region_map_free.cpp
   src/engine/4c5ca0_tm_lookup_4c5ca0.cpp
-  src/engine/4c5e60_tm_type_4c5e60.cpp
-  src/engine/4c5e90_tm_type_at_4c5e90.cpp
-  src/engine/4c5ec0_tm_get_4c5ec0.cpp
-  src/engine/4c5ef0_tm_alloc_4c5ef0.cpp
-  src/engine/4c5f90_tm_line_4c5f90.cpp
+  src/engine/4c5e60_region_map_id_at_cell.cpp
+  src/engine/4c5e90_region_map_id_at_xy.cpp
+  src/engine/4c5ec0_region_map_get_region.cpp
+  src/engine/4c5ef0_region_map_alloc.cpp
+  src/engine/4c5f90_region_map_mark_border_line.cpp
   src/engine/4c60f0_tm_step_4c60f0.cpp
   src/engine/4c6160_tm_dist_4c6160.cpp
   src/engine/4c6190_tm_dist_4c6190.cpp
-  src/engine/4c61c0_tm_wrap_4c61c0.cpp
-  src/engine/4c6230_tm_alloc2_4c6230.cpp
-  src/engine/4c6270_tm_free2_4c6270.cpp
-  src/engine/4c62a0_tm_flood_4c62a0.cpp
-  src/engine/4c63c0_tm_flood_4c63c0.cpp
-  src/engine/4c64e0_tm_flood_4c64e0.cpp
+  src/engine/4c61c0_region_map_wrapped_neighbor.cpp
+  src/engine/4c6230_region_map_alloc_work_queue.cpp
+  src/engine/4c6270_region_map_free_work_queue.cpp
+  src/engine/4c62a0_region_map_flood_region_id.cpp
+  src/engine/4c63c0_region_map_flood_land_label.cpp
+  src/engine/4c64e0_region_map_flood_water_label.cpp
   src/engine/4c6600_army_count_same_b.cpp
   src/engine/4c6630_army_count_same_c.cpp
-  src/engine/4c6660_tm_label_4c6660.cpp
+  src/engine/4c6660_region_map_label_connectivity.cpp
   src/engine/4c67b0_tm_regions_4c67b0.cpp
-  src/engine/4c6ad0_tm_assign_regions_4c6ad0.cpp
-  src/engine/4c6f70_ob_free_list_4c6f70.cpp
-  src/engine/4c6fb0_tm_global_4c6fb0.cpp
-  src/engine/4c6fc0_ct_global_4c6fc0.cpp
+  src/engine/4c6ad0_region_map_auto_assign_regions.cpp
+  src/engine/4c6f70_map_region_free_neighbor_list.cpp
+  src/engine/4c6fb0_region_map_get.cpp
+  src/engine/4c6fc0_map_get.cpp
   src/engine/4c6fd0_ob_visit_key_4c6fd0.cpp
   src/engine/4c70f0_ob_find_flag_4c70f0.cpp
   src/engine/4c7150_ob_find_next_flag_4c7150.cpp
-  src/engine/4c71c0_ob_get_triple_4c71c0.cpp
-  src/engine/4c7240_ob_push_each_key_4c7240.cpp
-  src/engine/4c72e0_ob_add_node_4c72e0.cpp
-  src/engine/4c7390_tm_save_4c7390.cpp
-  src/engine/4c7450_tm_load_4c7450.cpp
+  src/engine/4c71c0_map_region_get_strengths.cpp
+  src/engine/4c7240_map_region_enum_adjacent_regions.cpp
+  src/engine/4c72e0_map_region_add_adjacency.cpp
+  src/engine/4c7390_region_map_write.cpp
+  src/engine/4c7450_region_map_read.cpp
   src/engine/4c8660_ob_get_i10_4c8660.cpp
   src/engine/4c8670_ob_pick_owner_4c8670.cpp
-  src/engine/4c8760_cv_sync_4c8760.cpp
-  src/engine/4c8bb0_army_helper_4c8bb0.cpp
-  src/engine/4c8cf0_tm_clear_4c8cf0.cpp
-  src/engine/4c8d40_post_msg_4b_4c8d40.cpp
-  src/engine/4c8d80_st_set_4fb4_4c8d80.cpp
-  src/engine/4c8f80_fl_ctor_4c8f80.cpp
-  src/engine/4c8f90_fl_reset_4c8f90.cpp
-  src/engine/4c8fa0_fl_read_4c8fa0.cpp
-  src/engine/4c8fc0_fl_write_4c8fc0.cpp
-  src/engine/4c8fe0_fl_set_4c8fe0.cpp
-  src/engine/4c9030_fl_get_4c9030.cpp
+  src/engine/4c8760_map_region_update_ownership.cpp
+  src/engine/4c8bb0_region_map_largest_area_sizes.cpp
+  src/engine/4c8cf0_region_map_clear_cells.cpp
+  src/engine/4c8d40_scenario_send_select.cpp
+  src/engine/4c8d80_scenario_apply_select.cpp
+  src/engine/4c8f80_scenario_flags_ctor.cpp
+  src/engine/4c8f90_scenario_flags_reset.cpp
+  src/engine/4c8fa0_scenario_flags_read.cpp
+  src/engine/4c8fc0_scenario_flags_write.cpp
+  src/engine/4c8fe0_scenario_flags_set.cpp
+  src/engine/4c9030_scenario_flags_get.cpp
   src/engine/4c9070_fl_get_masked_4c9070.cpp
-  src/engine/4c9320_dlg_proc_4c9320.cpp
+  src/engine/4c9320_script_console_dlg_proc.cpp
   src/engine/4c97c0_dlg_thunk_4c97c0.cpp
   src/engine/4c97d0_dlg_refresh_4c97d0.cpp
   src/engine/4c9810_dlg_visible_4c9810.cpp
-  src/engine/4c9830_dlg_show_4c9830.cpp
+  src/engine/4c9830_script_window_open.cpp
   src/engine/4c98c0_ui_sync_4c98c0.cpp
-  src/engine/4c9900_dlg_destroy_4c9900.cpp
+  src/engine/4c9900_script_window_destroy.cpp
   src/engine/4c9920_res_5110_4c9920.cpp
-  src/engine/4c9930_dlg_hide_4c9930.cpp
-  src/engine/4c9970_dlg_clear_list_4c9970.cpp
-  src/engine/4c9990_dlg_save_list_4c9990.cpp
-  src/engine/4d1a80_token_text_4d1a80.cpp
+  src/engine/4c9930_script_window_hide.cpp
+  src/engine/4c9970_script_window_clear_list.cpp
+  src/engine/4c9990_script_window_save_list.cpp
+  src/engine/4d1a80_script_value_to_text.cpp
   src/engine/4d2160_sx_ctor_4d2160.cpp
-  src/engine/4d2180_sx_init_4d2180.cpp
-  src/engine/4d2c80_sx_free_all_4d2c80.cpp
-  src/engine/4d2ec0_sx_free_names_4d2ec0.cpp
-  src/engine/4d2f40_sx_str_lit_4d2f40.cpp
-  src/engine/4d3f20_sx_dump_stack_4d3f20.cpp
-  src/engine/4d4060_sx_report_error_4d4060.cpp
-  src/engine/4d41c0_sx_raise_error_4d41c0.cpp
+  src/engine/4d2180_script_vm_init.cpp
+  src/engine/4d2c80_script_vm_free_all.cpp
+  src/engine/4d2ec0_script_vm_free_name_tree.cpp
+  src/engine/4d2f40_script_vm_make_string_literal.cpp
+  src/engine/4d3f20_script_dump_error_call_stack.cpp
+  src/engine/4d4060_script_show_error.cpp
+  src/engine/4d41c0_script_raise_error_message.cpp
   src/engine/4d4310_sx_find_label_4d4310.cpp
-  src/engine/4d4380_sx_error_text_4d4380.cpp
-  src/engine/4d4550_script_report_4d4550.cpp
-  src/engine/4d48a0_lx_run_4d48a0.cpp
+  src/engine/4d4380_script_error_code_text.cpp
+  src/engine/4d4550_script_report_current_error.cpp
+  src/engine/4d48a0_script_run_file.cpp
   src/engine/4d4a10_lx_step_4d4a10.cpp
-  src/engine/4d4b10_lx_scan_4d4b10.cpp
-  src/engine/4d57c0_vm_dispatch_4d57c0.cpp
-  src/engine/4d5aa0_sx_new_array_4d5aa0.cpp
+  src/engine/4d4b10_script_lex_next_token.cpp
+  src/engine/4d57c0_script_vm_dispatch_token.cpp
+  src/engine/4d5aa0_script_vm_new_array.cpp
   src/engine/4d5ca0_script_dbg_find_4d5ca0.cpp
-  src/engine/4e3a70_wait_input_4e3a70.cpp
+  src/engine/4e3a70_input_wait_key_or_timeout.cpp
   src/engine/4e7150_pty_slot_kind_4e7150.cpp
-  src/engine/4e7170_pty_layout_4e7170.cpp
+  src/engine/4e7170_army_layout_selection_groups.cpp
   src/engine/4e7250_pty_count_before_4e7250.cpp
   src/engine/4e72b0_pty_row_val_4e72b0.cpp
-  src/engine/4e7300_pty_layout2_4e7300.cpp
-  src/engine/4e73e0_pty_count_4e73e0.cpp
-  src/engine/4e7400_pty_find_slot_4e7400.cpp
-  src/engine/4e74a0_pty_slot_at_4e74a0.cpp
-  src/engine/4e74d0_army_reorder_slot_4e74d0.cpp
+  src/engine/4e7300_army_layout_unit_groups.cpp
+  src/engine/4e73e0_army_unit_group_count.cpp
+  src/engine/4e7400_army_unit_index_to_group_position.cpp
+  src/engine/4e74a0_army_group_position_to_unit_index.cpp
+  src/engine/4e74d0_army_reorder_unit_slot.cpp
   src/engine/4e7700_pty_first_ship_4e7700.cpp
   src/engine/4e7ea0_pty_copy_f1_4e7ea0.cpp
   src/engine/4e8bc0_en_field1c_4e8bc0.cpp
   src/engine/4e91a0_jo_kind_4e91a0.cpp
-  src/engine/4e9cb0_lt_reset_4e9cb0.cpp
-  src/engine/4e9d00_lt_copy_4e9d00.cpp
+  src/engine/4e9cb0_ui_selection_box_reset.cpp
+  src/engine/4e9d00_ui_selection_box_copy.cpp
   src/engine/4e9d90_lt_thunk_4e9d90.cpp
   src/engine/4e9da0_lt_thunk_4e9da0.cpp
-  src/engine/4e9db0_lt_draw_4e9db0.cpp
-  src/engine/4e9f00_lt_mask_4e9f00.cpp
-  src/engine/4e9f30_lt_set_mask_4e9f30.cpp
-  src/engine/4e9f90_lt_hit_4e9f90.cpp
-  src/engine/4ea0a0_lt_mouse_4ea0a0.cpp
+  src/engine/4e9db0_ui_selection_box_draw.cpp
+  src/engine/4e9f00_ui_selection_box_get_mask.cpp
+  src/engine/4e9f30_ui_selection_box_set_mask.cpp
+  src/engine/4e9f90_ui_selection_box_hit_test.cpp
+  src/engine/4ea0a0_ui_selection_box_mouse.cpp
   src/engine/4ea160_lt_drag_4ea160.cpp
-  src/engine/4ea300_lt_w_4ea300.cpp
-  src/engine/4ea320_lt_h_4ea320.cpp
+  src/engine/4ea300_ui_selection_box_width.cpp
+  src/engine/4ea320_ui_selection_box_height.cpp
   src/engine/4ea340_lt_setval_4ea340.cpp
   src/engine/4ea470_lt_get_4ea470.cpp
   src/engine/4eab10_ni_clear_4eab10.cpp
   src/engine/4eab70_ni_start_4eab70.cpp
-  src/engine/4eac00_ni_wait_ack_4eac00.cpp
+  src/engine/4eac00_net_sigs_wait_new_game_ack.cpp
   src/engine/4eacf0_ni_end_4eacf0.cpp
   src/engine/4ead10_ni_connect_4ead10.cpp
-  src/engine/4eaed0_ni_getprocs_4eaed0.cpp
-  src/engine/4eb080_ni_close_4eb080.cpp
-  src/engine/4eb110_ni_close_4eb110.cpp
-  src/engine/4eb130_ni_poll_4eb130.cpp
-  src/engine/4eb170_ni_recv_4eb170.cpp
+  src/engine/4eaed0_net_sigs_load_procs.cpp
+  src/engine/4eb080_net_sigs_unload.cpp
+  src/engine/4eb110_net_sigs_game_close.cpp
+  src/engine/4eb130_net_sigs_poll_connect_status.cpp
+  src/engine/4eb170_net_sigs_receive_tcp.cpp
   src/engine/4eb210_ni_send_pt_4eb210.cpp
-  src/engine/4eb230_ni_status_4eb230.cpp
-  src/engine/4eb270_ni_nplayers_4eb270.cpp
+  src/engine/4eb230_net_sigs_connection_status.cpp
+  src/engine/4eb270_net_sigs_player_count.cpp
   src/engine/4eb280_ni_notme_4eb280.cpp
-  src/engine/4eb290_ni_myplayer_4eb290.cpp
-  src/engine/4eb2a0_ni_playername_4eb2a0.cpp
-  src/engine/4eb2f0_ni_endthread_4eb2f0.cpp
+  src/engine/4eb290_net_sigs_my_player_number.cpp
+  src/engine/4eb2a0_net_sigs_player_name.cpp
+  src/engine/4eb2f0_net_sigs_end_monitor_thread.cpp
   src/engine/4eb3e0_ni_monitor_4eb3e0.cpp
   src/engine/4eb500_ni_udp_4eb500.cpp
   src/engine/4eb520_ib_ctor_4eb520.cpp
   src/engine/4eb680_ib_layout_4eb680.cpp
-  src/engine/4eb860_lo_widths_4eb860.cpp
-  src/engine/4eb910_lo_edges_4eb910.cpp
+  src/engine/4eb860_ui_slider_bar_set_segment_widths.cpp
+  src/engine/4eb910_ui_slider_bar_compute_edges.cpp
   src/engine/4eba40_panel_draw_4eba40.cpp
   src/engine/4ebdf0_lo_hit_4ebdf0.cpp
-  src/engine/4ebf80_lo_adjust_4ebf80.cpp
-  src/engine/4ec110_lo_hit_4ec110.cpp
-  src/engine/4ec1c0_lo_push3_4ec1c0.cpp
-  src/engine/4ec2b0_lo_mouse_4ec2b0.cpp
-  src/engine/4ec440_lo_w_4ec440.cpp
-  src/engine/4ec450_lo_h_4ec450.cpp
+  src/engine/4ebf80_ui_slider_bar_drag_divider.cpp
+  src/engine/4ec110_ui_slider_bar_hit_divider.cpp
+  src/engine/4ec1c0_ui_slider_bar_run_callback.cpp
+  src/engine/4ec2b0_ui_slider_bar_mouse.cpp
+  src/engine/4ec440_ui_slider_bar_width.cpp
+  src/engine/4ec450_ui_slider_bar_height.cpp
   src/engine/4ecc30_vm_push_4ecc30.cpp
   src/engine/4ecc80_bx_ctor_4ecc80.cpp
   src/engine/4ecc90_bx_clear_4ecc90.cpp
   src/engine/4eccc0_bx_set_4eccc0.cpp
   src/engine/4ecd20_army_helper_4ecd20.cpp
   src/engine/4ecdd0_va_4ecdd0.cpp
-  src/engine/4ecdf0_sprite_attach_4ecdf0.cpp
-  src/engine/4ed0d0_net_unitmsg_4ed0d0.cpp
+  src/engine/4ecdf0_map_sprite_add_unit_to_army.cpp
+  src/engine/4ed0d0_net_send_add_sprite_unit.cpp
   src/engine/4ed170_gm_set_4ed170.cpp
-  src/engine/4ed190_cn_set_4ed190.cpp
-  src/engine/4edbb0_ct_scan_4edbb0.cpp
-  src/engine/4edc30_ct_ok_4edc30.cpp
+  src/engine/4ed190_map_sprite_set_proc_id.cpp
+  src/engine/4edbb0_map_loc_occupied_by_army.cpp
+  src/engine/4edc30_map_loc_free_for_terrain_mask.cpp
   src/engine/4edca0_ct_nearest_4edca0.cpp
-  src/engine/4ede30_tile_search_4ede30.cpp
+  src/engine/4ede30_map_search_rings_for_free_loc.cpp
   src/engine/4ee130_sp_call_4ee130.cpp
-  src/engine/4ee150_unit_layout_4ee150.cpp
+  src/engine/4ee150_combat_place_armies.cpp
   src/engine/4ee920_sq_set_4ee920.cpp
-  src/engine/4eeb00_lq_write_4eeb00.cpp
+  src/engine/4eeb00_map_write_scenario_sprites.cpp
   src/engine/4eede0_gs_load_4eede0.cpp
   src/engine/4ef070_bx_op_set_4ef070.cpp
   src/engine/4ef2c0_nl_init_4ef2c0.cpp
   src/engine/4ef2d0_nl_thunk_4ef2d0.cpp
   src/engine/4ef2e0_nl_clear_4ef2e0.cpp
-  src/engine/4ef340_ev_pump_4ef340.cpp
-  src/engine/4ef4f0_nl_add0_4ef4f0.cpp
+  src/engine/4ef340_spell_queue_pump.cpp
+  src/engine/4ef4f0_spell_queue_add_request.cpp
   src/engine/4ef5b0_nl_add1_4ef5b0.cpp
   src/engine/4ef600_sz_set_4ef600.cpp
   src/engine/4ef610_sd_ctor_4ef610.cpp
@@ -8162,21 +8174,21 @@ set_source_files_properties(
   src/engine/4ef7a0_cls4_global_dtor.cpp
   src/engine/4ef7b0_tk_thunk_4ef7b0.cpp
   src/engine/4ef7c0_cls4_fp_init.cpp
-  src/engine/4ef8a0_cls4_tu_4ef8a0.cpp
-  src/engine/4ef8c0_cls4_tu_4ef8c0.cpp
+  src/engine/4ef8a0_spell_info_pop_field.cpp
+  src/engine/4ef8c0_spell_info_push_field.cpp
   src/engine/4efcd0_cls4_ctor_data.cpp
   src/engine/4efd60_cls4_count_dec.cpp
-  src/engine/4efd70_cls4_tu_4efd70.cpp
+  src/engine/4efd70_spell_def_table_alloc.cpp
   src/engine/4efe80_cls4_get_rec.cpp
-  src/engine/4efeb0_cls4_tu_4efeb0.cpp
+  src/engine/4efeb0_spell_targeting_begin.cpp
   src/engine/4efff0_cls4_add_rec.cpp
   src/engine/4f0050_thunk_4f0050.cpp
-  src/engine/4f0060_cls4_tu_4f0060.cpp
-  src/engine/4f00b0_cls4_tu_4f00b0.cpp
-  src/engine/4f0780_cls4_tu_4f0780.cpp
+  src/engine/4f0060_spell_def_table_free.cpp
+  src/engine/4f00b0_spell_set_max_spells.cpp
+  src/engine/4f0780_spell_send_effect_packet.cpp
   src/engine/4f07c0_cls4_tu_4f07c0.cpp
   src/engine/4f0910_cls4_tu_4f0910.cpp
-  src/engine/4f0c20_cls4_tu_4f0c20.cpp
+  src/engine/4f0c20_spell_effect_tick.cpp
   src/engine/4f0c80_cls4_write_4f0c80.cpp
   src/engine/4f0d80_cls4_read_4f0d80.cpp
   src/engine/4f0e70_cls4_helper_4f0e70.cpp
@@ -8189,18 +8201,18 @@ set_source_files_properties(
   src/engine/4f10f0_register_atexit_4f10f0.cpp
   src/engine/4f1100_dtor_4f1100.cpp
   src/engine/4f1110_thunk_4f1110.cpp
-  src/engine/4f1120_init_table_4f1120.cpp
-  src/engine/4f1310_cr_pop_4f1310.cpp
-  src/engine/4f1330_cr_push_4f1330.cpp
+  src/engine/4f1120_spell_def_field_table_init.cpp
+  src/engine/4f1310_spell_def_data_pop_field.cpp
+  src/engine/4f1330_spell_def_data_push_field.cpp
   src/engine/4f1650_cls9_helper_4f1650.cpp
   src/engine/4f1710_cls7_helper_4f1710.cpp
   src/engine/4f1890_imp_release_all_4f1890.cpp
   src/engine/4f1a70_thunk_4f1a70.cpp
   src/engine/4f1a80_clear_pair_4f1a80.cpp
   src/engine/4f1a90_thunk_4f1a90.cpp
-  src/engine/4f1aa0_init_table_4f1aa0.cpp
-  src/engine/4f1b50_cr_pop_4f1b50.cpp
-  src/engine/4f1b70_cr_push_4f1b70.cpp
+  src/engine/4f1aa0_spell_cast_data_field_table_init.cpp
+  src/engine/4f1b50_spell_cast_data_pop_field.cpp
+  src/engine/4f1b70_spell_cast_data_push_field.cpp
   src/engine/4f1df0_combat_lookup_4f1df0.cpp
   src/engine/4f1e60_army_helper_4f1e60.cpp
   src/engine/4f2050_vm_pop_int_4f2050.cpp
@@ -8208,70 +8220,70 @@ set_source_files_properties(
   src/engine/4f2470_army_helper_4f2470.cpp
   src/engine/4f2790_vm_cb_4f2790.cpp
   src/engine/4f2b80_angle_set_4f2b80.cpp
-  src/engine/4f2bc0_angle_get_4f2bc0.cpp
+  src/engine/4f2bc0_imp_angle_get.cpp
   src/engine/4f2bd0_set_vtbl_4f2bd0.cpp
   src/engine/4f2be0_nop1_4f2be0.cpp
   src/engine/4f2bf0_nop2_4f2bf0.cpp
   src/engine/4f2c00_nop0_4f2c00.cpp
   src/engine/4f2c10_sdtor_4f2c10.cpp
-  src/engine/4f2c40_angle_set_notify_4f2c40.cpp
-  src/engine/4f2c90_obj_sdtor_4f2c90.cpp
+  src/engine/4f2c40_imp_angle_set_and_refresh_frame.cpp
+  src/engine/4f2c90_imp_sprite_delete.cpp
   src/engine/4f2cc0_lit_ctor_4f2cc0.cpp
   src/engine/4f2d40_lit_dtor_4f2d40.cpp
   src/engine/4f2da0_obj_reset_4f2da0.cpp
   src/engine/4f2de0_obj_draw_4f2de0.cpp
-  src/engine/4f2ef0_obj_frame_4f2ef0.cpp
+  src/engine/4f2ef0_imp_sprite_current_frame_index.cpp
   src/engine/4f2f50_obj_vcall5_4f2f50.cpp
-  src/engine/4f2f90_obj_set_frame_4f2f90.cpp
-  src/engine/4f2fc0_obj_set_sprite_4f2fc0.cpp
+  src/engine/4f2f90_imp_sprite_set_frame.cpp
+  src/engine/4f2fc0_imp_sprite_set_sequence.cpp
   src/engine/4f3110_obj_init_frame_4f3110.cpp
   src/engine/4f3130_ddraw_surf_4f3130.cpp
   src/engine/4f31f0_obj_set_res_4f31f0.cpp
   src/engine/4f3240_obj_set_res0_4f3240.cpp
-  src/engine/4f3260_obj_advance_4f3260.cpp
-  src/engine/4f32a0_obj_retreat_4f32a0.cpp
-  src/engine/4f32d0_obj_tick_4f32d0.cpp
-  src/engine/4f3380_obj_wrap_fwd_4f3380.cpp
-  src/engine/4f3420_obj_wrap_back_4f3420.cpp
-  src/engine/4f34c0_dispatch_4f34c0.cpp
+  src/engine/4f3260_imp_sprite_advance_frame.cpp
+  src/engine/4f32a0_imp_sprite_retreat_frame.cpp
+  src/engine/4f32d0_imp_sprite_tick_by_time.cpp
+  src/engine/4f3380_imp_sprite_play_wrap_forward.cpp
+  src/engine/4f3420_imp_sprite_play_wrap_backward.cpp
+  src/engine/4f34c0_imp_sprite_play_dispatch.cpp
   src/engine/4f3540_ret_zero_4f3540.cpp
   src/engine/4f3550_obj_test_4f3550.cpp
-  src/engine/4f3570_obj_test_flag_4f3570.cpp
-  src/engine/4f3610_obj_test_run_4f3610.cpp
+  src/engine/4f3570_imp_sprite_play_once.cpp
+  src/engine/4f3610_imp_sprite_play_chain.cpp
   src/engine/4f3640_obj_clr_flag_4f3640.cpp
-  src/engine/4f3660_obj_calc_4f3660.cpp
+  src/engine/4f3660_imp_sprite_direction_frame.cpp
   src/engine/4f36d0_obj_copy_a_4f36d0.cpp
   src/engine/4f36f0_obj_copy_b_4f36f0.cpp
-  src/engine/4f3710_obj_set_box_4f3710.cpp
-  src/engine/4f3740_t_dtor_4f3740.cpp
+  src/engine/4f3710_imp_sprite_set_box_around_point.cpp
+  src/engine/4f3740_imp_file_free_buffers.cpp
   src/engine/4f3790_t_vdtor_4f3790.cpp
   src/engine/4f37d0_t_vdtor_4f37d0.cpp
-  src/engine/4f3810_sprite_fixup_4f3810.cpp
+  src/engine/4f3810_imp_file_fixup_after_load.cpp
   src/engine/4f3ac0_obj_load_4f3ac0.cpp
   src/engine/4f3b20_obj_run_4f3b20.cpp
   src/engine/4f3b50_phase_4f3b50.cpp
   src/engine/4f3d20_inflate_4f3d20.cpp
-  src/engine/4f3e30_blit_dispatch_4f3e30.cpp
+  src/engine/4f3e30_imp_blit_frame.cpp
   src/engine/4f4160_rle_4f4160.cpp
   src/engine/4f41e0_rle_4f41e0.cpp
   src/engine/4f4240_rle_4f4240.cpp
   src/engine/4f42b0_unpack_bits_4f42b0.cpp
   src/engine/4f43a0_unpack_bits_rev_4f43a0.cpp
-  src/engine/4f4490_surf_unpack_4f4490.cpp
-  src/engine/4f46f0_surf_decode_4f46f0.cpp
+  src/engine/4f4490_gfx_unpack_pixels_to_surface.cpp
+  src/engine/4f46f0_imp_decode_frame.cpp
   src/engine/4f49f0_nib_4f49f0.cpp
   src/engine/4f4a80_rle2_4f4a80.cpp
-  src/engine/4f4b60_rle1_4f4b60.cpp
+  src/engine/4f4b60_gfx_rle_unpack_1bit.cpp
   src/engine/4f4cf0_fwd_4f4cf0.cpp
   src/engine/4f4d20_place_4f4d20.cpp
-  src/engine/4f5170_obj_free_4f5170.cpp
+  src/engine/4f5170_imp_free_data.cpp
   src/engine/4f5300_obj_destroy_4f5300.cpp
   src/engine/4f5350_set_globals_4f5350.cpp
   src/engine/4f5370_new_obj_4f5370.cpp
   src/engine/4f5410_free_slot_4f5410.cpp
   src/engine/4f5440_snd_init_pool_4f5440.cpp
   src/engine/4f5560_vdtor_4f5560.cpp
-  src/engine/4f55d0_next_4f55d0.cpp
+  src/engine/4f55d0_imp_pool_load.cpp
   src/engine/4f5660_stk_pop_4f5660.cpp
   src/engine/4f5690_stk_push_4f5690.cpp
   src/engine/4f56c0_free_ptr_4f56c0.cpp
@@ -8279,11 +8291,11 @@ set_source_files_properties(
   src/engine/4f56f0_lit_ctor_4f56f0.cpp
   src/engine/4f5750_obj_init_4f5750.cpp
   src/engine/4f57d0_obj_load_4f57d0.cpp
-  src/engine/4f5800_obj_free_4f5800.cpp
-  src/engine/4f5840_buf_4f5840.cpp
-  src/engine/4f58d0_free_g_4f58d0.cpp
+  src/engine/4f5800_imp_record_free.cpp
+  src/engine/4f5840_imp_record_reserve_scratch.cpp
+  src/engine/4f58d0_imp_free_scratch.cpp
   src/engine/4f5900_obj_rel_4f5900.cpp
-  src/engine/4f5940_dec_4f5940.cpp
+  src/engine/4f5940_imp_handle_dec_ref.cpp
   src/engine/4f5960_obj_reset_4f5960.cpp
   src/engine/4f59a0_holder_ctor.cpp
   src/engine/4f59c0_fn_4f59c0.cpp
@@ -8302,19 +8314,19 @@ set_source_files_properties(
   src/engine/4f5c90_table_zero_fields.cpp
   src/engine/4f5cb0_table_expire_by_key.cpp
   src/engine/4f5d10_thunk_4f5d10.cpp
-  src/engine/4f5d20_fn_4f5d20.cpp
-  src/engine/4f5db0_pool_tu_4f5db0.cpp
+  src/engine/4f5d20_entity_table_reset.cpp
+  src/engine/4f5db0_entity_table_init.cpp
   src/engine/4f5ed0_cls8_scalar_dtor.cpp
   src/engine/4f5f40_table_clear.cpp
   src/engine/4f6000_entity_table_get.cpp
   src/engine/4f6030_table_insert.cpp
-  src/engine/4f60f0_fn_4f60f0.cpp
+  src/engine/4f60f0_entity_table_unlink.cpp
   src/engine/4f6160_entity_cmp_b.cpp
   src/engine/4f61a0_entity_cmp_a.cpp
   src/engine/4f6270_table_build_sorted_a.cpp
   src/engine/4f62f0_table_build_sorted_b.cpp
   src/engine/4f6360_table_find_by_xy.cpp
-  src/engine/4f6380_fn_4f6380.cpp
+  src/engine/4f6380_entity_table_hit_test.cpp
   src/engine/4f6540_table_shift_all.cpp
   src/engine/4f6590_table_find_transient.cpp
   src/engine/4f65e0_table_drop_transients.cpp
@@ -8327,7 +8339,7 @@ set_source_files_properties(
   src/engine/4f6820_cls_vslot11_on_place.cpp
   src/engine/4f6830_shared_vslot_4f6830.cpp
   src/engine/4f6890_cls_fwd_4f68b0.cpp
-  src/engine/4f68b0_fn_4f68b0.cpp
+  src/engine/4f68b0_entity_draw.cpp
   src/engine/4f6a50_shared_vslot_4f6a50.cpp
   src/engine/4f6a80_pathmark_write.cpp
   src/engine/4f6b00_pathmark_read.cpp
@@ -8349,27 +8361,27 @@ set_source_files_properties(
   src/engine/4f7c50_g7sub_4f7c50.cpp
   src/engine/4f9c00_g7sub_4f9c00.cpp
   src/engine/4fba60_set_4fba60.cpp
-  src/engine/4fbad0_core_helper_4fbad0.cpp
+  src/engine/4fbad0_entity_table_insert_reserved.cpp
   src/engine/4fbb10_lst_activate_4fbb10.cpp
   src/engine/4fbc30_ang_sub_4fbc30.cpp
-  src/engine/4fbc50_lst_fill_4fbc50.cpp
-  src/engine/4fbe20_lst_reset_4fbe20.cpp
-  src/engine/4fbe60_find_4fbe60.cpp
-  src/engine/4fbed0_lst_find_4fbed0.cpp
+  src/engine/4fbc50_path_marker_show_route.cpp
+  src/engine/4fbe20_path_marker_clear_all.cpp
+  src/engine/4fbe60_entity_table_next_of_class.cpp
+  src/engine/4fbed0_entity_table_next_army.cpp
   src/engine/4fbf20_find_4fbf20.cpp
   src/engine/4fbf80_find_4fbf80.cpp
-  src/engine/4fbff0_core_helper_4fbff0.cpp
+  src/engine/4fbff0_entity_table_reveal_sight.cpp
   src/engine/4fc070_list_run_4fc070.cpp
   src/engine/4fc2a0_cmb_step_moves_4fc2a0.cpp
   src/engine/4fd4b0_zero5.cpp
   src/engine/4fd4d0_shared_vslot_4fd4d0.cpp
   src/engine/4fd540_reset_4fd540.cpp
-  src/engine/4fd670_lst_each_4fd670.cpp
+  src/engine/4fd670_entity_table_remove_non_armies.cpp
   src/engine/4fd6b0_core_helper_4fd6b0.cpp
-  src/engine/4fd700_static_init_4fd700.cpp
-  src/engine/4fd710_thunk_4fd710.cpp
-  src/engine/4fd720_register_atexit_4fd720.cpp
-  src/engine/4fd730_thunk_4fd730.cpp
+  src/engine/4fd700_app_static_init.cpp
+  src/engine/4fd710_app_construct_global.cpp
+  src/engine/4fd720_app_register_atexit.cpp
+  src/engine/4fd730_app_destroy_global.cpp
   src/engine/4fd740_win_ctor_4fd740.cpp
   src/engine/4fdbb0_dtor_4fdbb0.cpp
   src/engine/4fdc30_thunk_4fdc30.cpp
@@ -8378,45 +8390,45 @@ set_source_files_properties(
   src/engine/4fe030_ui_hover_post_4fe030.cpp
   src/engine/4fe180_run_clr_4fe180.cpp
   src/engine/4fe1b0_tick_4fe1b0.cpp
-  src/engine/4fe370_game_destroy_4fe370.cpp
+  src/engine/4fe370_app_shutdown.cpp
   src/engine/4fe590_fwd_4fe590.cpp
-  src/engine/4fe5b0_path_4fe5b0.cpp
-  src/engine/4fe670_path_4fe670.cpp
-  src/engine/4fe6e0_open_4fe6e0.cpp
-  src/engine/4fe720_file_read_4fe720.cpp
-  src/engine/4fe9c0_free_if_4fe9c0.cpp
+  src/engine/4fe5b0_file_build_cd_path.cpp
+  src/engine/4fe670_file_find_local_or_cd.cpp
+  src/engine/4fe6e0_file_open_local_or_cd.cpp
+  src/engine/4fe720_file_read_whole.cpp
+  src/engine/4fe9c0_file_buffer_free.cpp
   src/engine/4fe9f0_buf_read_line.cpp
   src/engine/4feac0_valloc_4feac0.cpp
   src/engine/4feaf0_vfree_4feaf0.cpp
   src/engine/4feb10_file_open_in_dir_4feb10.cpp
-  src/engine/4fec10_reg_4fec10.cpp
+  src/engine/4fec10_reg_read_special_value.cpp
   src/engine/4fec80_cdpath_4fec80.cpp
   src/engine/4fed50_cd_check_4fed50.cpp
-  src/engine/4fee00_cmdline_4fee00.cpp
-  src/engine/4ff050_win_init_4ff050.cpp
-  src/engine/4ff5e0_wndproc_4ff5e0.cpp
+  src/engine/4fee00_app_parse_command_line.cpp
+  src/engine/4ff050_app_init.cpp
+  src/engine/4ff5e0_app_wndproc.cpp
   src/engine/4ff890_dbg_hide_4ff890.cpp
-  src/engine/4ff8b0_winmain_4ff8b0.cpp
+  src/engine/4ff8b0_winmain.cpp
   src/engine/4ffa41_dbg_thunk_4ffa41.cpp
-  src/engine/4ffa80_ui_pump_4ffa80.cpp
-  src/engine/4ffc90_wait_4ffc90.cpp
-  src/engine/4ffcf0_add_4ffcf0.cpp
-  src/engine/4ffdd0_find_4ffdd0.cpp
+  src/engine/4ffa80_app_pump_frame.cpp
+  src/engine/4ffc90_ui_modal_loop.cpp
+  src/engine/4ffcf0_win_open_dialog.cpp
+  src/engine/4ffdd0_win_get_top_dialog_id.cpp
   src/engine/4ffed0_run_4ffed0.cpp
-  src/engine/4fffc0_unlink_4fffc0.cpp
-  src/engine/500050_lst_front_500050.cpp
+  src/engine/4fffc0_win_close_dialog.cpp
+  src/engine/500050_win_focus_dialog.cpp
   src/engine/5000d0_thunk_5000d0.cpp
   src/engine/5000f0_scene_switch_5000f0.cpp
   src/engine/5003d0_arr_alloc_5003d0.cpp
-  src/engine/5004f0_tab_add_5004f0.cpp
-  src/engine/500570_tab_trim_500570.cpp
-  src/engine/5005f0_tab_get_5005f0.cpp
+  src/engine/5004f0_win_create_dialog.cpp
+  src/engine/500570_win_free_dialog.cpp
+  src/engine/5005f0_win_get_dialog.cpp
   src/engine/500650_clip_500650.cpp
-  src/engine/500710_rect_500710.cpp
-  src/engine/500780_rect_500780.cpp
-  src/engine/5007e0_win_redraw_5007e0.cpp
-  src/engine/500bb0_close_500bb0.cpp
-  src/engine/500bf0_edge_scroll_500bf0.cpp
+  src/engine/500710_win_refresh_item.cpp
+  src/engine/500780_win_refresh_dialog.cpp
+  src/engine/5007e0_win_redraw_all.cpp
+  src/engine/500bb0_app_post_close.cpp
+  src/engine/500bf0_ui_update_edge_scroll.cpp
   src/engine/500da0_set_flag_500da0.cpp
   src/engine/500dd0_fwd_500dd0.cpp
   src/engine/500e00_tile_variant_500e00.cpp
@@ -8424,115 +8436,115 @@ set_source_files_properties(
   src/engine/501200_ui_click_501200.cpp
   src/engine/501520_move_cost_501520.cpp
   src/engine/5017d0_ui_event_5017d0.cpp
-  src/engine/502bd0_is_234_502bd0.cpp
+  src/engine/502bd0_ui_is_spell_cast_mode.cpp
   src/engine/502e40_lookup_502e40.cpp
   src/engine/502eb0_mouse_up_502eb0.cpp
   src/engine/503040_ui_state_503040.cpp
   src/engine/503220_run_503220.cpp
   src/engine/503250_click_503250.cpp
-  src/engine/503790_mouse_503790.cpp
+  src/engine/503790_ui_mouse_dispatch.cpp
   src/engine/5040d0_lst_mark_5040d0.cpp
   src/engine/504140_lst_mark_504140.cpp
   src/engine/5041a0_unit_select_5041a0.cpp
-  src/engine/5043f0_key_dispatch_5043f0.cpp
+  src/engine/5043f0_app_key_dispatch.cpp
   src/engine/504740_post_504740.cpp
   src/engine/5047d0_nop_5047d0.cpp
-  src/engine/5047e0_msgbox_5047e0.cpp
+  src/engine/5047e0_win_message_box.cpp
   src/engine/504810_buttons_504810.cpp
   src/engine/504b20_post_504b20.cpp
-  src/engine/504b80_paint_504b80.cpp
-  src/engine/504c30_paint_504c30.cpp
-  src/engine/504ce0_view_refresh_504ce0.cpp
-  src/engine/504f00_rand_range_504f00.cpp
+  src/engine/504b80_view_clear_render_buffer.cpp
+  src/engine/504c30_view_clear_back_buffer.cpp
+  src/engine/504ce0_view_refresh.cpp
+  src/engine/504f00_game_rand_range.cpp
   src/engine/504f60_init_504f60.cpp
-  src/engine/504fb0_log_truncate_504fb0.cpp
-  src/engine/5050d0_free_5050d0.cpp
-  src/engine/505110_savename_505110.cpp
+  src/engine/504fb0_save_trim_temp_log.cpp
+  src/engine/5050d0_save_delete_temp_files.cpp
+  src/engine/505110_save_temp_file_path.cpp
   src/engine/5056a0_any_5056a0.cpp
   src/engine/505700_ui_any_hit_505700.cpp
   src/engine/505750_ui_any_hit_or_self_505750.cpp
-  src/engine/5057a0_ui_post_all_slots_5057a0.cpp
-  src/engine/505970_slot_set_int_505970.cpp
-  src/engine/5059a0_slot_set_float_5059a0.cpp
-  src/engine/5059d0_slot_get_int_5059d0.cpp
-  src/engine/505a00_slot_get_float_505a00.cpp
-  src/engine/505a30_set_field_505a30.cpp
-  src/engine/505a50_get_field_505a50.cpp
-  src/engine/505a70_key_ctrl_505a70.cpp
-  src/engine/505a90_key_shift_505a90.cpp
-  src/engine/505d00_low_memory_warn_505d00.cpp
-  src/engine/505f10_cksum_str_505f10.cpp
-  src/engine/505f30_fmt_cksum_505f30.cpp
+  src/engine/5057a0_ui_enum_open_dialogs.cpp
+  src/engine/505970_game_set_mode_tick_time.cpp
+  src/engine/5059a0_game_set_mode_scale.cpp
+  src/engine/5059d0_game_get_mode_tick_time.cpp
+  src/engine/505a00_game_get_mode_scale.cpp
+  src/engine/505a30_set_city_combat_scale.cpp
+  src/engine/505a50_get_city_combat_scale.cpp
+  src/engine/505a70_ui_is_ctrl_down.cpp
+  src/engine/505a90_ui_is_shift_down.cpp
+  src/engine/505d00_ui_warn_low_memory.cpp
+  src/engine/505f10_net_checksum_string.cpp
+  src/engine/505f30_net_format_checksum.cpp
   src/engine/505f50_vm_pop_string_505f50.cpp
-  src/engine/506010_army_slot_stat_506010.cpp
-  src/engine/506100_army_flag29_506100.cpp
+  src/engine/506010_army_thief_level.cpp
+  src/engine/506100_army_is_moving_stealthily.cpp
   src/engine/506110_army_flag29_clear_506110.cpp
   src/engine/506140_army_flag29_resolve_506140.cpp
-  src/engine/506190_army_vm_query_506190.cpp
-  src/engine/506340_army_can_merge_506340.cpp
+  src/engine/506190_army_stealth_cooldown_ticks.cpp
+  src/engine/506340_army_can_stealth.cpp
   src/engine/5063b0_army_slot_value_5063b0.cpp
-  src/engine/506460_s12tsp_script_hook_506460.cpp
+  src/engine/506460_army_roll_stealth_detect.cpp
   src/engine/506e30_army_flag29_scan_506e30.cpp
   src/engine/506ec0_army_helper_506ec0.cpp
   src/engine/506fb0_army_flag29_spread_506fb0.cpp
   src/engine/5070a0_army_flag29_apply_5070a0.cpp
   src/engine/5070d0_army_helper_5070d0.cpp
-  src/engine/507150_army_slot_flag4000_507150.cpp
-  src/engine/5071c0_army_flag_clear_for_5071c0.cpp
+  src/engine/507150_army_can_detect_thief.cpp
+  src/engine/5071c0_army_is_visible_to_player.cpp
   src/engine/507200_army_slot_min_e8_507200.cpp
-  src/engine/507260_army_post_pkt12_507260.cpp
-  src/engine/5072f0_army_toggle_flag30_5072f0.cpp
-  src/engine/507a90_army_post_packet13_507a90.cpp
-  src/engine/507b00_set_node_bits_507b00.cpp
-  src/engine/507b60_cast_apply_507b60.cpp
-  src/engine/508090_init_grid_508090.cpp
-  src/engine/5080d0_grid_add_5080d0.cpp
+  src/engine/507260_army_send_detect_thief.cpp
+  src/engine/5072f0_army_toggle_detect_mode.cpp
+  src/engine/507a90_army_send_thief_message.cpp
+  src/engine/507b00_army_reveal_artifacts_to_player.cpp
+  src/engine/507b60_army_apply_thief_result.cpp
+  src/engine/508090_player_init_stolen_resources.cpp
+  src/engine/5080d0_player_add_stolen_resource.cpp
   src/engine/508150_grid_any_508150.cpp
   src/engine/508190_grid_row_any_508190.cpp
-  src/engine/508a00_army_post_packet14_508a00.cpp
-  src/engine/508a60_grid_msg_add_508a60.cpp
-  src/engine/508ab0_res_init_508ab0.cpp
+  src/engine/508a00_army_send_thief_stole_resource.cpp
+  src/engine/508a60_net_apply_stolen_resource.cpp
+  src/engine/508ab0_tileset_ctor.cpp
   src/engine/508af0_res_release_thunk_508af0.cpp
-  src/engine/508b00_res_release_508b00.cpp
-  src/engine/508c70_core_helper_508c70.cpp
+  src/engine/508b00_tileset_free.cpp
+  src/engine/508c70_tileset_alloc.cpp
   src/engine/508f10_list_get_508f10.cpp
-  src/engine/508f70_tileset_get_508f70.cpp
+  src/engine/508f70_tileset_get_type_name.cpp
   src/engine/508ff0_core_helper_508ff0.cpp
-  src/engine/5091c0_index_build_5091c0.cpp
-  src/engine/509260_cmp_509260.cpp
-  src/engine/509280_tileset_matches_509280.cpp
-  src/engine/509420_self_match_509420.cpp
+  src/engine/5091c0_tileset_build_match_index.cpp
+  src/engine/509260_tileset_match_rule_cmp.cpp
+  src/engine/509280_tileset_calculate_matches.cpp
+  src/engine/509420_tileset_self_match.cpp
   src/engine/5095a0_grid_build_cells.cpp
   src/engine/509630_core_helper_509630.cpp
   src/engine/509680_pick_best_509680.cpp
   src/engine/5098a0_strip_ctrl.cpp
-  src/engine/5098d0_core_helper_5098d0.cpp
-  src/engine/509980_core_helper_509980.cpp
-  src/engine/5099f0_core_helper_5099f0.cpp
+  src/engine/5098d0_tileset_report_parse_error.cpp
+  src/engine/509980_tileset_parse_type_mask.cpp
+  src/engine/5099f0_tileset_load.cpp
   src/engine/509eb0_list_static_init_509eb0.cpp
   src/engine/509ec0_list_head_clear_509ec0.cpp
   src/engine/509ed0_list_atexit_509ed0.cpp
   src/engine/509ee0_list_static_dtor_509ee0.cpp
   src/engine/509f40_set7_509f40.cpp
-  src/engine/509f50_quint_read_509f50.cpp
-  src/engine/509fc0_quint_write_509fc0.cpp
-  src/engine/50a030_quint_get_50a030.cpp
+  src/engine/509f50_promise_read.cpp
+  src/engine/509fc0_promise_write.cpp
+  src/engine/50a030_promise_get_field.cpp
   src/engine/50a120_holder_ctor_50a120.cpp
   src/engine/50a190_holder_dtor_50a190.cpp
   src/engine/50a1f0_holder_reset_50a1f0.cpp
-  src/engine/50a230_holder_read_50a230.cpp
-  src/engine/50a360_holder_write_50a360.cpp
-  src/engine/50a430_holder_add_50a430.cpp
-  src/engine/50a4b0_holder_release_50a4b0.cpp
-  src/engine/50a520_holder_each_50a520.cpp
-  src/engine/50a570_holder_find_50a570.cpp
+  src/engine/50a230_treaty_load.cpp
+  src/engine/50a360_treaty_save.cpp
+  src/engine/50a430_treaty_add_promise.cpp
+  src/engine/50a4b0_treaty_release_promises.cpp
+  src/engine/50a520_treaty_enum_promises.cpp
+  src/engine/50a570_treaty_find_promise.cpp
   src/engine/50b770_clear20_50b770.cpp
-  src/engine/50b780_sext_read_50b780.cpp
-  src/engine/50b800_sext_write_50b800.cpp
-  src/engine/50b880_sext_get_50b880.cpp
-  src/engine/50b940_acc_merge_50b940.cpp
-  src/engine/50b9a0_pick_id_50b9a0.cpp
-  src/engine/50b9d0_pick_id2_50b9d0.cpp
+  src/engine/50b780_history_event_load.cpp
+  src/engine/50b800_history_event_save.cpp
+  src/engine/50b880_history_event_get_field.cpp
+  src/engine/50b940_history_event_merge.cpp
+  src/engine/50b9a0_combat_get_winner_id.cpp
+  src/engine/50b9d0_combat_get_loser_id.cpp
   src/engine/50ba00_turn_events_50ba00.cpp
   src/engine/50bfe0_node_pool_alloc_50bfe0.cpp
   src/engine/50c060_ev_ctor_50c060.cpp
@@ -8541,13 +8553,13 @@ set_source_files_properties(
   src/engine/50c1a0_tsprite_5b50.cpp
   src/engine/50c1c0_tsprite_vslot5_50c1c0.cpp
   src/engine/50c3e0_tsprite_50c3e0.cpp
-  src/engine/50c430_tsprite_tu_50c430.cpp
-  src/engine/50c500_tsprite_tu_50c500.cpp
-  src/engine/50c5d0_tsprite_tu_50c5d0.cpp
+  src/engine/50c430_tsprite_query_tileset_name.cpp
+  src/engine/50c500_tsprite_query_map_file.cpp
+  src/engine/50c5d0_tsprite_run_setup_proc.cpp
   src/engine/50c7f0_tsprite_all_ready.cpp
-  src/engine/50c830_tsprite_tu_50c830.cpp
+  src/engine/50c830_tsprite_instantiate_dungeon_army.cpp
   src/engine/50c980_tsprite_50c980.cpp
-  src/engine/50ca10_tsprite_50ca10.cpp
+  src/engine/50ca10_tsprite_reoccupy.cpp
   src/engine/50ca30_tsprite_tu_50ca30.cpp
   src/engine/50cb40_tsprite_50cb40.cpp
   src/engine/50cbc0_tsprite_50cbc0.cpp
@@ -8558,17 +8570,17 @@ set_source_files_properties(
   src/engine/50ce50_exec_pop.cpp
   src/engine/50cf40_tsprite_tu_50cf40.cpp
   src/engine/50cff0_tsprite_tu_50cff0.cpp
-  src/engine/50d030_pool_tu_50d030.cpp
+  src/engine/50d030_tsprite_type_table_alloc.cpp
   src/engine/50d110_tsprite_50d110.cpp
   src/engine/50d140_tsprite_add_rec.cpp
   src/engine/50d190_static_init_thunk_50d190.cpp
-  src/engine/50d1a0_tsprite_50d1a0.cpp
-  src/engine/50d3e0_tsprite_tu_50d3e0.cpp
-  src/engine/50d770_tsprite_50d770.cpp
-  src/engine/50d830_tsprite_50d830.cpp
-  src/engine/50d850_cls50_tu_50d850.cpp
+  src/engine/50d1a0_tsprite_type_table_free.cpp
+  src/engine/50d3e0_net_send_add_terrain_sprite.cpp
+  src/engine/50d770_tsprite_apply_movement_flags.cpp
+  src/engine/50d830_net_apply_add_terrain_sprite.cpp
+  src/engine/50d850_map_add_terrain_sprite.cpp
   src/engine/50d930_tsprite_write_50d930.cpp
-  src/engine/50da70_tsprite_tu_50da70.cpp
+  src/engine/50da70_tsprite_load.cpp
   src/engine/50dd70_tsprite_50dd70.cpp
   src/engine/50dda0_tsprite_50dda0.cpp
   src/engine/50de90_tsprite_50de90.cpp
@@ -8580,36 +8592,36 @@ set_source_files_properties(
   src/engine/50df10_tsprite_global_fini.cpp
   src/engine/50df20_static_init_thunk_50df20.cpp
   src/engine/50df30_tsprite_fp_init.cpp
-  src/engine/50dfd0_tsprite_50dfd0.cpp
-  src/engine/50dff0_tsprite_50dff0.cpp
+  src/engine/50dfd0_tsprite_type_set_field.cpp
+  src/engine/50dff0_tsprite_type_get_field.cpp
   src/engine/50ecc0_tsprite_50ecc0.cpp
   src/engine/50ed00_tsprite_get_link.cpp
   src/engine/50f290_tsprite_vslot16_50f290.cpp
-  src/engine/50f790_tsprite_50f790.cpp
+  src/engine/50f790_tsprite_is_great_temple.cpp
   src/engine/50f7b0_tsprite_50f7b0.cpp
   src/engine/50f7e0_tsprite_50f7e0.cpp
-  src/engine/50fe80_vm_num_call.cpp
-  src/engine/5108f0_tsprite_5108f0.cpp
+  src/engine/50fe80_tsprite_get_barter_value.cpp
+  src/engine/5108f0_tsprite_set_doorway_status.cpp
   src/engine/511370_tsprite_vslot19.cpp
-  src/engine/511390_tsprite_dtor_511390.cpp
+  src/engine/511390_tsprite_scalar_deleting_dtor.cpp
   src/engine/5113c0_view_ctor_5113c0.cpp
   src/engine/511510_geo_deltas_511510.cpp
   src/engine/511630_col_dist_511630.cpp
-  src/engine/5116b0_palette_vm_5116b0.cpp
-  src/engine/5119b0_palette_light_5119b0.cpp
+  src/engine/5116b0_pal_calc_light_tables_from_script.cpp
+  src/engine/5119b0_pal_build_default_light_table.cpp
   src/engine/511ad0_light_tables_511ad0.cpp
-  src/engine/512240_load_light_512240.cpp
-  src/engine/5122a0_save_light_5122a0.cpp
-  src/engine/512300_light_512300.cpp
+  src/engine/512240_pal_load_light_tables.cpp
+  src/engine/5122a0_pal_save_light_tables.cpp
+  src/engine/512300_pal_change_texture_light_tables.cpp
   src/engine/512350_fn_512350.cpp
-  src/engine/512710_tri_512710.cpp
+  src/engine/512710_tri_draw_textured_lit.cpp
   src/engine/5179f0_wrap_5179f0.cpp
-  src/engine/517a50_core_helper_517a50.cpp
-  src/engine/517e10_view_scroll_blit_517e10.cpp
+  src/engine/517a50_map_view_update_vertex.cpp
+  src/engine/517e10_view_scroll_blit.cpp
   src/engine/518540_div_518540.cpp
   src/engine/518560_tu_518560.cpp
-  src/engine/518580_set218_518580.cpp
-  src/engine/5185a0_pick_fn_5185a0.cpp
+  src/engine/518580_map_view_set_wrapping.cpp
+  src/engine/5185a0_map_view_select_visibility_test.cpp
   src/engine/518630_box_518630.cpp
   src/engine/518690_box_518690.cpp
   src/engine/5186f0_box_5186f0.cpp
@@ -8618,38 +8630,38 @@ set_source_files_properties(
   src/engine/5188a0_boxoff_5188a0.cpp
   src/engine/518970_boxoff_518970.cpp
   src/engine/518a50_boxoff_518a50.cpp
-  src/engine/518b20_count_518b20.cpp
-  src/engine/518ba0_count2_518ba0.cpp
-  src/engine/518c50_view_tiles_518c50.cpp
-  src/engine/5190d0_dirty_blit_5190d0.cpp
+  src/engine/518b20_map_view_count_visible_tiles.cpp
+  src/engine/518ba0_map_view_count_visible_tiles_two_rects.cpp
+  src/engine/518c50_map_view_draw_tiles.cpp
+  src/engine/5190d0_view_blit_dirty_rects.cpp
   src/engine/5192b0_com_5192b0.cpp
   src/engine/5192d0_view_scroll_5192d0.cpp
   src/engine/519480_view_reset_519480.cpp
-  src/engine/5195c0_view_layout_5195c0.cpp
-  src/engine/519980_free_grid_519980.cpp
-  src/engine/519a10_alloc_grid_519a10.cpp
-  src/engine/519b30_light_rows_519b30.cpp
-  src/engine/519da0_quad_pick_519da0.cpp
+  src/engine/5195c0_map_view_start_scroll.cpp
+  src/engine/519980_map_view_free_vertex_grid.cpp
+  src/engine/519a10_map_view_alloc_vertex_grid.cpp
+  src/engine/519b30_map_view_project_and_light_vertices.cpp
+  src/engine/519da0_map_view_pick_tile_at_point.cpp
   src/engine/51a850_get_22ef0_51a850.cpp
-  src/engine/51a860_set_origin_51a860.cpp
-  src/engine/51a8c0_set_origin2_51a8c0.cpp
+  src/engine/51a860_map_view_set_scroll_limit_pixels.cpp
+  src/engine/51a8c0_map_view_set_scroll_limit_screens.cpp
   src/engine/51a930_scroll_dir_51a930.cpp
   src/engine/51ab30_setoff_51ab30.cpp
   src/engine/51ab90_view_51ab90.cpp
   src/engine/51ac00_vcall_51ac00.cpp
-  src/engine/51b020_grid_minmax_51b020.cpp
+  src/engine/51b020_map_view_get_light_level_range.cpp
   src/engine/51b2d0_lerp_cmp_51b2d0.cpp
   src/engine/51b4e0_grid_tris_51b4e0.cpp
-  src/engine/51b5d0_grid_scan_51b5d0.cpp
+  src/engine/51b5d0_map_view_enum_bad_faces.cpp
   src/engine/51b740_static_init_thunk_51b740.cpp
   src/engine/51b750_static_init_51b750.cpp
   src/engine/51b760_init_neg1_51b760.cpp
   src/engine/51b790_init_51b790.cpp
   src/engine/51b7d0_dtor_51b7d0.cpp
-  src/engine/51b820_free_arr_51b820.cpp
+  src/engine/51b820_ai_free_region_data.cpp
   src/engine/51b870_call_51b870.cpp
   src/engine/51b890_set68_51b890.cpp
-  src/engine/51b8b0_region_arr_resize_51b8b0.cpp
+  src/engine/51b8b0_ai_resize_region_data.cpp
   src/engine/51b9b0_any_51b9b0.cpp
   src/engine/51ba70_chk_51ba70.cpp
   src/engine/51bab0_pump_states_51bab0.cpp
@@ -8662,7 +8674,7 @@ set_source_files_properties(
   src/engine/51bd20_post_51bd20.cpp
   src/engine/51bd40_post_51bd40.cpp
   src/engine/51bd60_path_cells_51bd60.cpp
-  src/engine/51c0e0_static_init_thunk_51c0e0.cpp
+  src/engine/51c0e0_ai_advance_phase_thunk.cpp
   src/engine/51c0f0_add_e0_thunk_51c0f0.cpp
   src/engine/51c100_chk_51c100.cpp
   src/engine/51c170_chk_51c170.cpp
@@ -8679,13 +8691,13 @@ set_source_files_properties(
   src/engine/51c5d0_post_51c5d0.cpp
   src/engine/51c610_post_51c610.cpp
   src/engine/51c650_post_51c650.cpp
-  src/engine/51c6b0_inc_6c_51c6b0.cpp
-  src/engine/51c6c0_save_51c6c0.cpp
-  src/engine/51c790_load_51c790.cpp
+  src/engine/51c6b0_ai_advance_phase.cpp
+  src/engine/51c6c0_ai_save_strategy.cpp
+  src/engine/51c790_ai_load_strategy.cpp
   src/engine/51c940_fwd_51c940.cpp
   src/engine/51c960_fwd_51c960.cpp
   src/engine/51c980_set_slot_51c980.cpp
-  src/engine/51c9b0_get_slot_51c9b0.cpp
+  src/engine/51c9b0_diplomacy_get_relationship.cpp
   src/engine/51c9e0_set_by_51c9e0.cpp
   src/engine/51ca10_slots_51ca10.cpp
   src/engine/51ca60_sum_51ca60.cpp
@@ -8693,89 +8705,89 @@ set_source_files_properties(
   src/engine/51cb30_slot_scan_51cb30.cpp
   src/engine/51cd20_slot_sums_51cd20.cpp
   src/engine/51d200_ev_call_51d200.cpp
-  src/engine/51d560_get_b8_51d560.cpp
-  src/engine/51d570_set_b8_51d570.cpp
+  src/engine/51d560_ai_get_region_to_invade.cpp
+  src/engine/51d570_ai_set_region_to_invade.cpp
   src/engine/51d580_chk_diplo_51d580.cpp
   src/engine/51d6b0_script_match_rec_51d6b0.cpp
-  src/engine/51d8e0_cur_51d8e0.cpp
+  src/engine/51d8e0_ai_current_strategy.cpp
   src/engine/51f320_army_helper_51f320.cpp
   src/engine/51f400_tu_51f400.cpp
   src/engine/51f440_ev_cmd_51f440.cpp
   src/engine/51f4f0_ev_dir_51f4f0.cpp
-  src/engine/51fe20_slot_set_51fe20.cpp
-  src/engine/51fe50_slot_get_51fe50.cpp
-  src/engine/51fe70_ev_post_51fe70.cpp
+  src/engine/51fe20_ai_set_event_response.cpp
+  src/engine/51fe50_ai_get_event_response.cpp
+  src/engine/51fe70_ai_dispatch_turn_event.cpp
   src/engine/521c70_same_521c70.cpp
-  src/engine/521cd0_aliases_521cd0.cpp
-  src/engine/521e00_lookup_521e00.cpp
-  src/engine/521e30_bit_521e30.cpp
+  src/engine/521cd0_sprite_fill_missing_actions.cpp
+  src/engine/521e00_unit_type_get_record.cpp
+  src/engine/521e30_unit_type_is_air.cpp
   src/engine/521e50_bit_521e50.cpp
   src/engine/521e70_bit_521e70.cpp
-  src/engine/521e90_obj_521e90.cpp
+  src/engine/521e90_unit_type_carrying_capacity.cpp
   src/engine/521eb0_bit_521eb0.cpp
-  src/engine/521ed0_bit_521ed0.cpp
-  src/engine/521ef0_obj_521ef0.cpp
-  src/engine/521f10_obj_521f10.cpp
-  src/engine/521f30_sl_pct_521f30.cpp
-  src/engine/521fc0_sum_521fc0.cpp
-  src/engine/522000_sum_522000.cpp
+  src/engine/521ed0_unit_type_is_city_gate.cpp
+  src/engine/521ef0_unit_type_can_combine.cpp
+  src/engine/521f10_unit_type_has_no_defend_anim.cpp
+  src/engine/521f30_unit_health_percent.cpp
+  src/engine/521fc0_unit_total_hit_points.cpp
+  src/engine/522000_unit_get_hit_points_and_max.cpp
   src/engine/522080_ev_pop_522080.cpp
-  src/engine/5221f0_ev_query_5221f0.cpp
-  src/engine/522350_vm_pop5_neg_522350.cpp
-  src/engine/5225b0_bldg_helper_5225b0.cpp
+  src/engine/5221f0_unit_eval_barter_value.cpp
+  src/engine/522350_unit_get_maintenance_cost.cpp
+  src/engine/5225b0_unit_get_build_cost.cpp
   src/engine/522820_obj_522820.cpp
   src/engine/522840_obj_522840.cpp
-  src/engine/522870_sumc_522870.cpp
-  src/engine/5228b0_sl_eval_5228b0.cpp
+  src/engine/522870_army_total_level.cpp
+  src/engine/5228b0_unit_get_level.cpp
   src/engine/522a60_rec_init_522a60.cpp
   src/engine/522b60_imp_sync_522b60.cpp
-  src/engine/522c90_army_helper_522c90.cpp
-  src/engine/522de0_army_helper_522de0.cpp
+  src/engine/522c90_unit_type_get_shadow_imp.cpp
+  src/engine/522de0_unit_type_get_death_imp.cpp
   src/engine/522f00_obj_522f00.cpp
   src/engine/522f20_army_helper_522f20.cpp
   src/engine/523040_army_helper_523040.cpp
   src/engine/523160_release5_523160.cpp
-  src/engine/523260_ev_eval_523260.cpp
-  src/engine/523350_ev_eval_523350.cpp
-  src/engine/523440_army_helper_523440.cpp
+  src/engine/523260_unit_type_eval_imp_file.cpp
+  src/engine/523350_unit_type_eval_shadow_imp_file.cpp
+  src/engine/523440_unit_type_eval_death_imp_file.cpp
   src/engine/523530_exec_pop.cpp
   src/engine/523620_exec_pop.cpp
   src/engine/523710_static_init_thunk_523710.cpp
   src/engine/523720_clear_5d2f10_523720.cpp
   src/engine/523730_static_init_523730.cpp
-  src/engine/523740_static_init_523740.cpp
+  src/engine/523740_unit_type_default_construct.cpp
   src/engine/523750_atexit_523750.cpp
-  src/engine/523760_sub_5d3348_523760.cpp
-  src/engine/523770_static_init_thunk_523770.cpp
-  src/engine/523780_tab_init_523780.cpp
+  src/engine/523760_unit_type_default_dtor.cpp
+  src/engine/523770_unit_field_table_static_init.cpp
+  src/engine/523780_unit_field_table_init.cpp
   src/engine/524090_clear3_524090.cpp
   src/engine/5240a0_static_init_thunk_5240a0.cpp
-  src/engine/5240b0_pool_free_5240b0.cpp
-  src/engine/524100_pool_init_524100.cpp
-  src/engine/5241e0_pool_push_5241e0.cpp
-  src/engine/524230_pool_each_523160_524230.cpp
+  src/engine/5240b0_unit_type_table_free.cpp
+  src/engine/524100_unit_type_table_alloc.cpp
+  src/engine/5241e0_unit_type_table_add.cpp
+  src/engine/524230_unit_type_table_release_imps.cpp
   src/engine/524260_pool_recount_524260.cpp
   src/engine/524300_pool_sum_cnt_524300.cpp
   src/engine/524340_pool_find_kind_524340.cpp
   src/engine/524390_pool_find_524390.cpp
-  src/engine/524c20_army_helper_524c20.cpp
-  src/engine/524d70_sl_read_524d70.cpp
+  src/engine/524c20_unit_save_slot.cpp
+  src/engine/524d70_unit_load_slot.cpp
   src/engine/525190_rec_push_525190.cpp
   src/engine/5251c0_rec_push_5251c0.cpp
   src/engine/5251f0_rec_push_5251f0.cpp
   src/engine/525e80_sl_def_not3_525e80.cpp
   src/engine/525ea0_army_helper_name.cpp
-  src/engine/525ee0_obj_525ee0.cpp
-  src/engine/525f10_sl_def_bit0_525f10.cpp
-  src/engine/525f20_sl_def_bit1_525f20.cpp
-  src/engine/525f40_sl_set_bit0_525f40.cpp
-  src/engine/525f80_sl_set_bit1_525f80.cpp
+  src/engine/525ee0_unit_set_custom_name.cpp
+  src/engine/525f10_unit_is_leader.cpp
+  src/engine/525f20_unit_is_heir.cpp
+  src/engine/525f40_unit_set_leader_flag.cpp
+  src/engine/525f80_unit_set_heir_flag.cpp
   src/engine/525fc0_sl_link_f4_525fc0.cpp
-  src/engine/525fe0_sl_query_31_525fe0.cpp
+  src/engine/525fe0_unit_get_sight_radius.cpp
   src/engine/526000_army_helper_scale.cpp
-  src/engine/526040_obj_526040.cpp
-  src/engine/526060_obj_526060.cpp
-  src/engine/526080_obj_526080.cpp
+  src/engine/526040_unit_get_missile_range.cpp
+  src/engine/526060_unit_get_attack_recovery_ticks.cpp
+  src/engine/526080_unit_get_hit_recovery_ticks.cpp
   src/engine/5260a0_army_helper_pair_a.cpp
   src/engine/5260e0_army_helper_pair_b.cpp
   src/engine/526120_init_set_526120.cpp
@@ -8790,33 +8802,33 @@ set_source_files_properties(
   src/engine/5262b0_set_get_a_5262b0.cpp
   src/engine/5262c0_army_helper_pair_get.cpp
   src/engine/526300_army_helper_526300.cpp
-  src/engine/526bf0_ob_ctor_526bf0.cpp
-  src/engine/526c10_ob_dtor_526c10.cpp
-  src/engine/526c20_ob_read_526c20.cpp
-  src/engine/526d10_ob_write_526d10.cpp
-  src/engine/526de0_list_push_526de0.cpp
-  src/engine/526e00_list_splice_526e00.cpp
-  src/engine/526e40_st_init_526e40.cpp
-  src/engine/526e90_st_release_stub_526e90.cpp
-  src/engine/526ea0_st_release_526ea0.cpp
-  src/engine/526f70_eff_merge_526f70.cpp
-  src/engine/526fe0_sl_add_eff_526fe0.cpp
-  src/engine/5270c0_sl_remove_effs_5270c0.cpp
+  src/engine/526bf0_unit_effect_ctor.cpp
+  src/engine/526c10_unit_effect_dtor.cpp
+  src/engine/526c20_unit_effect_load.cpp
+  src/engine/526d10_unit_effect_save.cpp
+  src/engine/526de0_unit_effect_list_free_node.cpp
+  src/engine/526e00_unit_effect_list_free_chain.cpp
+  src/engine/526e40_unit_slot_ctor.cpp
+  src/engine/526e90_unit_slot_dtor.cpp
+  src/engine/526ea0_unit_slot_release.cpp
+  src/engine/526f70_unit_effect_merge.cpp
+  src/engine/526fe0_unit_add_effect.cpp
+  src/engine/5270c0_unit_remove_effects.cpp
   src/engine/5271e0_sl_get_9c_5271e0.cpp
-  src/engine/527200_sl_get_attr_527200.cpp
-  src/engine/527330_sl_can_move_527330.cpp
-  src/engine/5274b0_move_unit_5274b0.cpp
+  src/engine/527200_unit_get_special_attr.cpp
+  src/engine/527330_unit_can_polymorph.cpp
+  src/engine/5274b0_unit_change_type.cpp
   src/engine/5277e0_sl_resync_5277e0.cpp
-  src/engine/527820_sl_set_owner_527820.cpp
-  src/engine/527860_sl_differs_527860.cpp
-  src/engine/5278b0_sl_owner_5278b0.cpp
+  src/engine/527820_unit_permanent_polymorph.cpp
+  src/engine/527860_unit_is_polymorphed.cpp
+  src/engine/5278b0_unit_get_original_type.cpp
   src/engine/5278d0_post_pkt_b_5278d0.cpp
   src/engine/527920_q_resync_slot_527920.cpp
-  src/engine/527d00_army_helper_527d00.cpp
+  src/engine/527d00_unit_set_data.cpp
   src/engine/527e60_army_helper_set_f10.cpp
-  src/engine/527e90_sl_attr_total_527e90.cpp
+  src/engine/527e90_unit_get_attr_total.cpp
   src/engine/527fa0_sl_attr_fixed_527fa0.cpp
-  src/engine/5280f0_vm_push_lists_5280f0.cpp
+  src/engine/5280f0_unit_enum_effects.cpp
   src/engine/528320_sl_distribute_528320.cpp
   src/engine/528490_army_helper_sortkey.cpp
   src/engine/5284c0_army_helper_5284c0.cpp
@@ -8824,14 +8836,14 @@ set_source_files_properties(
   src/engine/528e00_static_ctor_528e00.cpp
   src/engine/528e10_static_atexit_528e10.cpp
   src/engine/528e20_static_dtor_528e20.cpp
-  src/engine/528fd0_sl_count_528fd0.cpp
-  src/engine/528ff0_sl_set_f4_528ff0.cpp
+  src/engine/528fd0_unit_figure_count.cpp
+  src/engine/528ff0_unit_set_hit_points.cpp
   src/engine/529140_sl_link_529140.cpp
   src/engine/529180_sl_link0_529180.cpp
   src/engine/5291a0_sl_link1_5291a0.cpp
   src/engine/5291c0_sl_link2_5291c0.cpp
-  src/engine/5291e0_sl_unit_5291e0.cpp
-  src/engine/529200_sl_init_529200.cpp
+  src/engine/5291e0_unit_get_figure_group.cpp
+  src/engine/529200_unit_slot_init.cpp
   src/engine/529360_sl_can_use_529360.cpp
   src/engine/529400_sl_set_20_529400.cpp
   src/engine/529420_sl_set_24_529420.cpp
@@ -8846,28 +8858,28 @@ set_source_files_properties(
   src/engine/529830_sl_each_rec2_529830.cpp
   src/engine/529910_sl_each_rec3_529910.cpp
   src/engine/5299b0_sl_each_rec4_5299b0.cpp
-  src/engine/529a90_vm_unit_field_529a90.cpp
+  src/engine/529a90_unit_type_eval_level_range.cpp
   src/engine/529e40_vm_conv_529e40.cpp
-  src/engine/52b090_sl_set_bit_52b090.cpp
-  src/engine/52b0e0_sl_get_bit_52b0e0.cpp
+  src/engine/52b090_unit_set_special_effect.cpp
+  src/engine/52b0e0_unit_get_special_effect.cpp
   src/engine/52b110_sl_any_bit_52b110.cpp
-  src/engine/52b1d0_sl_flag400000_52b1d0.cpp
-  src/engine/52b1f0_sl_flag800000_52b1f0.cpp
+  src/engine/52b1d0_unit_can_cast_breath.cpp
+  src/engine/52b1f0_unit_can_spit_web.cpp
   src/engine/52b210_sl_has_nonfixed_52b210.cpp
   src/engine/52b240_list_ctor_52b240.cpp
   src/engine/52b250_thunk_52b250.cpp
-  src/engine/52b260_lc_clear_52b260.cpp
-  src/engine/52b2a0_lc_load_52b2a0.cpp
-  src/engine/52b3b0_lc_save_52b3b0.cpp
-  src/engine/52b470_um_set_52b470.cpp
-  src/engine/52b540_um_find_52b540.cpp
-  src/engine/52b560_um_remove_52b560.cpp
+  src/engine/52b260_polymorph_table_clear.cpp
+  src/engine/52b2a0_polymorph_table_load.cpp
+  src/engine/52b3b0_polymorph_table_save.cpp
+  src/engine/52b470_polymorph_table_record_unit.cpp
+  src/engine/52b540_polymorph_table_find.cpp
+  src/engine/52b560_polymorph_table_remove.cpp
   src/engine/52b5b0_ru_ctor_52b5b0.cpp
   src/engine/52b600_ru_reset_52b600.cpp
   src/engine/52b640_bt_dispatch_52b640.cpp
   src/engine/52b6f0_mark_select_52b6f0.cpp
   src/engine/52bb10_bt_swap_52bb10.cpp
-  src/engine/52bc40_bt_clear_52bc40.cpp
+  src/engine/52bc40_selection_clear.cpp
   src/engine/52bd30_bt_setslot_52bd30.cpp
   src/engine/52bd80_ent_id_52bd80.cpp
   src/engine/52be00_z3_chk_52be00.cpp
@@ -8875,42 +8887,42 @@ set_source_files_properties(
   src/engine/52bf50_z3_tab_52bf50.cpp
   src/engine/52bf80_cmp_52bf80.cpp
   src/engine/52c010_cache_52c010.cpp
-  src/engine/52c0c0_group_move_52c0c0.cpp
+  src/engine/52c0c0_sel_group_move.cpp
   src/engine/52c720_z_set0_52c720.cpp
   src/engine/52c730_bt_flag_52c730.cpp
   src/engine/52c8a0_z7_sel_52c8a0.cpp
-  src/engine/52c930_z7_cmda_52c930.cpp
-  src/engine/52c990_z7_cmdb_52c990.cpp
+  src/engine/52c930_sel_next_army.cpp
+  src/engine/52c990_sel_previous_army.cpp
   src/engine/52c9f0_sel_next_52c9f0.cpp
   src/engine/52cb40_sel_prev_52cb40.cpp
-  src/engine/52ccf0_z7_cmdc_52ccf0.cpp
-  src/engine/52cd50_z7_cmdd_52cd50.cpp
+  src/engine/52ccf0_sel_next_city.cpp
+  src/engine/52cd50_sel_previous_city.cpp
   src/engine/52cdb0_sel_set_52cdb0.cpp
   src/engine/52cef0_sel_player_52cef0.cpp
-  src/engine/52d040_z7_write_52d040.cpp
-  src/engine/52d090_z7_read_52d090.cpp
-  src/engine/52d0e0_z4_find3_52d0e0.cpp
-  src/engine/52d110_z4_find2_52d110.cpp
-  src/engine/52d140_z_get28_52d140.cpp
+  src/engine/52d040_sel_save_to_file.cpp
+  src/engine/52d090_sel_load_from_file.cpp
+  src/engine/52d0e0_sel_get_current_city_id.cpp
+  src/engine/52d110_sel_get_current_building_id.cpp
+  src/engine/52d140_sel_get_current_army_id.cpp
   src/engine/52d160_z5_ent28_52d160.cpp
-  src/engine/52d190_z5_army_52d190.cpp
+  src/engine/52d190_sel_get_current_unit_mask.cpp
   src/engine/52d1d0_z7_mixed_52d1d0.cpp
-  src/engine/52d240_z_find_52d240.cpp
-  src/engine/52d290_bt_start3_52d290.cpp
-  src/engine/52d320_bt_start2_52d320.cpp
-  src/engine/52d390_bt_start1_52d390.cpp
+  src/engine/52d240_sel_find_current_army.cpp
+  src/engine/52d290_sel_select_city.cpp
+  src/engine/52d320_sel_select_building.cpp
+  src/engine/52d390_sel_select_terrain_sprite.cpp
   src/engine/52d400_bt_swap_target_52d400.cpp
   src/engine/52d6f0_z_set2e8_52d6f0.cpp
   src/engine/52d710_owner_value_52d710.cpp
-  src/engine/52dda0_z7_addunit_52dda0.cpp
+  src/engine/52dda0_sel_add_army.cpp
   src/engine/52de40_slot_fill_52de40.cpp
   src/engine/52dfa0_pick_units_52dfa0.cpp
-  src/engine/52e1e0_z6_count_52e1e0.cpp
+  src/engine/52e1e0_sel_count_own_armies.cpp
   src/engine/52e220_sq_recruit_52e220.cpp
   src/engine/52e320_z6_cmd30_52e320.cpp
-  src/engine/52e390_z6_cmd6_52e390.cpp
-  src/engine/52e400_z6_cmdsg_52e400.cpp
-  src/engine/52e480_z6_cmd15_52e480.cpp
+  src/engine/52e390_sel_order_subdue_attack.cpp
+  src/engine/52e400_sel_order_aimed_attack.cpp
+  src/engine/52e480_sel_order_berserk.cpp
   src/engine/52e500_z6_cmdsel_52e500.cpp
   src/engine/52e580_z6_best_52e580.cpp
   src/engine/52e610_z6_cmd6all_52e610.cpp
@@ -8919,39 +8931,39 @@ set_source_files_properties(
   src/engine/52e8f0_sq_near_unit_52e8f0.cpp
   src/engine/52e9e0_z6_cmd_52e9e0.cpp
   src/engine/52ea30_z6_cmd_52ea30.cpp
-  src/engine/52ea80_z6_sweep_52ea80.cpp
-  src/engine/52eaf0_z6_cmd_52eaf0.cpp
-  src/engine/52eb40_z6_cmd_52eb40.cpp
-  src/engine/52eb90_z6_setsl1_52eb90.cpp
-  src/engine/52ec00_z6_setsl2_52ec00.cpp
-  src/engine/52ec70_z6_join_52ec70.cpp
+  src/engine/52ea80_sel_order_detect_thief.cpp
+  src/engine/52eaf0_sel_order_surrender.cpp
+  src/engine/52eb40_sel_order_rally.cpp
+  src/engine/52eb90_sel_order_cast_breath.cpp
+  src/engine/52ec00_sel_order_spit_web.cpp
+  src/engine/52ec70_sel_order_join_army.cpp
   src/engine/52ece0_z6_cmdw_52ece0.cpp
-  src/engine/52ed30_z6_cmdv_52ed30.cpp
+  src/engine/52ed30_sel_order_move_to.cpp
   src/engine/52ed80_vm_pair_a_52ed80.cpp
   src/engine/52ee90_vm_pair_b_52ee90.cpp
-  src/engine/52efa0_vm_unit_follow_52efa0.cpp
-  src/engine/52f240_vm_unit_follow2_52f240.cpp
+  src/engine/52efa0_sel_order_interrogate_prisoners.cpp
+  src/engine/52f240_sel_order_torture_prisoners.cpp
   src/engine/52f4e0_vm_pair_c_52f4e0.cpp
   src/engine/52fab0_sq_add_all_52fab0.cpp
-  src/engine/52fcf0_z7_art4_52fcf0.cpp
-  src/engine/52fd60_z7_art3_52fd60.cpp
+  src/engine/52fcf0_sel_use_left_artifact.cpp
+  src/engine/52fd60_sel_use_right_artifact.cpp
   src/engine/52fdc0_z7_art1_52fdc0.cpp
   src/engine/52fe20_z7_art2_52fe20.cpp
   src/engine/52fe80_sq_clear_fx_52fe80.cpp
   src/engine/52fee0_sq_clear_fx2_52fee0.cpp
   src/engine/52ff40_sq_focus_52ff40.cpp
-  src/engine/530200_z7_sel_530200.cpp
+  src/engine/530200_sel_get_army_and_unit.cpp
   src/engine/530250_sq_can_act_530250.cpp
   src/engine/530390_z_dispatch_530390.cpp
-  src/engine/5303b0_post_pkt_54_5303b0.cpp
+  src/engine/5303b0_sel_post_packet_54.cpp
   src/engine/5303f0_cb_clr8_5303f0.cpp
   src/engine/530420_z7_post_530420.cpp
   src/engine/530440_post_54_530440.cpp
   src/engine/530470_clr8_all_530470.cpp
-  src/engine/5304c0_post_pkt_55_5304c0.cpp
+  src/engine/5304c0_sel_post_packet_55.cpp
   src/engine/530500_post_cur_530500.cpp
-  src/engine/530540_z11_clrid_530540.cpp
-  src/engine/5305b0_sel_assign_5305b0.cpp
+  src/engine/530540_sel_clear_combat_group.cpp
+  src/engine/5305b0_sel_handle_combat_group_key.cpp
   src/engine/530a40_ini_530a40.cpp
   src/engine/530a50_ctor_530a50.cpp
   src/engine/530a60_atexit_530a60.cpp
@@ -8962,7 +8974,7 @@ set_source_files_properties(
   src/engine/530ab0_tl_dtor_530ab0.cpp
   src/engine/530ae0_enum_dir_530ae0.cpp
   src/engine/530cc0_z8_rand_530cc0.cpp
-  src/engine/530d00_z8_scramble_530d00.cpp
+  src/engine/530d00_script_cipher_descramble.cpp
   src/engine/530ed0_z8_init_530ed0.cpp
   src/engine/530ef0_smk_thunk_530ef0.cpp
   src/engine/530f00_smk_frame_530f00.cpp
@@ -8970,18 +8982,18 @@ set_source_files_properties(
   src/engine/531120_smk_play_531120.cpp
   src/engine/531930_smk_pal_531930.cpp
   src/engine/5319b0_smk_blit_5319b0.cpp
-  src/engine/531a60_z9_clr_531a60.cpp
-  src/engine/531a70_thunk_531a70.cpp
-  src/engine/531a80_z9_free_531a80.cpp
+  src/engine/531a60_map_pathfinder_ctor.cpp
+  src/engine/531a70_map_pathfinder_dtor.cpp
+  src/engine/531a80_map_pathfinder_free.cpp
   src/engine/531b20_z9_alloc_531b20.cpp
   src/engine/531bf0_z9_init_531bf0.cpp
-  src/engine/531c70_dijkstra_531c70.cpp
-  src/engine/531e90_z10_dist_531e90.cpp
+  src/engine/531c70_map_compute_distance_field.cpp
+  src/engine/531e90_map_tile_distance_squared.cpp
   src/engine/531ed0_z10_pick_531ed0.cpp
   src/engine/531fb0_best_slot_531fb0.cpp
   src/engine/532040_path_fill_532040.cpp
   src/engine/532460_path_fill_532460.cpp
-  src/engine/532820_los_check_532820.cpp
+  src/engine/532820_map_check_line_of_sight.cpp
   src/engine/532c30_spiral_532c30.cpp
   src/engine/532db0_path_fill_532db0.cpp
   src/engine/533110_dj_refresh_533110.cpp
@@ -11065,16 +11077,22 @@ set_source_files_properties(
 option(LOM_FIND_INSTALL "find the player's installed game instead of running in the current folder" OFF)
 set_source_files_properties(
   ../platform/src/lom_core.c
+  ../platform/src/lom_timers.c
+  ../platform/src/lom_alloc.c
   ../platform/src/lom_game.c
   ../platform/src/lom_sdl3.c
   ../platform/src/lom_stubs.c
   ../platform/src/lom_files.c
+  ../platform/src/lom_layers.c
+  ../platform/src/lom_paths.c
+  ../platform/src/lom_registry.c
   ../platform/src/lom_msgq.c
   ../platform/src/lom_window.c
+  ../platform/src/lom_drive.c
   ../platform/src/lom_surface.c
   ../platform/src/lom_smk.c
   ../platform/src/lom_audio.c
-  ../platform/src/lom_net.c
+  ../platform/src/lom_snet.c
   ../platform/src/lom_dialog.c
   ../platform/src/lom_install.c
   ../third_party/libsmacker-76094fb/smacker.c
@@ -11083,6 +11101,10 @@ set_source_files_properties(
   ../platform/src/lom_storm_sfile.c
   ../platform/src/native/boot_native.c
   ../platform/src/native/com_native.c
+  ../platform/src/native/com_dump.c
+  ../platform/src/native/com_script.c
+  ../platform/src/native/com_trace.c
+  ../platform/src/native/com_sound.c
   ../platform/src/native/crt_native.c
   ../platform/src/native/data_native.c
   ../platform/src/enhanced/enhanced.c
@@ -11100,6 +11122,8 @@ set_source_files_properties(
   ../platform/src/mods/mods_manifest.c
   ../platform/src/mods/mods_menu.c
   ../platform/src/mods/mods_screen.c
+  ../platform/src/mods/mods_say.c
+  ../platform/src/mods/mods_data.c
   ../platform/src/mods/mods_shop.c
   ../platform/src/mods/mods_list.c
   ../platform/src/native/main.c
@@ -11139,6 +11163,10 @@ set_property(SOURCE
   ../platform/src/lom_storm_sfile.c
   ../platform/src/native/boot_native.c
   ../platform/src/native/com_native.c
+  ../platform/src/native/com_dump.c
+  ../platform/src/native/com_script.c
+  ../platform/src/native/com_trace.c
+  ../platform/src/native/com_sound.c
   ../platform/src/native/crt_native.c
   ../platform/src/native/data_native.c
   ../platform/src/enhanced/enhanced.c
@@ -11156,6 +11184,8 @@ set_property(SOURCE
   ../platform/src/mods/mods_manifest.c
   ../platform/src/mods/mods_menu.c
   ../platform/src/mods/mods_screen.c
+  ../platform/src/mods/mods_say.c
+  ../platform/src/mods/mods_data.c
   ../platform/src/mods/mods_shop.c
   ../platform/src/mods/mods_list.c
   ../platform/src/native/main.c
@@ -11182,7 +11212,8 @@ if(WIN32 AND LOM_RTC)
   include(${LOM_WIN_DIR}/net.cmake)
 else()
 if(APPLE OR LOM_RTC)
-  target_sources(lomse PRIVATE ${LOM_ROOT}/platform/src/net/lom_netplay.cpp ${LOM_ROOT}/platform/src/net/lom_netmenu.cpp)
+  target_sources(lomse PRIVATE ${LOM_ROOT}/platform/src/net/lom_netplay.cpp ${LOM_ROOT}/platform/src/net/lom_net_hello.cpp ${LOM_ROOT}/platform/src/net/lom_net_state.cpp ${LOM_ROOT}/platform/src/net/lom_net_scripts.cpp
+    ${LOM_ROOT}/platform/src/net/lom_netmenu.cpp)
 endif()
 if(APPLE)
   target_sources(lomse PRIVATE ${LOM_ROOT}/platform/src/net/lom_net_ws.cpp)

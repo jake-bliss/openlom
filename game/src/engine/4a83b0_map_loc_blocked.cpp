@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/engine.h"
-extern char g_5cca54[];
+extern char map_move_cs[];
 extern void(__stdcall *g_54d0d8)(void *);
 extern void(__stdcall *g_54d0dc)(void *);
 #include "../../include/lom/direct.h"
@@ -19,7 +19,7 @@ int M4a83b0::map_loc_blocked(int loc)
 {
     int found = 0;
     if (locs != 0 && locs[loc].head != 0) {
-        g_54d0d8(g_5cca54);
+        g_54d0d8(map_move_cs);
         for (Entity *e = locs[loc].head; e != 0 && !found; e = e->next) {
             switch (e->class_id) {
             case 1: {
@@ -34,7 +34,7 @@ int M4a83b0::map_loc_blocked(int loc)
                 found = 1;
             }
         }
-        g_54d0dc(g_5cca54);
+        g_54d0dc(map_move_cs);
     }
     return found;
 }

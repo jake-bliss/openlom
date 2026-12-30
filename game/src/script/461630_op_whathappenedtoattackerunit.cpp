@@ -9,18 +9,18 @@ void __cdecl op_whathappenedtoattackerunit(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (idx >= 0 && idx < 15 && g_5ccd70[idx].b >= 0) {
+    if (idx >= 0 && idx < 15 && combat_attacker_unit_outcomes[idx].b >= 0) {
         ScriptValue r1;
         r1.tag = 1;
-        r1.i = g_5ccd70[idx].a;
+        r1.i = combat_attacker_unit_outcomes[idx].a;
         vm_push_valarg(vm, r1);
         ScriptValue r2;
         r2.tag = 1;
-        r2.i = g_5ccd70[idx].b;
+        r2.i = combat_attacker_unit_outcomes[idx].b;
         vm_push_valarg(vm, r2);
         ScriptValue r3;
         r3.tag = 1;
-        r3.i = g_5ccd70[idx].c;
+        r3.i = combat_attacker_unit_outcomes[idx].c;
         if (vm->sp != 0) {
             ScriptValue *s = vm->stack;
             int n = vm->sp - 1;

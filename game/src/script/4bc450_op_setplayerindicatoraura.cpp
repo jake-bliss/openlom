@@ -16,7 +16,7 @@ void __cdecl op_setplayerindicatoraura(GameScript *vm)
     }
     EngPlayer *p;
     if (fetch_player(vm, &p)) {
-        ((W4b2Aura *)p)->f42d750(b, a, -1);
-        ((W4b2Aura *)p)->f42d620(3);
+        ((W4b2Aura *)p)->fx_set_init(b, a, -1);
+        ((W4b2Aura *)p)->fx_set_set_action(3);
     }
 }

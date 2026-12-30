@@ -9,6 +9,6 @@ int __stdcall time_node_post_40c940(G1BNodeC *src)
 {
     G1BNodeC n;
     *(G1BCp *)&n = *(G1BCp *)src;
-    ((G1BListC *)&g_5aeea0)->f40c820(&n, n.idx, 1, 0, 0);
+    ((G1BListC *)&g_5aeea0)->event_alarm_list_insert(&n, n.idx, 1, 0, 0);
     return 1;
 }

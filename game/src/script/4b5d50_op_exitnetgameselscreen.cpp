@@ -3,6 +3,6 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_exitnetgameselscreen(GameScript *vm)
 {
-    if (g_584418 == 2)
-        g_584418 = 0;
+    if (net_current_screen == 2)
+        net_current_screen = 0;
 }

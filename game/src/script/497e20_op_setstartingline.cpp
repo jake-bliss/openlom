@@ -10,5 +10,5 @@ void __cdecl op_setstartingline(GameScript *vm)
     }
     EngObj498040 *o;
     if (fetch_498040(vm, &o))
-        ((B497d80 *)o)->f497d80(id);
+        ((B497d80 *)o)->edit_box_set_start_line(id);
 }

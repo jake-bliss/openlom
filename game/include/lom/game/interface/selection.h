@@ -1,7 +1,7 @@
 #pragma once
 struct __attribute__((aligned(8))) G2BSelSlot {
     char p[0x4c];
-    int f525f10() __asm__("__ZN5G12Sl7f525f10Ev");
+    int unit_is_leader() __asm__("__ZN5G12Sl14unit_is_leaderEv");
     void * f529180() __asm__("__ZN5G12Sl7f529180Ev");
     int f4e8bc0() __asm__("__ZN4G9En7f4e8bc0Ev");
 char lom_gap_0[44]; };
@@ -23,15 +23,15 @@ struct __attribute__((aligned(8))) G2BSelEnt {
     char lom_gap_6[4]; unsigned flags;
     char lom_gap_7[4]; char p34[0x56 - 0x34];
     char lom_gap_8[32]; short f56;
-    int f421880(unsigned) __asm__("__ZN4Self14army_tu_421880Ei");
+    int f421880(unsigned) __asm__("__ZN4Self21army_partial_strengthEi");
     int f51c170() __asm__("__ZN5G11Ch10chk_51c170Ev");
     int f420890(int) __asm__("__ZN4Self14army_tu_420890Ei");
 };
 struct G2BSelTab {
     G2BSelEnt *f4f6000(int) __asm__("__ZN11EntityTable3getEi");
-    G2BSelEnt *f4fbed0(G2BSelEnt *) __asm__("__ZN5G10Ls15lst_find_4fbed0EP5G10Fe");
+    G2BSelEnt *f4fbed0(G2BSelEnt *) __asm__("__ZN5G10Ls22entity_table_next_armyEP5G10Fe");
 };
-namespace g2bs_ns { extern G2BSelTab g_5ae974; }
+namespace g2bs_ns { extern G2BSelTab map_entity_table; }
 using namespace g2bs_ns;
 struct G2BSelState {
     G2BSelEnt *f482ac0(int, int) __asm__("__ZN9GameState4findEii");

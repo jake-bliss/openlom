@@ -9,7 +9,7 @@ void __cdecl op_presetambientvolume(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (lom_cld(8, &(g_5867bc))) {
+    if (lom_cld(8, &(snd_directsound))) {
         if (x > 100)
             x = 100;
         if (x < 0)
@@ -17,7 +17,7 @@ void __cdecl op_presetambientvolume(GameScript *vm)
         x = (100 - x) * 25;
         if (x > 0)
             x = -x;
-        g_58677c = x;
+        ambient_volume_setting = x;
         g_586780 = x;
     }
 }

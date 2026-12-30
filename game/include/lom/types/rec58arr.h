@@ -33,7 +33,7 @@ struct Rec80 {
     int f20;
     unsigned char vals[88];
     int f7c;
-    int f427e40();
+    int art_type_current_value();
     Rec80();
     ~Rec80();
     static void *operator new[](__SIZE_TYPE__ n);

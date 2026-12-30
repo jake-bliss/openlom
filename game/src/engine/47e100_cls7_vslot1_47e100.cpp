@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/types/c_t4b0670.h"
-extern int g_5557e0;
+extern int map_view_mode;
 struct T47e100 {
     virtual void vp_();
     char p0[0x10];
@@ -16,7 +16,7 @@ struct Cls7 : T47e100 {
 };
 int Cls7::vslot1(int a, int b)
 {
-    if (g_5557e0 != 2 && (flags & 0x12) == 0)
+    if (map_view_mode != 2 && (flags & 0x12) == 0)
         return 0;
     if (s88.cls7_helper_4b0670(a, b, f14, f18))
         return 1;

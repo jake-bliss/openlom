@@ -1,3 +1,3 @@
 struct G7Sl2 {
-    char *f4b4b60(int id);
+    char *net_checksum_find_slot(int id);
 };

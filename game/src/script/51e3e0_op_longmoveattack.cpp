@@ -30,7 +30,7 @@ void __cdecl op_longmoveattack(GameScript *vm)
         else if (e3) { loc = lom_cld(8, &(e3->location)); id = -1; }
         else { loc = lom_cld(8, &(e1->location)); id = -1; }
         if (loc < 0 || loc >= g_state.map.loc_count) {
-            vm->set_error_message(g_573ee8);
+            vm->set_error_message(msg_invalid_destination);
             return;
         }
         army->f420b80(loc, 0x10040, a, id, -1, 0);

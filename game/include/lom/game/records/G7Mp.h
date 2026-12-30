@@ -17,7 +17,7 @@ struct __attribute__((aligned(8))) G7Mp {
     G7Mm4 m4;
     G7Mp();
     ~G7Mp();
-    void f4b13f0();
-    void f4b1460();
+    void map_path_init();
+    void map_path_free();
     void f4a4b00(int a);
 };

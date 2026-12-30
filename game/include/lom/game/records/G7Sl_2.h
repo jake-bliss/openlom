@@ -6,5 +6,5 @@ struct G7Sl {
     int n10;
     int *p14;
     lom_iptr p18;
-    void f4a2e60();
+    void lightning_tick();
 };

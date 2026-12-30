@@ -30,6 +30,9 @@ void lom_crt_terminate(void);
 void lom_crt_exit(int code);
 extern void (*lom_crt_on_exit)(int code);
 FILE *lom_crt_fopen(const char *path, const char *mode);
+FILE *lom_save_open(const char *path, const char *mode);
+int lom_save_close(FILE *f);
+void lom_save_drop(FILE *f);
 size_t lom_crt_fread(void *p, int size, int n, FILE *f);
 size_t lom_crt_fwrite(const void *p, int size, int n, FILE *f);
 int lom_crt_fseek(FILE *f, int off, int whence);
@@ -76,6 +79,9 @@ extern const unsigned lom_native_xcu_count;
 void lom_native_run_xcu(void);
 void lom_boot_mark(const char *name);
 void lom_boot_frame(void);
+#ifdef _WIN32
+extern void (*lom_frame_shown)(void);
+#endif
 void lom_boot_keys(void);
 
 int lom_native_SNet102(void);

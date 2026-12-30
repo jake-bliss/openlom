@@ -23,9 +23,9 @@ void __cdecl op_restorehealth(GameScript *vm)
     char *u;
     if (!fetch_unit(vm, (EngUnit **)&u))
         return;
-    ((W4b1_426590 *)u)->f426590(id, x);
+    ((W4b1_426590 *)u)->army_restore_health(id, x);
     if (((W4b1_420560 *)u)->f420560() && (*(unsigned char *)(u + (96)) & 0x20)
-        && *(int *)(u + (144)) == g_5a7d90[g_5a7d8c].f0
-        && LOM_UREALID(u) == ((W2Sel *)&g_5a7d90[g_5a7d8c])->f52d160())
-        g_vm_5a7b78->exec_checked(g_5a7be4.tag, LOM_SVV(g_5a7be4), 0);
+        && *(int *)(u + (144)) == g_5a7d90[local_player_record_index].f0
+        && LOM_UREALID(u) == ((W2Sel *)&g_5a7d90[local_player_record_index])->f52d160())
+        g_vm_5a7b78->exec_checked(new_location_proc.tag, LOM_SVV(new_location_proc), 0);
 }

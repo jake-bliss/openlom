@@ -5,22 +5,22 @@ struct ListA {
     NodeA_2 *pool;
     int cnt;
     int mode;
-    void f40d580();
-    int f40d5f0(NodeA_2 *src, int at);
-    int f40d660(int id);
-    NodeA_2 * f40d6e0();
+    void move_alarm_list_free();
+    int move_alarm_list_insert(NodeA_2 *src, int at);
+    int move_alarm_list_cancel(int id);
+    NodeA_2 * move_alarm_node_alloc();
     void f40d760(NodeA_2 *n);
     void f40d770(GameScript *vm, int v);
-    int f40d8f0(int *fp);
-    int f40d9f0(int *fp);
-    void f40e040();
-    int f40e0b0(G1CNodeB *src, int at);
-    int f40e120(int id);
-    G1CNodeB * f40e1a0();
+    int move_alarm_list_load(int *fp);
+    int move_alarm_list_save(int *fp);
+    void discover_alarm_list_free();
+    int discover_alarm_list_insert(G1CNodeB *src, int at);
+    int discover_alarm_list_cancel(int id);
+    G1CNodeB * discover_alarm_node_alloc();
     void f40e220();
     void f40e250(void *param, int id);
-    int f40e3e0(int *fp);
-    int f40e4e0(int *fp);
+    int discover_alarm_list_load(int *fp);
+    int discover_alarm_list_save(int *fp);
 };
 
 struct Mis {
@@ -46,7 +46,7 @@ struct Mount {
     int a24;
     int a28;
     int a2c;
-    Mount * f4b0a10();
+    Mount * mount_type_ctor();
 };
 
 struct Mp2 {
@@ -57,7 +57,7 @@ struct Mp2 {
 struct Mus {
     G7Ifc *s;
     void *fp;
-    void f4b32c0();
-    int f4b3320(char *name);
-    int f4b3580(char *name, int a);
+    void snd_stream_close();
+    int snd_stream_open_wav(char *name);
+    int snd_stream_start_file(char *name, int a);
 };

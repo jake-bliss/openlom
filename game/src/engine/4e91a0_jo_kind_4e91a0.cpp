@@ -3,7 +3,7 @@
 int G9Jo::f4e91a0()
 {
     G9Jc *s = &c;
-    if (s->f525f10()) return 0;
+    if (s->unit_is_leader()) return 0;
     if (s->f529180()) return 1;
     if (s->f5291c0()) return 2;
     if (s->f521e30()) return 3;

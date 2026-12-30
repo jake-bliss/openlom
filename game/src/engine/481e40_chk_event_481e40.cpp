@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/net_ui.h"
-struct G5PkE { int *f48c2b0() __asm__("__ZN5G5PkF18pkt_payload_48c2b0Ev"); };
+struct G5PkE { int *f48c2b0() __asm__("__ZN5G5PkF23net_packet_timing_blockEv"); };
 struct G5Gs81 : GameState { int chk_event_481e40(int *a); };
 int G5Gs81::chk_event_481e40(int *a)
 {

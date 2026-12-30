@@ -6,7 +6,7 @@ int G7Map::f4b17d0(G7En *e, int a2, int a3, int a4)
     if (buf == 0)
         return 0;
     memset(buf, 1, loc_count);
-    f4b1730(buf, e);
+    map_path_build_cost_map(buf, e);
     int *res = (int *)((char *)this + (296));
     *res = 0;
     int i;

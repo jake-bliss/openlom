@@ -15,7 +15,7 @@ void __cdecl op_setselectionbox(GameScript *vm)
         if (script_value_decode(&v, &x1c, (int *)&f2, (float *)&jx)) {
             W4C5_POPT(g, v, a);
             if (script_value_decode(&v, LOM_SLOT_ADDR(vm), &jx, &f2)) {
-                int *o = ((W4c5B492820 *)g_5a7b50)->f492820(LOM_SLOT(vm));
+                int *o = ((W4c5B492820 *)imp_table)->graphic_get_selection_box(LOM_SLOT(vm));
                 if (o != 0)
                     ((W4c5B4ea340 *)o)->f4ea340(x1c, x20, a.tag, LOM_SVQ(a));
                 return;

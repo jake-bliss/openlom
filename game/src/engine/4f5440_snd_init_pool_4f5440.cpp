@@ -16,7 +16,7 @@ struct E3Item {
     char p[E3ITEM_BYTES];
     E3Item() __asm__("__ZN4D1CeC1Ev");
     ~E3Item() __asm__("__ZN1DD1Ev");
-    static void *operator new[](__SIZE_TYPE__ n) { return eng_dbg_alloc(LOM_SZ32(n), g_573258, 0x3fa, 0); }
+    static void *operator new[](__SIZE_TYPE__ n) { return eng_dbg_alloc(LOM_SZ32(n), str_storm_h_path_newerstorm, 0x3fa, 0); }
     static void operator delete[](void *p) { if (p) eng_dbg_free(p, eng_dbg_file, 0x3f6, 0); }
 };
 #ifdef __LP64__
@@ -45,9 +45,9 @@ void E3Snd::snd_init_pool_4f5440()
     lom_584aac = this;
     lom_584ad4 = this;
     items = new E3Item[500];
-    E3Stk *ns = (E3Stk *)f533864(sizeof(E3Stk), g_573258, 0x3ef, 0);
+    E3Stk *ns = (E3Stk *)f533864(sizeof(E3Stk), str_storm_h_path_newerstorm, 0x3ef, 0);
     if (ns) {
-        ns->base = (E3Item **)f533864(500 * sizeof(E3Item *), g_573258, 0x3fa, 0);
+        ns->base = (E3Item **)f533864(500 * sizeof(E3Item *), str_storm_h_path_newerstorm, 0x3fa, 0);
         ns->end = ns->base + 500;
         ns->cur = ns->end;
         E3Item *ip = items;
@@ -64,10 +64,10 @@ void E3Snd::snd_init_pool_4f5440()
     g_584aac = (int)this;
     g_584ad4 = (int)this;
     items = new E3Item[500];
-    E3Stk *s = (E3Stk *)f533864(0xc, g_573258, 0x3ef, 0);
+    E3Stk *s = (E3Stk *)f533864(0xc, str_storm_h_path_newerstorm, 0x3ef, 0);
     if (s) {
         unsigned *p = (unsigned *)items;
-        s->base = (unsigned)f533864(2000, g_573258, 0x3fa, 0);
+        s->base = (unsigned)f533864(2000, str_storm_h_path_newerstorm, 0x3fa, 0);
         s->end = s->base + 2000;
         s->cur = s->end;
         if (s->end > s->base) {

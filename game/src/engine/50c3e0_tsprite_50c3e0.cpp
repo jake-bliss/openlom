@@ -10,7 +10,7 @@ struct L50c3e0 {
 };
 extern L50c3e0 g_5cd304;
 extern "C" void *lom_byte_at(void *, long); struct T50c3e0 {
-    virtual void v0() __asm__("__ZN7T51139019tsprite_dtor_511390Ej");
+    virtual void v0() __asm__("__ZN7T51139028tsprite_scalar_deleting_dtorEj");
     virtual void v1() __asm__("__ZN7Holder66vslot1Eii");
     virtual void v2() __asm__("__ZN7Holder66vslot2Eii");
     virtual void v3() __asm__("__ZN7Holder66vslot3EPi");

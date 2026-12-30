@@ -18,7 +18,7 @@ struct __attribute__((aligned(8))) A {
     char lom_gap_11[752]; int v548;
     int v54c;
     int v550;
-    unsigned f4192c0() __asm__("__ZN5ArmyH14army_tu_4192c0Ev");
+    unsigned f4192c0() __asm__("__ZN5ArmyH22army_min_movement_leftEv");
     lom_iptr f41da20() __asm__("__ZN6ArmySl16army_slot_41da20Ev");
 };
 extern char g_msg_555a04[];

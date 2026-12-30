@@ -19,7 +19,7 @@ void __cdecl op_filesize(GameScript *vm)
         }
     }
     if (s != 0) {
-        _iobuf *fp = fopen(s, g_5572ec);
+        _iobuf *fp = fopen(s, str_fopen_rb);
         if (fp == 0) {
             vm->set_error_message(g_5725a4);
         } else {

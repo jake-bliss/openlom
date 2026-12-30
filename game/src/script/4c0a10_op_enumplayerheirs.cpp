@@ -7,5 +7,5 @@ void __cdecl op_enumplayerheirs(GameScript *vm)
     EngPlayer *p;
     ScriptValue v = vm->pop_inline();
     if ((v.tag & 0xff) != 0 && fetch_player(vm, &p))
-        ((B4c0780 *)p)->f4c0780(vm, v.tag, LOM_SVV(v));
+        ((B4c0780 *)p)->player_enum_heirs(vm, v.tag, LOM_SVV(v));
 }

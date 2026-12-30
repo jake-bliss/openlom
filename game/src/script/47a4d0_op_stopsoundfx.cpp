@@ -9,5 +9,5 @@ void __cdecl op_stopsoundfx(GameScript *vm)
         return;
     }
     g_5867a0 = id;
-    ((B478920 *)&g_585408)->f478920();
+    ((B478920 *)&g_585408)->sound_stop_owner_channels();
 }

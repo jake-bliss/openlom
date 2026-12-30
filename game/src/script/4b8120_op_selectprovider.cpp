@@ -10,8 +10,8 @@ void __cdecl op_selectprovider(GameScript *vm)
         return;
     }
     int r;
-    if (g_5d1e84)
-        r = g_5d1e84->select_provider(x);
+    if (network_session)
+        r = network_session->select_provider(x);
     else
         r = 0;
     ScriptValue o;

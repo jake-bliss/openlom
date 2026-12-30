@@ -3,5 +3,5 @@
 #include "../../include/lom/game/script/ops_d.h"
 void __cdecl op_enablehotkeys(GameScript *vm)
 {
-    g_584cd0 = 1;
+    ui_hotkeys_enabled = 1;
 }

@@ -1,10 +1,10 @@
 #pragma once
 #include "../core/script_values.h"
 
-#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs20script_report_4d4550Ev")
+#define LOM_GS_REPORT_SYM __asm__("__ZN4E3Gs27script_report_current_errorEv")
 #define LOM_GS_PUSH_VALUE_SYM __asm__("__ZN10GameScript4pushEj9lom_svpay")
-#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx7f4d41c0EPc")
-#define LOM_GS_RUN_STRING_SYM __asm__("__ZN4G9Lx7f4d48a0EPKc")
+#define LOM_GS_SET_ERROR_SYM __asm__("__ZN4G9Sx26script_raise_error_messageEPc")
+#define LOM_GS_RUN_STRING_SYM __asm__("__ZN4G9Lx15script_run_fileEPKc")
 #define LOM_GS_EXEC_VALUE_SYM __asm__("__ZN10GameScript13exec_value_svE11ScriptValue")
 #define LOM_GS_THROW_VIEW LOM_VIEW_script_machine_131
 #define LOM_GS_POP_VIEW LOM_VIEW_script_machine_139
@@ -288,4 +288,4 @@ extern GameScript *g_vm_5a7b78;
 #include "../records/HelpPanels.h"
 extern HelpPanels g_5aa1f0;
 #include "../records/QuestLog.h"
-extern QuestLog g_5aeedc;
+extern QuestLog quest_log;

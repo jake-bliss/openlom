@@ -262,7 +262,7 @@ struct G3AUnit {
 };
 
 struct G3DB {
-    void f47c4b0();
+    void path_job_queues_drain();
 };
 
 struct G3DC {

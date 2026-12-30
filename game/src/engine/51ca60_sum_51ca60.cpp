@@ -25,7 +25,7 @@ int G11Z::sum_51ca60(G11Y *a, int mask)
 {
     int s = 0;
     for (int i = 0; i < 16; i++) {
-        if (mask & get_slot_51c9b0(i))
+        if (mask & diplomacy_get_relationship(i))
             s += a->at(i);
     }
     return s;

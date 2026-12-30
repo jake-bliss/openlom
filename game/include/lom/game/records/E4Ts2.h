@@ -10,6 +10,6 @@ struct E4Ts2 {
     int outn;
     lom_iptr out;
     int *marks;
-    void f5091c0() __asm__("__ZN5G11Ix18index_build_5091c0Ev");
-    int *f509420(int sel);
+    void f5091c0() __asm__("__ZN5G11Ix25tileset_build_match_indexEv");
+    int *tileset_self_match(int sel);
 };

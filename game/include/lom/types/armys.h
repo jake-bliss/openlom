@@ -6,7 +6,7 @@ struct __attribute__((aligned(8))) ArmyS {
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; unsigned char pad54[112];
     char lom_gap_3[104]; unsigned char slots[1140];
-    int f427720(int i);
+    int army_unit_can_transfer_artifacts(int i);
 char lom_gap_4[660]; };
 
 struct __attribute__((aligned(8))) ArmySl {
@@ -105,16 +105,16 @@ struct __attribute__((aligned(8))) Arr3 {
 };
 
 struct ArtReg {
-    lom_iptr f427d10(int type);
+    lom_iptr art_type_table_get(int type);
 };
 
 struct ArtTab {
     int cnt;
     int cap;
     Rec80 * arr;
-    int f427c20(int n);
-    int f427d30(Rec80 *src);
-    void f427d70(GameScript *vm, unsigned tag, lom_svpay payload);
+    int art_type_table_alloc(int n);
+    int art_type_table_add(Rec80 *src);
+    void art_type_table_enum(GameScript *vm, unsigned tag, lom_svpay payload);
     ~ArtTab();
 };
 
@@ -129,9 +129,9 @@ struct __attribute__((aligned(8))) Aura {
     ItY * o1c;
     unsigned w20;
     unsigned char pad24[7520];
-    void f42d750(int a, int b, int c);
-    void f42d620(int a);
-    void f42d720();
+    void fx_set_init(int a, int b, int c);
+    void fx_set_set_action(int a);
+    void fx_set_stop_sound();
 };
 
 struct __attribute__((aligned(8))) B10bDep {
@@ -140,12 +140,12 @@ struct __attribute__((aligned(8))) B10bDep {
     char lom_gap_1[4]; int cur;
     char lom_gap_2[4]; unsigned char pad54[112];
     char lom_gap_3[104]; unsigned char slots[1140];
-    void f4e7300();
-    void f4e7400(int, int *, int *, int);
+    void army_layout_unit_groups();
+    void army_unit_index_to_group_position(int, int *, int *, int);
     void turn(int *a, int *b);  
     int f4e7250(int a);
-    int f4e7170();
-    int f4e74a0(int a, int b);
+    int army_layout_selection_groups();
+    int army_group_position_to_unit_index(int a, int b);
     Map *map();
 char lom_gap_4[660]; };
 

@@ -20,7 +20,7 @@ void __cdecl op_setterrainspritelocation(GameScript *vm)
     }
     Entity *e = g_state.find(b, 1);
     if (!e) {
-        vm->set_error_message(g_573af4);
+        vm->set_error_message(msg_no_terrain_sprite);
         return;
     }
     ((OhdMap *)&g_state.map)->f4a6dd0(e, e->location, a);

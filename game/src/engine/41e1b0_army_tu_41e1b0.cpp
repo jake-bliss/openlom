@@ -8,11 +8,11 @@ struct M41e1b0 {
     int a;
     int b;
     char tail[0x108 - 0x1d];
-    M41e1b0 *f48cc40() __asm__("__ZN6G5PktC15pkt_init_48cc40Ev");
+    M41e1b0 *f48cc40() __asm__("__ZN6G5PktC11packet_initEv");
 };
 #pragma pack(pop)
 struct Q41e1b0 {
-    void f489b70(M41e1b0 *m) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
+    void f489b70(M41e1b0 *m) __asm__("__ZN10D3Ph489b7015net_packet_sendEP10D3Pk489b70");
 };
 void __stdcall army_tu_41e1b0(int a, int b)
 {

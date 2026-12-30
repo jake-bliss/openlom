@@ -9,5 +9,5 @@ void __cdecl op_setcitycombatscale(GameScript *vm)
         return;
     }
     if (!((B505a30 *)&g_584ae8)->f505a30(h))
-        vm->set_error_message(g_5729c8);
+        vm->set_error_message(msg_failed);
 }

@@ -17,6 +17,6 @@ void __cdecl op_enumadjacentregions(GameScript *vm)
         vm->set_error_message(g_55da74);
         return;
     }
-    W4b3Region2 *r = (W4b3Region2 *)((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->f4c5ec0(id);
-    r->f4c7240(p.tag, LOM_SVV(p), vm);
+    W4b3Region2 *r = (W4b3Region2 *)((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->region_map_get_region(id);
+    r->map_region_enum_adjacent_regions(p.tag, LOM_SVV(p), vm);
 }

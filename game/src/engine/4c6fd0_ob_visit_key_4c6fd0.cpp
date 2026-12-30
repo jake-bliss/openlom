@@ -14,9 +14,9 @@ void G9Ob::f4c6fd0(int key, unsigned tag, int *p3, G9Vm *vm)
         if (n != 0) {
             while (key == n->b) {
                 int s1 = n->a;
-                int r1 = s1 % *(int *)(f4c6fc0() + (196));
+                int r1 = s1 % *(int *)(map_get() + (196));
                 int s2 = n->a;
-                int r2 = s2 / *(int *)(f4c6fc0() + (196));
+                int r2 = s2 / *(int *)(map_get() + (196));
                 if (vm->cnt != 0) {
                     int *st = vm->st;
                     int c = vm->cnt - 1;

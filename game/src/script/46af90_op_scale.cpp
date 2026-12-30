@@ -10,7 +10,7 @@ void __cdecl op_scale(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    int w = g_5ae9b4;
+    int w = map_grid_width;
     int h = g_5ae9b8;
     int idx = w > 0 ? ((B4a61e0 *)g_5ae958)->f4a61e0(0x140, 0xc0) : -1;
     int x, y;
@@ -18,8 +18,8 @@ void __cdecl op_scale(GameScript *vm)
         x = w >> 1;
         y = h >> 1;
     } else {
-        x = idx % g_5ae9b4;
-        y = idx / g_5ae9b4;
+        x = idx % map_grid_width;
+        y = idx / map_grid_width;
     }
     ((W4b2_469f00 *)g_5876d0)->f469f00(f);
     g_5ae968 = f;

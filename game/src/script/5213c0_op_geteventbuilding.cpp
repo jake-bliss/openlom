@@ -3,7 +3,7 @@
 void __cdecl op_geteventbuilding(GameScript *vm)
 {
     ScriptValue v;
-    v.i = g_5d2ee0;
+    v.i = event_building;
     v.tag = 1;
     vm_push_valarg(vm, v);
 }

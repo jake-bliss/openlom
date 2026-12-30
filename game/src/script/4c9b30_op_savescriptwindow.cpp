@@ -14,7 +14,7 @@ void __cdecl op_savescriptwindow(GameScript *vm)
         s = 0;
     }
     if (s) {
-        int r = ((B4c9990 *)g_584d60)->f4c9990(s);
+        int r = ((B4c9990 *)g_584d60)->script_window_save_list(s);
         VM_PUSH_LOCALVAL(vm, 1, r ? -1 : 0);
     }
 }

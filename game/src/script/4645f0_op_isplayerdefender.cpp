@@ -10,7 +10,7 @@ void __cdecl op_isplayerdefender(GameScript *vm)
     case 4: x = (int)v.f; break;
     default: vm->raise_error(0xe); return;
     }
-    if (g_5aadb0 == x) {
+    if (combat_defender_player == x) {
         VM_PUSH_LOCALVAL(vm, 1, -1);
     } else {
         VM_PUSH_LOCALVAL(vm, 1, 0);

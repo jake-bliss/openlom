@@ -20,7 +20,7 @@ void __cdecl op_seteditboxtext(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    char *o = ((B493360 *)g_5a7b50)->f493360(a);
+    char *o = ((B493360 *)imp_table)->graphic_get_edit_box(a);
     if (o == 0) {
         vm->set_error_message(g_572924);
         return;

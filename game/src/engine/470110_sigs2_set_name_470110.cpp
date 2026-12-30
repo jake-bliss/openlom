@@ -13,5 +13,5 @@ void J1Sigs2::f470110(char *name, int h, char *cur)
         sprintf(buf, "*%s", name);
     else
         strcpy(buf, name);
-    ((J1SessBase *)this)->f4b7c80(buf);
+    ((J1SessBase *)this)->net_add_game_name(buf);
 }

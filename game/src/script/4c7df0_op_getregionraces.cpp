@@ -8,10 +8,10 @@ void __cdecl op_getregionraces(GameScript *vm)
         vm->raise_error(0xe);
         return;
     }
-    W4b3Region *r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->f4c5ec0(id);
+    W4b3Region *r = ((W4b3_4c5ec0 *)(g_5aa12c + (31536)))->region_map_get_region(id);
     int n = 0;
     for (int i = 0; i < 8; i++) {
-        if (r->f4c52a0(i)) {
+        if (r->map_region_has_race(i)) {
             VM_PUSH_LOCALVAL(vm, 1, i);
             n++;
         }

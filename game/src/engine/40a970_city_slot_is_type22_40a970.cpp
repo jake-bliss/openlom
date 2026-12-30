@@ -7,7 +7,7 @@ struct __attribute__((aligned(8))) G1BRec {
     char lom_gap_2[68]; int f164;
 };
 struct G1BSlot {
-    G1BRec *f521e00() __asm__("__ZN5G11Id13lookup_521e00Ev");
+    G1BRec *f521e00() __asm__("__ZN5G11Id20unit_type_get_recordEv");
 };
 struct __attribute__((aligned(8))) G1BT {
     char p00[0xc4];

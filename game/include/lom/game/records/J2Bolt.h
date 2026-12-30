@@ -25,10 +25,10 @@ struct J2Bolt {
     char pe0[0x22c - 0xd9];
     char lom_gap_7[44]; J2Vc *defs;
     int ndefs;
-    int f4a9470();
+    int map_build_combat_map();
     int f4a5170(int, int) __asm__("__ZN3Map10cell_indexEii");
     void f4a4be0(const char *) __asm__("__ZN4MapY9fn_4a4be0El");
-    int f4a4f20(int, int, int) __asm__("__ZN8Mp4a4f209fn_4a4f20Eiii");
+    int f4a4f20(int, int, int) __asm__("__ZN8Mp4a4f209map_allocEiii");
     int f4aafe0(J2Vc *, short *, int *) __asm__("__ZN4G7Tm7f4aafe0EPiPsPf");
     void f4aaf50(int, int, int) __asm__("__ZN5G7Map7f4aaf50Eiii");
     void f4a9ca0(int) __asm__("__ZN3Map10notify_locEi");

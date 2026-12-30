@@ -3,7 +3,7 @@
 void __cdecl op_clearscriptoutputfile(GameScript *vm)
 {
     char *p = ((W4a4B505110 *)&g_584ae8)->f505110(1, -1);
-    void *f = W4a4_539610(p, g_556168);
+    void *f = W4a4_539610(p, str_mode_wb);
     if (f != 0)
         eng_free(f);
 }

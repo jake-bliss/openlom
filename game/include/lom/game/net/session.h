@@ -74,7 +74,7 @@ struct G2cApp {
     virtual int a11(const char *name, const void *guid, const char *extra);
     int f04, f08;
     int f4b80f0(int) __asm__("__ZN3G8N7f4b80f0Ei");
-    int *f4b7890(int) __asm__("__ZN3G8N7f4b7890Ei");
+    int *net_computer_slot_by_id(int) __asm__("__ZN3G8N23net_computer_slot_by_idEi");
 };
 
 struct G2cObj {
@@ -83,7 +83,7 @@ struct G2cObj {
 };
 
 struct G2cLog {
-    char *f505f10() __asm__("__Z16cksum_str_505f10v");
+    char *f505f10() __asm__("__Z19net_checksum_stringv");
     char *f505f30(void *out, int a, int b) __asm__("__lom_abi_12e41b724d");
 };
 
@@ -123,51 +123,51 @@ struct G2cNet {
     virtual int v23(int);
     void f4b66c0() __asm__("__ZN4G7NiC1Ev");
     void f4b6870() __asm__("__ZN4G7NiD1Ev");
-    int f4b9550(int) __asm__("__ZN3G8N7f4b9550Ei");
+    int net_find_computer_slot(int) __asm__("__ZN3G8N22net_find_computer_slotEi");
     void f4b69a0(const char *, int, int) __asm__("__Z9g7_4b69a0iii");
     void f5047d0(const char *) __asm__("__ZN4G10N10nop_5047d0Ei");
-    void f4b7c20(int) __asm__("__ZN3G8N7f4b7c20EPKc");
-    int f4b7c80(const char *) __asm__("__ZN3G8N7f4b7c80EPKc");
-    void f4b7d40() __asm__("__ZN3G8N7f4b7d40Ev");
-    int f4b7dd0() __asm__("__ZN3G8N7f4b7dd0Ev");
+    void net_add_provider_name(int) __asm__("__ZN3G8N21net_add_provider_nameEPKc");
+    int net_add_game_name(const char *) __asm__("__ZN3G8N17net_add_game_nameEPKc");
+    void net_interface_cleanup() __asm__("__ZN3G8N21net_interface_cleanupEv");
+    int net_local_computer_id() __asm__("__ZN3G8N21net_local_computer_idEv");
     void f4b7b90(int) __asm__("__ZN3G8N7f4b7b90Ei");
-    void f4b7e20() __asm__("__ZN4G8Cq15net_pump_4b7e20Ev");
+    void f4b7e20() __asm__("__ZN4G8Cq16net_pump_receiveEv");
     void f4b7f90() __asm__("__ZN4G8Cn7f4b7f90Ev");
     void f4b8b80() __asm__("__ZN3G8N7f4b8b80Ev");
     void f4b8b90() __asm__("__ZN3G8N7f4b8b90Ev");
     G2cNet *m449f70();
     G2cNet *m449fd0(unsigned);
-    void m44a000();
+    void netsession_dtor();
     int m44a010(unsigned);
-    char *m44a030(const char *);
-    int m44a050();
-    int m44a100();
-    int m44a160(const char *);
+    char *netsession_set_host_name(const char *);
+    int netsession_select_tcp_provider();
+    int netsession_close();
+    int netsession_create_player_host(const char *);
     int m44a2f0(int);
-    int m44a460(char);
-    int m44a7f0();
+    int netsession_lobby_connect(char);
+    int netsession_enum_providers();
     void m44a820(int, int);
     int m44a840(const char *, const G2cGuid *, const char *);
     int m44a910();
-    int m44a920();
-    void m44a930();
-    const char *m44aa20(int);
-    int m44abc0(int);
-    void m44acd0();
-    void m44af90(void *);
-    void m44b0a0();
-    int m44b130(void *);
-    int m44b210(char *, int);
+    int netsession_is_disconnected();
+    void netsession_cleanup();
+    const char *netsession_error_name(int);
+    int netsession_select_provider(int);
+    void netsession_get_network_computers();
+    void netsession_log_unhandled_message(void *);
+    void netsession_enum_sessions();
+    int netsession_receive_message(void *);
+    int netsession_send_message(char *, int);
 };
 
-int __cdecl f4756f0(int, const char *) __asm__("__Z7f4756f0i");
+int __cdecl ddraw_check_result(int, const char *) __asm__("__Z18ddraw_check_resulti");
 void __cdecl f46f360() __asm__("__Z13sigs_shutdownv");
 int __stdcall f533846(int, void *, int, int, int);
 int __stdcall f533852(const void *, void *, int);
 int __stdcall f53384c(void *, int);
-int __stdcall f44a7c0(const void *, const void *, int, int, int);
-int __stdcall f44ab50(void *, void *, unsigned, void *);
-int __stdcall f44ac70(int, int, void *, int, int);
+int __stdcall netsession_enum_provider_callback(const void *, const void *, int, int, int);
+int __stdcall netsession_enum_games_callback(void *, void *, unsigned, void *);
+int __stdcall netsession_enum_players_callback(int, int, void *, int, int);
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char *);
 extern "C" __declspec(dllimport) void __stdcall Sleep(int);
 extern "C" __declspec(dllimport) int __stdcall WaitForSingleObject(int, int);
@@ -176,7 +176,7 @@ extern "C" __declspec(dllimport) int __stdcall GlobalAlloc(int, int);
 extern "C" __declspec(dllimport) void *__stdcall GlobalLock(int);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
-extern G2cApp *g_5d1e84;
+extern G2cApp *network_session;
 namespace g2c_ns { extern G2cLog g_584ae8; }
 using namespace g2c_ns;
 extern char g_54d548[];

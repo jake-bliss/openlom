@@ -21,5 +21,5 @@ void __cdecl op_setplayerindicatorcolor(GameScript *vm)
     }
     EngPlayer *e;
     if (fetch_player(vm, &e))
-        lom_cst(8, &(*(int *)((char *)e + (72))),  (((B474ee0_d2 *)&g_dialog_reg)->f474ee0(c, b, a)));
+        lom_cst(8, &(*(int *)((char *)e + (72))),  (((B474ee0_d2 *)&g_dialog_reg)->rgb_to_pixel16(c, b, a)));
 }

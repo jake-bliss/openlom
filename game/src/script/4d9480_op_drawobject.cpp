@@ -19,17 +19,17 @@ void __cdecl op_drawobject(GameScript *vm)
                     *(volatile int *)&xx;
                     *(volatile int *)&xx;
 
-                    int *pg = (int *)((B491ec0 *)g_5a7b50)->f491ec0(xx);
+                    int *pg = (int *)((B491ec0 *)imp_table)->graphic_get_page(xx);
                     if (pg == 0) {
-                        vm->set_error_message(g_57260c);
+                        vm->set_error_message(msg_no_page);
                         return;
                     }
-                    W4c4Ob *o = (W4c4Ob *)((W4c4B491c20 *)g_5a7b50)->f491c20(c);
+                    W4c4Ob *o = (W4c4Ob *)((W4c4B491c20 *)imp_table)->graphic_slot_at(c);
                     if (o == 0) {
                         vm->set_error_message(g_55c598);
                         return;
                     }
-                    if (o->f4935c0(pg, b, a, -1, 1) == 0)
+                    if (o->graphic_draw(pg, b, a, -1, 1) == 0)
                         vm->set_error_message(g_572614);
                     return;
                 }

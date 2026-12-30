@@ -3,13 +3,13 @@
 struct Q {
     int a() __asm__("__ZN5MapB99near_freeEij");
 };
-Q *__stdcall helper4c6fc0(int, int) __asm__("__ZN4G9Ct7f4c6fc0Ev");
+Q *__stdcall helper4c6fc0(int, int) __asm__("__ZN4G9Ct7map_getEv");
 struct ArmyH : ArmyA {
     int army_tu_413530(int a);
 };
 int ArmyH::army_tu_413530(int a)
 {
-    int t = PF(this, int, 168);
+    int t = this->f54;
 #ifdef __LP64__
     return (helper4c6fc0(a, t)->*reinterpret_cast<int (Q::*)(int, unsigned)>(&Q::a))(a, t);
 #else

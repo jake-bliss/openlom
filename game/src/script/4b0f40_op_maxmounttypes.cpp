@@ -8,6 +8,6 @@ void __cdecl op_maxmounttypes(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (!((B4b0e30 *)g_5cd328)->f4b0e30(id))
+    if (!((B4b0e30 *)g_5cd328)->mount_types_alloc(id))
         vm->set_error_message(g_55cd84);
 }

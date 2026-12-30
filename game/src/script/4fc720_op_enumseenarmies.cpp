@@ -21,7 +21,7 @@ ok:
         W4b4Army *e = W4B4_ARMIES->f4fbe60(0, 0);
         while (e != 0) {
             W4b4Army *next = W4B4_ARMIES->f4fbe60(e, 0);
-            if (e->f5071c0(seen) && !e->f4c1cf0()) {
+            if (e->f5071c0(seen) && !e->army_is_prisoner()) {
                 VM_PUSH_LOCALVAL(g, 1, e->id);
                 g->exec_value(p.tag, LOM_SVV(p));
                 int f = g->exit_flag;

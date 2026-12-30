@@ -11,9 +11,9 @@ struct __attribute__((aligned(8))) G2rM {
     char lom_gap_0[4]; int b[2];
     char lom_gap_1[4]; int v;
     char r[0x4c - 0x10];
-    int f52b0e0(int k) __asm__("__ZN5G12Sl7f52b0e0Ei");
-    void f527e90(int k, int *out) __asm__("__ZN5G12Sl7f527e90ElPi");
-    int f521fc0() __asm__("__ZN5G11Sq10sum_521fc0Ev");
+    int unit_get_special_effect(int k) __asm__("__ZN5G12Sl23unit_get_special_effectEi");
+    void unit_get_attr_total(int k, int *out) __asm__("__ZN5G12Sl19unit_get_attr_totalElPi");
+    int f521fc0() __asm__("__ZN5G11Sq21unit_total_hit_pointsEv");
 char lom_gap_2[36]; };
 struct __attribute__((aligned(8))) G2rGrp {
     char p[0x4c];
@@ -39,7 +39,7 @@ int __stdcall unit_group_status8_449490(G2rGrp *g)
                 df = 0;
             else
                 df = (G2rDef *)(g_5cd2ec.d + ((lom_ix(id * 1000) - 0) / 1000 * 1104 + 0));
-            if (df != 0 && df->cls == 3 && m->f52b0e0(3) == 0) {
+            if (df != 0 && df->cls == 3 && m->unit_get_special_effect(3) == 0) {
                 int k = df->k;
                 if (k == 1 || k == 0 || k == 2)
                     b++;
@@ -47,7 +47,7 @@ int __stdcall unit_group_status8_449490(G2rGrp *g)
                     a++;
             }
             m->f521fc0();
-            m->f527e90(0x2e, &out);
+            m->unit_get_attr_total(0x2e, &out);
             if (out <= m->v)
                 c++;
             i++;

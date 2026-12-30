@@ -16,7 +16,7 @@ void __cdecl op_imp(GameScript *vm)
         s = a.s;
     }
     if (s != 0) {
-        int r = ((B4923e0 *)g_5a7b50)->f4923e0(s, 0);
+        int r = ((B4923e0 *)imp_table)->graphic_new_imp(s, 0);
         VM_PUSH_LOCALVAL(vm, 1, r);
     }
 }

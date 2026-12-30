@@ -1,14 +1,18 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/core/pools.h"
-struct __attribute__((aligned(8))) D2Un3 {
-    char p00[0x30];
-    char lom_gap_0[48]; unsigned f30;
-    char lom_gap_1[4]; unsigned char f34;
-    char p35[0x48 - 0x35];
-    char lom_gap_2[20]; int f48;
+struct Entity;
+struct Map;
+struct Player;
+struct ArmyUnit;
+struct BldgUnit;
+struct CityUnit;
+struct SpriteUnit;
+struct TransientUnit;
+#include "../../include/lom/types/army_unit.h"
+struct __attribute__((aligned(8))) D2Un3 : ArmyUnit {
     int f407d80() __asm__("__ZN4G1BT22army_flag_bit11_407d80Ev");
-    int f4c1cf0() __asm__("__ZN5G8Ent7f4c1cf0Ev");
-    void f41ed80(int v) __asm__("__ZN7A41ed8014army_tu_41ed80Ei");
+    int army_is_prisoner() __asm__("__ZN5G8Ent16army_is_prisonerEv");
+    void f41ed80(int v) __asm__("__ZN7A41ed8016army_play_speechEi");
 };
 struct D2Bz : G12Bt {
     D2Un3 *f52be20() __asm__("__ZN4D2Bq7bt_pickEv");
@@ -28,14 +32,14 @@ void D2Bz::bt_flag(int on)
         lom_uptr u;
         if (a != 0) {
             if (on == 0) {
-                a->f30 &= 0xffffffdf;
+                a->flags &= 0xffffffdf;
             } else {
-                a->f30 |= 0x20;
-                if (a->f48 == g_5a7d90[g_5a7d8c].f0) {
+                a->flags |= 0x20;
+                if (a->owner == g_5a7d90[local_player_record_index].f0) {
                     D2Un3 *c = f52be20();
                     if (c != 0) {
                         if (c->f407d80() == 0) {
-                            if (c->f4c1cf0() == 0)
+                            if (c->army_is_prisoner() == 0)
                                 c->f41ed80(0x17);
                         }
                     }
@@ -45,17 +49,17 @@ void D2Bz::bt_flag(int on)
         }
         u = ((G12Cb *)&g_5aa12c)->f482ac0(*p, 2);
         if (u != 0) {
-            lom_cst(8, &(((D2Un3 *)u)->f30),  (on == 0 ? ((D2Un3 *)u)->f30 & 0xfffffffd : ((D2Un3 *)u)->f30 | 2));
+            lom_cst(8, &(((D2Un3 *)u)->flags),  (on == 0 ? ((D2Un3 *)u)->flags & 0xfffffffd : ((D2Un3 *)u)->flags | 2));
             ((D2Un3 *)u)->f34 |= 2;
         }
         u = ((G12Cb *)&g_5aa12c)->f482ac0(*p, 3);
         if (u != 0) {
-            lom_cst(8, &(((D2Un3 *)u)->f30),  (on == 0 ? ((D2Un3 *)u)->f30 & 0xfffffffd : ((D2Un3 *)u)->f30 | 2));
+            lom_cst(8, &(((D2Un3 *)u)->flags),  (on == 0 ? ((D2Un3 *)u)->flags & 0xfffffffd : ((D2Un3 *)u)->flags | 2));
             ((D2Un3 *)u)->f34 |= 2;
         }
         u = ((G12Cb *)&g_5aa12c)->f482ac0(*p, 1);
         if (u != 0) {
-            lom_cst(8, &(((D2Un3 *)u)->f30),  (on == 0 ? ((D2Un3 *)u)->f30 & 0xfffffffd : ((D2Un3 *)u)->f30 | 2));
+            lom_cst(8, &(((D2Un3 *)u)->flags),  (on == 0 ? ((D2Un3 *)u)->flags & 0xfffffffd : ((D2Un3 *)u)->flags | 2));
             ((D2Un3 *)u)->f34 |= 2;
         }
         p += 3;

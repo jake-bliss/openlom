@@ -6,7 +6,7 @@ struct G11Hn {
     char lom_gap_1[4]; char p08[0x44 - 8];
     char lom_gap_2[60]; G11Ha *link;
     int owner;
-    int f506460(G11Hn *o, int x);
+    int army_roll_stealth_detect(G11Hn *o, int x);
 };
 struct G11Ha {
     int pad0;
@@ -18,15 +18,15 @@ struct G11Ha {
     char lom_gap_4[840]; unsigned mask;
     char b5d0;
     int f420580() __asm__("__ZN6ArmyQL18army_player_420580Ev");
-    int f506460(G11Ha *o, int x) __asm__("__ZN6S12Tsp7f506460EPS_i");
+    int army_roll_stealth_detect(G11Ha *o, int x) __asm__("__ZN6S12Tsp24army_roll_stealth_detectEPS_i");
     void army_flag29_spread_506fb0(int x);
 };
 struct G11He {
     G11Ha *f4f6000(int i) __asm__("__ZN11EntityTable3getEi");
 };
-extern int g_5ae98c;
+extern int map_entity_high_index;
 extern int g_5ae998;
-extern G11He g_5ae974;
+extern G11He map_entity_table;
 void G11Ha::army_flag29_spread_506fb0(int x)
 {
     char seen[16];
@@ -38,9 +38,9 @@ void G11Ha::army_flag29_spread_506fb0(int x)
             seen[k] = 1;
         k++;
     } while (k < 16);
-    int hi = g_5ae98c;
+    int hi = map_entity_high_index;
     for (int i = g_5ae998; i <= hi; i++) {
-        G11Ha *a = g_5ae974.f4f6000(i);
+        G11Ha *a = map_entity_table.f4f6000(i);
         if (a != 0) {
             G11Ha *t;
             int c = a->cls;
@@ -53,7 +53,7 @@ void G11Ha::army_flag29_spread_506fb0(int x)
             else
                 t = 0;
             a = t;
-            if (a != 0 && a->owner != owner && a != this && seen[a->owner] == 0 && a->f506460(this, x) != 0) {
+            if (a != 0 && a->owner != owner && a != this && seen[a->owner] == 0 && a->army_roll_stealth_detect(this, x) != 0) {
                 mask &= ~(1 << a->owner);
                 seen[a->owner] = 1;
                 if (f420580() != 0)

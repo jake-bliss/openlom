@@ -4,7 +4,7 @@ struct Msg {
     int id, f4;
 };
 struct Ent {
-    int a(Entity *, int) __asm__("__ZN2Ar22army_enter_site_4225a0EPS_i");
+    int a(Entity *, int) __asm__("__ZN2Ar15army_enter_siteEPS_i");
 };
 struct Self : GameState {
     int army_tu_4223f0(Msg *m);

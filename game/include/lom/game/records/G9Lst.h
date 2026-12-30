@@ -6,5 +6,5 @@ struct G9Lst {
     char lom_gap_1[12]; int last;
     char lom_gap_2[4]; unsigned char pad01c[8];
     char lom_gap_3[8]; int first;
-    void f4c56f0(G9Sc *, unsigned, int *, GameScript *);
+    void map_region_enum_cities_list(G9Sc *, unsigned, int *, GameScript *);
 };

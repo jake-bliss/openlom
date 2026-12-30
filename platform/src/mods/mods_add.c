@@ -9,12 +9,15 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum { PATH_N = 1024, FILES = 20000, INI = 65536 };
+enum { FILES = 20000, INI = 65536 };
 static const uint64_t ONE = 1ull << 30, ALL = 4ull << 30;
 static const size_t RECIPE_MAX = 16u << 20, CHANGES_MAX = 256u << 20;
-static char g_game[PATH_N];
-static const char *g_want_id, *g_want_version;
-static int g_in_use, g_added;
+static char g_game[LOM_PATH_N];
+typedef struct {
+    const char *id, *version;
+    int in_use, added;
+} listed;
+
 
 void lom_mods_add_game(const char *dir)
 {
@@ -36,7 +39,7 @@ typedef struct {
 
 typedef struct {
     tree *t;
-    char rel[PATH_N];
+    char rel[LOM_PATH_N];
     int depth;
 } walk;
 
@@ -91,7 +94,7 @@ static SDL_EnumerationResult SDLCALL look(void *user, const char *dirname, const
 {
     walk *w = user;
     tree *t = w->t;
-    char path[PATH_N], rel[PATH_N];
+    char path[LOM_PATH_N], rel[LOM_PATH_N];
     SDL_PathInfo info;
     if (name[0] == '.') return SDL_ENUM_CONTINUE;
     if (snprintf(path, sizeof path, "%s%s", dirname, name) >= (int)sizeof path ||
@@ -213,7 +216,7 @@ static void discard(const char *path, int depth)
         listing l = {0};
         SDL_EnumerateDirectory(path, list, &l);
         for (int i = 0; i < l.count; i++) {
-            char below[PATH_N];
+            char below[LOM_PATH_N];
             if (snprintf(below, sizeof below, "%s/%s", path, l.names[i]) < (int)sizeof below) discard(below, depth + 1);
             SDL_free(l.names[i]);
         }
@@ -230,7 +233,7 @@ typedef struct {
 static SDL_EnumerationResult SDLCALL find_only(void *user, const char *dirname, const char *name)
 {
     only *o = user;
-    char path[PATH_N];
+    char path[LOM_PATH_N];
     SDL_PathInfo info;
     if (name[0] == '.' || !strcmp(name, "__MACOSX")) return SDL_ENUM_CONTINUE;
     o->count++;
@@ -257,7 +260,7 @@ static int clear_staging(const char *staging)
 /* The folder that holds mod.ini: the chosen one, or the single folder inside it. */
 static int mod_root(const char *chosen, char *out, size_t n)
 {
-    char path[PATH_N];
+    char path[LOM_PATH_N];
     if (snprintf(out, n, "%s", chosen) >= (int)n) return 0;
     size_t len = strlen(out);
     while (len > 1 && (out[len - 1] == '/' || out[len - 1] == '\\')) out[--len] = 0;
@@ -340,7 +343,7 @@ static int take_entry(lom_zip *z, const char *name, size_t max, blob *b)
 
 typedef struct {
     const char *want;
-    char path[PATH_N];
+    char path[LOM_PATH_N];
 } game_file;
 
 static SDL_EnumerationResult SDLCALL match(void *user, const char *dirname, const char *name)
@@ -356,7 +359,7 @@ static int build_packs(const char *mod_dir, lom_zip *z, const char *skip, char *
 {
     static const char *const archives[] = {"gs.mpq", "pic.mpq", "imp.mpq", "sndfx.mpq", "special.mpq"};
     for (size_t a = 0; a < SDL_arraysize(archives); a++) {
-        char name[PATH_N], out[PATH_N];
+        char name[LOM_PATH_N], out[LOM_PATH_N];
         snprintf(name, sizeof name, "%srecipe/%s.rcp", skip, archives[a]);
         if (find_entry(z, name) < 0) continue;
         game_file g = {archives[a], ""};
@@ -384,13 +387,13 @@ static int build_packs(const char *mod_dir, lom_zip *z, const char *skip, char *
 
 static int mod_path(char *out, const char *mods, const char *prefix, const char *id)
 {
-    return snprintf(out, PATH_N, "%s/%s%s", mods, prefix, id) < PATH_N;
+    return snprintf(out, LOM_PATH_N, "%s/%s%s", mods, prefix, id) < LOM_PATH_N;
 }
 
 /* The folder is renamed aside whole first: if a file in it is held, nothing of the mod is lost. */
 static int take_away(const char *mods, const char *id)
 {
-    char dir[PATH_N], aside[PATH_N];
+    char dir[LOM_PATH_N], aside[LOM_PATH_N];
     if (!mod_path(dir, mods, "", id) || !mod_path(aside, mods, ".removed-", id)) return 0;
     discard(aside, 0);
     if (exists(aside) || !SDL_RenamePath(dir, aside)) return 0;
@@ -400,24 +403,25 @@ static int take_away(const char *mods, const char *id)
 
 static int finish_update(const char *mods, const char *id)
 {
-    char dir[PATH_N], next[PATH_N];
+    char dir[LOM_PATH_N], next[LOM_PATH_N];
     if (!mod_path(dir, mods, "", id) || !mod_path(next, mods, ".update-", id)) return 0;
     if (exists(dir) && !take_away(mods, id)) return 0;
     return SDL_RenamePath(next, dir);
 }
 
 /* The new copy waits whole under its own name, so a stop part way through leaves a copy to finish with. */
-static int put_in_place(const char *mods, const char *built, const char *id, int wait)
+static int put_in_place(const char *mods, const char *built, const char *id, listed *want)
 {
-    char next[PATH_N];
+    int wait = want->in_use;
+    char next[LOM_PATH_N];
     if (!mod_path(next, mods, ".update-", id)) return 0;
     discard(next, 0);
     if (exists(next) || !SDL_RenamePath(built, next)) return 0;
     if (wait) return 1;
     if (finish_update(mods, id)) return 1;
-    char dir[PATH_N];
+    char dir[LOM_PATH_N];
     if (mod_path(dir, mods, "", id) && !exists(dir)) {
-        g_added = LOM_ADD_WAITS;
+        want->added = LOM_ADD_WAITS;
         return 1;
     }
     discard(next, 0);
@@ -426,9 +430,9 @@ static int put_in_place(const char *mods, const char *built, const char *id, int
 
 /* Reads the manifest, refuses what cannot be added, then copies beside the mods folder and renames into place. */
 static int bring_in(const char *mods, tree *t, const char *root, lom_zip *z, const char *skip, const char *text, size_t len,
-                    lom_mod *mod)
+                    lom_mod *mod, listed *want)
 {
-    char staging[PATH_N], dest[PATH_N], from[PATH_N], to[PATH_N];
+    char staging[LOM_PATH_N], dest[LOM_PATH_N], from[LOM_PATH_N], to[LOM_PATH_N];
     char *why = t->why;
     size_t n = t->why_n;
     lom_mod_parse(text, len, NULL, mod);
@@ -438,11 +442,11 @@ static int bring_in(const char *mods, tree *t, const char *root, lom_zip *z, con
         snprintf(staging, sizeof staging, "%s/.adding", mods) >= (int)sizeof staging)
         return refuse(why, n, "The mods folder path is too long", NULL);
     int replace = 0;
-    if (g_want_id) {
-        if (strcmp(mod->id, g_want_id) || strcmp(mod->version, g_want_version))
+    if (want) {
+        if (strcmp(mod->id, want->id) || strcmp(mod->version, want->version))
             return refuse(why, n, "The package is not what the list says", NULL);
         replace = exists(dest);
-        g_added = !replace ? LOM_ADD_NEW : g_in_use ? LOM_ADD_WAITS : LOM_ADD_SWAPPED;
+        want->added = !replace ? LOM_ADD_NEW : want->in_use ? LOM_ADD_WAITS : LOM_ADD_SWAPPED;
     } else if (exists(dest)) {
         return refuse(why, n, "Already in the mods folder", mod->id);
     }
@@ -465,7 +469,7 @@ static int bring_in(const char *mods, tree *t, const char *root, lom_zip *z, con
     }
     snprintf(to, sizeof to, "%s/%s", staging, mod->id);
     ok = ok && (!skip || build_packs(to, z, skip, why, n));
-    ok = ok && (replace ? put_in_place(mods, to, mod->id, g_in_use) : SDL_RenamePath(to, dest));
+    ok = ok && (replace ? put_in_place(mods, to, mod->id, want) : SDL_RenamePath(to, dest));
     if (ok && !replace && mod_path(from, mods, ".update-", mod->id)) discard(from, 0);
     clear_staging(staging);
     if (!ok && clash) refuse(why, n, "Two of its names are one file on this computer", NULL);
@@ -473,9 +477,9 @@ static int bring_in(const char *mods, tree *t, const char *root, lom_zip *z, con
     return ok;
 }
 
-static int add_folder(const char *mods, const char *chosen, lom_mod *mod, char *why, size_t n)
+static int add_folder(const char *mods, const char *chosen, lom_mod *mod, char *why, size_t n, listed *want)
 {
-    char root[PATH_N], path[PATH_N];
+    char root[LOM_PATH_N], path[LOM_PATH_N];
     size_t len = 0;
     if (!mod_root(chosen, root, sizeof root)) return refuse(why, n, "No mod.ini there. Choose the mod's own folder", NULL);
     snprintf(path, sizeof path, "%s/mod.ini", root);
@@ -497,7 +501,7 @@ static int add_folder(const char *mods, const char *chosen, lom_mod *mod, char *
         free(w);
     }
     if (!ok && !why[0]) refuse(why, n, "The folder cannot be read", NULL);
-    ok = ok && bring_in(mods, &t, root, NULL, NULL, text, len, mod);
+    ok = ok && bring_in(mods, &t, root, NULL, NULL, text, len, mod, want);
     free_tree(&t);
     SDL_free(text);
     return ok;
@@ -525,11 +529,11 @@ static int find_entry(const lom_zip *z, const char *name)
 }
 
 /* The mod is at the top of the zip, or in the one folder that holds everything in it. */
-static int add_zip(const char *mods, const char *chosen, int pack, lom_mod *mod, char *why, size_t n)
+static int add_zip(const char *mods, const char *chosen, int pack, lom_mod *mod, char *why, size_t n, listed *want)
 {
     lom_zip *z = lom_zip_open(chosen, why, n);
     if (!z) return 0;
-    char top[PATH_N] = "";
+    char top[LOM_PATH_N] = "";
     size_t skip = 0;
     int count = lom_zip_count(z), ini = find_entry(z, "mod.ini"), ok = 0;
     if (ini < 0 && count) {
@@ -561,9 +565,9 @@ static int add_zip(const char *mods, const char *chosen, int pack, lom_mod *mod,
             if (folders > LOM_MOD_DEPTH) ok = refuse(why, n, "Its folders go too deep", NULL);
             else if (!add_item(&t, e->name + skip, e->dir, i)) ok = refuse(why, n, "Not enough memory", NULL);
         }
-        char prefix[PATH_N] = "";
+        char prefix[LOM_PATH_N] = "";
         if (skip) snprintf(prefix, sizeof prefix, "%.*s", (int)skip, top);
-        ok = ok && bring_in(mods, &t, NULL, z, pack ? prefix : NULL, h.text, h.len, mod);
+        ok = ok && bring_in(mods, &t, NULL, z, pack ? prefix : NULL, h.text, h.len, mod, want);
     }
     free_tree(&t);
     free(h.text);
@@ -573,14 +577,14 @@ static int add_zip(const char *mods, const char *chosen, int pack, lom_mod *mod,
 
 int lom_mods_marked(const char *mods, const char *id)
 {
-    char mark[PATH_N];
+    char mark[LOM_PATH_N];
     return lom_mod_id_ok(id) && mod_path(mark, mods, ".remove-", id) && exists(mark);
 }
 
 /* Drops the mod's line from the list, leaving every other line as the player wrote it. */
 static void unlist(const char *mods, const char *id)
 {
-    char path[PATH_N], next[PATH_N];
+    char path[LOM_PATH_N], next[LOM_PATH_N];
     if (!mod_path(path, mods, "", "enabled.txt") || !mod_path(next, mods, "", "enabled.txt.new")) return;
     size_t len = 0, n = 0;
     char *old = SDL_LoadFile(path, &len), *kept = old ? malloc(len + 1) : NULL;
@@ -601,7 +605,7 @@ static void unlist(const char *mods, const char *id)
 
 int lom_mods_remove(const char *mods, const char *id, int in_use, char *why, size_t n)
 {
-    char mark[PATH_N];
+    char mark[LOM_PATH_N];
     if (n) why[0] = 0;
     if (!lom_mod_id_ok(id) || !mod_path(mark, mods, ".remove-", id)) return refuse(why, n, "Cannot remove that mod", NULL);
     if (lom_mods_marked(mods, id))
@@ -609,7 +613,7 @@ int lom_mods_remove(const char *mods, const char *id, int in_use, char *why, siz
     if (in_use)
         return SDL_SaveFile(mark, "1\n", 2) ? LOM_MOD_MARKED : refuse(why, n, "Cannot change that. Is the folder read only?", NULL);
     if (!take_away(mods, id)) return refuse(why, n, "Cannot remove it. Close what is using its files", NULL);
-    char next[PATH_N];
+    char next[LOM_PATH_N];
     if (mod_path(next, mods, ".update-", id)) discard(next, 0);
     unlist(mods, id);
     return LOM_MOD_REMOVED;
@@ -634,9 +638,9 @@ void lom_mods_finish_removals(const char *mods)
     SDL_EnumerateDirectory(mods, list, &l);
     for (int i = 0; i < l.count; i++) {
         const char *name = l.names[i];
-        char path[PATH_N];
+        char path[LOM_PATH_N];
         if (!strncmp(name, ".remove-", 8) && lom_mod_id_ok(name + 8) && mod_path(path, mods, "", name + 8)) {
-            char next[PATH_N];
+            char next[LOM_PATH_N];
             if (mod_path(next, mods, ".update-", name + 8)) discard(next, 0);
             if (!exists(path) || take_away(mods, name + 8)) {
                 unlist(mods, name + 8);
@@ -651,9 +655,9 @@ void lom_mods_finish_removals(const char *mods)
     finish_updates(mods);
 }
 
-int lom_mods_add(const char *mods, const char *chosen, lom_mod *mod, char *why, size_t n)
+static int add_chosen(const char *mods, const char *chosen, lom_mod *mod, char *why, size_t n, listed *want)
 {
-    char path[PATH_N];
+    char path[LOM_PATH_N];
     SDL_PathInfo info;
     why[0] = 0;
     if (snprintf(path, sizeof path, "%s", chosen) >= (int)sizeof path) return refuse(why, n, "A file path is too long", NULL);
@@ -661,21 +665,22 @@ int lom_mods_add(const char *mods, const char *chosen, lom_mod *mod, char *why, 
         char *name = path + strlen(path);
         while (name > path && name[-1] != '/' && name[-1] != '\\') name--;
         size_t len = strlen(name);
-        if (len > 4 && !SDL_strcasecmp(name + len - 4, ".zip")) return add_zip(mods, path, 0, mod, why, n);
-        if (len > 8 && !SDL_strcasecmp(name + len - 8, ".lompack")) return add_zip(mods, path, 1, mod, why, n);
+        if (len > 4 && !SDL_strcasecmp(name + len - 4, ".zip")) return add_zip(mods, path, 0, mod, why, n, want);
+        if (len > 8 && !SDL_strcasecmp(name + len - 8, ".lompack")) return add_zip(mods, path, 1, mod, why, n, want);
         if (strcmp(name, "mod.ini") || name == path) return refuse(why, n, "Choose a mod's zip file, or its mod.ini", NULL);
         name[-1] = 0;
     }
-    return add_folder(mods, path, mod, why, n);
+    return add_folder(mods, path, mod, why, n, want);
+}
+
+int lom_mods_add(const char *mods, const char *chosen, lom_mod *mod, char *why, size_t n)
+{
+    return add_chosen(mods, chosen, mod, why, n, NULL);
 }
 
 int lom_mods_add_listed(const char *mods, const char *chosen, const char *id, const char *version, int in_use, char *why, size_t n)
 {
-    g_want_id = id;
-    g_want_version = version;
-    g_in_use = in_use;
-    g_added = 0;
-    int ok = lom_mods_add(mods, chosen, &(lom_mod){0}, why, n);
-    g_want_id = g_want_version = NULL;
-    return ok ? g_added : 0;
+    listed want = {id, version, in_use, 0};
+    int ok = add_chosen(mods, chosen, &(lom_mod){0}, why, n, &want);
+    return ok ? want.added : 0;
 }

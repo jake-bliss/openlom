@@ -3,7 +3,7 @@
 extern int g_574404;
 struct D2Z10 {
     int *f00;
-    int f531e90(int a, int b) __asm__("__ZN6G12Z107f531e90Eii");
+    int map_tile_distance_squared(int a, int b) __asm__("__ZN6G12Z1025map_tile_distance_squaredEii");
     int z10_pick(int p);
 };
 int D2Z10::z10_pick(int p)
@@ -27,8 +27,8 @@ int D2Z10::z10_pick(int p)
                 best = v;
                 pick = id;
             } else if (v == best) {
-                int a = f531e90(g_574404, pick);
-                int b = f531e90(g_574404, id);
+                int a = map_tile_distance_squared(g_574404, pick);
+                int b = map_tile_distance_squared(g_574404, id);
                 if (b < a) {
                     best = v;
                     pick = id;

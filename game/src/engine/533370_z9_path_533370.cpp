@@ -8,14 +8,14 @@ struct D2Z9c {
     int f08;
     char lom_gap_0[4]; int f0c;
     void f531b20(int n) __asm__("__ZN4D2Z98z9_allocEi");
-    void f531c70(int n) __asm__("__ZN4D5Dj15dijkstra_531c70Ei");
+    void f531c70(int n) __asm__("__ZN4D5Dj26map_compute_distance_fieldEi");
     int f531ed0(int n) __asm__("__ZN5D2Z108z10_pickEi");
     int z9_path(char *src, int to, int from, int *out, unsigned char *cost, int *outn, int maxn, int extra);
 };
 int D2Z9c::z9_path(char *src, int to, int from, int *out, unsigned char *cost, int *outn, int maxn, int extra)
 {
     int w = g_5ae9c4;
-    int n = g_5ae9c8 * w;
+    int n = map_height * w;
     int i;
     int *buf;
     int *p;

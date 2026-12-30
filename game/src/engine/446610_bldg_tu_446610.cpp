@@ -5,7 +5,7 @@
 struct Tab {
     char *find(int) __asm__("__ZN1T12cls4_get_recEi");
 };
-extern Tab g_5aee6c;
+extern Tab spell_table;
 struct Self : Entity {
     int bldg_tu_446610();
 };
@@ -18,7 +18,7 @@ int Self::bldg_tu_446610()
             pl = 0;
         else
             pl = (char *)&g_state.players[o];
-        char *r = g_5aee6c.find(PF(this, int, 264));
+        char *r = spell_table.find(PF(this, int, 264));
         if (r == 0 || pl == 0) {
             lom_cst(8, &(PF(this, int, 264)),  (-1));
             lom_cst(8, &(PF(this, int, 272)),  (0));

@@ -5,8 +5,8 @@ struct G1DNode {
     unsigned f10;
     G1DNode *next;
 #ifdef __LP64__
-    void f428190(int, int, unsigned, lom_iptr) __asm__("__ZN7G1DNode7f428190EiijPi");
+    void art_node_run_script(int, int, unsigned, lom_iptr) __asm__("__ZN7G1DNode19art_node_run_scriptEiijPi");
 #else
-    void f428190(int, int, int, int);
+    void art_node_run_script(int, int, int, int);
 #endif
 };

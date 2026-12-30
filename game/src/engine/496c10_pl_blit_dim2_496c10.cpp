@@ -36,8 +36,8 @@ void D4Pl5::pl_blit_dim2_496c10(D4Sp *sp, int dx, int dy, unsigned char key, uns
     if (h <= s.h + dy)
         s.h = h - dy;
     if ((flags & 4) != 0) {
-        int mask = ~g_res.f474ee0(0x80, 0x80, 0x80);
-        int mask2 = ~g_res.f474ee0(0xc0, 0xc0, 0xc0);
+        int mask = ~g_res.rgb_to_pixel16(0x80, 0x80, 0x80);
+        int mask2 = ~g_res.rgb_to_pixel16(0xc0, 0xc0, 0xc0);
         if ((sp->a->flags & 4) != 0) {
             int dp = pitch;
             if ((flags & 4) != 0) dp >>= 1;

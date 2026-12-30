@@ -1,12 +1,12 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/interface/window_input.h"
-extern char g_5ae974[];
+extern char map_entity_table[];
 struct D5Pk {
     char p00[0x18];
     int slots[1];
     void pick_units_52dfa0(int *ids, int n);
 };
-#define D5TB ((EntityTable *)&g_5ae974)
+#define D5TB ((EntityTable *)&map_entity_table)
 void D5Pk::pick_units_52dfa0(int *ids, int n)
 {
     int lo = D5TB->first_dynamic;

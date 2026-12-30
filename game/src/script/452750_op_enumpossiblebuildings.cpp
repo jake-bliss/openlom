@@ -21,7 +21,7 @@ void __cdecl op_enumpossiblebuildings(GameScript *vm)
         Entity *c = g_state.lookup_city(id, 3);
         Entity *b = g_state.lookup_bldg(id, 7);
         if (c != 0)
-            ((OgCity *)c)->f452410(vm, v.tag, LOM_SVV(v));
+            ((OgCity *)c)->city_enum_possible_buildings(vm, v.tag, LOM_SVV(v));
         else if (b != 0)
             ((OgB *)b)->f43e910(vm, v.tag, LOM_SVV(v));
         else

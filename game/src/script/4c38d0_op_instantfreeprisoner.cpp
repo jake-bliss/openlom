@@ -4,5 +4,5 @@ void __cdecl op_instantfreeprisoner(GameScript *vm)
 {
     EngUnit *u;
     if (fetch_unit(vm, &u))
-        ((W2U *)u)->f4c2450();
+        ((W2U *)u)->army_restore_from_prisoner();
 }

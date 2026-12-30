@@ -20,7 +20,7 @@ void __cdecl op_addauratype(GameScript *vm)
     }
     if (!g->pop_int(&o.z20))
         return;
-    int r = ((W4c1C42e160 *)g_5cd334)->f42e160(&o);
+    int r = ((W4c1C42e160 *)g_5cd334)->aura_type_table_add(&o);
     if (g->sp == 0) {
         g->raise_error(3);
     } else {

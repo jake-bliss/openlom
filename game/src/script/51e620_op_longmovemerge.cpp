@@ -110,7 +110,7 @@ void __cdecl op_longmovemerge(GameScript *vm)
     W4c6Boat *a = (W4c6Boat *)g_state.lookup_army(x18, 0x2f);
     W4c6Boat *b = (W4c6Boat *)g_state.lookup_army(x14, 0x2f);
     if (a == 0 || b == 0) {
-        g->set_error_message(g_5577cc);
+        g->set_error_message(msg_army_not_found);
         return;
     }
     unsigned m0 = a->f4207b0(x20);

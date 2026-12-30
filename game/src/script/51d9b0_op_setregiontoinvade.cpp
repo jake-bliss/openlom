@@ -4,7 +4,7 @@ void __cdecl op_setregiontoinvade(GameScript *vm)
 {
     W4a3B51d560 *o = (W4a3B51d560 *)w4a3_f51d8e0();
     if (o == 0) {
-        vm->set_error_message(g_573e7c);
+        vm->set_error_message(msg_no_ai);
         return;
     }
     int id;

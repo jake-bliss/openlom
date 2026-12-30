@@ -4,6 +4,6 @@ void __cdecl op_currentscreen(GameScript *vm)
 {
     ScriptValue v;
     v.tag = 1;
-    v.i = g_5a8078[g_5a7d8c << 8];
+    v.i = g_5a8078[local_player_record_index << 8];
     vm_push_valarg(vm, v);
 }

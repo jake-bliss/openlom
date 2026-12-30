@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 #include "../../include/lom/game/net/turn_sync.h"
-extern char g_5ae974[];
+extern char map_entity_table[];
 void G8Tn::f4bde30()
 {
     int tmp[5];
@@ -14,7 +14,7 @@ void G8Tn::f4bde30()
         d++;
         n--;
     } while (n != 0);
-    G8Tab *t = (G8Tab *)&g_5ae974;
+    G8Tab *t = (G8Tab *)&map_entity_table;
     for (G8Ent *e = t->f4fbf80(G2C(int, 5872), 0); e != 0; e = t->f4fbf80(G2C(int, 5872), e)) {
         if (e->v16(tmp) != 0) {
             int *s = tmp;

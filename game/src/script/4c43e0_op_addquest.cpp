@@ -17,6 +17,6 @@ void __cdecl op_addquest(GameScript *vm)
             return;
         }
     }
-    if (((W4b3_4c3b60 *)g_5cd2e0)->f4c3b60(id))
-        ((W4b3_4c3de0 *)&g_5aeedc)->f4c3de0(id, st);
+    if (((W4b3_4c3b60 *)quest_definition_table)->f4c3b60(id))
+        ((W4b3_4c3de0 *)&quest_log)->f4c3de0(id, st);
 }

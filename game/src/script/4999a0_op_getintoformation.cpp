@@ -85,7 +85,7 @@ void __cdecl op_getintoformation(GameScript *vm)
     }
     }
     if (g_5577c8 < 0 || g_5577c8 >= 16) {
-        vm->set_error_message(g_55c710);
+        vm->set_error_message(msg_no_player);
         return;
     }
     *(volatile int *)&xx;
@@ -93,5 +93,5 @@ void __cdecl op_getintoformation(GameScript *vm)
     *(volatile int *)&xx;
     *(volatile int *)&xx;
     B498900 *s = (B498900 *)((char *)&g_players[g_5577c8] + (5928));
-    s->f498900(d, c, b, a, xx);
+    s->lst_group_into_formation(d, c, b, a, xx);
 }

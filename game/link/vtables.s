@@ -29,7 +29,7 @@ __ZTV2C8:
 __ZTV4City:
   .quad 0
   .quad 0
-  .quad __ZN7T452c2016city_dtor_452c20Ej
+  .quad __ZN7T452c2016city_scalar_dtorEj
   .quad __ZN4City6vslot1Eii
   .quad __ZN7Holder66vslot2Eii
   .quad __ZN4City6vslot3EPi
@@ -80,7 +80,7 @@ __ZTV4Cls4:
 __ZTV4Cls7:
   .quad 0
   .quad 0
-  .quad __ZN7T47e99016cls7_dtor_47e990Ej
+  .quad __ZN7T47e99020follower_scalar_dtorEj
   .quad __ZN4Cls76vslot1Eii
   .quad __ZN4Cls76vslot2Eii
   .quad __ZN4Cls76vslot3EPi
@@ -105,7 +105,7 @@ __ZTV4Cls7:
 __ZTV4Cls9:
   .quad 0
   .quad 0
-  .quad __ZN7T4b020016cls9_dtor_4b0200Ej
+  .quad __ZN7T4b020019missile_scalar_dtorEj
   .quad __ZN7Holder66vslot1Eii
   .quad __ZN7Holder66vslot2Eii
   .quad __ZN4Cls96vslot3EPi
@@ -141,15 +141,15 @@ __ZTV4D1Ce:
 __ZTV4E4Ts:
   .quad 0
   .quad 0
-  .quad __ZN5G11Lg12light_512300Eli
+  .quad __ZN5G11Lg31pal_change_texture_light_tablesEli
   .quad __ZN4E4Vw7f519480Ei
-  .quad __ZN4E4Vw7f5190d0EP4E4Rl
+  .quad __ZN4E4Vw21view_blit_dirty_rectsEP4E4Rl
   .quad __ZN7E4GBase2v3El
   .quad __ZN7E4GBase2v4Eii
-  .quad __ZN4S51718core_helper_517a50Eii
-  .quad __ZN4D2Gr7f519a10Ev
-  .quad __ZN4E4Lt17light_rows_519b30Ei
-  .quad __ZN4N5Vw7f519da0EiiPi
+  .quad __ZN4S51722map_view_update_vertexEii
+  .quad __ZN4D2Gr26map_view_alloc_vertex_gridEv
+  .quad __ZN4E4Lt35map_view_project_and_light_verticesEi
+  .quad __ZN4N5Vw27map_view_pick_tile_at_pointEiiPi
   .quad __ZN7E4GBase2v9Ev
   .quad __ZN7E4GBase3v10Eiiii
   .quad __ZN8G3GLight3updEv
@@ -167,8 +167,8 @@ __ZTV4E4Ts:
 __ZTV4G7Ni:
   .quad 0
   .quad 0
-  .quad __ZN4G7Sd7f4b6840Eh
-  .quad __ZN3G8N7f4b7d40Ev
+  .quad __ZN4G7Sd25net_interface_scalar_dtorEh
+  .quad __ZN3G8N21net_interface_cleanupEv
   .quad __ZN8G4dsSigs2v2EPKc
   .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
   .quad __ZN7G2dStub21army_stub_ret0_44b450Ei
@@ -190,7 +190,7 @@ __ZTV4G7Ni:
   .quad _lom_crt_purecall
   .quad _lom_crt_purecall
   .quad _lom_crt_purecall
-  .quad __ZN3G8N7f4b9550Ei
+  .quad __ZN3G8N22net_find_computer_slotEi
   .quad __ZN8G2dStub221army_stub_ret0_44b470Eii
   .quad __ZN8G2dStub322army_stub_retm1_44b480Ei
   .quad __ZN6G10Nop11nop2_4f2bf0Eii
@@ -251,7 +251,7 @@ __ZTV5ArmyC:
 __ZTV5BldgC:
   .quad 0
   .quad 0
-  .quad __ZN4Self16bldg_dtor_448590Ej
+  .quad __ZN4Self20building_scalar_dtorEj
   .quad __ZN7Holder66vslot1Eii
   .quad __ZN7Holder66vslot2Eii
   .quad __ZN7Holder66vslot3EPi
@@ -287,15 +287,15 @@ __ZTV5D1CeA:
 __ZTV5G10Dt:
   .quad 0
   .quad 0
-  .quad __ZN5G11Lg12light_512300Eli
+  .quad __ZN5G11Lg31pal_change_texture_light_tablesEli
   .quad __ZN4E4Vw7f519480Ei
-  .quad __ZN4E4Vw7f5190d0EP4E4Rl
+  .quad __ZN4E4Vw21view_blit_dirty_rectsEP4E4Rl
   .quad __ZN7E4GBase2v3El
   .quad __ZN7E4GBase2v4Eii
-  .quad __ZN4S51718core_helper_517a50Eii
-  .quad __ZN4D2Gr7f519a10Ev
-  .quad __ZN4E4Lt17light_rows_519b30Ei
-  .quad __ZN4N5Vw7f519da0EiiPi
+  .quad __ZN4S51722map_view_update_vertexEii
+  .quad __ZN4D2Gr26map_view_alloc_vertex_gridEv
+  .quad __ZN4E4Lt35map_view_project_and_light_verticesEi
+  .quad __ZN4N5Vw27map_view_pick_tile_at_pointEiiPi
   .quad __ZN7E4GBase2v9Ev
   .quad __ZN7E4GBase3v10Eiiii
   .quad __ZN8G3GLight3updEv
@@ -313,7 +313,7 @@ __ZTV5G10Dt:
 __ZTV5G11Ev:
   .quad 0
   .quad 0
-  .quad __ZN7T51139019tsprite_dtor_511390Ej
+  .quad __ZN7T51139028tsprite_scalar_deleting_dtorEj
   .quad __ZN7Holder66vslot1Eii
   .quad __ZN7Holder66vslot2Eii
   .quad __ZN7Holder66vslot3EPi
@@ -358,12 +358,12 @@ __ZTV5K8Cls:
   .quad __ZN7Holder67vslot17EP2Dc
   .quad __ZN7Holder67vslot18EPi
   .quad __ZN7Holder67vslot19Ev
-.globl __ZTV7C50c0b0
+.globl __ZTV12tsprite_ctor
 .p2align 3
-__ZTV7C50c0b0:
+__ZTV12tsprite_ctor:
   .quad 0
   .quad 0
-  .quad __ZN7T51139019tsprite_dtor_511390Ej
+  .quad __ZN7T51139028tsprite_scalar_deleting_dtorEj
   .quad __ZN7Holder66vslot1Eii
   .quad __ZN7Holder66vslot2Eii
   .quad __ZN7Holder66vslot3EPi
@@ -455,14 +455,14 @@ __ZTV8G4dsSigs:
   .quad __Z20army_stub_105_44b460v
   .quad __ZN6G10Nop11nop1_4f2be0Ei
   .quad __ZN8G4dsSigs3v15Ev
-  .quad __ZN7J1Sigs27f46f3f0Ev
+  .quad __ZN7J1Sigs217sigs_session_openEv
   .quad __ZN8G4dsSigs3v17Ev
   .quad __ZN8G4dsSigs3v18Ev
   .quad __ZN8G4dsSigs3v19Ev
-  .quad __ZN7J1Sigs27f46f7c0EPhi
-  .quad __ZN7J1Sigs27f46f760EPh
+  .quad __ZN7J1Sigs225sigs_session_send_messageEPhi
+  .quad __ZN7J1Sigs228sigs_session_receive_messageEPh
   .quad __Z17army_thunk_44b440v
-  .quad __ZN3G8N7f4b9550Ei
+  .quad __ZN3G8N22net_find_computer_slotEi
   .quad __ZN8G2dStub221army_stub_ret0_44b470Eii
   .quad __ZN8G2dStub322army_stub_retm1_44b480Ei
   .quad __ZN6G10Nop11nop2_4f2bf0Eii
@@ -474,33 +474,33 @@ __ZTV9G4dsSigs2:
   .quad 0
   .quad 0
   .quad __ZN9G4dsSigs29del_dtor2Ei
-  .quad __ZN7J1Sigs27f470210Ev
+  .quad __ZN7J1Sigs228snet_session_destroy_libraryEv
   .quad __ZN9G4dsSigs22w2EPKc
-  .quad __ZN7J1Sigs27f470010Ei
+  .quad __ZN7J1Sigs229snet_session_join_listed_gameEi
   .quad __ZN9G4dsSigs22w4EPKc
   .quad __ZN7J1Sigs27f46ff80Ei
-  .quad __ZN7J1Sigs27f470e30Ev
+  .quad __ZN7J1Sigs228snet_session_refresh_playersEv
   .quad __ZN7J1Sigs27f470e00Ev
   .quad __ZN7J1Sigs27f470c40Ei
-  .quad __Z7f470240i
+  .quad __Z15snet_error_namei
   .quad __ZN6G2cNet7m44a820Eii
   .quad __ZN7J1Sigs27f470110EPciS0_
   .quad __ZN7J1Sigs27f470fe0Ev
   .quad __ZN7J1Sigs27f4712b0Ev
-  .quad __ZN7J1Sigs27f470f70EPh
+  .quad __ZN7J1Sigs236snet_session_log_unprocessed_messageEPh
   .quad __ZN7J1Sigs27f4701f0Ev
   .quad __Z16const_one_4b6f10v
   .quad __Z16const_one_4b6f10v
   .quad __ZN7J1Sigs27f4701c0Ev
   .quad __ZN8G4dsSigs3v19Ev
-  .quad __ZN7J1Sigs27f471070EPci
-  .quad __ZN7J1Sigs27f471010EPh
+  .quad __ZN7J1Sigs225snet_session_send_messageEPci
+  .quad __ZN7J1Sigs228snet_session_receive_messageEPh
   .quad __ZN7J1Sigs27f471250Ev
-  .quad __ZN3G8N7f4b9550Ei
+  .quad __ZN3G8N22net_find_computer_slotEi
   .quad __ZN7J1Sigs27f470b20EPii
-  .quad __ZN7J1Sigs27f471300Ei
+  .quad __ZN7J1Sigs227snet_session_get_resource_aEi
   .quad __ZN7J1Sigs27f4712e0Eii
-  .quad __ZN7J1Sigs27f471330Ei
+  .quad __ZN7J1Sigs227snet_session_get_resource_bEi
   .quad __ZN7J1Sigs27f471310Eii
 .text
 .globl __lom_vtable_trap

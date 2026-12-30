@@ -12,6 +12,11 @@ struct City : Holder6 {
     int f348;
     City();
     City(int a, int b);
+    int city_rank();
+    void city_set_6c(int v);
+    int city_get_6c();
+    void city_clear_6c();
+    int city_slot_fe0(int i);
     int read(void *fp);
     void m4515d0();
     ~City(); virtual void scalar_dtor_slot(unsigned);

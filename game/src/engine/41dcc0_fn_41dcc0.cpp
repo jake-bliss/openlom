@@ -3,7 +3,7 @@
 #include "../../include/lom/types/script_push.h"
 struct __attribute__((aligned(8))) UD {
     char b[0x4c];
-    int f527200(int key, int *out) __asm__("__ZN5G12Sl7f527200EiPi");
+    int unit_get_special_attr(int key, int *out) __asm__("__ZN5G12Sl21unit_get_special_attrEiPi");
     int f5271e0(int key, int *out) __asm__("__ZN5G12Sl7f5271e0EiPi");
 char lom_gap_0[44]; };
 struct __attribute__((aligned(8))) A {
@@ -30,7 +30,7 @@ void __cdecl go(A *a, int idx, int key, GameScript *vm)
         return;
     }
     UD *u = &a->units[idx];
-    if (u->f527200(key, &o1) != 0) {
+    if (u->unit_get_special_attr(key, &o1) != 0) {
         LOM_PUSH_FIELDS(vm, (1), o1);
         return;
     }

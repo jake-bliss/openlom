@@ -4,6 +4,6 @@
 void __cdecl op_setquestresetproc(GameScript *vm)
 {
     ScriptValue v = vm->pop_inline();
-    g_5aeee8.tag = v.tag;
-    LOM_SVW(g_5aeee8, LOM_SVV(v));
+    quest_reset_proc.tag = v.tag;
+    LOM_SVW(quest_reset_proc, LOM_SVV(v));
 }

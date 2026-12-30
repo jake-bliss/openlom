@@ -5,9 +5,9 @@ struct G5GsT : GameState { int net_apply_turn_484360(int *p); };
 int G5GsT::net_apply_turn_484360(int *p)
 {
     int same;
-    if (g_5d1e84 != 0) {
-        int a = g_5d1e84->f390;
-        int b = g_5d1e84->f4b7dd0();
+    if (network_session != 0) {
+        int a = network_session->f390;
+        int b = network_session->net_local_computer_id();
         same = a == b;
     } else {
         same = 1;

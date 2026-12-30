@@ -11,9 +11,9 @@ void T4b0460::cls7_helper_4b0460(Dc4b0460 *dc, int a, int b)
 {
     Rect4 tmp;
     if (f0 != 0)
-        dc->f476010(*f0->sw_rect(&tmp, a, b));
+        dc->dirty_region_add_rect(*f0->sw_rect(&tmp, a, b));
     if (f4 != 0)
-        dc->f476010(*f4->sw_rect(&tmp, a, b));
+        dc->dirty_region_add_rect(*f4->sw_rect(&tmp, a, b));
     if (f8 != 0)
-        dc->f476010(*f8->sw_rect(&tmp, a, b));
+        dc->dirty_region_add_rect(*f8->sw_rect(&tmp, a, b));
 }

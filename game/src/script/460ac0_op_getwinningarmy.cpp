@@ -4,10 +4,10 @@ void __cdecl op_getwinningarmy(GameScript *vm)
 {
     int s = ((B50b9a0 *)g_5aa12c)->f50b9a0();
     int r;
-    if (s == ((W2bV3c *)g_5aa78c)->s15())
-        r = g_5aa7b4;
-    else if (s == ((W2bV3c *)g_5aad68)->s15())
-        r = g_5aad90;
+    if (s == ((W2bV3c *)combat_attacker_army)->s15())
+        r = combat_attacker_army_id;
+    else if (s == ((W2bV3c *)combat_defender_army)->s15())
+        r = combat_defender_army_id;
     else {
         VM_PUSH_LOCALVAL(vm, 1, -1);
         return;

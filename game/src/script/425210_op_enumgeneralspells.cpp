@@ -18,7 +18,7 @@ void __cdecl op_enumgeneralspells(GameScript *vm)
     if ((char)v.tag == 6 && !(v.tag & 0x100)) {
         void *o;
         int idx;
-        if (((W4a1B530200 *)&g_584ae8)->f530200(&o, &idx))
-            ((W4a1Spell *)o)->f424f40(vm, v.tag, LOM_SVV(v), idx);
+        if (((W4a1B530200 *)&g_584ae8)->sel_get_army_and_unit(&o, &idx))
+            ((W4a1Spell *)o)->army_unit_enum_general_spells(vm, v.tag, LOM_SVV(v), idx);
     }
 }

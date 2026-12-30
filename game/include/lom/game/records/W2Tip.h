@@ -1,9 +1,9 @@
 #pragma once
 struct W2Tip {
-    void f473990() __asm__("__ZN5G4CUi7f473990Ev");
-    void f474ad0() __asm__("__ZN5G4CUi7f474ad0Ev");
-    void f472ac0() __asm__("__ZN5G4CUi7f472ac0Ev");
-    void f472b10() __asm__("__ZN5G4CUi7f472b10Ev");
-    void f473930() __asm__("__ZN5G4CUi7f473930Ev");
-    void f4718d0(int a) __asm__("__ZN11J1Obj4718b07f4718d0Ei");
+    void tooltip_reset() __asm__("__ZN5G4CUi13tooltip_resetEv");
+    void cursor_show_system() __asm__("__ZN5G4CUi18cursor_show_systemEv");
+    void drag_box_start() __asm__("__ZN5G4CUi14drag_box_startEv");
+    void drag_box_stop() __asm__("__ZN5G4CUi13drag_box_stopEv");
+    void tooltip_hide() __asm__("__ZN5G4CUi12tooltip_hideEv");
+    void cursor_set_visible(int a) __asm__("__ZN11J1Obj4718b018cursor_set_visibleEi");
 };

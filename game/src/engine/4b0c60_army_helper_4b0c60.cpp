@@ -6,8 +6,8 @@ struct __attribute__((aligned(8))) BufW {
     void f49dd20(const char *s) __asm__("__ZN4G6LsC1EPPc");
 };
 struct PoolW {
-    int f4923e0(lom_iptr a, BufW *b) __asm__("__ZN8G6ImpArr7f4923e0Ell");
-    LOM_VPI f492850(int a) __asm__("__ZN8G6ImpArr7f492850Ei");
+    int graphic_new_imp(lom_iptr a, BufW *b) __asm__("__ZN8G6ImpArr15graphic_new_impEll");
+    LOM_VPI graphic_get_imp(int a) __asm__("__ZN8G6ImpArr15graphic_get_impEi");
 };
 struct ItW {
     void f49ab90(int a) __asm__("__ZN4G6Sn7f49ab90Ei");
@@ -16,8 +16,8 @@ struct ItW {
 struct SinkW {
     void f4f6670(ItW *a) __asm__("__ZN5Owner18state_reset_4f6670El");
 };
-extern PoolW g_5a7b50;
-extern int g_5aa780;
+extern PoolW imp_table;
+extern int sprite_zoom_mode;
 extern char g_55cd50[];
 lom_uptr __stdcall f4b0b80(int a, lom_iptr b, int c) __asm__("__Z9g7_4b0b80jPii");
 int __stdcall army_helper_4b0c60(int *hp, int *stampp, int a, lom_iptr b, int c)
@@ -28,23 +28,23 @@ int __stdcall army_helper_4b0c60(int *hp, int *stampp, int a, lom_iptr b, int c)
             return -1;
         BufW buf;
         buf.f49dd20(g_55cd50);
-        *hp = g_5a7b50.f4923e0(r, &buf);
-        *stampp = g_5aa780;
-        ItW *it = (ItW *)g_5a7b50.f492850(*hp);
+        *hp = imp_table.graphic_new_imp(r, &buf);
+        *stampp = sprite_zoom_mode;
+        ItW *it = (ItW *)imp_table.graphic_get_imp(*hp);
         if (it)
             it->f49ab90(1);
         return *hp;
     }
-    if (*stampp != g_5aa780) {
+    if (*stampp != sprite_zoom_mode) {
         lom_uptr e = f4b0b80(a, b, c);
         if (!e)
             return -1;
-        ItW *it = (ItW *)g_5a7b50.f492850(*hp);
+        ItW *it = (ItW *)imp_table.graphic_get_imp(*hp);
         if (!it)
             return -1;
         if (!it->f49b450(e, 0))
             return -1;
-        *stampp = g_5aa780;
+        *stampp = sprite_zoom_mode;
         ((SinkW &)g_584ae8).f4f6670(it);
         return *hp;
     }

@@ -10,7 +10,7 @@ struct __attribute__((aligned(8))) G7Cp {
     char lom_gap_5[4]; unsigned t5dc;
     char lom_gap_6[4]; int v5e0;
     int f4b2390(G7Blk *src);
-    int f4b2440(int *p);
-    void f4b29e0(int a, int b, char *c);
+    int net_receive_chat(int *p);
+    void ui_show_chat_message(int a, int b, char *c);
     int f483c50(int pl) __asm__("__ZN5G5GsI22net_player_stat_483c50Ei");
 };

@@ -16,7 +16,7 @@ struct __attribute__((aligned(8))) G11Hd {
     int f84;
     G11Hd();
     ~G11Hd();
-    void f50a4b0() __asm__("__ZN5G11Hd21holder_release_50a4b0Ev");
+    void f50a4b0() __asm__("__ZN5G11Hd23treaty_release_promisesEv");
 };
 G11Hd::~G11Hd()
 {

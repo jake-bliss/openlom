@@ -51,7 +51,7 @@ void __cdecl op_setitem(GameScript *vm)
             vm->set_error_message(g_55c384);
             return;
         }
-        if (((W4c3B48D8B0 *)o)->f48d8b0(c4, c3, c2, c1, c.tag, LOM_SVQ(c), b.tag, LOM_SVQ(b), a.tag, LOM_SVQ(a)) == 0)
+        if (((W4c3B48D8B0 *)o)->dialog_set_item(c4, c3, c2, c1, c.tag, LOM_SVQ(c), b.tag, LOM_SVQ(b), a.tag, LOM_SVQ(a)) == 0)
             vm->set_error_message(g_55c51c);
     }
     return;

@@ -8,5 +8,5 @@ void __cdecl op_setmaxhotkeys(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    ((B49a270 *)g_584cc4)->f49a270(id);
+    ((B49a270 *)hotkey_table)->hotkey_table_alloc(id);
 }

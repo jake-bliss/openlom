@@ -371,8 +371,6 @@ lom_voice *lom_voice_duplicate(lom_voice *v);
 void lom_voice_release(lom_voice *v);
 
 typedef struct lom_file lom_file;
-typedef struct lom_archive lom_archive;
-typedef struct lom_afile lom_afile;
 
 #define LOM_OPEN_READ 1u
 #define LOM_OPEN_WRITE 2u
@@ -449,12 +447,6 @@ void lom_reg_set_store(const char *path);
 lom_regkey *lom_reg_open(unsigned int root, const lom_regkey *parent, const char *subkey);
 int lom_reg_query(const lom_regkey *k, const char *name, unsigned int *type, void *data, unsigned int *cb);
 void lom_reg_close(lom_regkey *k);
-lom_archive *lom_archive_open(const char *path);
-void lom_archive_close(lom_archive *a);
-lom_afile *lom_archive_file_open(lom_archive *a, const char *name);
-__int64 lom_archive_file_size(lom_afile *f);
-__int64 lom_archive_file_read(lom_afile *f, void *buf, size_t n);
-void lom_archive_file_close(lom_afile *f);
 
 #define LOM_SMK_HEADER_WORDS 26
 #define LOM_SMK_TRACKS 7

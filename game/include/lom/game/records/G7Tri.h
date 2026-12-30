@@ -2,7 +2,7 @@ struct G7Tri {
     void * a;
     void * b;
     void * c;
-    void f4b0260();
+    void mount_sprites_free();
 };
 struct GS6 {
     unsigned char pad0[18476];

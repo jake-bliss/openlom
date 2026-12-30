@@ -17,8 +17,8 @@ void __cdecl op_getcombatunitlevel(GameScript *vm)
             g->error_code = 0xe;
         } else {
             int best = 0;
-            int last = (*(int *)(g_5ae974 + (48)));
-            for (int i = (*(int *)(g_5ae974 + (72))); i <= last; i++) {
+            int last = (*(int *)(map_entity_table + (48)));
+            for (int i = (*(int *)(map_entity_table + (72))); i <= last; i++) {
                 W4b4CEnt *e = W4B4_CTAB->f4f6000(i);
                 if (e != 0 && e->dead == 0 && e->owner == LOM_SLOT(vm) && *((char *)e + ( 2360 )) == side) {
                     int l = e->slot0.f5228b0(e->id, 0);

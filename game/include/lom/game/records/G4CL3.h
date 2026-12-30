@@ -3,5 +3,5 @@ struct G4CL3 {
     void *ev;
     void *th;
     unsigned char sub[32];
-    int f47c7e0(void *);
+    int path_job_take_result(void *);
 };

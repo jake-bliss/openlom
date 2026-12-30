@@ -9,13 +9,13 @@ void __cdecl op_setcontrollingcomputer(GameScript *vm)
     v = vm->pop_inline();
     switch (v.tag & 0xff) {
     case 1:
-        ((B4b9420 *)g_5aa12c)->f4b9420(v.i, a);
+        ((B4b9420 *)g_5aa12c)->net_post_set_controller_packet(v.i, a);
         return;
     case 2:
-        ((B4b9420 *)g_5aa12c)->f4b9420(v.i >> 8, a);
+        ((B4b9420 *)g_5aa12c)->net_post_set_controller_packet(v.i >> 8, a);
         return;
     case 4:
-        ((B4b9420 *)g_5aa12c)->f4b9420((int)v.f, a);
+        ((B4b9420 *)g_5aa12c)->net_post_set_controller_packet((int)v.f, a);
         return;
     default:
         goto err;

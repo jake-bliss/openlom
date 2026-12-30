@@ -274,7 +274,7 @@ extern "C" void *memset(void *, int, unsigned);
 #include "../records/K31Map.h"
 
 #include "../records/LoB.h"
-extern LoB g_5aef04;
+extern LoB region_map;
  
 inline int same_region(unsigned f, int la, int le)
 {
@@ -284,17 +284,17 @@ inline int same_region(unsigned f, int la, int le)
     if (t && (f & 0x80000))
         return 1;
     if (t) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqb(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqb(la, le);
         return 0;
     }
     if (f & 0x80000) {
-        if (g_5aef04.ready == 0)
-            g_5aef04.f4c6660();
-        if (la >= 0 && le >= 0 && la < g_5aef04.n && le < g_5aef04.n)
-            return g_5aef04.eqc(la, le);
+        if (region_map.ready == 0)
+            region_map.region_map_label_connectivity();
+        if (la >= 0 && le >= 0 && la < region_map.n && le < region_map.n)
+            return region_map.eqc(la, le);
         return 0;
     }
     return 0;
@@ -333,16 +333,16 @@ int __cdecl f504f00(int, int);
 #include "../records/SpEl.h"
 #include "../records/ArmyRd.h"
 
-extern int g_5792fc;
+extern int city_mod_memory_bytes;
 struct G2dMod {
     int d[9];
     G2dMod *next;
 };
 struct G2dModPool {
     G2dMod *head;
-    G2dMod *f453a60() __asm__("__ZN10G2dModPool21mod_pool_alloc_453a60Ev");
+    G2dMod *f453a60() __asm__("__ZN10G2dModPool19city_mod_pool_allocEv");
 };
-extern G2dModPool g_5792c4;
+extern G2dModPool city_mod_pool;
 struct G2dCity {
     char p[0x28];
     char lom_gap_0[40]; int f28;

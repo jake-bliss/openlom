@@ -17,7 +17,7 @@ void __cdecl op_setregionowner(GameScript *vm)
         g->throw_error(0xe);
         return;
     }
-    int *o = ((B4c5ec0 *)&g_5aef04)->f4c5ec0(x);
+    int *o = ((B4c5ec0 *)&region_map)->region_map_get_region(x);
     if (o == 0) {
         g->set_error_message(g_55da60);
         return;

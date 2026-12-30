@@ -8,5 +8,5 @@ struct G8Gm {
 };
 void G8Gm::time_turn_step_4b6f20()
 {
-    f4b6f50(pl != 0 ? pl->f4b7dd0() : 1);
+    f4b6f50(pl != 0 ? pl->net_local_computer_id() : 1);
 }

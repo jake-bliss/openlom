@@ -3,5 +3,5 @@ struct G7Pb {
     int cap;
     int cur;
     short *buf;
-    int f4a4100(const char *name);
+    int lightning_load_palette(const char *name);
 };

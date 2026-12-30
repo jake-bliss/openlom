@@ -12,9 +12,9 @@ void __cdecl isplayerinsidecity_q(GameScript *vm)
         W4B1_PUSH_RET(vm, 0, full);
     }
     {
-        int hi = g_5ae98c;
+        int hi = map_entity_high_index;
         for (int i = g_5ae998; i <= hi; i++) {
-            char *e = ((W4b1_4f6000 *)g_5ae974)->f4f6000(i);
+            char *e = ((W4b1_4f6000 *)map_entity_table)->f4f6000(i);
             if (e != 0 && *(int *)(e + (8)) == 0 && *(int *)(e + (144)) == id && !((B407d50 *)e)->f407d50()) {
                 unsigned fl;
                 ((W4b1_4a9a60 *)g_5ae958)->f4a9a60(&fl, *(int *)(e + (56)));

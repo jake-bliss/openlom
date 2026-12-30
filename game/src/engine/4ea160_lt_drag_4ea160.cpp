@@ -16,11 +16,11 @@ void G9Lt::f4ea160(unsigned a, int b, int c, int d)
     int oy = n21c;
     if (b < d)
         b = d;
-    G6Pl4 *p = g_5a7b50.f492760(a4);
+    G6Pl4 *p = imp_table.graphic_get_doodad(a4);
     unsigned w;
     unsigned h;
     if (p == 0) {
-        p = g_5a7b50.f492760(a8);
+        p = imp_table.graphic_get_doodad(a8);
         w = a;
         if (p != 0)
             w = p->d;
@@ -35,7 +35,7 @@ void G9Lt::f4ea160(unsigned a, int b, int c, int d)
         do {
             a = a << 1;
             if (p == 0) {
-                G6Pl4 *q = g_5a7b50.f492760(c2->x8);
+                G6Pl4 *q = imp_table.graphic_get_doodad(c2->x8);
                 if (q == 0) {
                     w = 0;
                     h = 0;
@@ -68,7 +68,7 @@ void G9Lt::f4ea160(unsigned a, int b, int c, int d)
         }
         if (dif != 0) {
             n22c = 1;
-            g_5a7b78->f4d05e0(n210, LOM_SVSTORED(n214));
+            game_script_vm->f4d05e0(n210, LOM_SVSTORED(n214));
         }
     }
 }

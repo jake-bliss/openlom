@@ -34,7 +34,7 @@ int D2Z9::z9_alloc(int n)
         eng_dbg_free(LOM_I2P(void *, f04), eng_dbg_file, 0x3f6, 0);
     f04 = LOM_P2I(eng_dbg_alloc(n * 4, eng_dbg_file, 0x3fa, 0));
     if (f04 == 0) {
-        ((G12Z9 *)this)->f531a80();
+        ((G12Z9 *)this)->map_pathfinder_free();
         return 0;
     }
     f08 = n;

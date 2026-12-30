@@ -13,10 +13,10 @@ void __cdecl op_getgroupinfo(GameScript *vm)
     {
         char *o = ((B482ac0 *)g_5aa12c)->f482ac0(id, 0);
         if (o == 0) {
-            vm->set_error_message(g_555960);
+            vm->set_error_message(msg_no_army);
             return;
         }
-        ((B498e70 *)o)->f498e70(&x, &y, &c1, &c2);
+        ((B498e70 *)o)->army_get_group_info(&x, &y, &c1, &c2);
         VM_PUSH_LOCALVAL(vm, 1, x);
         VM_PUSH_LOCALVAL(vm, 1, y);
         return;

@@ -13,11 +13,11 @@ struct B50c0b0 {
     short f4e;
     char lom_gap_4[4]; int f50; char lom_gap_5[4]; int  f54; char lom_gap_6[4]; int  f58; char lom_gap_7[4]; int  f5c;
 };
-struct C50c0b0 : B50c0b0 {
-    C50c0b0();
+struct tsprite_ctor : B50c0b0 {
+    tsprite_ctor();
     virtual void v1();
 };
-C50c0b0::C50c0b0()
+tsprite_ctor::tsprite_ctor()
 {
     g_5d2d60 += 0x60;
     lom_cst(8, &(f58),  (0));

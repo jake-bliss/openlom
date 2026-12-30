@@ -39,6 +39,6 @@ void __cdecl op_xywh(GameScript *vm)
             return;
         }
     }
-    int r = ((B493390 *)g_5a7b50)->f493390(d, c, b, a);
+    int r = ((B493390 *)imp_table)->graphic_new_xywh(d, c, b, a);
     VM_PUSH_LOCALVAL(vm, 1, r);
 }

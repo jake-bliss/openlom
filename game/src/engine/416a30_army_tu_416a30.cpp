@@ -7,7 +7,7 @@ struct ArmyH : ArmyA {
 int ArmyH::army_tu_416a30()
 {
     for (int i = 0; i < unit_count; i++)
-        if (((G12Sl *)&slots[i])->f525f10())
+        if (((G12Sl *)&slots[i])->unit_is_leader())
             return 1;
     return 0;
 }

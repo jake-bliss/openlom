@@ -8,7 +8,7 @@ struct G3MMsg {
     char a;
     char b;
     char tail[0x108 - 0x17];
-    void f48cc40() __asm__("__ZN6G5PktC15pkt_init_48cc40Ev");
+    void f48cc40() __asm__("__ZN6G5PktC11packet_initEv");
 };
 #pragma pack(pop)
 extern int g_583574;
@@ -23,7 +23,7 @@ struct __attribute__((aligned(8))) G3MCombat {
     int combat_send_end_msg();
 };
 struct G3MRes {
-    int f489b70(G3MMsg *m) __asm__("__ZN10D3Ph489b7019net_dispatch_489b70EP10D3Pk489b70");
+    int f489b70(G3MMsg *m) __asm__("__ZN10D3Ph489b7015net_packet_sendEP10D3Pk489b70");
 };
 int G3MCombat::combat_send_end_msg()
 {

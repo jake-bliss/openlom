@@ -14,7 +14,7 @@ int ArmyH::army_pick_ally_409ca0(Entity *a, Entity *b)
     int r = ((ArmyUnit *)a)->army_helper_401020(g_555148);
     lom_cst(8, &(((ArmyOrder *)this)->dest),  (lom_cld(8, &(a->location))));
     Entity *t = f401760(a, a->location, r);
-    if (t != 0 && (((ArmyUnit *)t)->f420620() == 0 || ((ArmyUnit *)t)->gate_state_not_7_of() == 0) && ((ArmyUnit *)t)->army_flag_clear_for_5071c0(a->owner) != 0) {
+    if (t != 0 && (((ArmyUnit *)t)->f420620() == 0 || ((ArmyUnit *)t)->gate_state_not_7_of() == 0) && ((ArmyUnit *)t)->army_is_visible_to_player(a->owner) != 0) {
         lom_cst(8, &(((ArmyOrder *)this)->target),  (lom_cld(8, &(t->id))));
         lom_cst(8, &(((ArmyOrder *)this)->f0c),  (lom_cld(8, &(t->id))));
         return 1;
@@ -28,7 +28,7 @@ int ArmyH::army_pick_ally_409ca0(Entity *a, Entity *b)
             Entity *e = g_state.map.table.get(i);
             if (e != 0 && e->class_id == 0 && e->owner == b->owner &&
                 PF(e, char, 2360) == PF(b, char, 2360) && ((ArmyUnit *)e)->f407d50() == 0 && ((ArmyUnit *)e)->f420620() == 0 &&
-                ((ArmyUnit *)e)->army_flag_clear_for_5071c0(a->owner) != 0) {
+                ((ArmyUnit *)e)->army_is_visible_to_player(a->owner) != 0) {
                 if (best == -1) {
                     best = lom_cld(8, &(e->id));
                     bestd = g_state.map.dist_sq(a->location, e->location);

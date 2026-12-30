@@ -10,7 +10,7 @@ void G4CCom::f47c8b0()
     G4CRcv r;
     G4CPkS m;
     if (ev != 0) {
-        while (f47c7e0(&r) != 0) {
+        while (path_job_take_result(&r) != 0) {
             G4CEn *e = f485080(r.id, 0x2f);
             if (e != 0) {
                 if ((r.fl & 1) != 0)

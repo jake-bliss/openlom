@@ -21,7 +21,7 @@ void __cdecl op_gp2ui(GameScript *vm)
         }
     }
     if (fetch_unit(vm, &u)) {
-        int r = ((B4e74a0 *)u)->f4e74a0(id, a);
+        int r = ((B4e74a0 *)u)->army_group_position_to_unit_index(id, a);
         VM_PUSH_LOCALVAL(vm, 1, r);
     }
 }

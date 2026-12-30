@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
-static const int lom_cv0[] = {0,20,24,28,80};
-static const int lom_cs0[] = {0,4,8,12,16};
+#include "../../include/lom/maps/offmap5.h"
+
 #include "../../include/lom/game/script/ops_w4c1.h"
 void __cdecl op_setchampionbrain(GameScript *vm)
 {
@@ -32,7 +32,7 @@ void __cdecl op_setchampionbrain(GameScript *vm)
                 g->set_error_message(g_555744);
                 return;
             }
-            int *p = &o.args[((lom_cm(lom_cv0, lom_cs0, 5, 28 + lom_ix(o.n) * 4) - 40) / 4)];
+            int *p = &o.args[((lom_cm(lom_offmap5_v, lom_offmap5_s, 5, 28 + lom_ix(o.n) * 4) - 40) / 4)];
             switch (t) {
             case 1: *p = v.i; break;
             case 2: *p = v.i >> 8; break;
@@ -48,7 +48,7 @@ void __cdecl op_setchampionbrain(GameScript *vm)
     o.b = b;
     o.tag = v.tag;
     o.payload = v.i;
-    int r = ((W4c1C40efd0 *)g_5aeed0)->f40efd0(&o);
+    int r = ((W4c1C40efd0 *)g_5aeed0)->champion_brain_list_set(&o);
     if (g->sp == 0) {
         g->throw_error(3);
     } else {

@@ -5,7 +5,7 @@ void __cdecl op_interrogateprisoners(GameScript *vm)
 {
     EngUnit *u;
     if (fetch_unit(vm, &u)) {
-        if (((W4a2U *)u)->f4c1c50()) {
+        if (((W4a2U *)u)->army_has_prisoners()) {
             if (((W4a2U *)u)->f4c2330() > 0) {
                 int i;
                 for (i = 0; i < LOM_UCOUNT(u); i++)

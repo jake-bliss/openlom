@@ -49,6 +49,6 @@ void __cdecl op_animation(GameScript *vm)
         return;
     }
     int e = *LOM_SLOT_ADDR(vm);
-    int r = ((B492030_d2 *)g_5a7b50)->f492030(f.d, f.c, f.b, f.a, e);
+    int r = ((B492030_d2 *)imp_table)->graphic_new_animation(f.d, f.c, f.b, f.a, e);
     do { if ((g)->sp != 0) { ScriptValue *s_ = (g)->stack; int n_ = (g)->sp - 1; (g)->sp = n_; lom_cst(8, &(s_[n_].tag),  ((1))); lom_cst(8, &(s_[n_].i),  ((r))); } else { (g)->raise_error(3); } } while (0);
 }

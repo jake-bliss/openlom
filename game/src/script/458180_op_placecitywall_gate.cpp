@@ -23,7 +23,7 @@ void __cdecl op_placecitywall_gate(GameScript *vm)
         if (!vm_conv_int(t, &c))
             goto bad;
     }
-    g_5aef04.f4c6660();
+    region_map.region_map_label_connectivity();
     ((W4b1_4564b0 *)g_5ae958)->f4564b0(c, b, a);
     return;
 bad:

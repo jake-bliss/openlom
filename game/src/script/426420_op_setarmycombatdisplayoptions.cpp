@@ -3,9 +3,9 @@
 static inline int dec_store(const ScriptValue *p)
 {
     switch (p->tag & 0xff) {
-    case 1: g_555870 = lom_cld(8, &(p->i)); return 1;
-    case 2: g_555870 = p->i >> 8; return 1;
-    case 4: g_555870 = (int)p->f; return 1;
+    case 1: army_combat_display_options = lom_cld(8, &(p->i)); return 1;
+    case 2: army_combat_display_options = p->i >> 8; return 1;
+    case 4: army_combat_display_options = (int)p->f; return 1;
     }
     return 0;
 }

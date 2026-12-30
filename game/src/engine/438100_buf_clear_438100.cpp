@@ -3,6 +3,6 @@
 #include "../../include/lom/game/net/message_buffer.h"
 void G2BQ::f438100()
 {
-    a.f438150();
-    b.f438150();
+    a.ai_cand_list_free();
+    b.ai_cand_list_free();
 }

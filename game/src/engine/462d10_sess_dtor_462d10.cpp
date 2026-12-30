@@ -6,10 +6,10 @@ char lom_gap_0[8]; };
 struct __attribute__((aligned(8))) G3ESess {
     char p[0x5e4];
     char lom_gap_0[332]; G3EEl arr[10];
-    void f4986b0() __asm__("__ZN5G6Lst7f4986b0Ev");
+    void lst_clear_groups() __asm__("__ZN5G6Lst16lst_clear_groupsEv");
     ~G3ESess();
 };
 G3ESess::~G3ESess()
 {
-    f4986b0();
+    lst_clear_groups();
 }

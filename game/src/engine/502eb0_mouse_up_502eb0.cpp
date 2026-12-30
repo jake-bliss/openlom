@@ -2,7 +2,7 @@
 #include "../../include/lom/game/files/file_windows.h"
 struct E3W {
     unsigned f472df0(int, int) __asm__("__lom_abi_2b12a9cf15");
-    void f472740(unsigned) __asm__("__ZN5G4CUi7f472740Ej");
+    void cursor_set_type(unsigned) __asm__("__ZN5G4CUi15cursor_set_typeEj");
 };
 struct E3R {
     int f4f2790(int, int, int) __asm__("__ZN5E3Blk12vm_cb_4f2790Eiii");
@@ -45,17 +45,17 @@ int E3Mw::mouse_up_502eb0(int msg, int x, int y, int z)
     switch (st) {
     case 0: {
         E3W *w = (E3W *)((char *)this + (153792));
-        w->f472740(w->f472df0(id, 0));
+        w->cursor_set_type(w->f472df0(id, 0));
         break;
     }
     case 1: {
         E3W *w = (E3W *)((char *)this + (153792));
-        w->f472740(w->f472df0(id, 1));
+        w->cursor_set_type(w->f472df0(id, 1));
         break;
     }
     case 2: {
         E3W *w = (E3W *)((char *)this + (153792));
-        w->f472740(w->f472df0(id, 2));
+        w->cursor_set_type(w->f472df0(id, 2));
         break;
     }
     default:

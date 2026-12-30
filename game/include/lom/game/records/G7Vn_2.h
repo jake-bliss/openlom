@@ -19,7 +19,7 @@ struct G7Vn {
     virtual void v17();
     char pb[0xd8 - 4];
     char lom_gap_0[12]; int fd8;
-    int f4b7dd0();
+    int net_local_computer_id();
     static void *operator new(__SIZE_TYPE__ n) { return eng_dbg_alloc(lom_sz32_fn(n), eng_dbg_file, 0x3ef, 0); }
     static void operator delete(void *p) { eng_dbg_free(p, eng_dbg_file, 0x3eb, 0); }
 };

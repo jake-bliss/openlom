@@ -4,7 +4,7 @@ struct __attribute__((aligned(8))) G7Pk {
     int w134;
     char s138[1];
     unsigned char pad139[3];
-    void f4b23e0();
+    void net_send_chat_packet();
 };
 struct G7ZSl {
     unsigned char pad000[40];
@@ -12,7 +12,7 @@ struct G7ZSl {
     int field02c;
     char lom_gap_1[4]; int field030;
     void f4a6850();
-    void f4a6a10(int);
+    void sprite_zorder_draw_all(int);
 };
 struct SNet {
     virtual void * v0(int);
@@ -67,6 +67,6 @@ struct SNet {
     unsigned char pad38c[4];
     int field390;
     int field394;
-    int * f4b7890(int);
-    int f4b7dd0();
+    int * net_computer_slot_by_id(int);
+    int net_local_computer_id();
 };

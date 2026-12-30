@@ -2,7 +2,7 @@
 #include "../../include/lom/game/army/turn_lists.h"
 G1CRec80::G1CRec80()
 {
-    g_5788cc += 0x80;
+    art_type_memory_bytes += 0x80;
     f0 = -1;
     lom_cst(8, &(f4),  (0));
     f8 = -1;

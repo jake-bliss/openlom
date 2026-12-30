@@ -23,10 +23,10 @@ void EntityTable::clear()
     }
     lom_cst(8, &(cap),  (0));
     lom_cst(8, &(sorted_count),  (0));
-    g_5788c0 = 0;
-    if (g_rec_5a8078[g_5a7d8c].state != 3) {
-        if (g_5d3340 != 0)
-            g_5d3344 = g_5d3340;
+    next_artifact_id = 0;
+    if (g_rec_5a8078[local_player_record_index].state != 3) {
+        if (next_object_uid != 0)
+            g_5d3344 = next_object_uid;
     }
-    g_5d3340 = 0;
+    next_object_uid = 0;
 }

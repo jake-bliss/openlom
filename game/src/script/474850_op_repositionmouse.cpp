@@ -21,13 +21,13 @@ void __cdecl op_repositionmouse(GameScript *vm)
         ScriptValue b = vm->pop_inline();
         switch (b.tag & 0xff) {
         case 1:
-            ((B4747d0 *)g_5a9e04)->f4747d0(b.i, y, 0);
+            ((B4747d0 *)g_5a9e04)->cursor_warp(b.i, y, 0);
             return;
         case 2:
-            ((B4747d0 *)g_5a9e04)->f4747d0(b.i >> 8, y, 0);
+            ((B4747d0 *)g_5a9e04)->cursor_warp(b.i >> 8, y, 0);
             return;
         case 4:
-            ((B4747d0 *)g_5a9e04)->f4747d0((int)b.f, y, 0);
+            ((B4747d0 *)g_5a9e04)->cursor_warp((int)b.f, y, 0);
             return;
         }
     }

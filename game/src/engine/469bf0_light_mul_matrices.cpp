@@ -1,6 +1,6 @@
 #include "../../include/lom/unit.h"
 extern float g_557860[16];
-void __cdecl g3_4a4750(float *a, float *b, float *out) __asm__("__Z14mat_mul_4a4750PfS_l");
+void __cdecl g3_4a4750(float *a, float *b, float *out) __asm__("__Z8mat4_mulPfS_l");
 struct G3DMat {
     virtual void vp_();
     char p[0xa0];

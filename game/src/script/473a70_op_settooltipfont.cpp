@@ -14,5 +14,5 @@ void __cdecl op_settooltipfont(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    *(long *)&g_5a9e40 = ((L492 *)g_5a7b50)->f492de0(id);
+    *(long *)&g_5a9e40 = ((L492 *)imp_table)->f492de0(id);
 }

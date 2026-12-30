@@ -8,8 +8,8 @@ void __cdecl op_getlightningdata(GameScript *vm)
         vm->throw_error(0xe);
         return;
     }
-    if (g_583898 == 0)
+    if (lightning_current == 0)
         vm->set_error_message(g_55c988);
     else
-        g_583898->f4a4510(vm, id);
+        lightning_current->lightning_get_data(vm, id);
 }

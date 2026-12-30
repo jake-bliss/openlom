@@ -30,8 +30,8 @@ struct __attribute__((aligned(8))) G2eG {
     char lom_gap_1[4]; char q[0xc4 - 0x50];
     char lom_gap_2[108]; G2eM m[1];
     void f420630() __asm__("__ZN5ArmyH18army_eval_strengthEv");
-    void f4237d0(int a) __asm__("__ZN8G1CArmyC7f4237d0Ei");
-    int f414e50(int mask, int *out) __asm__("__ZN5ArmyT14army_tu_414e50EjPi");
+    void army_teleport(int a) __asm__("__ZN8G1CArmyC13army_teleportEi");
+    int f414e50(int mask, int *out) __asm__("__ZN5ArmyT16army_split_unitsEjPi");
 };
 struct G2eU {
     char p[0x48];
@@ -83,5 +83,5 @@ void G2eU::grp_split_dead_448f50(int a)
         if (u == 0)
             return;
     }
-    u->f4237d0(a);
+    u->army_teleport(a);
 }

@@ -4,7 +4,7 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int __cdecl strlen(const char *);
 #pragma intrinsic(strcpy, strcat, strlen)
-extern char g_573464[];
+extern char str_backslash[];
 #ifdef __LP64__
 #define E3FA long
 #else
@@ -22,7 +22,7 @@ int E3Dir::file_open_in_dir_4feb10(const char *name, E3FA flags)
     char buf[260];
     strcpy(buf, dir);
     if (buf[strlen(buf) - 1] != '\\')
-        strcat(buf, g_573464);
+        strcat(buf, str_backslash);
     strcat(buf, name);
     return f5338ee(buf, 1, 0, flags) != 0;
 }

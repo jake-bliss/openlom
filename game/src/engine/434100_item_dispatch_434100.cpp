@@ -5,11 +5,11 @@ struct E1VmQ : GameScript {
     void f40adb0(ScriptValue *out) __asm__("__lom_abi_bc09d13cdd");
 };
 struct E1Ob {
-    int f427e40() __asm__("__ZN8G1CRec807f427e40Ev");
+    int art_type_current_value() __asm__("__ZN8G1CRec8022art_type_current_valueEv");
     int f451970() __asm__("__ZN4Self14city_tu_451970Ev");
-    int f440e90() __asm__("__ZN4Self14bldg_tu_440e90Ev");
-    int f50fe80() __asm__("__ZN4Self17tsprite_tu_50fe80Ev");
-    int f421960() __asm__("__ZN4Self14army_tu_421960Ev");
+    int f440e90() __asm__("__ZN4Self21building_barter_valueEv");
+    int f50fe80() __asm__("__ZN4Self24tsprite_get_barter_valueEv");
+    int f421960() __asm__("__ZN4Self16army_total_valueEv");
 };
 struct __attribute__((aligned(8))) E1Sl {
     char p[0x4c];
@@ -24,7 +24,7 @@ struct E1Nd {
 };
 struct E1Cs {
     E1En *f482ac0(int a, int b) __asm__("__ZN9GameState4findEii");
-    E1Nd *f4298a0(int id, int *o1, int *o2) __asm__("__ZN7G1DTab224art_find_in_table_4298a0EiPiS0_");
+    E1Nd *f4298a0(int id, int *o1, int *o2) __asm__("__ZN7G1DTab219world_find_artifactEiPiS0_");
 };
 struct __attribute__((aligned(8))) E1Rr {
     char p0[0x8c];
@@ -41,22 +41,22 @@ struct E1It {
     char kind;
     char sub;
     int item_dispatch();
-    void f432be0() __asm__("__ZN8G2aBItem7f432be0Ev");
+    void barter_item_revalidate_unit() __asm__("__ZN8G2aBItem27barter_item_revalidate_unitEv");
 };
-extern E1VmQ *g_5a7b78;
+extern E1VmQ *game_script_vm;
 extern E1Cs g_5aa12c;
-extern E1Nn g_5aee6c;
+extern E1Nn spell_table;
 extern int g_578a68, g_578a6c;
 extern int g_5789c8, g_5789cc;
 extern int g_5789c0, g_5789c4;
 extern int g_5789d8, g_5789dc;
-lom_iptr __cdecl f427b80(int a) __asm__("__Z19art_type_def_427b80i");
+lom_iptr __cdecl f427b80(int a) __asm__("__Z12art_type_defi");
 #define E1PUSH(val) \
     do { \
         ScriptValue sv_; \
         sv_.tag = 1; \
         sv_.i = (val); \
-        E1VmQ *v_ = g_5a7b78; \
+        E1VmQ *v_ = game_script_vm; \
         if (v_->sp != zz) { \
             ScriptValue *s_ = v_->stack; \
             int n_ = v_->sp - 1; \
@@ -81,34 +81,34 @@ int E1It::item_dispatch()
     switch (kind) {
     case 1:
         E1PUSH((int)id);
-        g_5a7b78->exec_value(g_578a68, LOM_GPAY(g_578a6c));
-        vm = g_5a7b78;
+        game_script_vm->exec_value(g_578a68, LOM_GPAY(g_578a6c));
+        vm = game_script_vm;
         vm->f40adb0(&f.tmp);
         ok = script_value_decode(&f.tmp, &f.res, &f.w[1], (float *)&f.w[0]);
         break;
     case 2:
         E1PUSH((int)id);
-        g_5a7b78->exec_value(g_5789c8, LOM_GPAY(g_5789cc));
-        vm = g_5a7b78;
+        game_script_vm->exec_value(g_5789c8, LOM_GPAY(g_5789cc));
+        vm = game_script_vm;
         vm->f40adb0(&f.tmp);
         ok = script_value_decode(&f.tmp, &f.res, &f.w[0], (float *)&f.w[1]);
         break;
     case 3:
         E1PUSH((int)id);
-        g_5a7b78->exec_value(g_5789c0, LOM_GPAY(g_5789c4));
-        vm = g_5a7b78;
+        game_script_vm->exec_value(g_5789c0, LOM_GPAY(g_5789c4));
+        vm = game_script_vm;
         vm->f40adb0(&f.tmp);
         ok = script_value_decode(&f.tmp, &f.res, &f.w[0], (float *)&f.w[1]);
         break;
     case 4:
-        g_5a7b78->push(1, LOM_SVN(id));
-        g_5a7b78->exec_value(g_5789d8, LOM_GPAY(g_5789dc));
-        vm = g_5a7b78;
+        game_script_vm->push(1, LOM_SVN(id));
+        game_script_vm->exec_value(g_5789d8, LOM_GPAY(g_5789dc));
+        vm = game_script_vm;
         vm->f40adb0(&f.tmp);
         ok = script_value_decode(&f.tmp, &f.res, &f.w[0], (float *)&f.w[1]);
         break;
     case 5: {
-        f432be0();
+        barter_item_revalidate_unit();
         E1En *e = g_5aa12c.f482ac0(id, zz);
         if (e == (E1En *)zz)
             return 0;
@@ -116,9 +116,9 @@ int E1It::item_dispatch()
         return e->sl[ix].f5221f0(id, ix);
     }
     case 6: {
-        E1Rr *r = g_5aee6c.f4efe80(id);
-        g_5a7b78->exec_value(r->tg, LOM_SVSTORED(r->pl));
-        vm = g_5a7b78;
+        E1Rr *r = spell_table.f4efe80(id);
+        game_script_vm->exec_value(r->tg, LOM_SVSTORED(r->pl));
+        vm = game_script_vm;
         vm->f40adb0(&f.tmp);
         ok = script_value_decode(&f.tmp, &f.res, &f.w[0], (float *)&f.w[1]);
         break;
@@ -130,14 +130,14 @@ int E1It::item_dispatch()
             o = f427b80(n->first);
         if (o == 0)
             return 0;
-        return ((E1Ob *)o)->f427e40();
+        return ((E1Ob *)o)->art_type_current_value();
     }
     case 8:
         return g_5aa12c.f482ac0(id, 3)->f451970();
     case 9:
         return g_5aa12c.f482ac0(id, 2)->f440e90();
     case 10:
-        f432be0();
+        barter_item_revalidate_unit();
         return g_5aa12c.f482ac0(id, zz)->f421960();
     case 11:
         return g_5aa12c.f482ac0(id, 1)->f50fe80();

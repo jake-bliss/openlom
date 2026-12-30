@@ -2,7 +2,7 @@
 #include "../../include/lom/game/interface/ui_sound.h"
 struct __attribute__((aligned(8))) D1UiK {
     char p[0x10];
-    int f472740(unsigned) __asm__("__ZN5G4CUi7f472740Ej");
+    int cursor_set_type(unsigned) __asm__("__ZN5G4CUi15cursor_set_typeEj");
     int f472df0(int, int) __asm__("__lom_abi_2b12a9cf15");
 char lom_gap_0[8]; };
 struct __attribute__((aligned(8))) D1Us {
@@ -20,10 +20,10 @@ int D1Us::ui_state(int st)
     f503220(f1b8);
     switch (st) {
     case 0:
-        ui.f472740(0x2b);
+        ui.cursor_set_type(0x2b);
         break;
     case 5:
-        ui.f472740(0);
+        ui.cursor_set_type(0);
         break;
     case 2:
     case 3:
@@ -35,43 +35,43 @@ int D1Us::ui_state(int st)
         {
             int c = f502e40();
             D1UiK *u = &ui;
-            u->f472740(u->f472df0(c, 0));
+            u->cursor_set_type(u->f472df0(c, 0));
         }
         break;
     case 8:
     case 9:
-        D1G->f472740(4);
+        D1G->cursor_set_type(4);
         break;
     case 10:
-        D1G->f472740(0x32);
+        D1G->cursor_set_type(0x32);
         break;
     case 13:
-        D1G->f472740(0x10);
+        D1G->cursor_set_type(0x10);
         break;
     case 18:
-        D1G->f472740(10);
+        D1G->cursor_set_type(10);
         break;
     case 12:
-        D1G->f472740(0x2b);
+        D1G->cursor_set_type(0x2b);
         break;
     case 17:
     case 21:
-        D1G->f472740(0xd);
+        D1G->cursor_set_type(0xd);
         break;
     case 7:
     case 22:
-        D1G->f472740(3);
+        D1G->cursor_set_type(3);
         break;
     case 11:
     case 23:
     case 24:
-        D1G->f472740(0);
+        D1G->cursor_set_type(0);
         break;
     case 26:
-        D1G->f472740(7);
+        D1G->cursor_set_type(7);
         break;
     case 27:
-        D1G->f472740(0x2e);
+        D1G->cursor_set_type(0x2e);
         break;
     case 1:
     case 6:

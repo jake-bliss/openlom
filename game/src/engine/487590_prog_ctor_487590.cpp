@@ -6,7 +6,7 @@ extern char g_5aa1c0[];
 #endif
 extern char g_5aa1cc[];
 extern char g_5cd360[];
-extern char g_555130[];
+extern char str_storm_h_path_lomse[];
 struct G5Prog {
 #ifdef __LP64__
     ScriptValue sv;
@@ -18,7 +18,7 @@ struct G5Prog {
     int pos;
     int mode;
     G5Prog();
-    void f4875f0() __asm__("__ZN7G5Prog217prog_close_4875f0Ev");
+    void f4875f0() __asm__("__ZN7G5Prog218progress_bar_closeEv");
     void f487610(int n);
     void f487650(int v);
     void f4876b0();
@@ -29,7 +29,7 @@ G5Prog::G5Prog()
     G5Prog *old = *(G5Prog **)&g_5cd360;
     if (old != 0) {
         old->f4875f0();
-        eng_dbg_free(old, g_555130, 0x3eb, 0);
+        eng_dbg_free(old, str_storm_h_path_lomse, 0x3eb, 0);
         *(G5Prog **)&g_5cd360 = 0;
     }
     mode = 0;

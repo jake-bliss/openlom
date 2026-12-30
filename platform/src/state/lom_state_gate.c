@@ -5,7 +5,7 @@
 
 extern char g_5aa12c[];
 extern char g_55b168[];
-extern int g_55b1b0;
+extern int save_version;
 extern void (*lom_fread_seen)(FILE *f);
 extern void lom_message_box(const char *title, const char *text);
 
@@ -64,7 +64,7 @@ static lom_state_env environment(int strict)
     blocks_stale = 1;
     for (int i = 0; i < 9; i++)
         memcpy(env.tags[i], g_55b168 + i * 8, 8);
-    env.version = g_55b1b0;
+    env.version = save_version;
     memcpy(&env.quest_cap, g_5aa12c + QUEST_LIST, 4);
     env.strict = strict;
     env.note = note;

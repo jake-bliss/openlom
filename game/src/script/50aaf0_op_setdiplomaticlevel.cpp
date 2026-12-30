@@ -42,5 +42,5 @@ void __cdecl op_setdiplomaticlevel(GameScript *vm)
         t = 0x3c;
     else
         t = x < 0xdd ? 0x41 : 0x46;
-    ((B49f410 *)(rec + 0x18))->f49f410(t);
+    ((B49f410 *)(rec + 0x18))->player_intel_raise_to_floor(t);
 }

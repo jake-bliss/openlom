@@ -40,7 +40,7 @@ void __cdecl op_templecanbuildthistype(GameScript *vm)
     }
     Entity *sp = g_state.find(id, 1);
     if (sp != 0 && ((W4c6Sp *)sp)->f50f7b0(&x) != 0) {
-        int k = ((W4c6Tab *)&g_5ae974)->f452a50(x);
+        int k = ((W4c6Tab *)&map_entity_table)->f452a50(x);
         if (k != -1) {
             Entity *c = g_state.find(k, 3);
             if (c != 0) {
@@ -49,14 +49,14 @@ void __cdecl op_templecanbuildthistype(GameScript *vm)
                 if (t == t2) {
 #ifdef __LP64__
                     Entity *e2;
-                    for (e2 = (Entity *)((W4c6Tab *)&g_5ae974)->f4fbe60(0, 2); e2 != 0; e2 = (Entity *)((W4c6Tab *)&g_5ae974)->f4fbe60((lom_iptr)e2, 2)) {
+                    for (e2 = (Entity *)((W4c6Tab *)&map_entity_table)->f4fbe60(0, 2); e2 != 0; e2 = (Entity *)((W4c6Tab *)&map_entity_table)->f4fbe60((lom_iptr)e2, 2)) {
                         if ((*(int *)((char *)(void *)((lom_iptr)(e2) | 0) + (256))) == ((int *)c)[(20)] && (unsigned)(*(int *)((char *)(void *)((lom_iptr)(e2) | 0) + (176))) == (unsigned)a) {
                             VM_PUSH_LOCALVAL(g, 1, 0);
                             return;
                         }
                     }
 #else
-                    for (lom_iptr t = (lom_iptr)((W4c6Tab *)&g_5ae974)->f4fbe60(0, 2); t != 0; t = (lom_iptr)((W4c6Tab *)&g_5ae974)->f4fbe60(t, 2)) {
+                    for (lom_iptr t = (lom_iptr)((W4c6Tab *)&map_entity_table)->f4fbe60(0, 2); t != 0; t = (lom_iptr)((W4c6Tab *)&map_entity_table)->f4fbe60(t, 2)) {
                         if (((int *)t)[0x20] == ((int *)c)[10] && (unsigned)((int *)t)[0x16] == (unsigned)a) {
                             VM_PUSH_LOCALVAL(g, 1, 0);
                             return;

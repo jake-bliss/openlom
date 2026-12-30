@@ -95,9 +95,9 @@ inline void *lom_vec_destroy(void *a, void (*dtor)(void *))
     unsigned long count = *(unsigned long *)cn;
     if (count == ~0ul) dtor(a);
     while (count-- > 0) {
-        unsigned long el;
+        void *el;
         __asm__("madd %0, %1, %2, %3" : "=r"(el) : "r"(count), "r"(size), "r"((unsigned long)a));
-        ((void (*)(unsigned long))dtor)(el);
+        dtor(el);
     }
     return (void *)blk;
 }
@@ -115,25 +115,25 @@ inline void *lom_vec_destroy(void *a, void (*dtor)(void *))
     unsigned long count = *(const unsigned long *)((const char *)a - 8);
     if (count == ~0ul) dtor(a);
     while (count-- > 0)
-        ((void (*)(unsigned long))dtor)(count * size + (unsigned long)a);
+        dtor((char *)a + count * size);
     return blk;
 }
 #endif
 extern char lom_gv_5a9e04[] __asm__("_g_5a9e04");
 extern char lom_gv_5aa12c[] __asm__("_g_5aa12c");
 extern char lom_gv_5ae958[] __asm__("_g_5ae958");
-extern char lom_gv_5ae974[] __asm__("_g_5ae974");
+extern char lom_gv_5ae974[] __asm__("_map_entity_table");
 extern char lom_gv_5ccedc[] __asm__("_g_5ccedc");
-extern char lom_gv_5cd2c4[] __asm__("_g_5cd2c4");
+extern char lom_gv_5cd2c4[] __asm__("_net_packet_queue");
 extern char lom_gv_5cd2ec[] __asm__("_g_5cd2ec");
-extern char lom_gv_5cd2f8[] __asm__("_g_5cd2f8");
+extern char lom_gv_5cd2f8[] __asm__("_spell_missile_type_table");
 extern char lom_gv_5cd328[] __asm__("_g_5cd328");
 extern char lom_gv_5cd334[] __asm__("_g_5cd334");
 extern char lom_gv_5cd310[] __asm__("_g_5cd310");
-extern char lom_gv_5aee6c[] __asm__("_g_5aee6c");
+extern char lom_gv_5aee6c[] __asm__("_spell_table");
 extern char lom_gv_5cd304[] __asm__("_g_5cd304");
-extern char lom_gv_5aef04[] __asm__("_g_5aef04");
-extern char lom_gv_5ccff4[] __asm__("_g_5ccff4");
+extern char lom_gv_5aef04[] __asm__("_region_map");
+extern char lom_gv_5ccff4[] __asm__("_spell_request_queue");
 extern char lom_gv_5cd18c[] __asm__("_g_5cd18c");
 extern char lom_gv_5ccffc[] __asm__("_g_5ccffc");
 extern char lom_gv_5aa258[] __asm__("_g_5aa258");

@@ -11,8 +11,8 @@ void __cdecl op_getproviderbackground(GameScript *vm)
     }
     if (idx >= 0 && idx < 8) {
         int r;
-        if (g_5d1e84)
-            r = g_5d1e84->get_provider_bg(idx);
+        if (network_session)
+            r = network_session->get_provider_bg(idx);
         else
             r = -1;
         VM_PUSH_LOCALVAL(vm, 1, r);

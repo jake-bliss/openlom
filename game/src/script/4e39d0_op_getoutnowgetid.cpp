@@ -8,6 +8,6 @@ void __cdecl op_getoutnowgetid(GameScript *vm)
         return;
     }
     if (u->flags & 0x1c00000)
-        ((B4245a0 *)u)->f4245a0();
+        ((B4245a0 *)u)->army_exit_site();
     VM_PUSH_LOCALVAL(vm, 1, u->real_id);
 }

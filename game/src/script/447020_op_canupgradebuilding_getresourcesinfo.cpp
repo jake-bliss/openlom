@@ -3,7 +3,7 @@
 #include "../../include/lom/lp64.h"
 #include "../../include/lom/nfield.h"
 void __cdecl op_canupgradebuilding_getresourcesinfo(GameScript *vm)
-{LOM_UNSHIFTED("src/vm/447020_op_canupgradebuilding_getresourcesinfo.cpp: view parted flow: V:__Z38op_canupgradebuilding_getresourcesinfoP10GameScript:c:57912@src/vm/447020_op_canupgradebuilding_getresourcesinfo.cpp + 0x0 as T:B13@src/eng/43e910_bldg_tu_43e910.cpp");
+{LOM_UNSHIFTED("src/vm/447020_op_canupgradebuilding_getresourcesinfo.cpp: view parted flow: V:__Z38op_canupgradebuilding_getresourcesinfoP10GameScript:c:57912@src/vm/447020_op_canupgradebuilding_getresourcesinfo.cpp + 0x0 as T:B13@src/eng/43e910_building_enum_possible.cpp");
     int fa = 0, fb = 0, fc = 0, fd = 0;
     char *p = 0;
     int *cost = 0;
