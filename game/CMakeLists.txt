@@ -2817,6 +2817,7 @@ add_executable(lomse
   src/engine/4fbc50_lst_fill_4fbc50.cpp
   src/engine/4fbe20_lst_reset_4fbe20.cpp
   src/engine/4fbe60_find_4fbe60.cpp
+  src/engine/rt_lookup.cpp
   src/engine/4fbed0_lst_find_4fbed0.cpp
   src/engine/4fbf20_find_4fbf20.cpp
   src/engine/4fbf80_find_4fbf80.cpp
@@ -8355,6 +8356,7 @@ set_source_files_properties(
   src/engine/4fbc50_lst_fill_4fbc50.cpp
   src/engine/4fbe20_lst_reset_4fbe20.cpp
   src/engine/4fbe60_find_4fbe60.cpp
+  src/engine/rt_lookup.cpp
   src/engine/4fbed0_lst_find_4fbed0.cpp
   src/engine/4fbf20_find_4fbf20.cpp
   src/engine/4fbf80_find_4fbf80.cpp
@@ -11121,6 +11123,37 @@ option(LOM_MODS_TEST_LIST "Take the mod list address and key from the environmen
 if(LOM_MODS_TEST_LIST)
   target_compile_definitions(lomse PRIVATE LOM_MODS_TEST_LIST)
 endif()
+# lookups and decompression that dominate loading and battles; integer only, so the simulation is unchanged
+set_property(SOURCE
+  src/engine/rt_lookup.cpp
+  src/engine/482ac0_state_find.cpp
+  src/engine/4fbe60_find_4fbe60.cpp
+  src/engine/4f6000_entity_table_get.cpp
+  src/engine/485080_state_lookup_army.cpp
+  src/engine/438950_gfx_blit_pal16_438950.cpp
+  src/engine/4d4b10_lx_scan_4d4b10.cpp
+  src/script/4d32a0_dict_find_stack.cpp
+  ../platform/src/lom_storm_sfile.c
+  APPEND PROPERTY COMPILE_OPTIONS -O2 -fno-strict-aliasing -fwrapv)
+# drawing and terrain setup: SSE2 math gives the same results at every level
+set_property(SOURCE
+  src/engine/43aaa0_gfx_blit_key16_43aaa0.cpp
+  src/engine/469b10_project_pt_469b10.cpp
+  src/engine/476010_clip_476010.cpp
+  src/engine/476270_clip_add_476270.cpp
+  src/engine/49b2a0_gs_pal_49b2a0.cpp
+  src/engine/4a47c0_vec_mul_4a47c0.cpp
+  src/engine/4a5f40_fn_4a5f40.cpp
+  src/engine/4c4d40_ring_sort_4c4d40.cpp
+  src/engine/4f3ac0_obj_load_4f3ac0.cpp
+  src/engine/512350_fn_512350.cpp
+  src/engine/512710_tri_512710.cpp
+  src/engine/517a50_core_helper_517a50.cpp
+  src/engine/5187b0_boxoff_5187b0.cpp
+  src/engine/519b30_light_rows_519b30.cpp
+  ../platform/src/lom_surface.c
+  ../platform/src/lom_core.c
+  APPEND PROPERTY COMPILE_OPTIONS -O2 -fno-strict-aliasing -fwrapv)
 target_include_directories(lomse PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ../platform/include ../platform/src ${SDL3_INCLUDE} ../third_party/libsmacker-76094fb ../third_party/zstd-1.5.7 ../third_party/monocypher-4.0.2)
 set_source_files_properties(
   ../third_party/zstd-1.5.7/common/entropy_common.c
