@@ -44,6 +44,7 @@ kernel32.dll CancelIo chappell 4.0 from Windows NT 4.0, and higher
 kernel32.dll CloseHandle chappell 3.51 and higher
 kernel32.dll CompareStringA chappell 3.51 and higher
 kernel32.dll CopyFileExW chappell 4.0 from Windows NT 4.0, and higher
+kernel32.dll CopyFileW chappell 3.51 and higher
 kernel32.dll CreateDirectoryW chappell 3.51 and higher
 kernel32.dll CreateEventA chappell 3.51 and higher
 kernel32.dll CreateEventW chappell 3.51 and higher
@@ -163,6 +164,7 @@ kernel32.dll SetEndOfFile chappell 3.51 and higher
 kernel32.dll SetEnvironmentVariableA chappell 3.51 and higher
 kernel32.dll SetErrorMode chappell 3.51 and higher
 kernel32.dll SetEvent chappell 3.51 and higher
+kernel32.dll SetFileAttributesW chappell 3.51 and higher
 kernel32.dll SetFilePointer chappell 3.51 and higher
 kernel32.dll SetFilePointerEx chappell 5.0 and higher
 kernel32.dll SetHandleInformation chappell 3.51 and higher

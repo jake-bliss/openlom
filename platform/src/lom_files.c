@@ -1,6 +1,7 @@
 #include "lom_platform.h"
 #include "lom_internal.h"
 #include "lom_system.h"
+#include "lom_copy.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <string.h>
@@ -681,7 +682,7 @@ static int layered_write(const char *path, char *out, size_t n, int intent)
     if (!have) return LOM_OK;
     resolve_in(L.user, rel, out, n);
     if (intent != W_TRUNC && in_base && bi.type == SDL_PATHTYPE_FILE &&
-        !(permitted(base, false) && permitted(out, true) && SDL_CopyFile(base, out))) return LOM_E_ACCESS;
+        !(permitted(base, false) && permitted(out, true) && lom_copy_file(base, out))) return LOM_E_ACCESS;
     return LOM_OK;
 }
 

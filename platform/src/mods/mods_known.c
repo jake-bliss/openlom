@@ -1,6 +1,7 @@
 #include "mods_known.h"
 #include "lom_storm.h"
 #include "mods_sha256.h"
+#include "lom_copy.h"
 #include <SDL3/SDL.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -299,7 +300,7 @@ static SDL_EnumerationResult SDLCALL seed_one(void *ud, const char *dir, const c
         return SDL_ENUM_CONTINUE;
     snprintf(to, sizeof to, "%s/%s", s->to, name);
     snprintf(part, sizeof part, "%s/.seeding", s->to);
-    if (!SDL_CopyFile(from, part) || !SDL_RenamePath(part, to)) {
+    if (!lom_copy_file(from, part) || !SDL_RenamePath(part, to)) {
         SDL_RemovePath(part);
         s->ok = 0;
         return SDL_ENUM_FAILURE;
@@ -479,7 +480,7 @@ void lom_known_find(void)
 static int copy_checked(const char *from, const char *to, int (*check)(const char *))
 {
     uint8_t a[32], b[32];
-    return SDL_CopyFile(from, to) && hash_file(from, a) && hash_file(to, b) && !memcmp(a, b, 32) && check(to);
+    return lom_copy_file(from, to) && hash_file(from, a) && hash_file(to, b) && !memcmp(a, b, 32) && check(to);
 }
 
 int lom_known_use_found(char *why, size_t n)

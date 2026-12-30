@@ -1,5 +1,6 @@
 #include "lom_install.h"
 #include "lom_platform.h"
+#include "lom_copy.h"
 #include <SDL3/SDL.h>
 #include <stdlib.h>
 #include <string.h>
@@ -856,7 +857,7 @@ static int copy_if_file(const char *from, const char *to)
     SDL_PathInfo pi;
     if (lom_path_resolve(from, real, sizeof real) != LOM_OK || !SDL_GetPathInfo(real, &pi) || pi.type != SDL_PATHTYPE_FILE)
         return 1;
-    return SDL_CopyFile(real, to);
+    return lom_copy_file(real, to);
 }
 
 typedef struct {
